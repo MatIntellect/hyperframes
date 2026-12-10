@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  hook-plate demo. This standalone vertical composition mounts hook-plate.html through
+  data-composition-src over the whole 1080 x 1920 frame, as a reel does. The grey disc stands in for
+  the opening speaker circle the plate sits under; the plate pops in at 0.5 s and fades at 3.5 s.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Hook Plate Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0c1014;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0c1014;
+      }
+
+      .speaker-stand-in {
+        position: absolute;
+        left: 150px;
+        top: 570px;
+        width: 780px;
+        height: 780px;
+        border-radius: 50%;
+        background: #55565a;
+      }
+
+      .hook-mount {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="hook-plate-demo"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="4"
+      data-fps="30"
+    >
+      <div class="speaker-stand-in"></div>
+      <div
+        id="hook"
+        class="hook-mount clip"
+        data-composition-id="hook-plate"
+        data-composition-src="./hook-plate.html"
+        data-variable-values='{"text":"Почему монтаж с ИИ дешевле?","cues":"0.5,3.5","exit":"fade"}'
+        data-start="0"
+        data-duration="4"
+        data-track-index="1"
+      ></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["hook-plate-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

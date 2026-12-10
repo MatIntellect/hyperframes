@@ -91,9 +91,9 @@
           const gaps = { tight: "0em", standard: "0.02em", wide: "0.14em" };
           const tones = {
             inherit: "inherit",
-            ink: "#18181b",
-            paper: "#fafafa",
-            accent: "var(--brand, #34d399)",
+            ink: "var(--bg, #0c1014)",
+            paper: "var(--fg, #f2f2f2)",
+            accent: "var(--brand, #ff0000)",
           };
           const pick = (table, value, fallback) =>
             Object.prototype.hasOwnProperty.call(table, value) ? table[value] : table[fallback];
@@ -110,7 +110,11 @@
             el.textContent = "";
             for (const char of value) {
               if (!/\d/.test(char)) {
-                el.append(document.createTextNode(char));
+                // a span, not a bare text node: a flex container drops whitespace-only text, so "1 250 000" lost its spaces
+                const sep = document.createElement("span");
+                sep.style.whiteSpace = "pre";
+                sep.textContent = char;
+                el.append(sep);
                 continue;
               }
               const stops = cycles * 10 + Number(char);
@@ -192,7 +196,6 @@
       }
       .hf-number-wheel-strip {
         display: grid;
-        transform: translateY(0em);
         will-change: transform;
       }
       .hf-number-wheel-strip span {

@@ -73,18 +73,6 @@
 
       <!-- Shimmer Sweep component -->
       <style>
-        .demo-canvas {
-          width: 1920px;
-          height: 1080px;
-          background: #0a0a0f;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          gap: 60px;
-          font-family: "Inter", sans-serif;
-        }
-
         .shimmer-sweep-target {
           position: relative;
           display: inline-block;
@@ -101,17 +89,18 @@
             var(--shimmer-angle, 120deg),
             transparent 0%,
             transparent calc(var(--shimmer-pos, -20%) - var(--shimmer-width, 20%) / 2),
-            var(--shimmer-color, rgba(255, 255, 255, 0.6)) var(--shimmer-pos, -20%),
+            var(--shimmer-color, var(--brand, #ff0000)) var(--shimmer-pos, -20%),
             transparent calc(var(--shimmer-pos, -20%) + var(--shimmer-width, 20%) / 2),
             transparent 100%
           );
-          mix-blend-mode: overlay;
+          /* multiply: a white overlay pass is invisible on the light type of a dark reel; a colour multiplied
+       into the letters reads, and over the dark ground it changes nothing */
+          mix-blend-mode: multiply;
         }
       </style>
-
       <script>
         (function () {
-          // Inject shimmer masks
+          // Auto-inject .shimmer-mask into every .shimmer-sweep-target
           document.querySelectorAll(".shimmer-sweep-target").forEach((el) => {
             if (!el.querySelector(".shimmer-mask")) {
               const mask = document.createElement("div");
@@ -119,7 +108,24 @@
               el.appendChild(mask);
             }
           });
+        })();
+      </script>
+      <style>
+        .demo-canvas {
+          width: 1920px;
+          height: 1080px;
+          background: #0a0a0f;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 60px;
+          font-family: "Inter", sans-serif;
+        }
+      </style>
 
+      <script>
+        (function () {
           const tl = gsap.timeline({ paused: true });
 
           // Fade in elements

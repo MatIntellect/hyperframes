@@ -92,7 +92,6 @@
 -->
 
     <script>
-      // ===== ease kit =====
       // Extended ease helpers for deterministic, direction-agnostic GSAP motion.
       window.EK =
         window.EK ||
@@ -273,7 +272,7 @@
       // ===== bundled house shutter blur (feOffset filter; translation) → window.attachMotionBlurFilter =====
 
       (function () {
-        if (!window._hfMbfUid) window._hfMbfUid = 0;
+        var nextUid = 0;
 
         // The renderer injects its frame rate into the page before any composition
         // script runs. The HTML compiler treats inline scripts that spell out that
@@ -383,7 +382,7 @@
           // with equal weight. Averaging in sRGB matches AE's default (non-linear)
           // 8-bpc working space.
           var state = targets.map(function (el) {
-            var uid = "hf-mbf-" + (window._hfMbfUid = (window._hfMbfUid || 0) + 1);
+            var uid = "hf-mbf-" + ++nextUid;
             var svg = document.createElementNS(ns, "svg");
             svg.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden;");
 
@@ -438,6 +437,7 @@
               offsets: offsets,
               filter: filter,
               filterId: uid,
+              svg: svg,
               xs: [],
               ys: [],
             };
@@ -457,8 +457,18 @@
           }
 
           var scheduled = false;
+          var disposed = false;
+
+          function cleanup() {
+            disposed = true;
+            state.forEach(function (s) {
+              clearBlur(s);
+              s.svg.remove();
+            });
+          }
 
           function applyShutter() {
+            if (disposed) return;
             var shutterTime = shutterAngle / 360 / fps;
             if (!(shutterTime > 0)) {
               state.forEach(clearBlur);
@@ -580,7 +590,7 @@
           // seeking GSAP from inside its own render reads stale tween state, while the microtask
           // runs after the seek returns and before the frame is captured or painted.
           var _proxy = { t: 0 };
-          // gsap.to() returns the tween, so the tracker can be tagged and added at time zero.
+          // gsap.to() returns the TWEEN (tl.to() would return the timeline), so the tracker can be tagged and added at 0.
           var _tracker = gsap.to(_proxy, {
             t: 1,
             duration: Math.max(tl.duration(), 0.1),
@@ -593,6 +603,7 @@
                 applyShutter();
               });
             },
+            onInterrupt: cleanup,
           });
           _tracker._mbTracker = true;
           tl.add(_tracker, 0);

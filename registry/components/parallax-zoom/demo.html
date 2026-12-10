@@ -12,6 +12,34 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      .parallax-zoom-grid {
+        --pz-progress: 0;
+        --pz-focus-scale: 6;
+        --pz-sibling-push: 900px;
+        --pz-sibling-fade: 1;
+        position: relative;
+      }
+
+      .parallax-zoom-card {
+        transform-origin: center center;
+        will-change: transform, opacity;
+        transform: translate3d(
+            calc(var(--pz-dx, 0px) * var(--pz-progress)),
+            calc(var(--pz-dy, 0px) * var(--pz-progress)),
+            0
+          )
+          scale(calc(1 - var(--pz-progress) * 0.4));
+        opacity: calc(1 - var(--pz-progress) * var(--pz-sibling-fade));
+      }
+
+      .parallax-zoom-card[data-pz-focus="true"] {
+        z-index: 10;
+        transform: translate3d(0, 0, 0)
+          scale(calc(1 + var(--pz-progress) * (var(--pz-focus-scale) - 1)));
+        opacity: 1;
+      }
+    </style>
+    <style>
       * {
         margin: 0;
         padding: 0;
@@ -151,31 +179,6 @@
         opacity: 0;
         z-index: 20;
       }
-
-      .parallax-zoom-grid {
-        --pz-progress: 0;
-        --pz-focus-scale: 6;
-        --pz-sibling-push: 900px;
-        --pz-sibling-fade: 1;
-        position: relative;
-      }
-
-      .parallax-zoom-card {
-        transform-origin: center center;
-        will-change: transform, opacity;
-        transform: translate3d(
-            calc(var(--pz-dx, 0px) * var(--pz-progress)),
-            calc(var(--pz-dy, 0px) * var(--pz-progress)),
-            0
-          )
-          scale(calc(1 - var(--pz-progress) * 0.4));
-      }
-
-      .parallax-zoom-card[data-pz-focus="true"] {
-        z-index: 10;
-        transform: translate3d(0, 0, 0)
-          scale(calc(1 + var(--pz-progress) * (var(--pz-focus-scale) - 1)));
-      }
     </style>
   </head>
   <body>
@@ -253,18 +256,22 @@
       <script>
         (function () {
           const grids = document.querySelectorAll(".parallax-zoom-grid");
+
           grids.forEach((grid) => {
             const cards = Array.from(grid.querySelectorAll(".parallax-zoom-card"));
             if (cards.length === 0) return;
+
             let focal = cards.find((c) => c.dataset.pzFocus === "true");
             if (!focal) {
               focal = cards[Math.floor(cards.length / 2)];
               focal.dataset.pzFocus = "true";
             }
+
             const focusRow = Number(focal.dataset.pzRow ?? 0);
             const focusCol = Number(focal.dataset.pzCol ?? 0);
             const push =
               parseFloat(getComputedStyle(grid).getPropertyValue("--pz-sibling-push")) || 900;
+
             cards.forEach((card) => {
               if (card === focal) return;
               const row = Number(card.dataset.pzRow ?? 0);
@@ -278,7 +285,10 @@
               card.style.setProperty("--pz-dy", `${ny}px`);
             });
           });
-
+        })();
+      </script>
+      <script>
+        (function () {
           const tl = gsap.timeline({ paused: true });
 
           tl.to(

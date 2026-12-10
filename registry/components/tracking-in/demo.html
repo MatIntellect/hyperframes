@@ -85,9 +85,9 @@
           var rises = { subtle: "4px", standard: "8px", bold: "18px" };
           var tones = {
             inherit: "inherit",
-            ink: "#18181b",
-            paper: "#fafafa",
-            accent: "var(--brand, #34d399)",
+            ink: "var(--bg, #0c1014)",
+            paper: "var(--fg, #f2f2f2)",
+            accent: "var(--brand, #ff0000)",
           };
 
           function pick(table, value, fallback) {
@@ -135,7 +135,6 @@
         opacity: 0;
         color: var(--hf-tracking-color, inherit);
         letter-spacing: calc(var(--hf-tracking-value, 0.28em) * var(--hf-tracking-reach, 1));
-        transform: translateY(var(--hf-tracking-y, 8px));
         will-change: opacity, letter-spacing, transform;
       }
     </style>

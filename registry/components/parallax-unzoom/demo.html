@@ -12,6 +12,34 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      .parallax-unzoom-grid {
+        --pu-progress: 0;
+        --pu-focus-scale: 6;
+        --pu-sibling-push: 900px;
+        --pu-sibling-fade: 1;
+        position: relative;
+      }
+
+      .parallax-unzoom-card {
+        transform-origin: center center;
+        will-change: transform, opacity;
+        transform: translate3d(
+            calc(var(--pu-dx, 0px) * (1 - var(--pu-progress))),
+            calc(var(--pu-dy, 0px) * (1 - var(--pu-progress))),
+            0
+          )
+          scale(calc(0.7 + 0.3 * var(--pu-progress)));
+        opacity: calc(var(--pu-progress) * var(--pu-sibling-fade));
+      }
+
+      .parallax-unzoom-card[data-pu-focus="true"] {
+        z-index: 10;
+        transform: translate3d(0, 0, 0)
+          scale(calc(var(--pu-focus-scale) - (var(--pu-focus-scale) - 1) * var(--pu-progress)));
+        opacity: 1;
+      }
+    </style>
+    <style>
       * {
         margin: 0;
         padding: 0;
@@ -142,33 +170,6 @@
         color: #1a1a1a;
         opacity: 1;
       }
-
-      .parallax-unzoom-grid {
-        --pu-progress: 0;
-        --pu-focus-scale: 6;
-        --pu-sibling-push: 900px;
-        --pu-sibling-fade: 0;
-        position: relative;
-      }
-
-      .parallax-unzoom-card {
-        transform-origin: center center;
-        will-change: transform, opacity;
-        transform: translate3d(
-            calc(var(--pu-dx, 0px) * (1 - var(--pu-progress))),
-            calc(var(--pu-dy, 0px) * (1 - var(--pu-progress))),
-            0
-          )
-          scale(calc(0.7 + 0.3 * var(--pu-progress)));
-        opacity: calc(var(--pu-progress) * var(--pu-sibling-fade));
-      }
-
-      .parallax-unzoom-card[data-pu-focus="true"] {
-        z-index: 10;
-        transform: translate3d(0, 0, 0)
-          scale(calc(var(--pu-focus-scale) - (var(--pu-focus-scale) - 1) * var(--pu-progress)));
-        opacity: 1;
-      }
     </style>
   </head>
   <body>
@@ -245,18 +246,22 @@
       <script>
         (function () {
           const grids = document.querySelectorAll(".parallax-unzoom-grid");
+
           grids.forEach((grid) => {
             const cards = Array.from(grid.querySelectorAll(".parallax-unzoom-card"));
             if (cards.length === 0) return;
+
             let focal = cards.find((c) => c.dataset.puFocus === "true");
             if (!focal) {
               focal = cards[Math.floor(cards.length / 2)];
               focal.dataset.puFocus = "true";
             }
+
             const focusRow = Number(focal.dataset.puRow ?? 0);
             const focusCol = Number(focal.dataset.puCol ?? 0);
             const push =
               parseFloat(getComputedStyle(grid).getPropertyValue("--pu-sibling-push")) || 900;
+
             cards.forEach((card) => {
               if (card === focal) return;
               const row = Number(card.dataset.puRow ?? 0);
@@ -270,7 +275,10 @@
               card.style.setProperty("--pu-dy", `${ny}px`);
             });
           });
-
+        })();
+      </script>
+      <script>
+        (function () {
           const tl = gsap.timeline({ paused: true });
 
           tl.to(
