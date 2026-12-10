@@ -543,7 +543,10 @@
           parent: { position: [1920, 1080, 0], anchor: [1920, 1080, 0] },
         },
         comp: {
-          width: 3840, height: 2160, outWidth: 1920, outHeight: 1080,
+          width: 3840,
+          height: 2160,
+          outWidth: 1920,
+          outHeight: 1080,
           cameraZoom: 5669.2913,
           cameraDistance: 5669.2913,
           duration: 30,
@@ -686,7 +689,7 @@
         const root = document.getElementById("kvisi4-root");
 
         let SHIFT = 0;
-        
+
         const stage = document.getElementById(DATA.id + "-stage");
         root.style.setProperty("--card-radius", look.cardRadius + "px");
         root.style.setProperty("--card-shadow", look.cardShadow);
@@ -1026,10 +1029,17 @@
             );
           }
         }
-        
+
         render(0);
-        const cues = String(V.cues || "").split(",").map(parseFloat);
-        if (V.exit === "fade") tl.to(root, { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[0]) ? cues[0] : 6);
+        const cues = String(V.cues || "")
+          .split(",")
+          .map(parseFloat);
+        if (V.exit === "fade")
+          tl.to(
+            root,
+            { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[0]) ? cues[0] : 6,
+          );
         window.__timelines[DATA.id] = tl;
       })();
     </script>

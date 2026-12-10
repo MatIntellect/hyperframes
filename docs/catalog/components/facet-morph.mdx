@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/facet-morph.html"
   title="Facet Morph"
   variables={[{"id":"forms","type":"string","role":"content","label":"Forms","description":"Comma-separated silhouette sequence from blob, mark, badge.","default":"blob,mark,badge"},{"id":"hold_last","type":"boolean","role":"timing","label":"Hold last","description":"True settles dead still on the final silhouette; false keeps the mass slowly breathing through the hold.","default":true},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Outgoing transition. None holds the settled mass.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":581}}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":578}}
   attribution={{"path":"registry/components/facet-morph","tags":["motion-primitive","intro","morph","low-poly","svg","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/facet-morph/facet-morph.html"
@@ -150,11 +150,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .fm-clip {

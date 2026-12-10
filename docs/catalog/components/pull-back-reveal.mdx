@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/pull-back-reveal.html"
   title="Pull Back Reveal"
   variables={[{"id":"detail_text","type":"string","role":"content","label":"Detail text","description":"Stat shown in the detail chip at the center of the reveal.","default":"+312%","maxLength":6},{"id":"headline","type":"string","role":"content","label":"Headline","description":"Headline revealed around the focused detail.","default":"Рост складывается","maxLength":28},{"id":"detail_label","type":"string","role":"content","label":"Detail label","description":"Small caps label at the top of the detail card.","default":"Рост за месяц","maxLength":16},{"id":"detail_context","type":"string","role":"content","label":"Detail context","description":"Line at the bottom of the detail card; wraps by words.","default":"Во всех проектах","maxLength":48},{"id":"support_a_label","type":"string","role":"content","label":"Card A label","description":"Label of the first supporting card.","default":"Досмотр","maxLength":7},{"id":"support_a_value","type":"string","role":"content","label":"Card A value","description":"Value of the first supporting card.","default":"94%","maxLength":6},{"id":"support_b_label","type":"string","role":"content","label":"Card B label","description":"Label of the second supporting card.","default":"Ролики","maxLength":7},{"id":"support_b_value","type":"string","role":"content","label":"Card B value","description":"Value of the second supporting card.","default":"48","maxLength":6}]}
-  meta={{"category":"Camera","badge":"Stable","codeLines":503}}
+  meta={{"category":"Camera","badge":"Stable","codeLines":496}}
   attribution={{"path":"registry/components/pull-back-reveal","tags":["motion-primitive","camera","pull-back","reveal","recontextualize","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/pull-back-reveal/pull-back-reveal.html"
@@ -136,17 +136,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground,
-
-
           #root.hf-no-ground .pbr-clip,
-
-
           #root.hf-no-ground .pbr-world {
-
             background: transparent;
-
           }
 
           .pbr-clip,

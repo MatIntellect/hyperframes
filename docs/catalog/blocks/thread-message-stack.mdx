@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/thread-message-stack.html"
   title="Thread Message Stack"
   variables={[{"id":"thread","type":"string","role":"content","label":"Messages","description":"Messages separated by |, up to 8. A message starting with > is yours (right, blue); the others come in (left, light). Each wraps inside its bubble.","maxLength":420,"default":"Видел ролик? Как это вообще смонтировано|>Система собрала за шесть минут|Без монтажёра?|>Ни одного человека|Это нереально|>Уже делаем следующий"},{"id":"sender","type":"string","role":"content","label":"Sender","description":"Name above the first incoming message. Empty hides it.","maxLength":24,"default":"Аня"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the first message pops in, 2 the last one does (the rest spread evenly between), 3 the thread fades (only when exit is fade). Empty keeps 0.25 and 0.86 s between messages.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the thread to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":219}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":246}}
   attribution={{"path":"registry/blocks/thread-message-stack","tags":["social","conversation","messages"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/thread-message-stack/thread-message-stack.html"
@@ -60,14 +60,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -124,7 +129,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
       .tms-in .tms-bubble {
         color: #101216;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.05)), rgba(240, 240, 245, 0.92);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.05)),
+          rgba(240, 240, 245, 0.92);
         box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
         transform-origin: 0 100%;
       }
@@ -134,7 +141,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         box-shadow: 0 12px 38px rgba(0, 0, 0, 0.38);
         transform-origin: 100% 100%;
       }
-      
+
       #tms-view {
         left: 115px;
         right: 115px;
@@ -151,12 +158,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         border-radius: 42px;
         font-size: 42px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="tms-root" data-composition-id="thread-message-stack" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="tms-root"
+      data-composition-id="thread-message-stack"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div class="tms-ground"></div>
       <div id="tms-view"></div>
     </div>
@@ -170,9 +182,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         function oneOf(v, list, d) {
           return list.indexOf(v) >= 0 ? v : d;
         }
-        
 
-        var raw = typeof V.thread === "string" && V.thread.trim() ? V.thread : "Видел ролик? Как это вообще смонтировано|>Система собрала за шесть минут|Без монтажёра?|>Ни одного человека|Это нереально|>Уже делаем следующий";
+        var raw =
+          typeof V.thread === "string" && V.thread.trim()
+            ? V.thread
+            : "Видел ролик? Как это вообще смонтировано|>Система собрала за шесть минут|Без монтажёра?|>Ни одного человека|Это нереально|>Уже делаем следующий";
         var sender = typeof V.sender === "string" ? V.sender.trim() : "Аня";
         var messages = raw
           .split("|")
@@ -216,7 +230,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             return parseFloat(v);
           });
         var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.25;
-        var step = rows.length > 1 && isFinite(cues[1]) && cues[1] > c0 ? (cues[1] - c0) / (rows.length - 1) : 0.86;
+        var step =
+          rows.length > 1 && isFinite(cues[1]) && cues[1] > c0
+            ? (cues[1] - c0) / (rows.length - 1)
+            : 0.86;
         var exit = oneOf(V.exit, ["none", "fade"], "none");
 
         /* each new message pops in at the bottom and pushes the earlier ones up; a message that would cross the top of the view fades out as it is pushed */
@@ -226,7 +243,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         rows.forEach(function (row, i) {
           var at = c0 + i * step;
           var dir = row.classList.contains("tms-in") ? -1 : 1;
-          tl.fromTo(row, { x: dir * 34, scale: 0.94, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.45)" }, at);
+          tl.fromTo(
+            row,
+            { x: dir * 34, scale: 0.94, opacity: 0 },
+            { x: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.45)" },
+            at,
+          );
           var lift = 0;
           for (var p = i - 1; p >= 0; p--) {
             lift += heights[p + 1];
@@ -238,7 +260,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
         });
         /* the exit takes the whole block, ground included */
-        if (exit === "fade") tl.to(root, { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[2]) ? cues[2] : c0 + (rows.length - 1) * step + 3);
+        if (exit === "fade")
+          tl.to(
+            root,
+            { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[2]) ? cues[2] : c0 + (rows.length - 1) * step + 3,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["thread-message-stack"] = tl;

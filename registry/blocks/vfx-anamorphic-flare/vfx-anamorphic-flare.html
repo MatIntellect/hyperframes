@@ -47,7 +47,7 @@
         inset: 0;
         overflow: hidden;
       }
-      
+
       #afl-canvas {
         position: absolute;
         top: 0;
@@ -56,7 +56,14 @@
     </style>
   </head>
   <body>
-    <div id="afl-root" data-composition-id="vfx-anamorphic-flare" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="afl-root"
+      data-composition-id="vfx-anamorphic-flare"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="afl-frame">
         <canvas id="afl-canvas" width="1920" height="1080"></canvas>
       </div>
@@ -68,8 +75,12 @@
         var H = 1080;
         var root = document.getElementById("afl-root"),
           frame = document.getElementById("afl-frame");
-        var V = (window.__hyperframes && typeof window.__hyperframes.getVariables === "function" && window.__hyperframes.getVariables()) || {};
-        
+        var V =
+          (window.__hyperframes &&
+            typeof window.__hyperframes.getVariables === "function" &&
+            window.__hyperframes.getVariables()) ||
+          {};
+
         var cv = document.getElementById("afl-canvas");
         cv.width = W;
         cv.height = H;
@@ -81,7 +92,9 @@
         }
         function raw(id) {
           var slug = id.toLowerCase();
-          var css = CS.getPropertyValue("--hf-var-" + slug).trim() || CS.getPropertyValue("--" + slug).trim();
+          var css =
+            CS.getPropertyValue("--hf-var-" + slug).trim() ||
+            CS.getPropertyValue("--" + slug).trim();
           return css !== "" ? css : V[id];
         }
         function num(id, fallback) {
@@ -97,9 +110,11 @@
           var i = document.createElement("i");
           i.style.color = c;
           frame.appendChild(i);
-          var m = (getComputedStyle(i).color.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(function (v) {
-            return Number(v) / 255;
-          });
+          var m = (getComputedStyle(i).color.match(/[\d.]+/g) || [255, 255, 255])
+            .slice(0, 3)
+            .map(function (v) {
+              return Number(v) / 255;
+            });
           i.remove();
           return m;
         }
@@ -355,7 +370,12 @@
         });
         // точки плывут всю длину блока; яркость – по родной дуге первых 10 с, дальше ровная
         tl.to(driver, { t: 30, duration: 30, ease: "none" }, 0);
-        if (exit === "fade") tl.to(frame, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[0]) && cues[0] > 0 ? cues[0] : DUR);
+        if (exit === "fade")
+          tl.to(
+            frame,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[0]) && cues[0] > 0 ? cues[0] : DUR,
+          );
         window.__timelines = window.__timelines || {};
         window.__timelines["vfx-anamorphic-flare"] = tl;
         draw(0);

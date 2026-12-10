@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/vfx-anamorphic-flare.html"
   title="Anamorphic Streak Flare"
   variables={[{"id":"color1","type":"color","role":"style","label":"Main colour","description":"Colour of most light points. Empty takes the theme accent.","default":""},{"id":"color2","type":"color","role":"style","label":"Second colour","description":"Colour of the other light points. Empty takes the theme text colour.","default":""},{"id":"share","type":"number","role":"style","label":"Main colour share","description":"Share of points in the main colour.","default":0.7,"min":0,"max":1,"step":0.05},{"id":"tint","type":"color","role":"style","label":"Streak tint","description":"Tint multiplied into the horizontal streaks. Empty takes the theme text colour (streaks keep the point colour).","default":""},{"id":"backdrop","type":"color","role":"style","label":"Backdrop","description":"Ground colour. Empty takes the theme background.","default":""},{"id":"intensity","type":"number","role":"style","label":"Streak intensity","default":5,"min":0,"max":20,"step":0.1},{"id":"threshold","type":"number","role":"style","label":"High-pass threshold","default":0.3,"min":0,"max":1,"step":0.01},{"id":"streakLength","type":"number","role":"style","label":"Streak length gain","default":1,"min":0.1,"max":6,"step":0.05},{"id":"bloomRadius","type":"number","role":"style","label":"Bloom radius","default":0,"min":0,"max":80,"step":1,"unit":"px"},{"id":"timeScale","type":"number","role":"style","label":"Drift rate","default":0.5,"min":0,"max":3,"step":0.05},{"id":"emitters","type":"number","role":"style","label":"Emitter count","description":"Points per 1920x1080; scaled to the stage area.","default":140,"min":1,"max":400,"step":1},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the block fades out (only when exit is fade). The points drift for the whole mount, brightest around 5 s. Empty keeps 10.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps drifting to the end of the mount; fade fades the block out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":365}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":385}}
   attribution={{"path":"registry/blocks/vfx-anamorphic-flare","tags":["background","light","flare","streak","ambient"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/vfx-anamorphic-flare/vfx-anamorphic-flare.html"
@@ -76,7 +76,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         inset: 0;
         overflow: hidden;
       }
-      
+
       #afl-canvas {
         position: absolute;
         top: 0;
@@ -85,7 +85,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     </style>
   </head>
   <body>
-    <div id="afl-root" data-composition-id="vfx-anamorphic-flare" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="afl-root"
+      data-composition-id="vfx-anamorphic-flare"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="afl-frame">
         <canvas id="afl-canvas" width="1920" height="1080"></canvas>
       </div>
@@ -97,8 +104,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var H = 1080;
         var root = document.getElementById("afl-root"),
           frame = document.getElementById("afl-frame");
-        var V = (window.__hyperframes && typeof window.__hyperframes.getVariables === "function" && window.__hyperframes.getVariables()) || {};
-        
+        var V =
+          (window.__hyperframes &&
+            typeof window.__hyperframes.getVariables === "function" &&
+            window.__hyperframes.getVariables()) ||
+          {};
+
         var cv = document.getElementById("afl-canvas");
         cv.width = W;
         cv.height = H;
@@ -110,7 +121,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
         function raw(id) {
           var slug = id.toLowerCase();
-          var css = CS.getPropertyValue("--hf-var-" + slug).trim() || CS.getPropertyValue("--" + slug).trim();
+          var css =
+            CS.getPropertyValue("--hf-var-" + slug).trim() ||
+            CS.getPropertyValue("--" + slug).trim();
           return css !== "" ? css : V[id];
         }
         function num(id, fallback) {
@@ -126,9 +139,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var i = document.createElement("i");
           i.style.color = c;
           frame.appendChild(i);
-          var m = (getComputedStyle(i).color.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(function (v) {
-            return Number(v) / 255;
-          });
+          var m = (getComputedStyle(i).color.match(/[\d.]+/g) || [255, 255, 255])
+            .slice(0, 3)
+            .map(function (v) {
+              return Number(v) / 255;
+            });
           i.remove();
           return m;
         }
@@ -384,7 +399,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         });
         // точки плывут всю длину блока; яркость – по родной дуге первых 10 с, дальше ровная
         tl.to(driver, { t: 30, duration: 30, ease: "none" }, 0);
-        if (exit === "fade") tl.to(frame, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[0]) && cues[0] > 0 ? cues[0] : DUR);
+        if (exit === "fade")
+          tl.to(
+            frame,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[0]) && cues[0] > 0 ? cues[0] : DUR,
+          );
         window.__timelines = window.__timelines || {};
         window.__timelines["vfx-anamorphic-flare"] = tl;
         draw(0);

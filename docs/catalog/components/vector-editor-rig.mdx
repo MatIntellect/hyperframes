@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/vector-editor-rig.html"
   title="Vector Editor Rig"
   variables={[{"id":"tool","type":"enum","role":"content","label":"Active tool","description":"Tool highlighted in the editor toolbar.","default":"pen","options":[{"value":"pen","label":"Pen"},{"value":"shape","label":"Shape"},{"value":"type","label":"Type"}]},{"id":"pathLabel","type":"string","role":"content","label":"Path label","description":"Name shown for the active vector path.","default":"Логотип","maxLength":16}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":862}}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":859}}
   attribution={{"path":"registry/components/vector-editor-rig","tags":["prop","ui-props","demonstrate","vector","design-tool","pen-tool","bezier","app-chrome","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/vector-editor-rig/vector-editor-rig.html"
@@ -149,11 +149,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .ve-clip,

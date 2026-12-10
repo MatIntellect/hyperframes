@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/glass-hero.html"
   title="Glass Hero"
   variables={[{"id":"headline","type":"string","role":"content","label":"Headline behind the glass","description":"One word or two, Bebas Neue, set as large as the width allows.","default":"Ясность","maxLength":12},{"id":"subline","type":"string","role":"content","label":"Subline","description":"Line under the scene. Empty hides it.","default":"Каждая деталь видна, ничего не мешает","maxLength":48},{"id":"shape","type":"enum","role":"style","label":"Glass shape","default":"lens","options":[{"value":"lens","label":"Lens"},{"value":"ring","label":"Ring"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the glass starts rising (it settles in 1.8 s and keeps turning), 2 the subline fades up, 3 the block fades out (only when exit is fade). Empty keeps 0 and 1.5.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the glass turning to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"3D objects","badge":"Stable","codeLines":287}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D objects","badge":"Stable","codeLines":334}}
   attribution={{"path":"registry/blocks/glass-hero","tags":["3d-object","three-js","webgl","glass","refraction","hero","title-card"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/glass-hero/glass-hero.html"
@@ -66,14 +66,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       html,
       body {
@@ -113,19 +118,30 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         color: var(--muted, #8a8a90);
         opacity: 0;
       }
-      
+
       #glh-subline {
         bottom: 118px;
         font-size: 36px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="glh-root" data-composition-id="glass-hero" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="glh-root"
+      data-composition-id="glass-hero"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <div id="glh-box">
-        <canvas id="glh-canvas" class="clip" data-start="0" data-duration="30" data-track-index="1"></canvas>
+        <canvas
+          id="glh-canvas"
+          class="clip"
+          data-start="0"
+          data-duration="30"
+          data-track-index="1"
+        ></canvas>
         <div id="glh-subline"></div>
       </div>
     </div>
@@ -133,7 +149,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <script>
       (function () {
         var V =
-          (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+          (window.__hyperframes &&
+            window.__hyperframes.getVariables &&
+            window.__hyperframes.getVariables()) ||
+          {};
         function txt(v, d) {
           return typeof v === "string" ? v.trim() : d;
         }
@@ -141,7 +160,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var W = 1920,
           H = 1080,
           card = false;
-        
+
         var subline = document.getElementById("glh-subline");
         subline.textContent = txt(V.subline, "Каждая деталь видна, ничего не мешает");
         var cs = getComputedStyle(root);
@@ -181,8 +200,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             if (scene.render) scene.render(clock.t);
           },
         });
-        if (subline.textContent) tl.fromTo(subline, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, c1);
-        if (V.exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) && cues[2] > c0 ? cues[2] : c0 + 5);
+        if (subline.textContent)
+          tl.fromTo(
+            subline,
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" },
+            c1,
+          );
+        if (V.exit === "fade")
+          tl.to(
+            root,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[2]) && cues[2] > c0 ? cues[2] : c0 + 5,
+          );
         window.__timelines = window.__timelines || {};
         window.__timelines["glass-hero"] = tl;
       })();
@@ -212,7 +242,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       const studio = new THREE.Scene();
       studio.background = new THREE.Color(0.08, 0.08, 0.08);
       const softbox = (w, h, x, y, z, level) => {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(level, level, level), side: THREE.DoubleSide }));
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(level, level, level),
+            side: THREE.DoubleSide,
+          }),
+        );
         m.position.set(x, y, z);
         m.lookAt(0, 0, 0);
         studio.add(m);
@@ -226,7 +262,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       camera.position.set(0, 0, 10);
 
       // заголовок: Bebas бренда, ширина – доля кадра, высота строки в вертикали – центр поля
-      const LAYOUT =  { width: 3100 / 3840, y: 0.47, glass: 1 }  ;
+      const LAYOUT = { width: 3100 / 3840, y: 0.47, glass: 1 };
       async function headlineTexture() {
         try {
           await document.fonts.load("700 200px " + host.font, host.headline);
@@ -258,7 +294,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
       // The backdrop plane fills the frustum at z = -2, so it reads as the page itself.
       const planeHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 12;
-      const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(planeHeight * (W / H), planeHeight), new THREE.MeshBasicMaterial({ map: await headlineTexture() }));
+      const backdrop = new THREE.Mesh(
+        new THREE.PlaneGeometry(planeHeight * (W / H), planeHeight),
+        new THREE.MeshBasicMaterial({ map: await headlineTexture() }),
+      );
       backdrop.position.z = -2;
       scene.add(backdrop);
 
@@ -297,16 +336,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       const lens = host.shape !== "ring";
       // вертикаль: центр стекла по высоте – на строке заголовка (в широкой – как у разработчиков, по центру)
       const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (10 - 1.2);
-      const cy =  0  ;
+      const cy = 0;
 
       host.render = (t) => {
         // Rise and settle over the first 1.8 s, then keep turning; the turn never stops,
         // so a held frame still shows the type moving through the glass.
         const T = t - host.start;
         const rise = easeOut(T / 1.8);
-        glass.position.set(Math.sin(T * 0.55) * 0.35 * LAYOUT.glass, cy - 3.2 * (1 - rise) + Math.sin(T * 0.9) * 0.06, 1.2);
+        glass.position.set(
+          Math.sin(T * 0.55) * 0.35 * LAYOUT.glass,
+          cy - 3.2 * (1 - rise) + Math.sin(T * 0.9) * 0.06,
+          1.2,
+        );
         glass.scale.setScalar((0.62 + 0.14 * rise) * LAYOUT.glass);
-        glass.rotation.set(lens ? Math.sin(T * 0.7) * 0.35 : 0.5 + T * 0.22, lens ? Math.sin(T * 0.5) * 0.5 + 0.2 : T * 0.34, lens ? 0 : 0.2 + T * 0.08);
+        glass.rotation.set(
+          lens ? Math.sin(T * 0.7) * 0.35 : 0.5 + T * 0.22,
+          lens ? Math.sin(T * 0.5) * 0.5 + 0.2 : T * 0.34,
+          lens ? 0 : 0.2 + T * 0.08,
+        );
         renderer.render(scene, camera);
       };
       host.render(host.clock.t);

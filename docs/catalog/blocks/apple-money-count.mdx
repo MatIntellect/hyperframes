@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/apple-money-count.html"
   title="Money Count"
   variables={[{"id":"amount","type":"number","role":"content","label":"Amount","description":"The count runs from 0 to this number in 3.2 s, then flashes red and bursts bills and coins, with its own sound.","default":10000,"min":1,"max":9999999,"step":1},{"id":"currency","type":"string","role":"content","label":"Currency","description":"Currency sign, also printed on the bills and coins.","maxLength":1,"default":"$"},{"id":"currencyAfter","type":"boolean","role":"content","label":"Sign after the number","description":"true prints 10 000 ₽, false prints $10 000.","default":false},{"id":"label","type":"string","role":"content","label":"Label","description":"Line under the amount, up to two lines. Empty hides it.","maxLength":40,"default":"Выручка за первый месяц"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the amount fades out (only when exit is fade). The count itself starts at the mount start and lands at 3.2 s, tied to its sound.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the amount to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Data","badge":"Stable","codeLines":282}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Data","badge":"Stable","codeLines":329}}
   attribution={{"path":"registry/blocks/apple-money-count","tags":["data","money","counter","finance","sound"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/apple-money-count/apple-money-count.html"
@@ -62,14 +62,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -164,7 +169,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       .amc-icon.amc-coin span {
         color: var(--bg, #0c1014);
       }
-      
+
       #amc-stage {
         inset: 0;
       }
@@ -178,12 +183,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         font-size: 48px;
         max-width: 1200px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="amc-root" data-composition-id="apple-money-count" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="amc-root"
+      data-composition-id="apple-money-count"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div class="amc-ground"></div>
       <div id="amc-stage">
         <div id="amc-flash"></div>
@@ -193,7 +203,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         </div>
         <div id="amc-burst" data-layout-allow-overflow data-layout-ignore></div>
       </div>
-      <audio id="amc-sfx" data-start="0" data-duration="5" data-track-index="9" src="assets/money-count.wav" data-volume="0.92"></audio>
+      <audio
+        id="amc-sfx"
+        data-start="0"
+        data-duration="5"
+        data-track-index="9"
+        src="assets/money-count.wav"
+        data-volume="0.92"
+      ></audio>
     </div>
     <script>
       (function () {
@@ -211,14 +228,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return list.indexOf(v) >= 0 ? v : d;
         }
 
-        
         var SIZE = 230,
           FIT = 1600,
           SPREAD = [860, 470],
           ICON = 1.3,
           LOW = 470;
-        
-        
 
         var AMOUNT = Math.round(num(V.amount, 10000, 1, 9999999));
         var SIGN = typeof V.currency === "string" ? V.currency : "$";
@@ -233,7 +247,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         if (!label) labelEl.style.display = "none";
 
         var amountEl = document.getElementById("amc-amount");
-        amountEl.style.fontSize = Math.round(Math.min(SIZE, FIT / (fmt(AMOUNT).length * 0.68))) + "px";
+        amountEl.style.fontSize =
+          Math.round(Math.min(SIZE, FIT / (fmt(AMOUNT).length * 0.68))) + "px";
         amountEl.textContent = fmt(0);
 
         /* bills and coins: placed by index (golden angle), no randomness */
@@ -274,7 +289,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var st = { v: 0 };
         var tl = gsap.timeline({ paused: true });
         gsap.set(icons, { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.18 });
-        tl.fromTo(center, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+        tl.fromTo(
+          center,
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+          0,
+        );
         tl.fromTo(
           st,
           { v: 0 },
@@ -298,10 +318,37 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         tl.to("#amc-flash", { opacity: 0, duration: 0.16, ease: "power2.out" }, 4);
         icons.forEach(function (icon, i) {
           var s = specs[i];
-          tl.to(icon, { x: s.x, y: s.y, rotation: s.rotation, scale: s.scale, opacity: 1, duration: s.duration, ease: "power4.out" }, 3.28 + s.delay);
-          tl.to(icon, { y: s.y + (s.y < 0 ? -58 : Math.min(58, LOW - s.y)), scale: s.scale * 0.54, opacity: 0, duration: 0.38, ease: "power2.in" }, 4.18 + s.fadeDelay);
+          tl.to(
+            icon,
+            {
+              x: s.x,
+              y: s.y,
+              rotation: s.rotation,
+              scale: s.scale,
+              opacity: 1,
+              duration: s.duration,
+              ease: "power4.out",
+            },
+            3.28 + s.delay,
+          );
+          tl.to(
+            icon,
+            {
+              y: s.y + (s.y < 0 ? -58 : Math.min(58, LOW - s.y)),
+              scale: s.scale * 0.54,
+              opacity: 0,
+              duration: 0.38,
+              ease: "power2.in",
+            },
+            4.18 + s.fadeDelay,
+          );
         });
-        if (exit === "fade") tl.to(center, { opacity: 0, duration: 0.3, ease: "power2.in" }, isFinite(cues[0]) ? cues[0] : 6);
+        if (exit === "fade")
+          tl.to(
+            center,
+            { opacity: 0, duration: 0.3, ease: "power2.in" },
+            isFinite(cues[0]) ? cues[0] : 6,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["apple-money-count"] = tl;

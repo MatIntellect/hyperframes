@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/radial-surround.html"
   title="Radial Surround"
   variables={[{"id":"center_label","type":"string","role":"content","label":"Center label","description":"Label on the default center token card.","default":"Ваша команда","maxLength":16},{"id":"chips","type":"string","role":"content","label":"Chips","description":"Comma-separated chip labels that surround the center (up to 12).","default":"Документы,Задачи,Отчёты,Почта,Чат,Таблицы"},{"id":"close_in","type":"boolean","role":"timing","label":"Close in","description":"Converge the ring inward with a subtle edge dim after assembly. The center never moves.","default":true},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated per-chip entrance times in seconds. Blank entries use the default cascade.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"How the surrounded stage leaves the frame. Default none: the crowded hold ends the film.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":490}}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":485}}
   attribution={{"path":"registry/components/radial-surround","tags":["motion-primitive","problem-setup","radial","ring","surround","converge","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/radial-surround/radial-surround.html"
@@ -144,14 +144,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground,
-
-
           #root.hf-no-ground .rs-vignette {
-
             background: transparent;
-
           }
 
           .rs-clip {

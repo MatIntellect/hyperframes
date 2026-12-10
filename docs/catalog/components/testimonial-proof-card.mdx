@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/testimonial-proof-card.html"
   title="Testimonial Proof Card"
   variables={[{"id":"quote","type":"string","role":"content","label":"Quote","description":"The testimonial line. Wraps inside the card; each rendered line reveals through its own mask.","default":"Мы выпустили ролик к запуску за один вечер","maxLength":120},{"id":"name","type":"string","role":"content","label":"Name","description":"Attribution name in mono. Also seeds the avatar initials.","default":"Ольга Петрова","maxLength":16},{"id":"role","type":"string","role":"content","label":"Role","description":"Attribution role in muted mono. Empty hides the line.","default":"владелица пекарни","maxLength":28},{"id":"company","type":"string","role":"content","label":"Company","description":"Company mark as wide-tracked mono text at the byline end. Empty hides it.","default":"ЗЕРНО","maxLength":16},{"id":"emphasis","type":"string","role":"content","label":"Emphasis","description":"First case-insensitive substring match in quote, expanded to whole words, gets the accent underline. Empty disables the draw.","default":"за один вечер","maxLength":16},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the card holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":571}}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":568}}
   attribution={{"path":"registry/components/testimonial-proof-card","tags":["motion-primitive","proof","testimonial","quote","social-proof","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/testimonial-proof-card/testimonial-proof-card.html"
@@ -150,11 +150,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .tq-clip {

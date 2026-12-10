@@ -113,11 +113,8 @@
             pointer-events: none;
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .ns-clip {
@@ -413,7 +410,12 @@
                 tl.fromTo(
                   card.querySelector(".ns-title"),
                   { opacity: 1 },
-                  { opacity: 0.72, duration: resolveDur, ease: "power2.out", immediateRender: false },
+                  {
+                    opacity: 0.72,
+                    duration: resolveDur,
+                    ease: "power2.out",
+                    immediateRender: false,
+                  },
                   resolve,
                 );
                 tl.fromTo(

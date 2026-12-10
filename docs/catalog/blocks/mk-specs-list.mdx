@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/mk-specs-list.html"
   title="Specs List"
   variables={[{"id":"title","type":"string","role":"content","label":"Headline","description":"Headline above the list, Bebas Neue, one line; the vertical sets it smaller to keep a long headline on one line. Empty hides it.","maxLength":24,"default":"Что внутри"},{"id":"rows","type":"string","role":"content","label":"Rows","description":"Rows separated by ;, each as Label | value (value optional). Up to 6 rows; label up to 20 characters, value up to 32.","maxLength":340,"default":"Монтаж | сам, без человека; Графика | из готовой базы; Субтитры | по словам речи; Звук | только эффекты; Рендер | один раз"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the headline and the first row land, 2 the last row lands (rows between are spread evenly), 3 the list fades out (only when exit is fade). Empty keeps 0.3 and 0.25 s per row.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the list to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Typography & Text","badge":"Stable","codeLines":227}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Typography & Text","badge":"Stable","codeLines":260}}
   attribution={{"path":"registry/blocks/mk-specs-list","tags":["text","list","specs","checklist","minimal"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/mk-specs-list/mk-specs-list.html"
@@ -60,14 +60,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -135,7 +140,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         background: var(--accent, #ff0000);
         transform-origin: left center;
       }
-      
+
       #msl-field {
         left: 240px;
         top: 90px;
@@ -160,12 +165,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       .msl-line {
         margin-top: 18px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="msl-root" data-composition-id="mk-specs-list" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="msl-root"
+      data-composition-id="mk-specs-list"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div class="msl-ground"></div>
       <div id="msl-field">
         <div id="msl-title">Что внутри</div>
@@ -182,8 +192,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return list.indexOf(v) >= 0 ? v : d;
         }
         var MAXROWS = 6;
-        
-        var DEF = "Монтаж | сам, без человека; Графика | из готовой базы; Субтитры | по словам речи; Звук | только эффекты; Рендер | один раз";
+
+        var DEF =
+          "Монтаж | сам, без человека; Графика | из готовой базы; Субтитры | по словам речи; Звук | только эффекты; Рендер | один раз";
         var title = typeof V.title === "string" ? V.title : "Что внутри";
         var titleEl = document.getElementById("msl-title");
         titleEl.textContent = title;
@@ -236,17 +247,39 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             return parseFloat(v);
           });
         var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.3;
-        var cLast = rows.length > 1 && isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 0.25 * (rows.length - 1);
+        var cLast =
+          rows.length > 1 && isFinite(cues[1]) && cues[1] > c0
+            ? cues[1]
+            : c0 + 0.25 * (rows.length - 1);
         var exit = oneOf(V.exit, ["none", "fade"], "none");
 
         var tl = gsap.timeline({ paused: true });
-        tl.to(titleEl, { clipPath: "inset(-0.3em 0% -0.3em 0)", duration: 0.6, ease: "power1.inOut" }, Math.max(0, c0 - 0.3));
+        tl.to(
+          titleEl,
+          { clipPath: "inset(-0.3em 0% -0.3em 0)", duration: 0.6, ease: "power1.inOut" },
+          Math.max(0, c0 - 0.3),
+        );
         rowEls.forEach(function (row, i) {
           var t = rows.length > 1 ? c0 + ((cLast - c0) * i) / (rows.length - 1) : c0;
-          tl.fromTo(row, { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, t);
-          tl.fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, t + 0.15);
+          tl.fromTo(
+            row,
+            { opacity: 0, x: -36 },
+            { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+            t,
+          );
+          tl.fromTo(
+            fills[i],
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.7, ease: "power2.inOut" },
+            t + 0.15,
+          );
         });
-        if (exit === "fade") tl.to(field, { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" }, isFinite(cues[2]) ? cues[2] : cLast + 3);
+        if (exit === "fade")
+          tl.to(
+            field,
+            { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[2]) ? cues[2] : cLast + 3,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["mk-specs-list"] = tl;

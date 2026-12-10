@@ -45,14 +45,19 @@
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -145,7 +150,7 @@
       .ycc-reply {
         margin-left: 18px;
       }
-      
+
       #ycc-col {
         left: 140px;
         top: 540px;
@@ -177,12 +182,17 @@
         width: 28px;
         height: 28px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="ycc-root" data-composition-id="yt-comment-card" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="ycc-root"
+      data-composition-id="yt-comment-card"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="ycc-col"></div>
     </div>
     <script>
@@ -199,7 +209,6 @@
         function oneOf(v, list, d) {
           return list.indexOf(v) >= 0 ? v : d;
         }
-        
 
         var DEF = [
           ["@pixelwaves", "2 дня назад", "Как ты это смонтировал так быстро?", "47"],
@@ -209,11 +218,18 @@
         var comments = [];
         for (var k = 1; k <= 3; k++) {
           var d = DEF[k - 1];
-          var c = { user: get("user" + k, d[0]), time: get("time" + k, d[1]), text: get("text" + k, d[2]), likes: get("likes" + k, d[3]), avatar: get("avatar" + k, "") };
+          var c = {
+            user: get("user" + k, d[0]),
+            time: get("time" + k, d[1]),
+            text: get("text" + k, d[2]),
+            likes: get("likes" + k, d[3]),
+            avatar: get("avatar" + k, ""),
+          };
           if (c.user && c.text) comments.push(c);
         }
         var reply = get("replyLabel", "") || "Ответить";
-        var THUMB = '<svg viewBox="0 0 24 24"><path d="M7 11v9M7 11l3.2-6.4a2 2 0 0 1 3.6 1.2V9h4.6a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7M7 11H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h3"/></svg>';
+        var THUMB =
+          '<svg viewBox="0 0 24 24"><path d="M7 11v9M7 11l3.2-6.4a2 2 0 0 1 3.6 1.2V9h4.6a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7M7 11H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h3"/></svg>';
         /* YouTube's default avatars: a coloured circle with the first letter */
         var HUES = [210, 340, 150];
 
@@ -229,7 +245,12 @@
             av.appendChild(img);
           } else {
             av.textContent = c.user.replace(/^@/, "").charAt(0).toUpperCase() || "?";
-            av.style.background = "linear-gradient(135deg, hsl(" + HUES[i] + ", 58%, 40%), hsl(" + (HUES[i] + 40) + ", 58%, 32%))";
+            av.style.background =
+              "linear-gradient(135deg, hsl(" +
+              HUES[i] +
+              ", 58%, 40%), hsl(" +
+              (HUES[i] + 40) +
+              ", 58%, 32%))";
           }
           card.appendChild(av);
           var body = document.createElement("div");
@@ -285,15 +306,30 @@
           var next = isFinite(cues[i + 1]) ? cues[i + 1] : Infinity;
           var room = Math.max(0.4, Math.min(2.2, next - t - 1));
           var step = Math.min(0.024, room / Math.max(1, p.chars.length));
-          tl.fromTo(p.av, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, t);
-          tl.fromTo(p.meta, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, t + 0.12);
+          tl.fromTo(
+            p.av,
+            { opacity: 0, scale: 0.5 },
+            { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" },
+            t,
+          );
+          tl.fromTo(
+            p.meta,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+            t + 0.12,
+          );
           t += 0.4;
           tl.to(p.chars, { opacity: 1, duration: 0.02, stagger: step, ease: "none" }, t);
           t += p.chars.length * step + 0.15;
           tl.to(p.row, { opacity: 1, duration: 0.35, ease: "power2.out" }, t);
           t += 0.5;
         });
-        if (exit === "fade") tl.to(col, { opacity: 0, y: -18, duration: 0.4, ease: "power2.in" }, isFinite(cues[parts.length]) ? cues[parts.length] : t + 3);
+        if (exit === "fade")
+          tl.to(
+            col,
+            { opacity: 0, y: -18, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[parts.length]) ? cues[parts.length] : t + 3,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["yt-comment-card"] = tl;

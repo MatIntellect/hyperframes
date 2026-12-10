@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/gooey-split.html"
   title="Gooey Split"
   variables={[{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the move starts (the native 4.7 s: split into three dots, swirl mark, back to three dots, merge into one), 2 the block fades out (only when exit is fade). Empty keeps 0.3.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"fade (default) fades the block out 2 s after the merge, so a lone dot never holds the frame; none holds the single dot to the end of the mount.","default":"fade","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":995}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":1022}}
   attribution={{"path":"registry/blocks/gooey-split","tags":["effect","gooey","metaball","motion-blur","morph","logo","icon"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/gooey-split/gooey-split.html"
@@ -77,7 +77,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         inset: 0;
         background: var(--bg, #0c1014);
       }
-      
+
       .goo-stage {
         position: absolute;
         left: 0;
@@ -140,13 +140,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     </style>
   </head>
   <body>
-    <div id="goo-root" data-composition-id="gooey-split" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="goo-root"
+      data-composition-id="gooey-split"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="goo-ground"></div>
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
         <filter id="goo-goo" color-interpolation-filters="sRGB">
           <feGaussianBlur stdDeviation="28" />
           <!-- Ink wherever the blurred alpha clears 0.392, the alpha at a lone dot's own edge. -->
-          <feColorMatrix id="goo-goo-ink" values="0 0 0 0 0.110  0 0 0 0 0.094  0 0 0 0 0.059  0 0 0 24 -8.9" />
+          <feColorMatrix
+            id="goo-goo-ink"
+            values="0 0 0 0 0.110  0 0 0 0 0.094  0 0 0 0 0.059  0 0 0 24 -8.9"
+          />
         </filter>
       </svg>
       <div class="goo-stage" id="goo-stage" data-layout-allow-overflow>
@@ -810,7 +820,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return parseInt(ink.substr(i, 2), 16);
         });
         if (INK.some(isNaN)) INK = [242, 242, 242];
-        document.getElementById("goo-goo-ink").setAttribute("values", "0 0 0 0 " + (INK[0] / 255).toFixed(3) + "  0 0 0 0 " + (INK[1] / 255).toFixed(3) + "  0 0 0 0 " + (INK[2] / 255).toFixed(3) + "  0 0 0 24 -8.9");
+        document
+          .getElementById("goo-goo-ink")
+          .setAttribute(
+            "values",
+            "0 0 0 0 " +
+              (INK[0] / 255).toFixed(3) +
+              "  0 0 0 0 " +
+              (INK[1] / 255).toFixed(3) +
+              "  0 0 0 0 " +
+              (INK[2] / 255).toFixed(3) +
+              "  0 0 0 24 -8.9",
+          );
         function inkA(a) {
           return "rgba(" + INK.join(", ") + ", " + a + ")";
         }
@@ -818,8 +839,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var cx = 960,
           cy = 540,
           k = 1;
-        
-        document.getElementById("goo-stage").style.transform = "translate(" + (cx - 960) + "px, " + (cy - 540) + "px) scale(" + k + ")";
+
+        document.getElementById("goo-stage").style.transform =
+          "translate(" + (cx - 960) + "px, " + (cy - 540) + "px) scale(" + k + ")";
         var SPREAD = 190; // dot spacing in the menu
         var ORBIT = 197; // where each dot rests inside its blade
         var R_OUT = 298;
@@ -1005,7 +1027,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         // The press on the menu before it spins.
         tl.to(tile, { backgroundColor: inkA(0.1), duration: 0.05 }, C0 + 0.93);
         tl.to(tile, { backgroundColor: inkA(0.07), duration: 0.07 }, C0 + 1.03);
-        if (exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > C0 + DUR ? cues[1] : C0 + DUR + 2);
+        if (exit === "fade")
+          tl.to(
+            root,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[1]) && cues[1] > C0 + DUR ? cues[1] : C0 + DUR + 2,
+          );
         tl.set({}, {}, 30);
 
         // After every tween: the blur's tracker needs the timeline's final duration. No crisp

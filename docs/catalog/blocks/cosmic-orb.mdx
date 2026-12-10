@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/cosmic-orb.html"
   title="Cosmic Orb"
   variables={[{"id":"hue","type":"number","label":"Nebula hue","default":268,"min":0,"max":360,"step":1,"unit":"deg"},{"id":"accent","type":"number","label":"Accent hue","default":196,"min":0,"max":360,"step":1,"unit":"deg"},{"id":"spin","type":"number","label":"Spin rate","default":0.035,"min":0,"max":0.5,"step":0.005,"unit":"turns/s"},{"id":"stars","type":"number","label":"Star density","default":1,"min":0,"max":2,"step":0.05},{"id":"glow","type":"number","label":"Glow intensity","default":1,"min":0,"max":2,"step":0.05},{"id":"size","type":"number","label":"Orb size","default":0.86,"min":0.2,"max":1.2,"step":0.01},{"id":"pulse","type":"number","label":"Beat pulse","default":0,"min":0,"max":1,"step":0.01},{"id":"pulseEnvelope","type":"string","label":"Beat pulse envelope (comma-separated 0-1 samples)","default":"","placeholder":"0,0.2,1,0.4,0"},{"id":"backdrop","type":"string","role":"style","label":"Backdrop","description":"Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the orb fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the orb spinning to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":451}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":452}}
   attribution={{"path":"registry/blocks/cosmic-orb","tags":["webgl","shader","background","showcase","3d","loopable"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/cosmic-orb/cosmic-orb.html"
@@ -61,7 +61,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         overflow: hidden;
         background: var(--bg, #0c1014);
       }
-      
+
       #cob-canvas {
         position: absolute;
         top: 0;
@@ -156,7 +156,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var BACKDROP = str("backdrop");
 
         document.getElementById("cob-backdrop").style.background = BACKDROP;
-        
 
         // Beat hook. A precomputed envelope (comma-separated 0-1 samples spread
         // evenly across the clip) is sampled closed-form at time t — no audio
@@ -469,8 +468,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .map(parseFloat);
         var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
         var end = isFinite(cues[1]) && cues[1] > c0 + 0.6 ? cues[1] : DUR;
-        if (c0 > 0) tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
-        if (V.exit === "fade") tl.to(ROOT, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
+        if (c0 > 0)
+          tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (V.exit === "fade")
+          tl.to(ROOT, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         window.__timelines["cosmic-orb"] = tl;
 
         draw(0);

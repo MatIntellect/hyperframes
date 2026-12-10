@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/snow.html"
   title="Snow"
   variables={[{"id":"density","type":"enum","role":"style","label":"Density","description":"Flake count across the frame.","default":"sparse","options":[{"value":"sparse","label":"Sparse"},{"value":"dense","label":"Dense"}]},{"id":"speed","type":"enum","role":"style","label":"Fall speed","description":"How fast flakes fall and sway.","default":"calm","options":[{"value":"calm","label":"Calm"},{"value":"gust","label":"Gust"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the snow fades in over 0.6 s (0 = already falling on the first frame), 2 it fades out (only when exit is fade). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the snow falling to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":151}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":168}}
   attribution={{"path":"registry/blocks/snow","tags":["snow","snowfall","winter","weather","overlay","ambient","particles","media-treatment-overlay","loopable"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/snow/snow.html"
@@ -72,7 +72,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         inset: 0;
         overflow: hidden;
         /* середина кадра свободна: человек или подпись под снегом читаются */
-        -webkit-mask-image: radial-gradient(circle 230px at 50% 50%, transparent 0 230px, #000 653px);
+        -webkit-mask-image: radial-gradient(
+          circle 230px at 50% 50%,
+          transparent 0 230px,
+          #000 653px
+        );
         mask-image: radial-gradient(circle 230px at 50% 50%, transparent 0 230px, #000 653px);
       }
       .snw-flake {
@@ -82,11 +86,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         border-radius: 50%;
         background: var(--fg, #f2f2f2);
       }
-      
     </style>
   </head>
   <body>
-    <div id="snw-root" data-composition-id="snow" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="snw-root"
+      data-composition-id="snow"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="snw-box">
         <div id="snw-snow" data-layout-allow-overflow></div>
       </div>
@@ -105,9 +115,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var W = 1920,
           H = 1080,
           k = 1;
-        
+
         var duration = 30;
-        var COUNT = Math.round((V.density === "dense" ? 280 : 120) * (W * H) / (1920 * 1080));
+        var COUNT = Math.round(((V.density === "dense" ? 280 : 120) * (W * H)) / (1920 * 1080));
         var fallSeconds = V.speed === "gust" ? 2.2 : 4.5;
         var swaySeconds = V.speed === "gust" ? 2.2 : 4;
         // ровное покрытие без случайных чисел (последовательность Вейля)
@@ -156,7 +166,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var f = flakes[s];
             var y = (-WRAP + frac(f.fallCycles * p + f.fallPhi) * (1 + 2 * WRAP)) * H;
             var x = f.laneX * W + f.swayPx * Math.sin(TAU * f.swayCycles * p + f.swayPhi);
-            f.el.style.transform = "translate(" + Math.round(x) + "px, " + Math.round(y) + "px) translate(-50%, -50%)";
+            f.el.style.transform =
+              "translate(" + Math.round(x) + "px, " + Math.round(y) + "px) translate(-50%, -50%)";
           }
         }
         var cues = String(V.cues || "")
@@ -170,8 +181,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var tl = gsap.timeline({ paused: true });
         tl.to(state, { phase: 1, duration: duration, ease: "none", onUpdate: render }, 0);
         render();
-        if (c0 > 0) tl.fromTo(field, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, c0);
-        if (exit === "fade") tl.to(field, { opacity: 0, duration: 0.8, ease: "sine.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 4);
+        if (c0 > 0)
+          tl.fromTo(field, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, c0);
+        if (exit === "fade")
+          tl.to(
+            field,
+            { opacity: 0, duration: 0.8, ease: "sine.in" },
+            isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 4,
+          );
         window.__timelines = window.__timelines || {};
         window.__timelines["snow"] = tl;
       })();

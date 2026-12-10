@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/gallery-tunnel.html"
   title="Gallery Tunnel"
   variables={[{"id":"images","type":"string","role":"content","label":"Image slots","description":"Comma-separated paths, tiled into the panels (e.g. assets/shot-1.png,assets/shot-2.png). Empty keeps colour slabs only.","default":""},{"id":"imageMix","type":"number","role":"content","label":"Image share of filled slots","description":"0 = all colour, 1 = all images.","default":0.5,"min":0,"max":1,"step":0.05},{"id":"speed","type":"number","role":"motion","label":"Flight speed","default":3,"min":0,"max":8,"step":0.1,"unit":"segments/s"},{"id":"palette","type":"string","role":"style","label":"Slab palette","description":"Comma-separated colours. By default the theme tokens --accent, --border, --muted, --surface, --fg (the browser resolves them before the list is read).","default":"var(--accent, #ff0000),var(--border, #2e2e32),var(--muted, #8a8a90),var(--surface, #18181a),var(--fg, #f2f2f2)"},{"id":"grid","type":"number","role":"style","label":"Grid density","description":"Slots per wall face per axis (2 = 4 per face, 16 per segment).","default":2,"min":1,"max":4,"step":1},{"id":"fill","type":"number","role":"style","label":"Slot fill rate","default":0.5,"min":0,"max":1,"step":0.05},{"id":"fog","type":"number","role":"style","label":"Fog distance","description":"Depth at which the corridor reaches pure backdrop.","default":14.25,"min":3,"max":14.5,"step":0.25,"unit":"segments"},{"id":"edgeColor","type":"color","role":"style","label":"Edge line colour","default":"#B0B0B0"},{"id":"edgeOpacity","type":"number","role":"style","label":"Edge line opacity","default":0.5,"min":0,"max":1,"step":0.05},{"id":"backdrop","type":"string","role":"style","label":"Backdrop and fog colour","description":"Hex colour; empty takes the theme ground.","default":""},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the corridor fades in over 0.6 s (0 = already flying on the first frame), 2 it fades out (only when exit is fade). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps flying to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":458}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":474}}
   attribution={{"path":"registry/blocks/gallery-tunnel","tags":["webgl","3d","background","showcase","depth","loop","tunnel"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/gallery-tunnel/gallery-tunnel.html"
@@ -86,7 +86,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         top: 0;
         left: 0;
       }
-      
+
       /* Off-screen decode well: the <img> elements live in the DOM so the page
          load event waits for them, but they are never composited themselves —
          WebGL reads them as textures. The well is clipped to 1px; the images
@@ -106,7 +106,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     </style>
   </head>
   <body>
-    <div id="gtn-root" data-composition-id="gallery-tunnel" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="gtn-root"
+      data-composition-id="gallery-tunnel"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <div id="gtn-stage">
         <div id="gtn-backdrop"></div>
         <canvas id="gtn-canvas"></canvas>
@@ -150,7 +157,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         // source. Precedence: host CSS custom property, runtime variable bag,
         // declared default.
         var DECL = {};
-        JSON.parse(document.documentElement.getAttribute("data-composition-variables") || "[]").forEach(function (v) {
+        JSON.parse(
+          document.documentElement.getAttribute("data-composition-variables") || "[]",
+        ).forEach(function (v) {
           DECL[v.id] = v.default;
         });
         var HF = window.__hyperframes;
@@ -214,8 +223,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         // layout: the native 1920x1080 view keeps its px per world unit; vertical full
         // shifts the vanishing point to the field centre (y 770) with a view offset
-        var VH = H, VY = 0, ZOOM = 1;
-        
+        var VH = H,
+          VY = 0,
+          ZOOM = 1;
 
         var THREEJS = window.THREE;
         var canvas = document.getElementById("gtn-canvas");
@@ -239,7 +249,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         // Camera sits still at the origin looking down -z; the corridor moves.
         // Same picture as a moving camera, and the modulo keeps every coordinate
         // bounded no matter how long the clip runs.
-        var vfov = (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) * (VH / 1080 / ZOOM)) * 180) / Math.PI;
+        var vfov =
+          (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) * (VH / 1080 / ZOOM)) * 180) / Math.PI;
         var camera = new THREEJS.PerspectiveCamera(vfov, W / VH, 0.05, 40);
         camera.position.set(0, 0, 0);
         camera.lookAt(0, 0, -1);
@@ -475,9 +486,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .split(",")
           .map(parseFloat);
         var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
-        if (c0 > 0) tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (c0 > 0)
+          tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
         if (V.exit === "fade")
-          tl.to(ROOT, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 11.5);
+          tl.to(
+            ROOT,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 11.5,
+          );
         window.__timelines["gallery-tunnel"] = tl;
 
         draw(0);

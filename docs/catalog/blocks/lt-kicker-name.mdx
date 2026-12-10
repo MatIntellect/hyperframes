@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/lt-kicker-name.html"
   title="Lower Third Kicker Name"
   variables={[{"id":"kicker","type":"string","role":"content","label":"Kicker","description":"Small red tag above the name, upper case. Empty hides it.","maxLength":24,"default":"Выпуск 47"},{"id":"name","type":"string","role":"content","label":"Name","description":"Heavy upper-case name; wraps to up to three lines in the vertical version.","maxLength":24,"default":"Мат Джестер"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the kicker drops in and the name and red baseline follow, 2 the plate leaves (only when exit is not none). Empty keeps 0.1, 4.25.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the plate to the end of the mount; retract pulls the baseline back and lifts the words out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"retract","label":"Retract"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Lower Thirds","badge":"Stable","codeLines":161}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Lower Thirds","badge":"Stable","codeLines":184}}
   attribution={{"path":"registry/blocks/lt-kicker-name","tags":["lower-third","overlay","name","kicker","bold"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/lt-kicker-name/lt-kicker-name.html"
@@ -60,14 +60,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -116,7 +121,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         background: var(--accent, #ff0000);
         border-radius: 3px;
       }
-      
+
       #lkn-lt {
         left: 130px;
         bottom: 122px;
@@ -135,14 +140,21 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 100%;
         transform-origin: 0% 50%;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="lkn-root" data-composition-id="lt-kicker-name" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="lkn-root"
+      data-composition-id="lt-kicker-name"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="lkn-lt">
-        <div id="lkn-kickwrap"><span id="lkn-kicker" data-layout-allow-overflow>Выпуск 47</span></div>
+        <div id="lkn-kickwrap">
+          <span id="lkn-kicker" data-layout-allow-overflow>Выпуск 47</span>
+        </div>
         <div id="lkn-name">Мат Джестер</div>
         <div id="lkn-baseline"></div>
       </div>
@@ -157,11 +169,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         function oneOf(v, list, d) {
           return list.indexOf(v) >= 0 ? v : d;
         }
-        
+
         var kicker = typeof V.kicker === "string" ? V.kicker : "Выпуск 47";
         document.getElementById("lkn-kicker").textContent = kicker;
         if (!kicker) document.getElementById("lkn-kickwrap").style.display = "none";
-        document.getElementById("lkn-name").textContent = typeof V.name === "string" && V.name.trim() ? V.name : "Мат Джестер";
+        document.getElementById("lkn-name").textContent =
+          typeof V.name === "string" && V.name.trim() ? V.name : "Мат Джестер";
 
         var cues = String(V.cues || "")
           .split(",")
@@ -173,8 +186,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         var tl = gsap.timeline({ paused: true });
         tl.fromTo("#lkn-kicker", { y: -60 }, { y: 0, duration: 0.42, ease: "back.out(2)" }, c0);
-        tl.fromTo("#lkn-name", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, c0 + 0.22);
-        tl.fromTo("#lkn-baseline", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, c0 + 0.4);
+        tl.fromTo(
+          "#lkn-name",
+          { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" },
+          c0 + 0.22,
+        );
+        tl.fromTo(
+          "#lkn-baseline",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.5, ease: "power4.out" },
+          c0 + 0.4,
+        );
         if (exit === "retract") {
           var out = isFinite(cues[1]) ? cues[1] : c0 + 4.15;
           tl.to("#lkn-baseline", { scaleX: 0, duration: 0.3, ease: "power2.in" }, out);

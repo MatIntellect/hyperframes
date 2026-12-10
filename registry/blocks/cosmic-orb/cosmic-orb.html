@@ -32,7 +32,7 @@
         overflow: hidden;
         background: var(--bg, #0c1014);
       }
-      
+
       #cob-canvas {
         position: absolute;
         top: 0;
@@ -127,7 +127,6 @@
         var BACKDROP = str("backdrop");
 
         document.getElementById("cob-backdrop").style.background = BACKDROP;
-        
 
         // Beat hook. A precomputed envelope (comma-separated 0-1 samples spread
         // evenly across the clip) is sampled closed-form at time t — no audio
@@ -440,8 +439,10 @@
           .map(parseFloat);
         var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
         var end = isFinite(cues[1]) && cues[1] > c0 + 0.6 ? cues[1] : DUR;
-        if (c0 > 0) tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
-        if (V.exit === "fade") tl.to(ROOT, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
+        if (c0 > 0)
+          tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (V.exit === "fade")
+          tl.to(ROOT, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         window.__timelines["cosmic-orb"] = tl;
 
         draw(0);

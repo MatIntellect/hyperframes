@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/weight-wave.html"
   title="Weight Wave"
   variables={[{"id":"text","type":"string","role":"content","label":"Headline","description":"Montserrat, constant size; wraps between words (wide – up to two lines, vertical – up to three). Each letter keeps its own place, the crest of weight runs through them.","maxLength":28,"default":"МОНТАЖ БЕЗ СПЕШКИ"},{"id":"weightFrom","type":"number","role":"style","label":"Weight (rest)","description":"Montserrat weight of the letters the crest is not on.","default":200,"min":100,"max":900,"step":10},{"id":"weightTo","type":"number","role":"style","label":"Weight (crest)","description":"Montserrat weight at the top of the crest.","default":900,"min":100,"max":900,"step":10},{"id":"crestWidth","type":"number","role":"style","label":"Crest width","default":4,"min":1,"max":24,"step":0.5,"unit":"chars"},{"id":"sweepSpeed","type":"number","role":"style","label":"Sweep speed","default":0.5,"min":0.05,"max":3,"step":0.05,"unit":"passes/s"},{"id":"direction","type":"enum","role":"style","label":"Direction","default":"ltr","options":[{"value":"ltr","label":"Left to right"},{"value":"rtl","label":"Right to left"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the headline fades in, 2 the block fades out (only when exit is fade). Empty keeps 0 and 5.6. The wave runs the whole mount.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the wave to the end of the mount; fade fades the block out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Typography & Text","badge":"Stable","codeLines":220}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Typography & Text","badge":"Stable","codeLines":240}}
   attribution={{"path":"registry/blocks/weight-wave","tags":["typography","kinetic-type","title","variable-font","text"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/weight-wave/weight-wave.html"
@@ -64,14 +64,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       *,
       *::before,
@@ -123,17 +128,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         display: inline-block;
         text-align: center;
       }
-      
+
       #wwv-line {
         width: 1760px;
         font-size: 132px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="wwv-root" data-composition-id="weight-wave" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="wwv-root"
+      data-composition-id="weight-wave"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="wwv-ground"></div>
       <div id="wwv-stage">
         <div id="wwv-line"></div>
@@ -156,9 +166,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
         var root = document.getElementById("wwv-root"),
           line = document.getElementById("wwv-line");
-        
 
-        var TEXT = typeof V.text === "string" && V.text.trim() ? V.text.trim() : "МОНТАЖ БЕЗ СПЕШКИ";
+        var TEXT =
+          typeof V.text === "string" && V.text.trim() ? V.text.trim() : "МОНТАЖ БЕЗ СПЕШКИ";
         // ось wght переменного Montserrat бренда – 100..900 (_fonts.css)
         var W_FROM = num(V.weightFrom, 200, 100, 900),
           W_TO = num(V.weightTo, 900, 100, 900),
@@ -204,7 +214,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           if (RTL) crest = N - 1 - crest;
           for (var i = 0; i < N; i++) {
             var f = Math.min(1, Math.max(0, 1 - Math.abs(i - crest) / CREST));
-            spans[i].style.fontVariationSettings = '"wght" ' + Math.round(W_FROM + (W_TO - W_FROM) * f);
+            spans[i].style.fontVariationSettings =
+              '"wght" ' + Math.round(W_FROM + (W_TO - W_FROM) * f);
           }
         }
 
@@ -218,8 +229,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         var tl = gsap.timeline({ paused: true });
         tl.to(state, { p: 1, duration: DUR, ease: "none", onUpdate: paint }, 0);
-        if (c0 > 0) tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, c0);
-        if (exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : 5.6);
+        if (c0 > 0)
+          tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, c0);
+        if (exit === "fade")
+          tl.to(
+            root,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[1]) && cues[1] > c0 ? cues[1] : 5.6,
+          );
         paint();
         window.__timelines = window.__timelines || {};
         window.__timelines["weight-wave"] = tl;
@@ -242,7 +259,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
         var ok = document.fonts.check('100px "Montserrat"') && ink(900) > ink(100) * 1.2;
         root.setAttribute("data-ww-font", ok ? "ok" : "missing-axes");
-        if (!ok) console.error("weight-wave: variable Montserrat (assets/fonts/montserrat-*.woff2, wght 100-900) did not load – every letter renders at one weight");
+        if (!ok)
+          console.error(
+            "weight-wave: variable Montserrat (assets/fonts/montserrat-*.woff2, wght 100-900) did not load – every letter renders at one weight",
+          );
       });
     </script>
   </body>

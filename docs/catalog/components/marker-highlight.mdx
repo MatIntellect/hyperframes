@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/marker-highlight.html"
   title="Marker Highlight"
   variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Full line of display text.","default":"Монтаж с ИИ дешевле","maxLength":48},{"id":"emphasis_word","type":"string","role":"content","label":"Emphasis word","description":"First case-insensitive substring match in text receives the marker. Empty or unmatched draws no marker.","default":"дешевле","maxLength":16},{"id":"style","type":"enum","role":"style","label":"Marker style","description":"Shape of the hand-drawn marker stroke.","default":"highlight","options":[{"value":"highlight","label":"Highlight"},{"value":"circle","label":"Circle"},{"value":"underline","label":"Underline"},{"value":"scribble","label":"Scribble"}]},{"id":"draw_at","type":"number","role":"timing","label":"Draw at","description":"Second (from mount start) the marker starts drawing. Clamped so the stroke completes before any exit.","default":0.9,"min":0,"step":0.1,"unit":"s"},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the lockup holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":428}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":425}}
   attribution={{"path":"registry/components/marker-highlight","tags":["motion-primitive","typography","emphasis","marker","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/marker-highlight/marker-highlight.html"
@@ -134,11 +134,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .mh-clip {

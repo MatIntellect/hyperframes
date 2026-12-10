@@ -16,7 +16,10 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       @font-face {
@@ -37,14 +40,19 @@
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -68,7 +76,11 @@
       .atp-ground {
         position: absolute;
         inset: 0;
-        background: radial-gradient(ellipse at center, var(--surface, #18181a) 0%, var(--bg, #0c1014) 70%);
+        background: radial-gradient(
+          ellipse at center,
+          var(--surface, #18181a) 0%,
+          var(--bg, #0c1014) 70%
+        );
       }
       #atp-win {
         position: absolute;
@@ -147,19 +159,24 @@
       .atp-ch {
         display: none;
       }
-      
+
       #atp-win {
         left: 260px;
         top: 190px;
         width: 1400px;
         height: 700px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="atp-root" data-composition-id="code-snippet-apple-terminal-pro" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="atp-root"
+      data-composition-id="code-snippet-apple-terminal-pro"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div class="atp-ground"></div>
       <div id="atp-win">
         <div class="atp-bar">
@@ -188,19 +205,18 @@
           return typeof v === "string" ? v : d;
         }
         var D = {
-          
           header: "Last login: Mon Jun 2 09:14:22 on ttys008",
           output:
             "~Building production bundle...\nvite v5.3.1 building for production...\n✓ 142 modules transformed.\ndist/index.html                  0.48 kB\ndist/assets/index-Cv3rN.js     284.12 kB\ndist/assets/index-Du4mP.css     42.08 kB\n!✓ built in 2.31s",
-          
-          
         };
-        
+
         document.getElementById("atp-title").textContent = txt(V.title, "bash — 80×24");
         var header = txt(V.header, D.header).trim();
         var prompt = (txt(V.prompt, "user@Mac myapp %").trim() || "user@Mac myapp %") + " ";
         var command = txt(V.command, "npm run build").trim() || "npm run build";
-        var output = (typeof V.output === "string" && V.output.trim() ? V.output : D.output).replace(/\r/g, "").split("\n");
+        var output = (typeof V.output === "string" && V.output.trim() ? V.output : D.output)
+          .replace(/\r/g, "")
+          .split("\n");
 
         function line(cls, text) {
           var el = document.createElement("span");
@@ -261,8 +277,14 @@
         });
         var tEnd = cO + 0.1 * outEls.length + 0.3;
         tl.set(last, { visibility: "visible" }, tEnd);
-        for (var t = tEnd + 0.4, i = 0; t < 30; t += 0.4, i++) tl.set(cur2, { opacity: i % 2 === 0 ? 0 : 1 }, t);
-        if (exit === "fade") tl.to("#atp-root", { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[2]) ? cues[2] : tEnd + 3);
+        for (var t = tEnd + 0.4, i = 0; t < 30; t += 0.4, i++)
+          tl.set(cur2, { opacity: i % 2 === 0 ? 0 : 1 }, t);
+        if (exit === "fade")
+          tl.to(
+            "#atp-root",
+            { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[2]) ? cues[2] : tEnd + 3,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["code-snippet-apple-terminal-pro"] = tl;

@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/scan-band.html"
   title="Scan Band"
   variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"Text displayed by the scan effect.","default":"MATINTELLECT","maxLength":12},{"id":"band_angle","type":"number","role":"layout","label":"Band angle","description":"Diagonal angle of the distortion band in degrees.","default":12,"min":-30,"max":30,"step":1,"unit":"deg"}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":294}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":291}}
   attribution={{"path":"registry/components/scan-band","tags":["motion-primitive","typography","scan","chromatic","distortion","wordmark","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/scan-band/scan-band.html"
@@ -118,11 +118,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .sb-clip,

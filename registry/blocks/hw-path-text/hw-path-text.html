@@ -32,14 +32,19 @@
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -91,7 +96,14 @@
     </style>
   </head>
   <body>
-    <div id="hwt-root" data-composition-id="hw-path-text" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="hwt-root"
+      data-composition-id="hw-path-text"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <svg id="hwt-svg" viewBox="0 0 1920 1080" data-layout-ignore>
         <path id="hwt-path" d=""></path>
         <path id="hwt-guide" d=""></path>
@@ -114,13 +126,10 @@
           CHAR_DELAY = 0.05,
           OUT = 0.36;
 
-        
         var DEF_D = "M 220 700 C 520 480, 900 820, 1230 560 S 1700 380, 1780 420",
           FS = 76,
           DEF_TEXT = "Поехали со мной в путешествие";
         var D = typeof V.d === "string" && V.d.trim() ? V.d.trim() : DEF_D;
-        
-        
 
         var pathEl = document.getElementById("hwt-path");
         var guide = document.getElementById("hwt-guide");
@@ -162,11 +171,16 @@
         if (showGuide) {
           var glen = guide.getTotalLength();
           gsap.set(guide, { strokeDasharray: "2 14", strokeDashoffset: glen });
-          tl.to(guide, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, Math.max(0, c0 - 0.5));
+          tl.to(
+            guide,
+            { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" },
+            Math.max(0, c0 - 0.5),
+          );
         }
         var chars = tp.querySelectorAll("tspan");
         var delay = Math.min(CHAR_DELAY, 2.6 / Math.max(1, chars.length));
-        if (chars.length) tl.to(chars, { opacity: 1, duration: 0.03, stagger: delay, ease: "none" }, c0);
+        if (chars.length)
+          tl.to(chars, { opacity: 1, duration: 0.03, stagger: delay, ease: "none" }, c0);
         var typed = c0 + chars.length * delay;
 
         /* дрожь всей надписи – родная */
@@ -187,7 +201,12 @@
         boil();
 
         var words = said ? said.split(/\s+/).length : 0;
-        if (exit === "fade") tl.to(svg, { opacity: 0, duration: OUT, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : typed + Math.max(2, 0.5 + 0.3 * words));
+        if (exit === "fade")
+          tl.to(
+            svg,
+            { opacity: 0, duration: OUT, ease: "power2.in" },
+            isFinite(cues[1]) && cues[1] > c0 ? cues[1] : typed + Math.max(2, 0.5 + 0.3 * words),
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["hw-path-text"] = tl;

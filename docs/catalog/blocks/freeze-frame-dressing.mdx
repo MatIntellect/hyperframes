@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/freeze-frame-dressing.html"
   title="Freeze-Frame Dressing"
   variables={[{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the flash hits on the freeze (paper and two strips of tape follow within 0.5 s), 2 the dressing fades out (only when exit is fade). Empty keeps 1.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the paper and tape to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":119}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":150}}
   attribution={{"path":"registry/blocks/freeze-frame-dressing","tags":["freeze-frame","cutout","scrapbook","paper","social","overlay","media-treatment-overlay"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/freeze-frame-dressing/freeze-frame-dressing.html"
@@ -69,9 +69,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         inset: 0;
         opacity: 0;
         background:
-          linear-gradient(115deg, color-mix(in srgb, var(--accent, #ff0000) 86%, transparent) 0 16%, transparent 16%),
-          linear-gradient(345deg, color-mix(in srgb, var(--muted, #8a8a90) 92%, transparent) 0 17%, transparent 17%),
-          linear-gradient(color-mix(in srgb, var(--fg, #f2f2f2) 78%, transparent), color-mix(in srgb, var(--fg, #f2f2f2) 78%, transparent));
+          linear-gradient(
+            115deg,
+            color-mix(in srgb, var(--accent, #ff0000) 86%, transparent) 0 16%,
+            transparent 16%
+          ),
+          linear-gradient(
+            345deg,
+            color-mix(in srgb, var(--muted, #8a8a90) 92%, transparent) 0 17%,
+            transparent 17%
+          ),
+          linear-gradient(
+            color-mix(in srgb, var(--fg, #f2f2f2) 78%, transparent),
+            color-mix(in srgb, var(--fg, #f2f2f2) 78%, transparent)
+          );
         clip-path: polygon(2% 8%, 97% 2%, 94% 94%, 6% 98%);
         mix-blend-mode: screen;
       }
@@ -100,11 +111,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         opacity: 0;
         background: var(--fg, #f2f2f2);
       }
-      
     </style>
   </head>
   <body>
-    <div id="ffd-root" data-composition-id="freeze-frame-dressing" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="ffd-root"
+      data-composition-id="freeze-frame-dressing"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="ffd-box">
         <div id="ffd-paper"></div>
         <div id="ffd-tape-a" class="ffd-tape"></div>
@@ -122,7 +139,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         function oneOf(v, list, d) {
           return list.indexOf(v) >= 0 ? v : d;
         }
-        
+
         var cues = String(V.cues || "")
           .split(",")
           .map(function (v) {
@@ -135,10 +152,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         tl.to("#ffd-flash", { opacity: 0.95, duration: 0.06, ease: "power2.out" }, hit);
         tl.to("#ffd-flash", { opacity: 0, duration: 0.24, ease: "power2.in" }, hit + 0.06);
         tl.to("#ffd-paper", { opacity: 0.64, duration: 0.18, ease: "power2.out" }, hit + 0.04);
-        tl.fromTo("#ffd-tape-a", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" }, hit + 0.3);
-        tl.fromTo("#ffd-tape-b", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" }, hit + 0.42);
+        tl.fromTo(
+          "#ffd-tape-a",
+          { opacity: 0, scale: 1.18 },
+          { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" },
+          hit + 0.3,
+        );
+        tl.fromTo(
+          "#ffd-tape-b",
+          { opacity: 0, scale: 1.18 },
+          { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" },
+          hit + 0.42,
+        );
         if (exit === "fade")
-          tl.to(["#ffd-paper", "#ffd-tape-a", "#ffd-tape-b"], { opacity: 0, duration: 0.24, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > hit ? cues[1] : hit + 2.7);
+          tl.to(
+            ["#ffd-paper", "#ffd-tape-a", "#ffd-tape-b"],
+            { opacity: 0, duration: 0.24, ease: "power2.in" },
+            isFinite(cues[1]) && cues[1] > hit ? cues[1] : hit + 2.7,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["freeze-frame-dressing"] = tl;

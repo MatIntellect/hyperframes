@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/code-particle-assemble.html"
   title="Code Particle Assemble"
   variables={[{"id":"code","type":"string","role":"content","label":"Code","description":"The code, newlines kept: up to 12 lines, a line up to 60 characters.","maxLength":732,"default":"const app = pipe(\n  parse,\n  optimize,\n  emit,\n)"},{"id":"lang","type":"enum","role":"content","label":"Language","description":"Language of the code, for the colours.","default":"js","options":[{"value":"js","label":"JavaScript"},{"value":"ts","label":"TypeScript"},{"value":"python","label":"Python"},{"value":"bash","label":"Bash"},{"value":"json","label":"JSON"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 is not used (the move starts with the block), 2 the block fades out (only when exit is fade).","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the last frame to the end of the mount; fade fades the whole block at cue 2, by default 2 s after the code is complete.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":483}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":531}}
   attribution={{"path":"registry/blocks/code-particle-assemble","tags":["code","code-animation","particles","webgl","developer"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/code-particle-assemble/code-particle-assemble.html"
@@ -44,7 +44,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <title>Code Particle Assemble</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
@@ -99,13 +102,35 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
             ? window.__hyperframes.getVariables()
             : {};
-        var DEF = {"seq": "assemble", "codes": ["const app = pipe(\n  parse,\n  optimize,\n  emit,\n)"], "fields": ["code"], "block": {"id": "code-particle-assemble", "effect": "particles", "seq": "assemble", "duration": 8, "seed": 23}, "start": 0.45, "exitAt": 8, "filename": "main.js", "lineBase": 1, "line1": 0};
-        var LANGS = { js: "javascript", ts: "typescript", python: "python", bash: "bash", json: "json" };
+        var DEF = {
+          seq: "assemble",
+          codes: ["const app = pipe(\n  parse,\n  optimize,\n  emit,\n)"],
+          fields: ["code"],
+          block: {
+            id: "code-particle-assemble",
+            effect: "particles",
+            seq: "assemble",
+            duration: 8,
+            seed: 23,
+          },
+          start: 0.45,
+          exitAt: 8,
+          filename: "main.js",
+          lineBase: 1,
+          line1: 0,
+        };
+        var LANGS = {
+          js: "javascript",
+          ts: "typescript",
+          python: "python",
+          bash: "bash",
+          json: "json",
+        };
         var lang = LANGS[V.lang] ? V.lang : "js";
         var COLORS = {
           keyword: "#F97583",
           operator: "#F97583",
-          "function": "#B392F0",
+          function: "#B392F0",
           "class-name": "#B392F0",
           decorator: "#B392F0",
           number: "#79B8FF",
@@ -132,7 +157,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var out = [];
           flat(Prism.tokenize(code, Prism.languages[LANGS[lang]]), null, []).forEach(function (t) {
             t.content.split(/(\n)/).forEach(function (part) {
-              if (part) out.push({ content: part, color: part === "\n" ? FG : t.color, fontStyle: 0 });
+              if (part)
+                out.push({ content: part, color: part === "\n" ? FG : t.color, fontStyle: 0 });
             });
           });
           return out;
@@ -145,7 +171,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           for (var i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
           for (var i = n - 1; i >= 0; i--)
             for (var j = m - 1; j >= 0; j--)
-              dp[i][j] = prev[i].content === cur[j].content ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+              dp[i][j] =
+                prev[i].content === cur[j].content
+                  ? dp[i + 1][j + 1] + 1
+                  : Math.max(dp[i + 1][j], dp[i][j + 1]);
           var i = 0,
             j = 0;
           while (i < n && j < m) {
@@ -162,7 +191,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
         var codes = DEF.codes.map(function (d, k) {
           var v = V[DEF.fields[k]];
-          return typeof v === "string" && v.replace(/\s/g, "") ? v.replace(/\r/g, "").replace(/\t/g, "  ") : d;
+          return typeof v === "string" && v.replace(/\s/g, "")
+            ? v.replace(/\r/g, "").replace(/\t/g, "  ")
+            : d;
         });
         var states = [];
         codes.forEach(function (code, k) {
@@ -175,11 +206,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           states.push({ code: code, tokens: tk });
         });
         window.__TOKENS = {};
-        window.__TOKENS[DEF.seq] = { lang: lang, theme: "github-dark", bg: "#24292e", fg: "#e1e4e8", states: states };
+        window.__TOKENS[DEF.seq] = {
+          lang: lang,
+          theme: "github-dark",
+          bg: "#24292e",
+          fg: "#e1e4e8",
+          states: states,
+        };
         var line = parseInt(V.line, 10);
         window.__BLOCK = DEF.block;
         window.__BLOCK.id = "code-particle-assemble";
-        if (DEF.block.line) window.__BLOCK.line = (line >= 1 ? line : DEF.line1) - (1 - DEF.lineBase);
+        if (DEF.block.line)
+          window.__BLOCK.line = (line >= 1 ? line : DEF.line1) - (1 - DEF.lineBase);
         var cues = String(V.cues || "")
           .split(",")
           .map(function (v) {
@@ -191,9 +229,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           // default: 2 s after the last move of the content (the pad to the mount length is not content)
           var end = 0;
           tl.getChildren(false, true, true).forEach(function (c) {
-            if (!(c.startTime() === 0 && c.duration() >= tl.duration() - 0.001)) end = Math.max(end, c.endTime());
+            if (!(c.startTime() === 0 && c.duration() >= tl.duration() - 0.001))
+              end = Math.max(end, c.endTime());
           });
-          tl.to(document.getElementById("kdpart-root"), { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[1]) ? cues[1] : Math.max(DEF.exitAt, end + 2));
+          tl.to(
+            document.getElementById("kdpart-root"),
+            { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[1]) ? cues[1] : Math.max(DEF.exitAt, end + 2),
+          );
         };
         var root = document.getElementById("kdpart-root");
         // своя графика сцены – из меток темы: фон и кромка растворения
@@ -211,9 +254,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .join(",");
         window.__kodAccentCss = getComputedStyle(probe).color;
         probe.remove();
-        
+
         var fname = document.getElementById("kdpart-fname");
-        if (fname) fname.textContent = typeof V.filename === "string" && V.filename.trim() ? V.filename.trim() : DEF.filename;
+        if (fname)
+          fname.textContent =
+            typeof V.filename === "string" && V.filename.trim() ? V.filename.trim() : DEF.filename;
       })();
     </script>
 
@@ -375,7 +420,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           geo.setAttribute("aColor", new THREE.BufferAttribute(aColor, 3));
           geo.setAttribute("aDelay", new THREE.BufferAttribute(aDelay, 1));
 
-          var uniforms = { uProgress: { value: 0 }, uSize: { value: 3.4 * Math.min(1, 609 / cw) * ((window.__kodH || 1080) / 1080) } };
+          var uniforms = {
+            uProgress: { value: 0 },
+            uSize: { value: 3.4 * Math.min(1, 609 / cw) * ((window.__kodH || 1080) / 1080) },
+          };
           var mat = new THREE.ShaderMaterial({
             uniforms: uniforms,
             transparent: true,
@@ -418,8 +466,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           camera.position.set(0, 0, 10);
           var vfov = (camera.fov * Math.PI) / 180;
           var sa = camera.aspect;
-          var fitH = worldH / 2 / Math.tan(vfov / 2) / (0.78);
-          var fitW = worldW / 2 / (Math.tan(vfov / 2) * sa) / (0.78);
+          var fitH = worldH / 2 / Math.tan(vfov / 2) / 0.78;
+          var fitW = worldW / 2 / (Math.tan(vfov / 2) * sa) / 0.78;
           camera.position.z = Math.max(fitH, fitW);
           camera.lookAt(0, 0, 0);
 

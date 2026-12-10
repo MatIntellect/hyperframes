@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/notification-stack.html"
   title="Notification Stack"
   variables={[{"id":"titles","type":"string","role":"content","label":"Titles","description":"Comma-separated card titles (1 to 5 cards).","default":"Ролик в очереди,Проверки пройдены,Ролик опубликован"},{"id":"bodies","type":"string","role":"content","label":"Bodies","description":"Comma-separated body lines matched to titles by index. Blank entries hide that body line.","default":"Монтаж начат,Все 12 проверок зелёные,Выложен в Instagram и YouTube"},{"id":"expand","type":"number","role":"content","label":"Expand","description":"Index of the focus card in the titles list. -1 focuses the newest card (top of the stack).","default":-1,"min":-1,"max":4,"step":1},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated per-card arrival times in seconds. Blank entries use the default rhythm.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"How the stack leaves the frame. Default none: the hold ends the film.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":452}}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":454}}
   attribution={{"path":"registry/components/notification-stack","tags":["motion-primitive","product-demo","notification","stack","stagger","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/notification-stack/notification-stack.html"
@@ -142,11 +142,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .ns-clip {
@@ -442,7 +439,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 tl.fromTo(
                   card.querySelector(".ns-title"),
                   { opacity: 1 },
-                  { opacity: 0.72, duration: resolveDur, ease: "power2.out", immediateRender: false },
+                  {
+                    opacity: 0.72,
+                    duration: resolveDur,
+                    ease: "power2.out",
+                    immediateRender: false,
+                  },
                   resolve,
                 );
                 tl.fromTo(

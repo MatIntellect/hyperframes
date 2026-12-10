@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/editorial-flash-overlay.html"
   title="Editorial Flash"
   variables={[{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the flash peaks (it builds in 0.05 s and clears within 0.4 s, so the frame is clean again by itself). Put the cut under it at the same second. Empty keeps 1.","default":""}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":123}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":147}}
   attribution={{"path":"registry/blocks/editorial-flash-overlay","tags":["flash","editorial","social","light","transition","overlay","media-treatment-overlay"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/editorial-flash-overlay/editorial-flash-overlay.html"
@@ -103,11 +103,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         );
         mix-blend-mode: screen;
       }
-      
     </style>
   </head>
   <body>
-    <div id="efo-root" data-composition-id="editorial-flash-overlay" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="efo-root"
+      data-composition-id="editorial-flash-overlay"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="efo-box">
         <div id="efo-flash" data-layout-allow-overflow>
           <div id="efo-wash" class="efo-layer"></div>
@@ -126,7 +132,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         function oneOf(v, list, d) {
           return list.indexOf(v) >= 0 ? v : d;
         }
-        
+
         var cues = String(V.cues || "")
           .split(",")
           .map(function (v) {
@@ -138,11 +144,29 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var go = hit - 0.04;
         var tl = gsap.timeline({ paused: true });
         tl.to("#efo-wash", { opacity: 0.92, duration: 0.04, ease: "power4.in" }, go);
-        tl.fromTo("#efo-core", { opacity: 0, scale: 0.86, rotation: -5 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.05, ease: "power4.in" }, go - 0.01);
-        tl.fromTo("#efo-sweep", { opacity: 0, xPercent: -12, rotation: -2 }, { opacity: 0.9, xPercent: 8, rotation: -2, duration: 0.04, ease: "power4.in" }, go);
+        tl.fromTo(
+          "#efo-core",
+          { opacity: 0, scale: 0.86, rotation: -5 },
+          { opacity: 1, scale: 1, rotation: -5, duration: 0.05, ease: "power4.in" },
+          go - 0.01,
+        );
+        tl.fromTo(
+          "#efo-sweep",
+          { opacity: 0, xPercent: -12, rotation: -2 },
+          { opacity: 0.9, xPercent: 8, rotation: -2, duration: 0.04, ease: "power4.in" },
+          go,
+        );
         tl.to("#efo-wash", { opacity: 0, duration: 0.18, ease: "power3.out" }, hit);
-        tl.to("#efo-core", { opacity: 0, scale: 1.18, rotation: -5, duration: 0.34, ease: "power2.out" }, hit);
-        tl.to("#efo-sweep", { opacity: 0, xPercent: 28, rotation: -2, duration: 0.3, ease: "power2.out" }, hit);
+        tl.to(
+          "#efo-core",
+          { opacity: 0, scale: 1.18, rotation: -5, duration: 0.34, ease: "power2.out" },
+          hit,
+        );
+        tl.to(
+          "#efo-sweep",
+          { opacity: 0, xPercent: 28, rotation: -2, duration: 0.3, ease: "power2.out" },
+          hit,
+        );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["editorial-flash-overlay"] = tl;

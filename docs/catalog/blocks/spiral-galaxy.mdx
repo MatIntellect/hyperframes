@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/spiral-galaxy.html"
   title="Spiral Galaxy"
   variables={[{"id":"stars","type":"number","role":"style","label":"Star count","default":20000,"min":2000,"max":40000,"step":1000},{"id":"arms","type":"number","role":"style","label":"Arm count","default":3,"min":2,"max":8,"step":1},{"id":"rate","type":"number","role":"motion","label":"Rotation rate","description":"Core turn over the native 10 s shot; the rim stands still, so the arms wind. The shot is laid over cue 1 .. cue 2, or to the mount end.","default":0.25,"min":0,"max":1.5,"step":0.05,"unit":"rad/s"},{"id":"glow","type":"number","role":"style","label":"Core brightness","default":1.9,"min":0.2,"max":4,"step":0.1},{"id":"size","type":"number","role":"style","label":"Star size","default":10,"min":2,"max":40,"step":1,"unit":"px"},{"id":"core","type":"string","role":"style","label":"Core colour","description":"Any CSS colour; by default the theme token --fg.","default":"var(--fg, #f2f2f2)"},{"id":"rim","type":"string","role":"style","label":"Rim colour","description":"Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the galaxy fades in over 0.6 s and starts winding (0 = already shining on the first frame), 2 the winding ends, and the galaxy fades out from 0.5 s before it when exit is fade. Without cue 2 the winding spans to the mount end. Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the galaxy turning to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":344}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":351}}
   attribution={{"path":"registry/blocks/spiral-galaxy","tags":["space","galaxy","particles","three-js","webgl","background","ambient","loopable"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/spiral-galaxy/spiral-galaxy.html"
@@ -92,11 +92,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         opacity: 0.12;
         background: radial-gradient(72% 46% at 50% 50%, var(--rim, #ff0000) 0%, #000000 70%);
       }
-      
     </style>
   </head>
   <body>
-    <div id="sgx-root" data-composition-id="spiral-galaxy" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="sgx-root"
+      data-composition-id="spiral-galaxy"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <div id="sgx-stage">
         <canvas id="sgx-gl"></canvas>
         <div id="sgx-halo"></div>
@@ -172,7 +178,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           H = 1080,
           top0 = 0,
           fit = 1;
-        
+
         var cv = document.getElementById("sgx-gl");
         cv.width = W;
         cv.height = H;
@@ -225,7 +231,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         renderer.setClearColor(new THREE.Color(getComputedStyle(stage).backgroundColor), 1); // the theme ground
 
         var scene = new THREE.Scene();
-        var vfov = (2 * Math.atan((Math.tan((22.5 * Math.PI) / 180) * (H / 1080)) / fit) * 180) / Math.PI;
+        var vfov =
+          (2 * Math.atan((Math.tan((22.5 * Math.PI) / 180) * (H / 1080)) / fit) * 180) / Math.PI;
         var camera = new THREE.PerspectiveCamera(vfov, W / H, 0.1, 200);
         camera.position.set(0, 2.9, 7.6);
         camera.lookAt(0, 0, 0);
@@ -327,7 +334,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         points.frustumCulled = false; // positions live in the shader, not in `position`
         scene.add(points);
 
-
         // ── Timeline ──────────────────────────────────────────────────────
         // `tl.eventCallback("onUpdate", ...)` does NOT fire on tl.seek(), so
         // the repaint hangs off a property setter on the tweened driver —
@@ -361,7 +367,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var tl = gsap.timeline({ paused: true });
         // ease "none" over the full duration makes driver.t === tl.time().
         tl.to(driver, { t: DURATION, duration: DURATION, ease: "none", lazy: false }, 0);
-        if (c0 > 0) tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (c0 > 0)
+          tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
         if (vars.exit === "fade")
           tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         window.__timelines[COMP_ID] = tl;

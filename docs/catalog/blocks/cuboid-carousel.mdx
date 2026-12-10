@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/cuboid-carousel.html"
   title="Cuboid Carousel"
   variables={[{"id":"card1Category","type":"string","role":"content","label":"Card 1 category","description":"Accent line on top of card 1.","maxLength":16,"default":"Монтаж"},{"id":"card1Title","type":"string","role":"content","label":"Card 1 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Нарезать интервью"},{"id":"card1Status","type":"string","role":"content","label":"Card 1 status","description":"First pill.","maxLength":11,"default":"В работе"},{"id":"card1Date","type":"string","role":"content","label":"Card 1 date","description":"Second pill.","maxLength":8,"default":"17 июля"},{"id":"card2Category","type":"string","role":"content","label":"Card 2 category","description":"Accent line on top of card 2.","maxLength":16,"default":"Графика"},{"id":"card2Title","type":"string","role":"content","label":"Card 2 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Собрать титры"},{"id":"card2Status","type":"string","role":"content","label":"Card 2 status","description":"First pill.","maxLength":11,"default":"На проверке"},{"id":"card2Date","type":"string","role":"content","label":"Card 2 date","description":"Second pill.","maxLength":8,"default":"20 июля"},{"id":"card3Category","type":"string","role":"content","label":"Card 3 category","description":"Accent line on top of card 3.","maxLength":16,"default":"Звук"},{"id":"card3Title","type":"string","role":"content","label":"Card 3 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Почистить голос"},{"id":"card3Status","type":"string","role":"content","label":"Card 3 status","description":"First pill.","maxLength":11,"default":"В работе"},{"id":"card3Date","type":"string","role":"content","label":"Card 3 date","description":"Second pill.","maxLength":8,"default":"2 авг."},{"id":"card4Category","type":"string","role":"content","label":"Card 4 category","description":"Accent line on top of card 4.","maxLength":16,"default":"Субтитры"},{"id":"card4Title","type":"string","role":"content","label":"Card 4 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Расставить субтитры"},{"id":"card4Status","type":"string","role":"content","label":"Card 4 status","description":"First pill.","maxLength":11,"default":"В плане"},{"id":"card4Date","type":"string","role":"content","label":"Card 4 date","description":"Second pill.","maxLength":8,"default":"9 авг."},{"id":"card5Category","type":"string","role":"content","label":"Card 5 category","description":"Accent line on top of card 5.","maxLength":16,"default":"Обложка"},{"id":"card5Title","type":"string","role":"content","label":"Card 5 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Нарисовать обложку"},{"id":"card5Status","type":"string","role":"content","label":"Card 5 status","description":"First pill.","maxLength":11,"default":"В плане"},{"id":"card5Date","type":"string","role":"content","label":"Card 5 date","description":"Second pill.","maxLength":8,"default":"15 авг."},{"id":"card6Category","type":"string","role":"content","label":"Card 6 category","description":"Accent line on top of card 6.","maxLength":16,"default":"Публикация"},{"id":"card6Title","type":"string","role":"content","label":"Card 6 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Выложить рилс"},{"id":"card6Status","type":"string","role":"content","label":"Card 6 status","description":"First pill.","maxLength":11,"default":"Ждёт"},{"id":"card6Date","type":"string","role":"content","label":"Card 6 date","description":"Second pill.","maxLength":8,"default":"22 авг."},{"id":"card7Category","type":"string","role":"content","label":"Card 7 category","description":"Accent line on top of card 7.","maxLength":16,"default":"Сценарий"},{"id":"card7Title","type":"string","role":"content","label":"Card 7 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Написать сценарий"},{"id":"card7Status","type":"string","role":"content","label":"Card 7 status","description":"First pill.","maxLength":11,"default":"В плане"},{"id":"card7Date","type":"string","role":"content","label":"Card 7 date","description":"Second pill.","maxLength":8,"default":"1 сент."},{"id":"card8Category","type":"string","role":"content","label":"Card 8 category","description":"Accent line on top of card 8.","maxLength":16,"default":"Аналитика"},{"id":"card8Title","type":"string","role":"content","label":"Card 8 title","description":"Bebas Neue, up to two lines.","maxLength":26,"default":"Разобрать охваты"},{"id":"card8Status","type":"string","role":"content","label":"Card 8 status","description":"First pill.","maxLength":11,"default":"В плане"},{"id":"card8Date","type":"string","role":"content","label":"Card 8 date","description":"Second pill.","maxLength":8,"default":"8 сент."},{"id":"heroCard","type":"number","role":"content","label":"Hero card","description":"Which card (1-8) breaks away and holds in the centre.","default":4,"min":1,"max":8,"step":1},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the chain flies in (the hero breaks away at 1 s and is centred at 3 s after it), 2 the hero leaves (it holds still from 5 s after cue 1 until then). Empty keeps 0, 5.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"fly: the native Blender fly-through at cue 2. fade: the block fades out at cue 2 instead.","default":"fly","options":[{"value":"fade","label":"Fade"},{"value":"fly","label":"Fly through"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":886}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":946}}
   attribution={{"path":"registry/blocks/cuboid-carousel","tags":["3d-motion","carousel","cards","travelling-wave","pbr","shadows","room-environment","kanban","tasks"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/cuboid-carousel/cuboid-carousel.html"
@@ -100,14 +100,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -139,14 +144,28 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         opacity: 0;
         pointer-events: none;
       }
-      
     </style>
   </head>
   <body>
-    <div id="cub-root" data-composition-id="cuboid-carousel" data-start="0" data-duration="30" data-width="1920" data-height="1080">
-      <section id="cub-stage" class="clip" data-start="0" data-duration="30" data-track-index="1"></section>
+    <div
+      id="cub-root"
+      data-composition-id="cuboid-carousel"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section
+        id="cub-stage"
+        class="clip"
+        data-start="0"
+        data-duration="30"
+        data-track-index="1"
+      ></section>
       <div id="cub-fontload" aria-hidden="true">
-        <span style="font-family: var(--font-display, 'Bebas Neue'); font-weight: 700">Аа</span><span style="font-weight: 500">Аа</span><span style="font-weight: 600">Аа</span>
+        <span style="font-family: var(--font-display, &quot;Bebas Neue&quot;); font-weight: 700"
+          >Аа</span
+        ><span style="font-weight: 500">Аа</span><span style="font-weight: 600">Аа</span>
       </div>
     </div>
     <script type="module">
@@ -169,14 +188,43 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       // look knobs: the values the developers declared as defaults (the approved preview)
       const V = Object.assign(
         {
-          heroCard: 4, count: 8, gap: 0.01, cuboidWidth: 1.7, cuboidHeight: 2.4, cuboidDepth: 0.14,
-          cornerRadius: 0.105, bevelSize: 0.03, bevelThickness: 0.04, smoothness: 32, roughness: 0.6,
-          metalness: 0.4, heroScale: 1, heroFillIntensity: 0.55, heroExitX: 288, heroExitY: -234,
-          heroExitZ: 198, ambientIntensity: 0.35, ambientColor: "#ffffff", topIntensity: 3.1,
-          topColor: "#ffffff", bottomIntensity: 2.15, bottomColor: "#ffcaad", keyIntensity: 5,
-          keyColor: "#ffe9d6", shadowRadius: 44.5, shadowMapSize: 2048, cameraFov: 11, cameraX: -1.65,
-          cameraY: 8.5, cameraZ: -8.508708, cameraSettleFrame: 70, handheldStrength: 1,
-          cameraTargetFov: 34, cameraTargetX: -7.25, cameraTargetY: 1.15, cameraTargetZ: 6.2,
+          heroCard: 4,
+          count: 8,
+          gap: 0.01,
+          cuboidWidth: 1.7,
+          cuboidHeight: 2.4,
+          cuboidDepth: 0.14,
+          cornerRadius: 0.105,
+          bevelSize: 0.03,
+          bevelThickness: 0.04,
+          smoothness: 32,
+          roughness: 0.6,
+          metalness: 0.4,
+          heroScale: 1,
+          heroFillIntensity: 0.55,
+          heroExitX: 288,
+          heroExitY: -234,
+          heroExitZ: 198,
+          ambientIntensity: 0.35,
+          ambientColor: "#ffffff",
+          topIntensity: 3.1,
+          topColor: "#ffffff",
+          bottomIntensity: 2.15,
+          bottomColor: "#ffcaad",
+          keyIntensity: 5,
+          keyColor: "#ffe9d6",
+          shadowRadius: 44.5,
+          shadowMapSize: 2048,
+          cameraFov: 11,
+          cameraX: -1.65,
+          cameraY: 8.5,
+          cameraZ: -8.508708,
+          cameraSettleFrame: 70,
+          handheldStrength: 1,
+          cameraTargetFov: 34,
+          cameraTargetX: -7.25,
+          cameraTargetY: 1.15,
+          cameraTargetZ: 6.2,
         },
         { heroCard: VM.heroCard },
       );
@@ -187,14 +235,21 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       let W = 1920,
         H = 1080,
         top0 = 0;
-      
+
       const V_SCALE = H / 1080;
       const canvasEl = document.createElement("canvas");
       canvasEl.id = "cub-canvas";
       canvasEl.width = W;
       canvasEl.height = H;
-      canvasEl.style.cssText = "display:block;position:absolute;left:0;top:" + top0 + "px;width:" + W + "px;height:" + H + "px";
-      
+      canvasEl.style.cssText =
+        "display:block;position:absolute;left:0;top:" +
+        top0 +
+        "px;width:" +
+        W +
+        "px;height:" +
+        H +
+        "px";
+
       stage.appendChild(canvasEl);
 
       // theme colours and fonts as ready values for three.js and the face canvas
@@ -321,7 +376,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       const ITEMS = DEF.map((d, i) => ({
         category: str(VM["card" + (i + 1) + "Category"], d[0]),
         title: str(VM["card" + (i + 1) + "Title"], d[1]),
-        pills: [str(VM["card" + (i + 1) + "Status"], d[2]), str(VM["card" + (i + 1) + "Date"], d[3])],
+        pills: [
+          str(VM["card" + (i + 1) + "Status"], d[2]),
+          str(VM["card" + (i + 1) + "Date"], d[3]),
+        ],
       }));
 
       const HERO = Math.max(0, Math.min(COUNT - 1, Math.round(num(V.heroCard, 4, 1, 8)) - 1));
@@ -539,7 +597,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         ctx.font = "500 " + F.pill + "px " + FONT_BODY;
         const pillH = F.pillH;
         // pills sit on the bottom edge; one that does not fit the row starts a row above
-        const pills = item.pills.filter(Boolean).map((label) => ({ label, w: ctx.measureText(label).width + F.pill * 2.3 }));
+        const pills = item.pills
+          .filter(Boolean)
+          .map((label) => ({ label, w: ctx.measureText(label).width + F.pill * 2.3 }));
         const rows = [[]];
         let rowW = 0;
         for (const p of pills) {

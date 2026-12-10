@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/worley-noise.html"
   title="Worley Noise"
   variables={[{"id":"ground","type":"string","role":"style","label":"Background","description":"Ground behind the shader, seen where it is transparent. Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"colorA","type":"string","role":"style","label":"Color A (Low)","description":"Color where the noise field is low (typically near cell centers). Any CSS colour; by default the theme token --muted.","default":"var(--muted, #8a8a90)"},{"id":"colorB","type":"string","role":"style","label":"Color B (High)","description":"Color where the noise field is high (typically near cell boundaries). Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"mode","type":"enum","role":"style","label":"Mode","description":"Field type. F1 = distance to nearest point. F2 = distance to second-nearest. F2 − F1 emphasises cell boundaries.","default":"f1","options":[{"value":"f1","label":"F1 (Cells)"},{"value":"f2","label":"F2 (Wider Cells)"},{"value":"f2MinusF1","label":"F2 − F1 (Edges)"},{"value":"f1PlusF2","label":"F1 + F2"},{"value":"f1TimesF2","label":"F1 × F2"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the shader fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the shader running to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Texture","badge":"Stable","codeLines":135}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Texture","badge":"Stable","codeLines":145}}
   attribution={{"path":"registry/blocks/worley-noise","tags":["webgpu","webgpu-shader","background","texture","noise","cells","monochrome","loopable"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/worley-noise/worley-noise.html"
@@ -78,11 +78,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         height: 100%;
         display: block;
       }
-      
     </style>
   </head>
   <body>
-    <div id="shworleynoise-root" data-composition-id="worley-noise" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-requires-webgpu>
+    <div
+      id="shworleynoise-root"
+      data-composition-id="worley-noise"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+      data-requires-webgpu
+    >
       <div id="shworleynoise-stage">
         <canvas data-shader="WorleyNoise" width="1920" height="1080"></canvas>
       </div>
@@ -104,7 +111,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var COMP_ID = "worley-noise";
         var DURATION = 30;
         // colour variables: id -> default (the same default as in the variables list above)
-        var COLORS = {"colorA": "var(--muted, #8a8a90)", "colorB": "var(--bg, #0c1014)"};
+        var COLORS = { colorA: "var(--muted, #8a8a90)", colorB: "var(--bg, #0c1014)" };
         // gradient stop variables stop1..stopN, at these positions; null when the shader has no stop list
         var STOPS = null;
         var MODE = ["f1", "f2", "f2MinusF1", "f1PlusF2", "f1TimesF2"];
@@ -138,10 +145,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         if (MODE) props.mode = MODE.indexOf(vars.mode) >= 0 ? vars.mode : MODE[0];
         probe.remove();
         // the ground stays CSS: the variable goes to the block's own token, as camera-scan-gate does (:370-382)
-        if (typeof vars.ground === "string" && vars.ground.trim()) root.style.setProperty("--shworleynoise-ground", vars.ground.trim());
+        if (typeof vars.ground === "string" && vars.ground.trim())
+          root.style.setProperty("--shworleynoise-ground", vars.ground.trim());
         var W = 1920,
           H = 1080;
-        
+
         cv.width = W;
         cv.height = H;
         cv.dataset.shaderProps = JSON.stringify(props);
@@ -153,8 +161,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var end = isFinite(cues[1]) && cues[1] > c0 + 0.6 ? cues[1] : DURATION;
         window.__timelines = window.__timelines || {};
         var tl = gsap.timeline({ paused: true });
-        if (c0 > 0) tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
-        if (vars.exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
+        if (c0 > 0)
+          tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (vars.exit === "fade")
+          tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         tl.set({}, {}, DURATION);
         window.__timelines[COMP_ID] = tl;
       })();

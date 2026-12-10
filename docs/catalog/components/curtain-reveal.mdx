@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/curtain-reveal.html"
   title="Curtain Reveal"
   variables={[{"id":"pelmet","type":"enum","role":"style","label":"Pelmet","description":"Static valance framing the top of the stage.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"spotlight","type":"enum","role":"style","label":"Spotlight","description":"Soft glow blooming over the stage as the curtains part.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":437}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":434}}
   attribution={{"path":"registry/components/curtain-reveal","tags":["curtain","stage reveal","transition","motion-primitive","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/curtain-reveal/curtain-reveal.html"
@@ -139,11 +139,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             background: var(--bg, #0c1014);
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .cvr-clip {

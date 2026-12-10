@@ -49,11 +49,18 @@
         height: 100%;
         display: block;
       }
-      
     </style>
   </head>
   <body>
-    <div id="shplastic-root" data-composition-id="plastic" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-requires-webgpu>
+    <div
+      id="shplastic-root"
+      data-composition-id="plastic"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+      data-requires-webgpu
+    >
       <div id="shplastic-stage">
         <canvas data-shader="Plastic" width="1920" height="1080"></canvas>
       </div>
@@ -75,7 +82,7 @@
         var COMP_ID = "plastic";
         var DURATION = 30;
         // colour variables: id -> default (the same default as in the variables list above)
-        var COLORS = {"colorA": "#f5f5f7", "colorB": "#d9dade", "rimColor": "#ffffff"};
+        var COLORS = { colorA: "#f5f5f7", colorB: "#d9dade", rimColor: "#ffffff" };
         // gradient stop variables stop1..stopN, at these positions; null when the shader has no stop list
         var STOPS = null;
         var MODE = null;
@@ -109,10 +116,11 @@
         if (MODE) props.mode = MODE.indexOf(vars.mode) >= 0 ? vars.mode : MODE[0];
         probe.remove();
         // the ground stays CSS: the variable goes to the block's own token, as camera-scan-gate does (:370-382)
-        if (typeof vars.ground === "string" && vars.ground.trim()) root.style.setProperty("--shplastic-ground", vars.ground.trim());
+        if (typeof vars.ground === "string" && vars.ground.trim())
+          root.style.setProperty("--shplastic-ground", vars.ground.trim());
         var W = 1920,
           H = 1080;
-        
+
         cv.width = W;
         cv.height = H;
         cv.dataset.shaderProps = JSON.stringify(props);
@@ -124,8 +132,10 @@
         var end = isFinite(cues[1]) && cues[1] > c0 + 0.6 ? cues[1] : DURATION;
         window.__timelines = window.__timelines || {};
         var tl = gsap.timeline({ paused: true });
-        if (c0 > 0) tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
-        if (vars.exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
+        if (c0 > 0)
+          tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (vars.exit === "fade")
+          tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         tl.set({}, {}, DURATION);
         window.__timelines[COMP_ID] = tl;
       })();

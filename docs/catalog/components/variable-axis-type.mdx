@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/variable-axis-type.html"
   title="Variable Axis Type"
   variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Word or short headline to emphasize.","default":"УДАР","maxLength":12},{"id":"fromValue","type":"number","role":"motion","label":"From value","description":"Starting weight, 100-900.","default":200,"min":100,"max":900,"step":1},{"id":"toValue","type":"number","role":"motion","label":"To value","description":"Ending weight, 100-900.","default":900,"min":100,"max":900,"step":1}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":245}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":242}}
   attribution={{"path":"registry/components/variable-axis-type","tags":["typography","variable-font","kinetic-type","axis","emphasize","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/variable-axis-type/variable-axis-type.html"
@@ -123,11 +123,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             color: var(--fg, #f2f2f2);
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .vat-clip {

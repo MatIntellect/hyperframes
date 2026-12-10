@@ -52,14 +52,19 @@
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       *,
       *::before,
@@ -89,7 +94,7 @@
         overflow: hidden;
         background: var(--bg, #0c1014);
       }
-      
+
       /* сцена разработчиков 1920x1080; в вертикали увеличена или уменьшена целиком */
       #cmg-scene {
         position: absolute;
@@ -121,7 +126,7 @@
         right: 0;
         bottom: 0;
         height: 320px;
-        
+
         background: color-mix(in srgb, var(--hf-ink) 8%, transparent);
         border-top: 1px solid color-mix(in srgb, var(--hf-ink) 14%, transparent);
       }
@@ -258,7 +263,14 @@
     </style>
   </head>
   <body>
-    <div id="cmg-root" data-composition-id="cinemagraph" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="cmg-root"
+      data-composition-id="cinemagraph"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <div id="cmg-clip">
         <div id="cmg-scene" data-layout-allow-overflow>
           <div class="cmg-photo" id="cmg-photo">
@@ -277,7 +289,17 @@
           </div>
         </div>
         <div class="cmg-vignette"></div>
-        <video id="cmg-loop" class="clip" data-var-src="loop" data-start="0" data-duration="30" data-track-index="1" muted playsinline loop></video>
+        <video
+          id="cmg-loop"
+          class="clip"
+          data-var-src="loop"
+          data-start="0"
+          data-duration="30"
+          data-track-index="1"
+          muted
+          playsinline
+          loop
+        ></video>
         <img id="cmg-still" data-var-src="still" alt="" />
       </div>
       <div
@@ -298,7 +320,7 @@
             : {};
         var clip = document.getElementById("cmg-clip"),
           scene = document.getElementById("cmg-scene");
-        
+
         // своё видео: петля под стоп-кадром, в стоп-кадре – мягкое овальное окно; без видео – родная сцена с паром
         var loopEl = document.getElementById("cmg-loop"),
           stillEl = document.getElementById("cmg-still");
@@ -321,7 +343,17 @@
             wh = num(V.wh, 40, 5, 100),
             fe = num(V.feather, 40, 0, 100);
           var mask =
-            "radial-gradient(ellipse " + ww / 2 + "% " + wh / 2 + "% at " + wx + "% " + wy + "%, transparent " + (100 - fe) + "%, #000 100%)";
+            "radial-gradient(ellipse " +
+            ww / 2 +
+            "% " +
+            wh / 2 +
+            "% at " +
+            wx +
+            "% " +
+            wy +
+            "%, transparent " +
+            (100 - fe) +
+            "%, #000 100%)";
           stillEl.style.webkitMaskImage = mask;
           stillEl.style.maskImage = mask;
         }
@@ -330,7 +362,9 @@
         var probe = document.createElement("i");
         probe.style.color = "var(--fg, #f2f2f2)";
         clip.appendChild(probe);
-        var INK = (getComputedStyle(probe).color.match(/\d+/g) || [242, 242, 242]).slice(0, 3).join(",");
+        var INK = (getComputedStyle(probe).color.match(/\d+/g) || [242, 242, 242])
+          .slice(0, 3)
+          .join(",");
         probe.remove();
 
         // Seeded PRNG — never Math.random()
@@ -398,7 +432,11 @@
         tl.to(st, { t: 30, duration: 30, ease: "none" }, 0);
         if (V.exit === "fade") {
           var c1 = parseFloat(String(V.cues || "").split(",")[0]);
-          tl.to(clip, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(c1) && c1 > 0 ? c1 : 9.5);
+          tl.to(
+            clip,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(c1) && c1 > 0 ? c1 : 9.5,
+          );
         }
 
         window.__timelines["cinemagraph"] = tl;

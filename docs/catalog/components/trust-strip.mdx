@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/trust-strip.html"
   title="Trust Strip"
   variables={[{"id":"marks","type":"string","role":"content","label":"Marks","description":"Comma-separated wordmark texts (3 to 7 recommended).","default":"Кофейня Зерно, Студия Свет, Клиника Плюс, Школа ИИ, Фабрика роликов"},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Mark color: quiet muted or full-contrast ink.","default":"muted","options":[{"value":"muted","label":"Muted"},{"value":"ink","label":"Ink"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated reveal starts in seconds from mount start. Empty uses the authored 0.15s stagger.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"End-of-clip behavior. None holds to the last frame.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":288}}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":285}}
   attribution={{"path":"registry/components/trust-strip","tags":["motion-primitive","proof","trust","logo-strip","wordmarks","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/trust-strip/trust-strip.html"
@@ -132,11 +132,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .ts-clip {

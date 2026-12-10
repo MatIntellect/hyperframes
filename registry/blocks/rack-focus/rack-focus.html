@@ -50,11 +50,17 @@
         width: 1920px;
         height: 1080px;
       }
-      
     </style>
   </head>
   <body>
-    <div id="rkf-root" data-composition-id="rack-focus" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="rkf-root"
+      data-composition-id="rack-focus"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <canvas id="rkf-canvas" width="1920" height="1080"></canvas>
     </div>
     <script>
@@ -72,7 +78,6 @@
           H = 1080,
           LENS = 1920,
           CY = H / 2;
-        
 
         var SENSOR_W_MM = 36;
         var PX_PER_MM = LENS / SENSOR_W_MM;
@@ -119,7 +124,6 @@
           var inv = 1 / NEAR + (1 / FAR - 1 / NEAR) * e;
           return 1 / inv;
         }
-
 
         function mulberry32(a) {
           return function () {
@@ -495,7 +499,14 @@
         });
         tl.to(driver, { t: DUR, duration: DUR, ease: "none" }, 0);
         var exit = oneOf(V.exit, ["none", "fade"], "none");
-        if (exit === "fade") tl.to(canvas, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) && cues[2] > PULL_START + PULL_DUR ? cues[2] : PULL_START + PULL_DUR + 2);
+        if (exit === "fade")
+          tl.to(
+            canvas,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[2]) && cues[2] > PULL_START + PULL_DUR
+              ? cues[2]
+              : PULL_START + PULL_DUR + 2,
+          );
         window.__timelines["rack-focus"] = tl;
 
         draw(0);

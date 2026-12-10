@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/macos-notification.html"
   title="macOS Notification"
   variables={[{"id":"appName","type":"string","role":"content","label":"App name","description":"Small grey app name, upper case as macOS writes it.","maxLength":16,"default":"MatIntellect"},{"id":"icon","type":"image","role":"content","label":"App icon","description":"Square app icon, rounded like macOS.","default":"assets/img/matintellect-avatar.svg"},{"id":"time","type":"string","role":"content","label":"Time","description":"Grey time on the right.","maxLength":10,"default":"сейчас"},{"id":"title","type":"string","role":"content","label":"Title","description":"Bold first line.","maxLength":28,"default":"Ролик готов"},{"id":"body","type":"string","role":"content","label":"Body","description":"Grey text under the title, up to three lines.","maxLength":90,"default":"Монтаж, графика и субтитры собраны. Файл уже в ветке «Видео»"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the banner slides in from the right, 2 it slides back out (only when exit is out). Empty keeps 0.2, 4.2.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the banner to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"out","label":"Slide out"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":192}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":215}}
   attribution={{"path":"registry/blocks/macos-notification","tags":["social","overlay","notification"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/macos-notification/macos-notification.html"
@@ -63,14 +63,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -150,7 +155,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         line-height: 1.35;
         overflow-wrap: break-word;
       }
-      
+
       /* top right corner, 48 px from the edges; 380 x 2.155 = 819 px wide */
       #mno-scale {
         top: 48px;
@@ -158,12 +163,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 380px;
         transform-origin: top right;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="mno-root" data-composition-id="macos-notification" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="mno-root"
+      data-composition-id="macos-notification"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div id="mno-scale">
         <div id="mno-card">
           <img id="mno-icon" src="assets/img/matintellect-avatar.svg" alt="" />
@@ -191,12 +201,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         function oneOf(v, list, d) {
           return list.indexOf(v) >= 0 ? v : d;
         }
-        
+
         document.getElementById("mno-app").textContent = str(V.appName, "MatIntellect");
         document.getElementById("mno-icon").src = str(V.icon, "assets/img/matintellect-avatar.svg");
         document.getElementById("mno-time").textContent = str(V.time, "сейчас");
         document.getElementById("mno-title").textContent = str(V.title, "Ролик готов");
-        document.getElementById("mno-body").textContent = str(V.body, "Монтаж, графика и субтитры собраны. Файл уже в ветке «Видео»");
+        document.getElementById("mno-body").textContent = str(
+          V.body,
+          "Монтаж, графика и субтитры собраны. Файл уже в ветке «Видео»",
+        );
 
         var cues = String(V.cues || "")
           .split(",")
@@ -207,11 +220,21 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var exit = oneOf(V.exit, ["none", "out"], "none");
         /* macOS slides the banner in from the right screen edge; in the vertical version a short slide keeps it off the frame edge */
         var SLIDE = 420;
-        
+
         var card = document.getElementById("mno-card");
         var tl = gsap.timeline({ paused: true });
-        tl.fromTo(card, { x: SLIDE, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, c0);
-        if (exit === "out") tl.to(card, { x: SLIDE, opacity: 0, duration: 0.3, ease: "power3.in" }, isFinite(cues[1]) ? cues[1] : c0 + 4);
+        tl.fromTo(
+          card,
+          { x: SLIDE, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          c0,
+        );
+        if (exit === "out")
+          tl.to(
+            card,
+            { x: SLIDE, opacity: 0, duration: 0.3, ease: "power3.in" },
+            isFinite(cues[1]) ? cues[1] : c0 + 4,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["macos-notification"] = tl;

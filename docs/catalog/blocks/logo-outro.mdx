@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/logo-outro.html"
   title="Logo Outro"
   variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"The logo word, Bebas Neue, one line: its letters fly in one by one and assemble. Size follows the length.","maxLength":16,"default":"MatIntellect"},{"id":"tagline","type":"string","role":"content","label":"Tagline","description":"Line under the wordmark, up to two lines. Empty hides it.","maxLength":48,"default":"Монтаж без монтажёра"},{"id":"url","type":"string","role":"content","label":"URL","description":"Text in the pill under the tagline. Empty hides the pill.","maxLength":28,"default":"matintellect.com"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the letters start to fly in (they close up 1.2 s later), 2 the tagline lands (the pill follows 0.4 s later), 3 the outro fades out (only when exit is fade). Empty keeps 0 and 2.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the outro to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":215}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":254}}
   attribution={{"path":"registry/blocks/logo-outro","tags":["branding","outro","logo","wordmark","end-card"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/logo-outro/logo-outro.html"
@@ -61,14 +61,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -115,7 +120,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         height: 520px;
         margin: -260px 0 0 -260px;
         border-radius: 50%;
-        background: radial-gradient(circle, color-mix(in srgb, var(--accent, #ff0000) 32%, transparent) 0%, transparent 70%);
+        background: radial-gradient(
+          circle,
+          color-mix(in srgb, var(--accent, #ff0000) 32%, transparent) 0%,
+          transparent 70%
+        );
         opacity: 0;
       }
       #lgo-mark {
@@ -145,7 +154,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         opacity: 0;
         white-space: nowrap;
       }
-      
+
       #lgo-box {
         inset: 0;
         padding: 0 160px;
@@ -160,12 +169,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         margin-top: 32px;
         padding: 12px 34px;
       }
-      
-      
     </style>
   </head>
   <body>
-    <div id="lgo-root" data-composition-id="logo-outro" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="lgo-root"
+      data-composition-id="logo-outro"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <div class="lgo-ground"></div>
       <div id="lgo-box">
         <div id="lgo-markwrap">
@@ -196,7 +210,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         // Размер надписи по длине: средняя ширина знака Bebas около 0,44 кегля
         var avail = 1600,
           cap = 240;
-        
+
         var mark = document.getElementById("lgo-mark");
         mark.style.fontSize = Math.round(Math.min(cap, avail / (0.44 * word.length))) + "px";
         var letters = word.split("").map(function (ch) {
@@ -225,16 +239,41 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         var tl = gsap.timeline({ paused: true });
         letters.forEach(function (s, i) {
-          tl.fromTo(s, { x: W, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power4.out" }, c0 + i * each);
+          tl.fromTo(
+            s,
+            { x: W, opacity: 0 },
+            { x: 0, opacity: 1, duration: 1.2, ease: "power4.out" },
+            c0 + i * each,
+          );
         });
         var tx = c0 + 1.2;
         tl.to(letters, { scale: 1.15, duration: 0.5, ease: "back.out(1.7)", stagger: 0.02 }, tx);
         tl.to(letters, { scale: 1, duration: 0.4, ease: "power2.inOut", stagger: 0.02 }, tx + 0.3);
-        tl.fromTo(glow, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.2, duration: 0.4, ease: "power2.out" }, tx);
+        tl.fromTo(
+          glow,
+          { opacity: 0, scale: 0.5 },
+          { opacity: 1, scale: 1.2, duration: 0.4, ease: "power2.out" },
+          tx,
+        );
         tl.to(glow, { opacity: 0, scale: 1.8, duration: 1.2, ease: "power2.out" }, tx + 0.4);
-        tl.fromTo(tagEl, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, cT);
-        tl.fromTo(pill, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, cT + 0.4);
-        if (exit === "fade") tl.to("#lgo-root", { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) ? cues[2] : cT + 3);
+        tl.fromTo(
+          tagEl,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 1, ease: "power3.out" },
+          cT,
+        );
+        tl.fromTo(
+          pill,
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+          cT + 0.4,
+        );
+        if (exit === "fade")
+          tl.to(
+            "#lgo-root",
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[2]) ? cues[2] : cT + 3,
+          );
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["logo-outro"] = tl;

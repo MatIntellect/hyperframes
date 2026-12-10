@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/notification-pileup.html"
   title="Notification Pileup"
   variables={[{"id":"count","type":"number","role":"content","label":"Notification count","description":"Number of notification cards in the final pile.","default":7,"min":4,"max":10,"step":1},{"id":"speed","type":"number","role":"timing","label":"Arrival speed","description":"Pacing multiplier for the accelerating notification arrivals.","default":1,"min":0.5,"max":2,"step":0.1},{"id":"showBadges","type":"enum","role":"content","label":"Unread badges","description":"Show or hide unread count badges on the notification cards.","default":"yes","options":[{"value":"yes","label":"Show badges"},{"value":"no","label":"Hide badges"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":550}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":545}}
   attribution={{"path":"registry/components/notification-pileup","tags":["notification","mobile","ui-props","overload","pileup","loop","agitate","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/notification-pileup/notification-pileup.html"
@@ -136,14 +136,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
-
           #root.hf-no-ground,
-
-
           #root.hf-no-ground .np-backdrop {
-
             background: transparent;
-
           }
 
           .np-clip,

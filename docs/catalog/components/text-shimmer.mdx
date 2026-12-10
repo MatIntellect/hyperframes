@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/text-shimmer.html"
   title="Text Shimmer"
   variables={[{"id":"text","type":"string","role":"content","label":"Headline","description":"Text receiving the single shimmer pass.","default":"Легко","maxLength":12},{"id":"sweep_at","type":"number","role":"timing","label":"Sweep start","description":"Requested start time for the shimmer sweep.","default":1.2,"min":0.2,"max":2,"step":0.1,"unit":"s"}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":228}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":225}}
   attribution={{"path":"registry/components/text-shimmer","tags":["motion-primitive","text-effects","shimmer","specular","emphasis","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/text-shimmer/text-shimmer.html"
@@ -123,11 +123,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pointer-events: none;
           }
 
-
           #root.hf-no-ground {
-
             background: transparent;
-
           }
 
           .ts-clip {

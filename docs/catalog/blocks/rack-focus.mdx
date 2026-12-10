@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/rack-focus.html"
   title="Rack Focus"
   variables={[{"id":"nearfocus","type":"number","role":"style","label":"Near focal distance","default":1.2,"min":0.2,"max":100,"step":0.05,"unit":"m"},{"id":"farfocus","type":"number","role":"style","label":"Far focal distance","default":80,"min":0.3,"max":400,"step":0.5,"unit":"m"},{"id":"focallength","type":"number","role":"style","label":"Focal length","default":85,"min":12,"max":300,"step":1,"unit":"mm"},{"id":"aperture","type":"number","role":"style","label":"Aperture (f-number)","default":1.8,"min":0.95,"max":22,"step":0.05},{"id":"blades","type":"number","role":"style","label":"Aperture blades (bokeh shape)","default":6,"min":3,"max":14,"step":1},{"id":"catseye","type":"number","role":"style","label":"Cat eye clipping at the corners","default":0.62,"min":0,"max":1,"step":0.02},{"id":"pullease","type":"string","role":"style","label":"Pull easing (GSAP ease)","default":"power2.inOut","maxLength":24},{"id":"bokeh","type":"number","role":"style","label":"Bokeh exposure","default":1,"min":0,"max":3,"step":0.05},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the focus pull starts, 2 it lands on the far subject and holds, 3 the scene fades out (only when exit is fade). Empty keeps 1.2 and 4.4.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the far focus to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":505}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":516}}
   attribution={{"path":"registry/blocks/rack-focus","tags":["webgl","shader","camera","depth","cinematic","showcase"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/rack-focus/rack-focus.html"
@@ -79,11 +79,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
       }
-      
     </style>
   </head>
   <body>
-    <div id="rkf-root" data-composition-id="rack-focus" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+    <div
+      id="rkf-root"
+      data-composition-id="rack-focus"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
       <canvas id="rkf-canvas" width="1920" height="1080"></canvas>
     </div>
     <script>
@@ -101,7 +107,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           H = 1080,
           LENS = 1920,
           CY = H / 2;
-        
 
         var SENSOR_W_MM = 36;
         var PX_PER_MM = LENS / SENSOR_W_MM;
@@ -148,7 +153,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var inv = 1 / NEAR + (1 / FAR - 1 / NEAR) * e;
           return 1 / inv;
         }
-
 
         function mulberry32(a) {
           return function () {
@@ -524,7 +528,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         });
         tl.to(driver, { t: DUR, duration: DUR, ease: "none" }, 0);
         var exit = oneOf(V.exit, ["none", "fade"], "none");
-        if (exit === "fade") tl.to(canvas, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) && cues[2] > PULL_START + PULL_DUR ? cues[2] : PULL_START + PULL_DUR + 2);
+        if (exit === "fade")
+          tl.to(
+            canvas,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[2]) && cues[2] > PULL_START + PULL_DUR
+              ? cues[2]
+              : PULL_START + PULL_DUR + 2,
+          );
         window.__timelines["rack-focus"] = tl;
 
         draw(0);

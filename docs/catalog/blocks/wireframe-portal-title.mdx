@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/wireframe-portal-title.html"
   title="Wireframe Portal Title"
   variables={[{"id":"title","type":"string","label":"Title","default":"Прорыв","maxLength":18,"role":"content","description":"Bebas Neue, one line on the light card, then extruded in 3D. A long title scales down to fit the field."},{"id":"kicker","type":"string","role":"content","label":"Kicker","default":"MATINTELLECT представляет","maxLength":28,"description":"Montserrat, one line above the title."},{"id":"replacementPhrase","type":"string","label":"3D replacement phrase (auto layout)","default":"Монтаж без спешки","description":"Every word is preserved. Whole-word line wrapping and type size adapt to the 3D frame.","role":"content","maxLength":40},{"id":"phraseDuration","type":"number","label":"Phrase transition duration (s)","default":1.85,"min":0.65,"max":2.9,"step":0.05,"unit":"s","description":"Total time for the letter transition, including the stagger. Lower is faster. The opening and white return keep their original timing.","role":"motion"},{"id":"phraseEasing","type":"number","label":"Transition easing (1 gentle – 8 snap)","default":8,"min":1,"max":8,"step":0.25,"description":"Higher values keep the beginning slow and concentrate acceleration at the letter swap, then settle gently. 4 is the default.","role":"motion"},{"id":"settleGlitch","type":"number","label":"Letter settle glitch strength","default":0.2,"min":0,"max":4,"step":0.05,"description":"Scales the deterministic block glitch and letter jitter around swap and settling. 0 disables it; 4 makes it strongest.","role":"style"},{"id":"depthFog","type":"boolean","label":"Depth fog (early fade always on)","default":true,"description":"Dims receding outlines into the dark scene. Early opacity fades remain active when fog is off.","role":"style"},{"id":"subtitle","type":"string","label":"Subtitle","default":"Ролики для экспертов","maxLength":28,"role":"content","description":"Montserrat, one line under the title."},{"id":"accent","type":"string","label":"Accent","default":"","role":"style","description":"Hex colour of the floating triangles; empty takes the theme accent."},{"id":"burstChaos","type":"number","label":"Burst chaos (0-2)","default":1,"min":0,"max":2,"step":0.01,"role":"style"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the card copy rises and the portal opens 0.45 s later, 2 the exit starts (default 6 s after cue 1). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"fly pushes the camera through the letters, lifts the frame to the light ground (native) and the light clears 0.4 s later, a flash into the next shot; fade dissolves the block; none holds the phrase to the end of the mount.","default":"fly","options":[{"value":"fade","label":"Fade"},{"value":"fly","label":"Push through"},{"value":"none","label":"Hold"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":1685}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":1711}}
   attribution={{"path":"registry/blocks/wireframe-portal-title","tags":["3d-motion","title-card","wireframe","portal","burst","typography","post-processing","phrase-swap"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/wireframe-portal-title/wireframe-portal-title.html"
@@ -77,14 +77,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -175,7 +180,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         align-items: center;
         justify-content: center;
       }
-      
     </style>
   </head>
   <body>
@@ -223,8 +227,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           String(vars.title || "Прорыв")
             .trim()
             .toUpperCase() || "ПРОРЫВ";
-        var subtitle = String(typeof vars.subtitle === "string" ? vars.subtitle : "Ролики для экспертов");
-        var kicker = String(typeof vars.kicker === "string" ? vars.kicker : "MATINTELLECT представляет");
+        var subtitle = String(
+          typeof vars.subtitle === "string" ? vars.subtitle : "Ролики для экспертов",
+        );
+        var kicker = String(
+          typeof vars.kicker === "string" ? vars.kicker : "MATINTELLECT представляет",
+        );
         // Preserve every word. The 3D layout wraps whole words and scales to fit.
         window.__wptPhrase =
           String(vars.replacementPhrase || "Монтаж без спешки")
@@ -247,7 +255,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         // width a line may take; BW x BH the phrase box (native 1520 x 620 of 1920 x 1080).
         var root = document.getElementById("wpt-root");
         var L = { W: 1920, H: 1080, VHV: 1080, VY: 0, FW: 1760, BW: 1520, BH: 620 };
-        
+
         window.__wptLayout = L;
         var cs = getComputedStyle(root);
         var probe = function (name, d) {
@@ -258,7 +266,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           p.remove();
           return c;
         };
-        var accent = /^#[0-9a-f]{3,8}$/i.test(String(vars.accent || "")) ? String(vars.accent) : probe("--accent", "#ff0000");
+        var accent = /^#[0-9a-f]{3,8}$/i.test(String(vars.accent || ""))
+          ? String(vars.accent)
+          : probe("--accent", "#ff0000");
         window.__wptAccent = accent;
         window.__wptTheme = {
           fg: probe("--fg", "#f2f2f2"),
@@ -318,7 +328,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
       const tl = gsap.timeline({ paused: true });
       const V0 =
-        (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        (window.__hyperframes &&
+          window.__hyperframes.getVariables &&
+          window.__hyperframes.getVariables()) ||
+        {};
       const cues = String(V0.cues || "")
         .split(",")
         .map(parseFloat);
@@ -337,7 +350,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         { y: 44, opacity: 0, duration: 0.5, stagger: 0.025, ease: "power3.out" },
         C0 + 0.03,
       );
-      tl.from("#wpt-subtitle", { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" }, C0 + 0.22);
+      tl.from(
+        "#wpt-subtitle",
+        { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" },
+        C0 + 0.22,
+      );
 
       // IN — portal irises open (p = 0.5 around t ~= 1.47s)
       tl.to(S, { portal: 1, duration: 2.05, ease: "power2.inOut" }, C0 + 0.45);
@@ -380,7 +397,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         "phrase-handoff",
         C0 + window.__wptTransition.start + window.__wptTransition.duration * 0.6,
       );
-      tl.addLabel("phrase-hold", C0 + window.__wptTransition.start + window.__wptTransition.duration);
+      tl.addLabel(
+        "phrase-hold",
+        C0 + window.__wptTransition.start + window.__wptTransition.duration,
+      );
 
       tl.eventCallback("onUpdate", function () {
         if (window.__wptRender) window.__wptRender(tl.time() - C0);
@@ -908,7 +928,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       // ---------- fonts: local TTF -> three Font (blocks the load event) ----------
       // Bebas Neue Bold for the title letters, Montserrat 600 for the kicker and subtitle lines.
       const loadFont = async (path) =>
-        new FontLoader().parse(new TTFLoader().parse(await fetch(path).then((r) => r.arrayBuffer())));
+        new FontLoader().parse(
+          new TTFLoader().parse(await fetch(path).then((r) => r.arrayBuffer())),
+        );
       const font = await loadFont("assets/fonts/BebasNeue-Bold.ttf");
       const bodyFont = await loadFont("assets/fonts/Montserrat-SemiBold.ttf");
       try {
@@ -1264,7 +1286,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           if (line) lines.push(line);
           const widths = lines.map(width);
-          const scale = Math.min(1, LAY.BW / Math.max(...widths), LAY.BH / (lines.length * 176 * 1.18));
+          const scale = Math.min(
+            1,
+            LAY.BW / Math.max(...widths),
+            LAY.BH / (lines.length * 176 * 1.18),
+          );
           const balance = Math.min(...widths) / Math.max(...widths);
           const score = scale * (0.94 + 0.06 * balance);
           if (!best || score > best.score) best = { lines, widths, scale, score };

@@ -63,11 +63,17 @@
         opacity: 0.12;
         background: radial-gradient(72% 46% at 50% 50%, var(--rim, #ff0000) 0%, #000000 70%);
       }
-      
     </style>
   </head>
   <body>
-    <div id="sgx-root" data-composition-id="spiral-galaxy" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="sgx-root"
+      data-composition-id="spiral-galaxy"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <div id="sgx-stage">
         <canvas id="sgx-gl"></canvas>
         <div id="sgx-halo"></div>
@@ -143,7 +149,7 @@
           H = 1080,
           top0 = 0,
           fit = 1;
-        
+
         var cv = document.getElementById("sgx-gl");
         cv.width = W;
         cv.height = H;
@@ -196,7 +202,8 @@
         renderer.setClearColor(new THREE.Color(getComputedStyle(stage).backgroundColor), 1); // the theme ground
 
         var scene = new THREE.Scene();
-        var vfov = (2 * Math.atan((Math.tan((22.5 * Math.PI) / 180) * (H / 1080)) / fit) * 180) / Math.PI;
+        var vfov =
+          (2 * Math.atan((Math.tan((22.5 * Math.PI) / 180) * (H / 1080)) / fit) * 180) / Math.PI;
         var camera = new THREE.PerspectiveCamera(vfov, W / H, 0.1, 200);
         camera.position.set(0, 2.9, 7.6);
         camera.lookAt(0, 0, 0);
@@ -298,7 +305,6 @@
         points.frustumCulled = false; // positions live in the shader, not in `position`
         scene.add(points);
 
-
         // ── Timeline ──────────────────────────────────────────────────────
         // `tl.eventCallback("onUpdate", ...)` does NOT fire on tl.seek(), so
         // the repaint hangs off a property setter on the tweened driver —
@@ -332,7 +338,8 @@
         var tl = gsap.timeline({ paused: true });
         // ease "none" over the full duration makes driver.t === tl.time().
         tl.to(driver, { t: DURATION, duration: DURATION, ease: "none", lazy: false }, 0);
-        if (c0 > 0) tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (c0 > 0)
+          tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
         if (vars.exit === "fade")
           tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         window.__timelines[COMP_ID] = tl;
