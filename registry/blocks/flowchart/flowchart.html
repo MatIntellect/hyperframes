@@ -271,7 +271,8 @@
         }
 
         board.style.cssText = "left:0;top:0;width:1920px;height:1080px";
-        Q = { x: 480, y: 190, w: 960, h: 160, f: 50 };
+        // the root ends at x 1390, clear of the speaker window of pip (x 1432-1892, y 28-286)
+        Q = { x: 530, y: 190, w: 860, h: 160, f: 50 };
         [540, 1380].forEach(function (cx, i) {
           A.push({ x: cx - 280, y: 450, w: 560, h: 130, f: 38 });
           lines.push(tree3(350, 450, 960, cx));

@@ -4,6 +4,7 @@
   data-composition-variables='[
     { "id": "thread", "type": "string", "role": "content", "label": "Messages", "description": "Messages separated by |, up to 8. A message starting with > is yours (right, blue); the others come in (left, light). Each wraps inside its bubble.", "maxLength": 420, "default": "Видел ролик? Как это вообще смонтировано|>Система собрала за шесть минут|Без монтажёра?|>Ни одного человека|Это нереально|>Уже делаем следующий" },
     { "id": "sender", "type": "string", "role": "content", "label": "Sender", "description": "Name above the first incoming message. Empty hides it.", "maxLength": 24, "default": "Аня" },
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "The thread is a 768 px column on the brand ground. center: the column in the middle of the frame (x 576-1344), clear of the speaker window of pip. left: the column in the left half (x 96-864), for split with the speaker on the right half.", "default": "center", "options": [{ "value": "center", "label": "Centre" }, { "value": "left", "label": "Left half" }] },
     { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the first message pops in, 2 the last one does (the rest spread evenly between), 3 the thread fades (only when exit is fade). Empty keeps 0.25 and 0.86 s between messages.", "default": "" },
     { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the thread to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
   ]'
@@ -114,17 +115,20 @@
       }
 
       #tms-view {
-        left: 115px;
-        right: 115px;
+        left: 576px;
+        width: 768px;
         top: 0;
         bottom: 108px;
+      }
+      #tms-root[data-placement="left"] #tms-view {
+        left: 96px;
       }
       .tms-sender {
         font-size: 28px;
         padding: 0 18px 8px;
       }
       .tms-bubble {
-        max-width: 920px;
+        max-width: 82%;
         padding: 24px 38px;
         border-radius: 42px;
         font-size: 42px;
@@ -153,6 +157,7 @@
         function oneOf(v, list, d) {
           return list.indexOf(v) >= 0 ? v : d;
         }
+        root.setAttribute("data-placement", oneOf(V.placement, ["center", "left"], "center"));
 
         var raw =
           typeof V.thread === "string" && V.thread.trim()

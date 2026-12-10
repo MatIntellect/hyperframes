@@ -1,6 +1,6 @@
 ---
 title: "macOS Notification"
-description: "macOS notification banner in its native look, scaled so the body reads at 28 px: slides in from the right in the top right corner. App name, icon, time, title and body are variables; cues set entrance and exit."
+description: "macOS notification banner in its native look, scaled so the body reads at 28 px: slides in from the right, in the lower third or in the macOS top right corner. App name, icon, time, title and body are variables; cues set entrance and exit."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>macOS Notification</h1>
-  <p>macOS notification banner in its native look, scaled so the body reads at 28 px: slides in from the right in the top right corner. App name, icon, time, title and body are variables; cues set entrance and exit.</p>
+  <p>macOS notification banner in its native look, scaled so the body reads at 28 px: slides in from the right, in the lower third or in the macOS top right corner. App name, icon, time, title and body are variables; cues set entrance and exit.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="macos-notification"
   compositionSrc="compositions/macos-notification.html"
   title="macOS Notification"
-  variables={[{"id":"appName","type":"string","role":"content","label":"App name","description":"Small grey app name, upper case as macOS writes it.","maxLength":16,"default":"MatIntellect"},{"id":"icon","type":"image","role":"content","label":"App icon","description":"Square app icon, rounded like macOS.","default":"assets/img/matintellect-avatar.svg"},{"id":"time","type":"string","role":"content","label":"Time","description":"Grey time on the right.","maxLength":10,"default":"сейчас"},{"id":"title","type":"string","role":"content","label":"Title","description":"Bold first line.","maxLength":28,"default":"Ролик готов"},{"id":"body","type":"string","role":"content","label":"Body","description":"Grey text under the title, up to three lines.","maxLength":90,"default":"Монтаж, графика и субтитры собраны. Файл уже в ветке «Видео»"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the banner slides in from the right, 2 it slides back out (only when exit is out). Empty keeps 0.2, 4.2.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the banner to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"out","label":"Slide out"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":215}}
+  variables={[{"id":"placement","type":"enum","role":"layout","label":"Placement","description":"Overlay over footage, no ground. bottom: the banner in the lower third on the right, its bottom on y 1026 and right edge on x 1824, clear of the face of the speaker in overlay and of the speaker window in pip. top: the macOS top right corner, 48 px from the edges, only over a card without the speaker (full-card): in overlay it covers the head of the speaker, in pip the speaker window.","default":"bottom","options":[{"value":"bottom","label":"Lower third"},{"value":"top","label":"Top right"}]},{"id":"appName","type":"string","role":"content","label":"App name","description":"Small grey app name, upper case as macOS writes it.","maxLength":16,"default":"MatIntellect"},{"id":"icon","type":"image","role":"content","label":"App icon","description":"Square app icon, rounded like macOS.","default":"assets/img/matintellect-avatar.svg"},{"id":"time","type":"string","role":"content","label":"Time","description":"Grey time on the right.","maxLength":10,"default":"сейчас"},{"id":"title","type":"string","role":"content","label":"Title","description":"Bold first line.","maxLength":28,"default":"Ролик готов"},{"id":"body","type":"string","role":"content","label":"Body","description":"Grey text under the title, up to three lines.","maxLength":90,"default":"Монтаж, графика и субтитры собраны. Файл уже в ветке «Видео»"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the banner slides in from the right, 2 it slides back out (only when exit is out). Empty keeps 0.2, 4.2.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the banner to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"out","label":"Slide out"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":223}}
   attribution={{"path":"registry/blocks/macos-notification","tags":["social","overlay","notification"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/macos-notification/macos-notification.html"
@@ -31,6 +31,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <html
   lang="ru"
   data-composition-variables='[
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "Overlay over footage, no ground. bottom: the banner in the lower third on the right, its bottom on y 1026 and right edge on x 1824, clear of the face of the speaker in overlay and of the speaker window in pip. top: the macOS top right corner, 48 px from the edges, only over a card without the speaker (full-card): in overlay it covers the head of the speaker, in pip the speaker window.", "default": "bottom", "options": [{ "value": "bottom", "label": "Lower third" }, { "value": "top", "label": "Top right" }] },
     { "id": "appName", "type": "string", "role": "content", "label": "App name", "description": "Small grey app name, upper case as macOS writes it.", "maxLength": 16, "default": "MatIntellect" },
     { "id": "icon", "type": "image", "role": "content", "label": "App icon", "description": "Square app icon, rounded like macOS.", "default": "assets/img/matintellect-avatar.svg" },
     { "id": "time", "type": "string", "role": "content", "label": "Time", "description": "Grey time on the right.", "maxLength": 10, "default": "сейчас" },
@@ -156,11 +157,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         overflow-wrap: break-word;
       }
 
-      /* top right corner, 48 px from the edges; 380 x 2.155 = 819 px wide */
+      /* 380 x 2.155 = 819 px wide. bottom: the lower third, inside the 90% action-safe zone; top: the macOS corner, 48 px from the edges */
       #mno-scale {
-        top: 48px;
-        right: 48px;
+        bottom: 54px;
+        right: 96px;
         width: 380px;
+        transform-origin: bottom right;
+      }
+      #mno-root[data-placement="top"] #mno-scale {
+        top: 48px;
+        bottom: auto;
+        right: 48px;
         transform-origin: top right;
       }
     </style>
@@ -202,6 +209,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return list.indexOf(v) >= 0 ? v : d;
         }
 
+        root.setAttribute("data-placement", oneOf(V.placement, ["bottom", "top"], "bottom"));
         document.getElementById("mno-app").textContent = str(V.appName, "MatIntellect");
         document.getElementById("mno-icon").src = str(V.icon, "assets/img/matintellect-avatar.svg");
         document.getElementById("mno-time").textContent = str(V.time, "сейчас");

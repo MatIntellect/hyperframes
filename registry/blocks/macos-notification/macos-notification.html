@@ -2,6 +2,7 @@
 <html
   lang="ru"
   data-composition-variables='[
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "Overlay over footage, no ground. bottom: the banner in the lower third on the right, its bottom on y 1026 and right edge on x 1824, clear of the face of the speaker in overlay and of the speaker window in pip. top: the macOS top right corner, 48 px from the edges, only over a card without the speaker (full-card): in overlay it covers the head of the speaker, in pip the speaker window.", "default": "bottom", "options": [{ "value": "bottom", "label": "Lower third" }, { "value": "top", "label": "Top right" }] },
     { "id": "appName", "type": "string", "role": "content", "label": "App name", "description": "Small grey app name, upper case as macOS writes it.", "maxLength": 16, "default": "MatIntellect" },
     { "id": "icon", "type": "image", "role": "content", "label": "App icon", "description": "Square app icon, rounded like macOS.", "default": "assets/img/matintellect-avatar.svg" },
     { "id": "time", "type": "string", "role": "content", "label": "Time", "description": "Grey time on the right.", "maxLength": 10, "default": "сейчас" },
@@ -127,11 +128,17 @@
         overflow-wrap: break-word;
       }
 
-      /* top right corner, 48 px from the edges; 380 x 2.155 = 819 px wide */
+      /* 380 x 2.155 = 819 px wide. bottom: the lower third, inside the 90% action-safe zone; top: the macOS corner, 48 px from the edges */
       #mno-scale {
-        top: 48px;
-        right: 48px;
+        bottom: 54px;
+        right: 96px;
         width: 380px;
+        transform-origin: bottom right;
+      }
+      #mno-root[data-placement="top"] #mno-scale {
+        top: 48px;
+        bottom: auto;
+        right: 48px;
         transform-origin: top right;
       }
     </style>
@@ -173,6 +180,7 @@
           return list.indexOf(v) >= 0 ? v : d;
         }
 
+        root.setAttribute("data-placement", oneOf(V.placement, ["bottom", "top"], "bottom"));
         document.getElementById("mno-app").textContent = str(V.appName, "MatIntellect");
         document.getElementById("mno-icon").src = str(V.icon, "assets/img/matintellect-avatar.svg");
         document.getElementById("mno-time").textContent = str(V.time, "сейчас");

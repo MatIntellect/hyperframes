@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/flowchart.html"
   title="Flowchart"
   variables={[{"id":"question","type":"string","role":"content","label":"Question","description":"Root note, up to two lines.","maxLength":40,"default":"Стоит ли учиться программировать?"},{"id":"answers","type":"string","role":"content","label":"Answers","description":"Two second-level notes separated by ;, each up to 22 characters.","maxLength":46,"default":"Да; Не уверен"},{"id":"leaves","type":"string","role":"content","label":"Leaves","description":"Four leaf notes separated by ;, each up to 32 characters: two under the first answer, two under the second.","maxLength":134,"default":"Начать с Python; Сначала без кода; Сделать свой сайт; Пройти вводный курс"},{"id":"typo","type":"string","role":"content","label":"Typo","description":"Misspelled form of the last word of the first leaf: it lands with a red wavy underline, the cursor selects it and retypes the right word. Empty skips the correction, the cursor only selects the leaf.","maxLength":14,"default":"Pythom"},{"id":"cursorTag","type":"string","role":"content","label":"Cursor tag","description":"Name tag next to the cursor.","maxLength":10,"default":"Вы"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the question lands (answers follow 1.2 s later), 2 the leaves land, 3 the cursor comes in to fix the first leaf, 4 the tree fades out (only when exit is fade). Empty keeps 0.2, 2.4, 3.6.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the tree to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":435}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":436}}
   attribution={{"path":"registry/blocks/flowchart","tags":["diagram","flowchart","decision-tree","interactive","cursor"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/flowchart/flowchart.html"
@@ -300,7 +300,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
 
         board.style.cssText = "left:0;top:0;width:1920px;height:1080px";
-        Q = { x: 480, y: 190, w: 960, h: 160, f: 50 };
+        // the root ends at x 1390, clear of the speaker window of pip (x 1432-1892, y 28-286)
+        Q = { x: 530, y: 190, w: 860, h: 160, f: 50 };
         [540, 1380].forEach(function (cx, i) {
           A.push({ x: cx - 280, y: 450, w: 560, h: 130, f: 38 });
           lines.push(tree3(350, 450, 960, cx));

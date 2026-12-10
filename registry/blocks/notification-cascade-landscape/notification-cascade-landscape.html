@@ -2,12 +2,16 @@
 <html
   lang="ru"
   data-composition-variables='[
-    { "id": "notifTitle", "type": "string", "role": "content", "label": "Notification title", "description": "Bold first line on every banner, one line clear of the time label.", "maxLength": 18, "default": "Новый ролик" },
+    { "id": "title1", "type": "string", "role": "content", "label": "Title 1", "description": "Bold first line of the first banner (who or what it is from), one line clear of the time label.", "maxLength": 18, "default": "Монтаж" },
+    { "id": "title2", "type": "string", "role": "content", "label": "Title 2", "description": "Bold first line of the second banner.", "maxLength": 18, "default": "Проверка" },
+    { "id": "title3", "type": "string", "role": "content", "label": "Title 3", "description": "Bold first line of the third banner.", "maxLength": 18, "default": "Рендер" },
+    { "id": "title4", "type": "string", "role": "content", "label": "Title 4", "description": "Bold first line of the fourth banner.", "maxLength": 18, "default": "Публикация" },
     { "id": "message1", "type": "string", "role": "content", "label": "Message 1", "description": "Subtitle of the first banner to land.", "maxLength": 30, "default": "Ролик готов к публикации." },
     { "id": "message2", "type": "string", "role": "content", "label": "Message 2", "description": "Subtitle of the second banner.", "maxLength": 30, "default": "Все проверки пройдены." },
     { "id": "message3", "type": "string", "role": "content", "label": "Message 3", "description": "Subtitle of the third banner.", "maxLength": 30, "default": "Рендер 4K за 92 секунды." },
     { "id": "message4", "type": "string", "role": "content", "label": "Message 4", "description": "Subtitle of the fourth banner.", "maxLength": 30, "default": "Опубликовано в канале." },
     { "id": "appName", "type": "string", "role": "content", "label": "App name", "description": "Credited in the corner of every banner.", "maxLength": 16, "default": "MatIntellect" },
+    { "id": "icon", "type": "image", "role": "content", "label": "App icon", "description": "Square icon of the app named in appName, on every banner; give the real icon of that app.", "default": "assets/img/matintellect-avatar.svg" },
     { "id": "nowLabel", "type": "string", "role": "content", "label": "Time label", "description": "Small time label in the banner corner.", "maxLength": 8, "default": "сейчас" },
     { "id": "pillLabel", "type": "string", "role": "content", "label": "Pill label", "description": "Label of the collapse pill above the stack.", "maxLength": 10, "default": "Свернуть" },
     { "id": "backdrop", "type": "image", "role": "content", "label": "Backdrop", "description": "Photo behind the stack, slowly pushed in.", "default": "assets/desk-backdrop.jpg" },
@@ -132,12 +136,7 @@
         width: 100px;
         height: 100px;
         border-radius: 24px;
-        background: linear-gradient(180deg, #5ae458 0%, #1fc83f 100%);
-      }
-      .nc-banner .nc-icon svg {
-        position: absolute;
-        left: 18px;
-        top: 20px;
+        object-fit: contain;
       }
       .nc-banner .nc-title {
         position: absolute;
@@ -257,57 +256,27 @@
             </div>
 
             <div class="nc-banner" id="nc-banner-1" style="top: var(--nc-base-top, 770px)">
-              <div class="nc-icon">
-                <svg width="64" height="60" viewBox="0 0 64 60" fill="none">
-                  <path
-                    d="M32 2 C15 2 2 13 2 27 c0 8 4.6 15 12 19.6 -0.7 3.6 -2.9 7.4 -6.4 10.2 5.8 -0.6 10.9 -2.8 14.6 -5.5 3.1 0.8 6.4 1.2 9.8 1.2 17 0 30 -11 30 -25.5 S49 2 32 2 Z"
-                    fill="#fff"
-                  />
-                </svg>
-              </div>
-              <div class="nc-title">Новый ролик</div>
+              <!-- one icon node in the markup; the script copies it into banners 2-4 -->
+              <img class="nc-icon" src="assets/img/matintellect-avatar.svg" alt="" />
+              <div class="nc-title">Монтаж</div>
               <div class="nc-subtitle">Ролик готов к публикации.</div>
               <div class="nc-now">сейчас</div>
               <div class="nc-credit">MatIntellect</div>
             </div>
             <div class="nc-banner" id="nc-banner-2" style="top: var(--nc-base-top, 770px)">
-              <div class="nc-icon">
-                <svg width="64" height="60" viewBox="0 0 64 60" fill="none">
-                  <path
-                    d="M32 2 C15 2 2 13 2 27 c0 8 4.6 15 12 19.6 -0.7 3.6 -2.9 7.4 -6.4 10.2 5.8 -0.6 10.9 -2.8 14.6 -5.5 3.1 0.8 6.4 1.2 9.8 1.2 17 0 30 -11 30 -25.5 S49 2 32 2 Z"
-                    fill="#fff"
-                  />
-                </svg>
-              </div>
-              <div class="nc-title">Новый ролик</div>
+              <div class="nc-title">Проверка</div>
               <div class="nc-subtitle">Все проверки пройдены.</div>
               <div class="nc-now">сейчас</div>
               <div class="nc-credit">MatIntellect</div>
             </div>
             <div class="nc-banner" id="nc-banner-3" style="top: var(--nc-base-top, 770px)">
-              <div class="nc-icon">
-                <svg width="64" height="60" viewBox="0 0 64 60" fill="none">
-                  <path
-                    d="M32 2 C15 2 2 13 2 27 c0 8 4.6 15 12 19.6 -0.7 3.6 -2.9 7.4 -6.4 10.2 5.8 -0.6 10.9 -2.8 14.6 -5.5 3.1 0.8 6.4 1.2 9.8 1.2 17 0 30 -11 30 -25.5 S49 2 32 2 Z"
-                    fill="#fff"
-                  />
-                </svg>
-              </div>
-              <div class="nc-title">Новый ролик</div>
+              <div class="nc-title">Рендер</div>
               <div class="nc-subtitle">Рендер 4K за 92 секунды.</div>
               <div class="nc-now">сейчас</div>
               <div class="nc-credit">MatIntellect</div>
             </div>
             <div class="nc-banner" id="nc-banner-4" style="top: var(--nc-base-top, 770px)">
-              <div class="nc-icon">
-                <svg width="64" height="60" viewBox="0 0 64 60" fill="none">
-                  <path
-                    d="M32 2 C15 2 2 13 2 27 c0 8 4.6 15 12 19.6 -0.7 3.6 -2.9 7.4 -6.4 10.2 5.8 -0.6 10.9 -2.8 14.6 -5.5 3.1 0.8 6.4 1.2 9.8 1.2 17 0 30 -11 30 -25.5 S49 2 32 2 Z"
-                    fill="#fff"
-                  />
-                </svg>
-              </div>
-              <div class="nc-title">Новый ролик</div>
+              <div class="nc-title">Публикация</div>
               <div class="nc-subtitle">Опубликовано в канале.</div>
               <div class="nc-now">сейчас</div>
               <div class="nc-credit">MatIntellect</div>
@@ -346,10 +315,15 @@
           });
         }
 
-        setAll(".nc-title", text(vars.notifTitle, "Новый ролик"));
         setAll(".nc-credit", text(vars.appName, "MatIntellect"));
         setAll(".nc-now", text(vars.nowLabel, "сейчас"));
         document.getElementById("nc-pill-label").textContent = text(vars.pillLabel, "Свернуть");
+        var icon = document.querySelector("#nc-banner-1 .nc-icon");
+        icon.src = text(vars.icon, "assets/img/matintellect-avatar.svg");
+        ["#nc-banner-2", "#nc-banner-3", "#nc-banner-4"].forEach(function (sel) {
+          var banner = document.querySelector(sel);
+          banner.insertBefore(icon.cloneNode(), banner.firstChild);
+        });
         var messages = [
           text(vars.message1, "Ролик готов к публикации."),
           text(vars.message2, "Все проверки пройдены."),
@@ -358,6 +332,15 @@
         ];
         document.querySelectorAll(".nc-subtitle").forEach(function (el, i) {
           el.textContent = messages[i] || messages[messages.length - 1];
+        });
+        var titles = [
+          text(vars.title1, "Монтаж"),
+          text(vars.title2, "Проверка"),
+          text(vars.title3, "Рендер"),
+          text(vars.title4, "Публикация"),
+        ];
+        document.querySelectorAll(".nc-title").forEach(function (el, i) {
+          el.textContent = titles[i];
         });
 
         /* -------- timeline: every decisive number is measured from the reference -------- */

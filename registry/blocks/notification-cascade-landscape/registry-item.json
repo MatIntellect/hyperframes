@@ -3,7 +3,7 @@
   "name": "notification-cascade-landscape",
   "type": "hyperframes:block",
   "title": "Notification Cascade (landscape)",
-  "description": "Phone notifications land one after another and stack up in the middle of a desk photo, each new banner pushing the earlier ones up. Texts and the four landing times are variables; holds to the end of the mount, or lifts away.",
+  "description": "Phone notifications land one after another and stack up in the middle of a desk photo, each new banner pushing the earlier ones up. Each banner has its own title and message; the app icon and name, and the four landing times are variables; holds to the end of the mount, or lifts away.",
   "tags": ["showcase", "mock-ui", "notification", "landscape", "ad-template"],
   "author": "Miao Yang",
   "dimensions": {
@@ -16,6 +16,11 @@
       "path": "notification-cascade-landscape.html",
       "target": "compositions/notification-cascade-landscape.html",
       "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/img/matintellect-avatar.svg",
+      "target": "assets/img/matintellect-avatar.svg",
+      "type": "hyperframes:asset"
     },
     {
       "path": "assets/desk-backdrop.jpg",

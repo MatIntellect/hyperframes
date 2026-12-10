@@ -1200,9 +1200,10 @@
         const bodyRect = body.getBoundingClientRect();
         const scale = bodyRect.width / 1080;
 
-        // baseline: all chars hidden, caret at line-0 start
+        // baseline: all chars hidden (an immediate set, outside the timeline, so frame 0 and
+        // every rebuild start from it), caret at line-0 start
+        gsap.set(".ch", { autoAlpha: 0 });
         tl.set(caret, { x: TEXT_X, y: LINE_TOPS[0] - 8 }, 0);
-        document.querySelectorAll(".ch").forEach((el) => tl.set(el, { autoAlpha: 0 }, 0));
 
         // typing reveals + caret rides the revealed span's right edge
         EVENTS.forEach(([li, ri, f]) => {

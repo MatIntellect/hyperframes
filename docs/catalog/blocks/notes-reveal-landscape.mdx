@@ -17,7 +17,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/notes-reveal-landscape.html"
   title="Notes Reveal Landscape"
   variables={[]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":1274}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":1275}}
   attribution={{"author":"Miao Yang","path":"registry/blocks/notes-reveal-landscape","tags":["showcase","mock-ui","notes","typing","landscape","ad-template"]}}
   video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/notes-reveal-landscape.mp4"
   poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/notes-reveal-landscape.png"
@@ -1230,9 +1230,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         const bodyRect = body.getBoundingClientRect();
         const scale = bodyRect.width / 1080;
 
-        // baseline: all chars hidden, caret at line-0 start
+        // baseline: all chars hidden (an immediate set, outside the timeline, so frame 0 and
+        // every rebuild start from it), caret at line-0 start
+        gsap.set(".ch", { autoAlpha: 0 });
         tl.set(caret, { x: TEXT_X, y: LINE_TOPS[0] - 8 }, 0);
-        document.querySelectorAll(".ch").forEach((el) => tl.set(el, { autoAlpha: 0 }, 0));
 
         // typing reveals + caret rides the revealed span's right edge
         EVENTS.forEach(([li, ri, f]) => {
