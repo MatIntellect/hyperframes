@@ -478,14 +478,32 @@
         var squeeze = Math.min(1, 0.9 / Math.max(raw, 0.001));
         var TYPE_START = c0 + 0.5;
         var t = TYPE_START;
-        tl.set("#aarv-typed", { textContent: "" }, 0.001);
         tl.set("#aarv-caret", { autoAlpha: 0 }, 0.001);
         tl.set("#aarv-caret", { autoAlpha: 1 }, TYPE_START - 0.15);
+        /* the typed text is one rule of time (runtimes.md:3 – "motion must be a function of time, never of the
+           previous frame"): letter c shows from KEYS[c - 1] on, whatever the seek path. One tl.set per letter kept
+           the start value GSAP recorded on the first seek, so a jump to the end and back showed a letter early */
+        var KEYS = [];
         for (var c = 1; c <= prompt.length; c += 1) {
-          tl.set("#aarv-typed", { textContent: prompt.slice(0, c) }, t);
+          KEYS.push(t);
           t += KEY_GAPS[c % KEY_GAPS.length] * squeeze;
         }
         var typeEnd = t;
+        var typed = document.getElementById("aarv-typed");
+        tl.to(
+          {},
+          {
+            duration: 30,
+            ease: "none",
+            onUpdate: function () {
+              var now = this.time(),
+                shown = 0;
+              while (shown < KEYS.length && KEYS[shown] <= now) shown += 1;
+              typed.textContent = prompt.slice(0, shown);
+            },
+          },
+          0,
+        );
         tl.set("#aarv-caret", { autoAlpha: 0 }, typeEnd + 0.2);
 
         var THINK = typeEnd + 0.25;

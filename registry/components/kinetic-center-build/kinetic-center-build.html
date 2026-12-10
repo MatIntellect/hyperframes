@@ -153,6 +153,12 @@
 
             var root = document.getElementById("root");
             var stage = document.getElementById("kcb-stage");
+            // Slot length: the host slot as the host-slot copy above wrote it onto this item's own clip,
+            // read once, here (caret-swap:195 "Read host timing before the runtime flattens its attributes").
+            var slotDuration = Math.max(
+              0.001,
+              parseFloat(document.getElementById("kcb-clip").dataset.duration || "2"),
+            );
             var vars =
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
@@ -211,7 +217,7 @@
               var maxWidth = Math.max(1, root.clientWidth * 0.9);
 
               if (fullWidth > maxWidth) {
-                fontSize = Math.max(24, fontSize * (maxWidth / fullWidth));
+                fontSize = Math.max(28, fontSize * (maxWidth / fullWidth));
                 widths = measure(fontSize);
                 gap = fontSize * gapRatio;
               }
@@ -246,13 +252,7 @@
 
               gsap.registerPlugin(CustomEase);
               var entryEase = CustomEase.create("kcb-entry-ease", "M0,0 C0.2,0.8 0.2,1 1,1");
-              var duration = Math.max(
-                0.001,
-                parseFloat(
-                  ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
-                    .dataset.duration || "2",
-                ),
-              );
+              var duration = slotDuration;
               var firstDuration = 10 / 30;
               var pushDuration = 13 / 30;
               var authoredBuildDuration =

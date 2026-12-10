@@ -490,6 +490,21 @@
         renderer.render(scene, camera);
 
         var gctx = glass.getContext("2d");
+        // html-in-canvas has two forms: Chrome 155 and older read layoutsubtree, 157+ wants content="drawable" on the
+        // canvas and drawable on each captured child – the runtime's own detection (packages/core/src/htmlInCanvas.ts:7-25)
+        var probe = document.createElement("canvas");
+        if (
+          window.CanvasRenderingContext2D &&
+          "drawElementImage" in CanvasRenderingContext2D.prototype &&
+          "requestPaint" in probe &&
+          !("layoutSubtree" in probe) &&
+          "updateElementGeometry" in probe
+        ) {
+          glass.setAttribute("content", "drawable");
+          Array.prototype.forEach.call(glass.children, function (el) {
+            el.setAttribute("drawable", "");
+          });
+        }
         var lg = new LiquidGlass.LiquidGlassCanvas(glass);
         var lgReady = false;
         function paintGlass() {
@@ -515,9 +530,11 @@
         var exit = oneOf(V.exit, ["none", "out", "fade"], "none");
 
         // the cards are measured with the brand fonts loaded: each glass panel takes the height of its words
-        // (runtimes.md:7 – build inside document.fonts.ready, register at the end)
-        void document.body.offsetHeight;
-        document.fonts.ready.then(function () {
+        // measured synchronously while the script runs: the runtime starts composition scripts once the fonts of
+        // the markup are ready and still lays the scene out then (docs/guides/gsap-animation.mdx:78, runtime/entry.ts:81);
+        // a fonts.ready callback runs after the first visibility pass, which hides a scene mounted later than 0 s
+        // with display:none, and every box reads 0
+        (function () {
           // glass is tweened by selector string: the lint exempts left/top only on targets it resolves inside
           // canvas[layoutsubtree] (packages/lint/src/rules/gsap.ts:1940)
           var c1 = $("c1"),
@@ -570,7 +587,9 @@
           tl.to(c2, { x: -14, opacity: 1, duration: 0.38, ease: "power3.out" }, t2);
           tl.to("#lgnv-gp2", { left: CX, duration: 0.16, ease: "power2.out" }, t2 + 0.38);
           tl.to(c2, { x: 0, duration: 0.16, ease: "power2.out" }, t2 + 0.38);
-          tl.to($("fill"), { scaleX: 1, duration: t3 - t2, ease: "none" }, t2);
+          // start state in the tween, not in CSS (runtimes.md:10): GSAP reads the CSS transform of a scene still hidden
+          // when the block is mounted later than 0 s and would start the bar full
+          tl.fromTo($("fill"), { scaleX: 0 }, { scaleX: 1, duration: t3 - t2, ease: "none" }, t2);
           tl.to(
             $("dot"),
             { scale: 1.45, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 },
@@ -623,7 +642,7 @@
           tl.set({}, {}, 30);
           window.__timelines = window.__timelines || {};
           window.__timelines["liquid-glass-notification-vertical"] = tl;
-        });
+        })();
       })();
     </script>
   </body>

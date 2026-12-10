@@ -88,7 +88,8 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        transform: translate(-50%, -50%);
+        /* centred by GSAP (xPercent/yPercent in the entrance fromTo): a CSS transform is lost when
+           GSAP first reads it on a host the runtime keeps display:none */
         width: 1380px;
         height: 800px;
         background: #0b0f17;
@@ -505,7 +506,7 @@
           cv.style.cssText =
             "left:150px;top:" +
             (PL === "top" ? 288 : 600) +
-            "px;width:780px;height: 760px;border-radius:32px";
+            "px;width:780px;height:760px;border-radius:32px";
         }
 
         var fname = document.getElementById("kdscrov-fname");
@@ -739,6 +740,7 @@
               { opacity: 0, scale: 0.985, duration: 0.5, ease: "power2.out" },
               0,
             );
+
             buildEffect(tl, surface, spec);
             var dur = parseFloat(root.dataset.duration) || tl.duration();
             tl.to({}, { duration: dur }, 0); // pad to full composition length

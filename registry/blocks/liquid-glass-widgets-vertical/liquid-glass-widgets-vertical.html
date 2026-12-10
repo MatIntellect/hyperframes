@@ -608,6 +608,21 @@
         renderer.render(scene, camera);
 
         var gctx = glass.getContext("2d");
+        // html-in-canvas has two forms: Chrome 155 and older read layoutsubtree, 157+ wants content="drawable" on the
+        // canvas and drawable on each captured child – the runtime's own detection (packages/core/src/htmlInCanvas.ts:7-25)
+        var probe = document.createElement("canvas");
+        if (
+          window.CanvasRenderingContext2D &&
+          "drawElementImage" in CanvasRenderingContext2D.prototype &&
+          "requestPaint" in probe &&
+          !("layoutSubtree" in probe) &&
+          "updateElementGeometry" in probe
+        ) {
+          glass.setAttribute("content", "drawable");
+          Array.prototype.forEach.call(glass.children, function (el) {
+            el.setAttribute("drawable", "");
+          });
+        }
         var lg = new LiquidGlass.LiquidGlassCanvas(glass);
         var lgReady = false;
         function paintGlass() {
@@ -633,9 +648,11 @@
         var exit = oneOf(V.exit, ["none", "out", "fade"], "none");
 
         // layout from measured words (brand fonts loaded): each glass panel takes the box of its words
-        // (runtimes.md:7 – build inside document.fonts.ready, register at the end)
-        void document.body.offsetHeight;
-        document.fonts.ready.then(function () {
+        // measured synchronously while the script runs: the runtime starts composition scripts once the fonts of
+        // the markup are ready and still lays the scene out then (docs/guides/gsap-animation.mdx:78, runtime/entry.ts:81);
+        // a fonts.ready callback runs after the first visibility pass, which hides a scene mounted later than 0 s
+        // with display:none, and every box reads 0
+        (function () {
           // column: wide – stats left, showcase right, chips under the stats; vertical – one 780 column
           // centred on the field; vertical card – 720 inside the card, no chips
           var COLX = 165,
@@ -863,7 +880,13 @@
               deg +
               "deg)";
           });
-          tl.to($("fill"), { scaleX: 0.92, duration: t3 - t2 - 0.3, ease: "none" }, t2 + 0.3);
+          // start state in the tween, not in CSS (runtimes.md:10): a scene mounted later than 0 s is hidden when GSAP reads it
+          tl.fromTo(
+            $("fill"),
+            { scaleX: 0 },
+            { scaleX: 0.92, duration: t3 - t2 - 0.3, ease: "none" },
+            t2 + 0.3,
+          );
           tl.to(
             $("sdot"),
             { scale: 1.5, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 7 },
@@ -930,7 +953,7 @@
           tl.set({}, {}, 30);
           window.__timelines = window.__timelines || {};
           window.__timelines["liquid-glass-widgets-vertical"] = tl;
-        });
+        })();
       })();
     </script>
   </body>

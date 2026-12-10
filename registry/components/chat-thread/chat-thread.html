@@ -134,7 +134,9 @@
           .cht-name {
             position: absolute;
             left: 50%;
-            top: 10.6cqh;
+            /* under the avatar in its own units: tops are cqh, the avatar is 8cqmin, and in a wide
+               frame cqh = cqmin left the name over the avatar's lower third (1920x1080 stand) */
+            top: max(10.6cqh, calc(5.6cqh + 8.9cqmin));
             transform: translateX(-50%);
             height: 4.2cqmin;
             padding: 0 1.9cqmin;
@@ -160,7 +162,8 @@
           .cht-view {
             position: absolute;
             left: 0;
-            top: 15.5cqh;
+            /* under the name, the same gap as at 1080x1920 */
+            top: max(15.5cqh, calc(5.6cqh + 17.6cqmin));
             width: 100cqw;
             bottom: 11cqh;
             overflow: hidden;

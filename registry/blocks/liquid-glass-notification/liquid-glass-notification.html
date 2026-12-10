@@ -49,14 +49,19 @@
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -102,7 +107,6 @@
         z-index: 2;
         pointer-events: none;
       }
-      
 
       /* glass panels: the library reads left, top, width and height of each .liquid-glass child */
       .lgn-gp {
@@ -252,7 +256,14 @@
     </style>
   </head>
   <body>
-    <div id="lgn-root" data-composition-id="liquid-glass-notification" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="lgn-root"
+      data-composition-id="liquid-glass-notification"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <div id="lgn-stage">
         <canvas id="lgn-three"></canvas>
         <canvas id="lgn-glass" layoutsubtree>
@@ -261,7 +272,9 @@
         </canvas>
         <div id="lgn-words">
           <div class="lgn-note" id="lgn-c1">
-            <div class="lgn-avatar" id="lgn-icon-box"><img id="lgn-icon" src="assets/img/matintellect-avatar.svg" alt="" /></div>
+            <div class="lgn-avatar" id="lgn-icon-box">
+              <img id="lgn-icon" src="assets/img/matintellect-avatar.svg" alt="" />
+            </div>
             <div class="lgn-body">
               <div class="lgn-head">
                 <span class="lgn-name" id="lgn-title">Монтаж</span>
@@ -273,7 +286,9 @@
               </div>
               <div class="lgn-swap">
                 <div class="lgn-text" id="lgn-busytext">Собираю рилс: графика, субтитры и звук</div>
-                <div class="lgn-text" id="lgn-donetext">reels-mat.mp4 готов, файл в ветке «Видео»</div>
+                <div class="lgn-text" id="lgn-donetext">
+                  reels-mat.mp4 готов, файл в ветке «Видео»
+                </div>
               </div>
               <div id="lgn-bar"><div id="lgn-fill"></div></div>
             </div>
@@ -285,7 +300,10 @@
                 <span class="lgn-name" id="lgn-sender">Сообщения</span>
                 <span class="lgn-muted" id="lgn-time">сейчас</span>
               </div>
-              <div class="lgn-text"><span id="lgn-message">Аня: а можно живее, но без перебора?</span><span id="lgn-typing"><span></span><span></span><span></span></span></div>
+              <div class="lgn-text">
+                <span id="lgn-message">Аня: а можно живее, но без перебора?</span
+                ><span id="lgn-typing"><span></span><span></span><span></span></span>
+              </div>
               <div id="lgn-actions">
                 <span class="lgn-chip" id="lgn-reply">Ответить</span>
                 <span class="lgn-chip" id="lgn-read">Прочитано</span>
@@ -312,7 +330,6 @@
           return list.indexOf(v) >= 0 ? v : d;
         }
         var stage = $("stage");
-        
 
         $("icon").src = str(V.icon, "assets/img/matintellect-avatar.svg");
         $("title").textContent = str(V.title, "Монтаж");
@@ -328,14 +345,13 @@
         $("read").textContent = str(V.read, "Прочитано");
 
         // stage size and card column: wide – top right corner like the native block; vertical full – the field
-        // from y 180; vertical card – inside the 780x760 card
+        // from y 288; vertical card – inside the 780x652 card
         var SW = stage.clientWidth,
           SH = stage.clientHeight,
           CW = 760,
           CX = SW - 64 - 760,
           CY = 64,
           GAP = 20;
-        
 
         var three = $("three"),
           glass = $("glass");
@@ -364,7 +380,11 @@
           uCool: { value: rgb(str(V.cool, "var(--muted, #8a8a90)"), "var(--muted, #8a8a90)") },
         };
 
-        var renderer = new THREE.WebGLRenderer({ canvas: three, antialias: false, preserveDrawingBuffer: true });
+        var renderer = new THREE.WebGLRenderer({
+          canvas: three,
+          antialias: false,
+          preserveDrawingBuffer: true,
+        });
         renderer.setSize(SW, SH, false);
         renderer.setPixelRatio(1);
         var scene = new THREE.Scene();
@@ -433,7 +453,8 @@
           new THREE.Mesh(
             new THREE.PlaneGeometry(2, 2),
             new THREE.ShaderMaterial({
-              vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position, 1.0); }",
+              vertexShader:
+                "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position, 1.0); }",
               fragmentShader: fs,
               uniforms: uniforms,
             }),
@@ -442,6 +463,21 @@
         renderer.render(scene, camera);
 
         var gctx = glass.getContext("2d");
+        // html-in-canvas has two forms: Chrome 155 and older read layoutsubtree, 157+ wants content="drawable" on the
+        // canvas and drawable on each captured child – the runtime's own detection (packages/core/src/htmlInCanvas.ts:7-25)
+        var probe = document.createElement("canvas");
+        if (
+          window.CanvasRenderingContext2D &&
+          "drawElementImage" in CanvasRenderingContext2D.prototype &&
+          "requestPaint" in probe &&
+          !("layoutSubtree" in probe) &&
+          "updateElementGeometry" in probe
+        ) {
+          glass.setAttribute("content", "drawable");
+          Array.prototype.forEach.call(glass.children, function (el) {
+            el.setAttribute("drawable", "");
+          });
+        }
         var lg = new LiquidGlass.LiquidGlassCanvas(glass);
         var lgReady = false;
         function paintGlass() {
@@ -467,9 +503,11 @@
         var exit = oneOf(V.exit, ["none", "out", "fade"], "none");
 
         // the cards are measured with the brand fonts loaded: each glass panel takes the height of its words
-        // (runtimes.md:7 – build inside document.fonts.ready, register at the end)
-        void document.body.offsetHeight;
-        document.fonts.ready.then(function () {
+        // measured synchronously while the script runs: the runtime starts composition scripts once the fonts of
+        // the markup are ready and still lays the scene out then (docs/guides/gsap-animation.mdx:78, runtime/entry.ts:81);
+        // a fonts.ready callback runs after the first visibility pass, which hides a scene mounted later than 0 s
+        // with display:none, and every box reads 0
+        (function () {
           // glass is tweened by selector string: the lint exempts left/top only on targets it resolves inside
           // canvas[layoutsubtree] (packages/lint/src/rules/gsap.ts:1940)
           var c1 = $("c1"),
@@ -481,8 +519,10 @@
           c1.style.left = c2.style.left = CX + "px";
           c1.style.top = CY + "px";
           c2.style.top = y2 + "px";
-          $("gp1").style.cssText = "width:" + CW + "px;height:" + h1 + "px;top:" + CY + "px;left:" + CX + "px";
-          $("gp2").style.cssText = "width:" + CW + "px;height:" + h2 + "px;top:" + y2 + "px;left:" + CX + "px";
+          $("gp1").style.cssText =
+            "width:" + CW + "px;height:" + h1 + "px;top:" + CY + "px;left:" + CX + "px";
+          $("gp2").style.cssText =
+            "width:" + CW + "px;height:" + h2 + "px;top:" + y2 + "px;left:" + CX + "px";
 
           var t1 = cue(0, 0.2, 0),
             t2 = cue(1, 0.8, t1 + 0.4),
@@ -520,11 +560,25 @@
           tl.to(c2, { x: -14, opacity: 1, duration: 0.38, ease: "power3.out" }, t2);
           tl.to("#lgn-gp2", { left: CX, duration: 0.16, ease: "power2.out" }, t2 + 0.38);
           tl.to(c2, { x: 0, duration: 0.16, ease: "power2.out" }, t2 + 0.38);
-          tl.to($("fill"), { scaleX: 1, duration: t3 - t2, ease: "none" }, t2);
-          tl.to($("dot"), { scale: 1.45, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, t2 + 0.28);
+          // start state in the tween, not in CSS (runtimes.md:10): GSAP reads the CSS transform of a scene still hidden
+          // when the block is mounted later than 0 s and would start the bar full
+          tl.fromTo($("fill"), { scaleX: 0 }, { scaleX: 1, duration: t3 - t2, ease: "none" }, t2);
+          tl.to(
+            $("dot"),
+            { scale: 1.45, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 },
+            t2 + 0.28,
+          );
           tl.to(
             "#lgn-typing span",
-            { opacity: 1, y: -3, duration: 0.22, ease: "power2.out", stagger: 0.08, yoyo: true, repeat: 5 },
+            {
+              opacity: 1,
+              y: -3,
+              duration: 0.22,
+              ease: "power2.out",
+              stagger: 0.08,
+              yoyo: true,
+              repeat: 5,
+            },
             t2 + 0.38,
           );
           // the second card nods when the action chips arrive
@@ -539,12 +593,20 @@
           tl.to($("done"), { opacity: 1, duration: 0.15 }, t3);
           tl.to($("busytext"), { opacity: 0, duration: 0.15 }, t3);
           tl.to($("donetext"), { opacity: 1, duration: 0.15 }, t3);
-          tl.to("#lgn-gp1", { top: CY - 8, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, t3);
+          tl.to(
+            "#lgn-gp1",
+            { top: CY - 8, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 },
+            t3,
+          );
           tl.to(c1, { y: -8, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, t3);
           if (exit === "out") {
             tl.to("#lgn-gp1", { left: OFF, opacity: 0, duration: 0.42, ease: "power2.in" }, t4);
             tl.to(c1, { x: OFF - CX, opacity: 0, duration: 0.42, ease: "power2.in" }, t4);
-            tl.to("#lgn-gp2", { left: OFF, opacity: 0, duration: 0.42, ease: "power2.in" }, t4 + 0.18);
+            tl.to(
+              "#lgn-gp2",
+              { left: OFF, opacity: 0, duration: 0.42, ease: "power2.in" },
+              t4 + 0.18,
+            );
             tl.to(c2, { x: OFF - CX, opacity: 0, duration: 0.42, ease: "power2.in" }, t4 + 0.18);
             tl.to(stage, { opacity: 0, duration: 0.4, ease: "power2.in" }, t4 + 0.6);
           } else if (exit === "fade") {
@@ -553,7 +615,7 @@
           tl.set({}, {}, 30);
           window.__timelines = window.__timelines || {};
           window.__timelines["liquid-glass-notification"] = tl;
-        });
+        })();
       })();
     </script>
   </body>

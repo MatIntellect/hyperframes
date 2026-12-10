@@ -373,6 +373,13 @@ void main() {
       var W = src.width,
         H = src.height;
       var screenEl = src.hasAttribute("layoutsubtree") ? src.firstElementChild : null;
+      // The HTML writes layoutsubtree (Chrome 155 and older); Chrome 157+ dropped it and wants
+      // content="drawable" on the canvas and drawable on the filmed child. Same test and marks
+      // as the engine (packages/core/src/htmlInCanvas.ts, runtime/vfx.ts adoptCaptureForm).
+      if (screenEl && !("layoutSubtree" in src) && "updateElementGeometry" in src) {
+        src.setAttribute("content", "drawable");
+        screenEl.setAttribute("drawable", "");
+      }
       var srcCtx = screenEl ? src.getContext("2d") : null;
 
       // No HTML-in-Canvas or no WebGL2: put the scene back in the page and step aside.

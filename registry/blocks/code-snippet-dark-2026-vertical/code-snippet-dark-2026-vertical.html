@@ -20,7 +20,7 @@
     {"id": "kicker", "type": "string", "role": "content", "label": "Kicker", "description": "Small line above the title.", "maxLength": 26, "default": "Встроенная тема VS Code"},
     {"id": "title", "type": "string", "role": "content", "label": "Title", "description": "Big Bebas title; empty keeps the theme name.", "maxLength": 18, "default": "Dark 2026"},
     {"id": "file", "type": "string", "role": "content", "label": "File name", "description": "File in the tab, the tree, the path and the window title.", "maxLength": 24, "default": "functional_toolkit.py"},
-    {"id": "code", "type": "string", "role": "content", "label": "Code", "description": "The typed file, lines split by a line break: up to 14 lines of 38 characters (15 in full), Python colours; a longer file scrolls like the editor.", "maxLength": 560, "default": "# A small functional toolkit\ndef compose(*fns):\n    def run(x):\n        for fn in fns:\n            x = fn(x)\n        return x\n    return run\n\ndef unfold(f, seed):\n    acc = []\n    while (r := f(seed)):\n        acc.append(r[0])\n        seed = r[1]\n    return acc"},
+    {"id": "code", "type": "string", "role": "content", "label": "Code", "description": "The typed file, lines split by a line break: up to 14 lines of 38 characters, Python colours; a longer file scrolls like the editor.", "maxLength": 560, "default": "# A small functional toolkit\ndef compose(*fns):\n    def run(x):\n        for fn in fns:\n            x = fn(x)\n        return x\n    return run\n\ndef unfold(f, seed):\n    acc = []\n    while (r := f(seed)):\n        acc.append(r[0])\n        seed = r[1]\n    return acc"},
     {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 typing starts (12 ms a character, 45 ms a line), 2 the terminal rises (not before typing ends), 3 the block fades out (only when exit is fade). Empty keeps 0.95, typing end + 0.35 and terminal + 4.5.", "default": ""},
     {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the typed file to the end of the mount; fade fades the block out.", "options": [{"value": "none", "label": "Hold"}, {"value": "fade", "label": "Fade"}], "default": "none"}
   ]'
@@ -99,8 +99,8 @@
                 <div class="active-line"></div>
                 <div class="code" data-layout-allow-overflow></div>
               </div>
-              <div class="terminal" data-layout-ignore>
-                <div class="panel-tabs">
+              <div class="terminal">
+                <div class="panel-tabs" data-layout-ignore>
                   <span class="active">Terminal</span><span>Problems</span><span>Output</span>
                 </div>
                 <div class="terminal-body">
@@ -432,7 +432,7 @@
           .editor-area {
             grid-row: 2 / 3;
             display: grid;
-            grid-template-rows: 36px 30px 1fr 138px;
+            grid-template-rows: 36px 30px 1fr 156px;
             min-height: 0;
             min-width: 0;
             background: var(--editor-bg);
@@ -578,7 +578,7 @@
             border-top: 1px solid var(--panel-border);
             color: var(--editor-fg);
             font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
-            font-size: 14px;
+            font-size: 28px;
           }
 
           .panel-tabs {
@@ -602,9 +602,10 @@
           }
 
           .terminal-body {
-            padding: 12px 20px;
+            padding: 10px 20px;
             color: var(--editor-fg);
-            line-height: 1.8;
+            line-height: 34px;
+            white-space: nowrap;
           }
 
           .prompt {
@@ -690,8 +691,10 @@
               window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
                 ? window.__hyperframes.getVariables()
                 : {};
+
             // an empty field stays empty: the stand-in is only for a field the host never set (Mat, 19.11)
             const text = (v, fb) => (typeof v === "string" ? v.trim() : fb);
+
             const cues = String(V.cues || "")
               .split(",")
               .map((v) => parseFloat(v));
@@ -1072,11 +1075,13 @@
 
               applyTheme(root, theme);
               renderCode(root);
+
               // the 652 px top / bottom window holds 11 lines; a longer file keeps the 760 px window
               // it was made with, hanging from y 288 / standing on y 1360
               const editor = root.querySelector(".editor");
               if (placement !== "full" && editor.scrollHeight > editor.clientHeight)
                 root.classList.add("cs-tall");
+
               buildTimeline(root, compositionId);
             };
           })();

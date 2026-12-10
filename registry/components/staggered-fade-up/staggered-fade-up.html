@@ -82,7 +82,9 @@
       display: inline-flex;
       gap: var(--space-1, 12px);
       font-size: 56px;
-      line-height: 1;
+      /* the line box holds the ink: at 1 the breve of Й and Ё in Bebas Neue rose above it and a host
+         edge or the frame top cut it (1920x1080 stand, text_box_overflow) */
+      line-height: 1.25;
     }
     .hf-catalog-staggered-fade-up span {
       display: inline-block;

@@ -408,8 +408,9 @@
               <span class="ptr-dot"></span>
             </div>
             <div class="ptr-state">
-              <span class="ptr-pull-label">Потяни, чтобы обновить</span>
-              <span class="ptr-release-label">Отпусти, чтобы обновить</span>
+              <!-- no pull and release labels: the gesture lasts 0.8 s of the 4 s envelope, a label
+                   there showed 0.46 s and 0.23 s against the 1.4 s it needs to read (spec.md:48,
+                   «Too many words: cut words»); the indicator itself shows the pull and the arm -->
               <span class="ptr-loading-label">Обновление</span>
             </div>
           </div>
@@ -478,8 +479,6 @@
             var clip = root.querySelector(".ptr-clip");
             var indicator = root.querySelector(".ptr-indicator");
             var content = root.querySelector(".ptr-content");
-            var pullLabel = root.querySelector(".ptr-pull-label");
-            var releaseLabel = root.querySelector(".ptr-release-label");
             var loadingLabel = root.querySelector(".ptr-loading-label");
             var ring = root.querySelector(".ptr-ring-core");
             var arrow = root.querySelector(".ptr-arrow-glyph");
@@ -531,7 +530,6 @@
             var READ_BASE = 1.4; // the "updated" line holds long enough to read (catalog.mdx:193); taken from the loading hold
             var CONTACT_BASE = 0.12;
             var DRAG_BASE = 0.7;
-            var ARM_AT_BASE = 0.61;
             var IMPACT_AT_BASE = 0.82;
             var HANDOFF_BASE = 0.22;
             var durationValue = Number(
@@ -546,7 +544,6 @@
             var READ = READ_BASE * scale;
             var CONTACT = CONTACT_BASE * scale;
             var DRAG = DRAG_BASE * scale;
-            var ARM_AT = ARM_AT_BASE * scale;
             var IMPACT_AT = IMPACT_AT_BASE * scale;
             var HANDOFF = HANDOFF_BASE * scale;
             var HOLD = Math.max(0, duration - IN - OUT - READ);
@@ -564,8 +561,6 @@
 
             gsap.set(content, { y: "0cqh" });
             gsap.set(indicator, { "--ptr-progress": 0, opacity: 0 });
-            gsap.set(pullLabel, { opacity: 1 });
-            gsap.set(releaseLabel, { opacity: 0 });
             gsap.set(loadingLabel, { opacity: 0 });
             gsap.set(ring, { rotation: 0 });
             gsap.set(arrow, { rotation: 0 });
@@ -604,11 +599,6 @@
               CONTACT,
             );
 
-            // Threshold arm, a fixed point in IN. The indicator geometry is
-            // full and the label flips before release commits the refresh.
-            tl.to(pullLabel, { opacity: 0, duration: 0.12 * scale, ease: "power2.in" }, ARM_AT);
-            tl.to(releaseLabel, { opacity: 1, duration: 0.16 * scale, ease: "power2.out" }, ARM_AT);
-
             tl.addLabel("impact", IMPACT_AT);
             tl.fromTo(
               content,
@@ -619,11 +609,6 @@
                 ease: "power3.out",
                 immediateRender: false,
               },
-              IMPACT_AT,
-            );
-            tl.to(
-              releaseLabel,
-              { opacity: 0, duration: 0.1 * scale, ease: "power2.in" },
               IMPACT_AT,
             );
             tl.to(

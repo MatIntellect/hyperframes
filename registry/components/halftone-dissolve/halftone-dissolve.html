@@ -264,8 +264,7 @@
             var duration = Math.max(
               0.001,
               parseFloat(
-                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
-                  .dataset.duration || "3.5",
+                document.getElementById("halftone-dissolve-clip").dataset.duration || "3.5",
               ),
             );
             var OUT = exit === "none" ? 0 : 0.45;

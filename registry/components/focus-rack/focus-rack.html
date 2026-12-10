@@ -89,14 +89,9 @@
             pointer-events: none;
           }
 
-
           #root.hf-no-ground,
-
-
           #root.hf-no-ground .fr-clip {
-
             background: transparent;
-
           }
 
           .fr-clip {
@@ -169,6 +164,10 @@
               right: auto;
               left: 8cqw;
             }
+
+            .fr-card .fr-label {
+              font-size: max(28px, calc(4.8cqw * var(--fr-fit-tall, 1)));
+            }
           }
 
           .fr-card-top {
@@ -209,9 +208,10 @@
             margin-top: 7.4cqh;
             max-width: 100%;
             color: var(--fg, #f2f2f2);
-            /* A card title, not a reel heading: Montserrat; long labels wrap by words. */
+            /* A card title, not a reel heading: Montserrat; long labels wrap by words. The size
+               comes down until the longest word fits the card (--fr-fit-*, set by the script). */
             font-family: var(--font-body, "Montserrat", sans-serif);
-            font-size: max(28px, 4.8cqw);
+            font-size: max(28px, calc(4.8cqw * var(--fr-fit-wide, 1)));
             font-weight: 800;
             letter-spacing: -0.01em;
             line-height: 1.1;
@@ -310,6 +310,46 @@
             labelA.textContent = vars.label_a == null ? "Черновик" : String(vars.label_a);
             labelB.textContent = vars.label_b == null ? "Опубликовано" : String(vars.label_b);
             root.style.setProperty("--fr-accent", "var(--brand, #ff0000)");
+
+            // A label breaks between words, never inside one: at 4.8cqw a card's text column is
+            // 6.7 label sizes wide side by side (32.2cqw) and 15.4 stacked (74cqw), and in a wide
+            // frame «Опубликовано» broke as «Опубликова / но». The longest word of either label
+            // is fitted once per layout as a share of 4.8cqw (fitTextFontSize, runtimes.md:14),
+            // after the fonts load (format.md:151). Only font metrics are read, no layout, so a
+            // host hidden until its start sizes the same.
+            (function () {
+              var family = getComputedStyle(labelA).fontFamily;
+              var words = (labelA.textContent + " " + labelB.textContent)
+                .split(/\s+/)
+                .filter(Boolean);
+              function share(ems) {
+                return words.reduce(function (s, w) {
+                  var fit = window.__hyperframes.fitTextFontSize(w, {
+                    fontFamily: family,
+                    fontWeight: 800,
+                    maxWidth: ems * 100,
+                    baseFontSize: 100,
+                    minFontSize: 10,
+                    step: 1,
+                  });
+                  return Math.min(s, fit.fontSize / 100);
+                }, 1);
+              }
+              window.__hf = window.__hf || {};
+              window.__hf.buildReady = window.__hf.buildReady || {};
+              window.__hf.buildReady["focus-rack"] = document.fonts
+                .load("800 100px " + family, words.join(" "))
+                .then(function () {
+                  if (
+                    !words.length ||
+                    !window.__hyperframes ||
+                    !window.__hyperframes.fitTextFontSize
+                  )
+                    return;
+                  root.style.setProperty("--fr-fit-wide", String(share(32.2 / 4.8)));
+                  root.style.setProperty("--fr-fit-tall", String(share(74 / 4.8)));
+                });
+            })();
 
             var IN_BASE = 1.32;
             var OUT_BASE = 0.42;

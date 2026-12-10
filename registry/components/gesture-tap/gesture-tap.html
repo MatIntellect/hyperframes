@@ -343,8 +343,7 @@
             var PULSE_DURATION_BASE = 0.56;
 
             var parsedDuration = Number.parseFloat(
-              ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
-                .dataset.duration,
+              document.getElementById("gesture-tap-clip").dataset.duration,
             );
             var duration =
               Number.isFinite(parsedDuration) && parsedDuration > 0 ? parsedDuration : 3;

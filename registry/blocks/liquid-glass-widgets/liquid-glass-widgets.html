@@ -57,14 +57,19 @@
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
         font-weight: 100 900;
         font-display: block;
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       *,
       *::before,
@@ -111,7 +116,6 @@
         z-index: 2;
         pointer-events: none;
       }
-      
 
       /* glass panels: the library reads left, top, width and height of each .liquid-glass child */
       /* the library has its own opacity (--lg-opacity); the element's opacity does not reach the glass */
@@ -141,7 +145,12 @@
         border-radius: 36px;
         border: 1px solid rgba(255, 255, 255, 0.3);
         background:
-          linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 46%, rgba(255, 255, 255, 0.08)),
+          linear-gradient(
+            150deg,
+            rgba(255, 255, 255, 0.14),
+            rgba(255, 255, 255, 0.03) 46%,
+            rgba(255, 255, 255, 0.08)
+          ),
           color-mix(in srgb, var(--bg, #0c1014) 32%, transparent);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.4),
@@ -154,7 +163,13 @@
         inset: 1px;
         border-radius: inherit;
         pointer-events: none;
-        background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent 28%, transparent 66%, rgba(255, 255, 255, 0.14));
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.3),
+          transparent 28%,
+          transparent 66%,
+          rgba(255, 255, 255, 0.14)
+        );
         opacity: 0.32;
         mix-blend-mode: screen;
       }
@@ -324,7 +339,14 @@
     </style>
   </head>
   <body>
-    <div id="lgw-root" data-composition-id="liquid-glass-widgets" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="lgw-root"
+      data-composition-id="liquid-glass-widgets"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <div id="lgw-stage">
         <canvas id="lgw-three"></canvas>
         <canvas id="lgw-glass" layoutsubtree>
@@ -339,31 +361,51 @@
         <div id="lgw-words">
           <div class="lgw-face lgw-stat" id="lgw-s1">
             <span class="lgw-label" id="lgw-label1">Охват</span>
-            <span class="lgw-value"><span id="lgw-v1">12</span><span class="lgw-unit" id="lgw-unit1">K</span></span>
+            <span class="lgw-value"
+              ><span id="lgw-v1">12</span><span class="lgw-unit" id="lgw-unit1">K</span></span
+            >
             <div class="lgw-meter"><div id="lgw-meter"></div></div>
           </div>
           <div class="lgw-face lgw-stat" id="lgw-s2">
             <span class="lgw-label" id="lgw-label2">Досмотры</span>
             <div id="lgw-battery"><div id="lgw-bfill"></div></div>
-            <span class="lgw-value"><span id="lgw-v2">62</span><span class="lgw-unit" id="lgw-unit2">%</span></span>
+            <span class="lgw-value"
+              ><span id="lgw-v2">62</span><span class="lgw-unit" id="lgw-unit2">%</span></span
+            >
           </div>
           <div class="lgw-face lgw-stat" id="lgw-s3">
             <span class="lgw-label" id="lgw-label3">Подписки</span>
-            <div id="lgw-ring"><div id="lgw-ring-in"><span id="lgw-v3">1,2K</span></div></div>
+            <div id="lgw-ring">
+              <div id="lgw-ring-in"><span id="lgw-v3">1,2K</span></div>
+            </div>
           </div>
           <div class="lgw-face" id="lgw-show">
             <img id="lgw-icon" src="assets/img/matintellect-avatar.svg" alt="" />
             <div id="lgw-title">Монтаж ролика</div>
-            <div id="lgw-desc">Пишу сцены, ставлю графику и субтитры. Готовый файл придёт в ветку «Видео»</div>
+            <div id="lgw-desc">
+              Пишу сцены, ставлю графику и субтитры. Готовый файл придёт в ветку «Видео»
+            </div>
             <div id="lgw-status">
               <span id="lgw-sdot"></span>
-              <span class="lgw-swap"><span id="lgw-busy">Собираю кадры</span><span id="lgw-done">Ролик готов</span></span>
+              <span class="lgw-swap"
+                ><span id="lgw-busy">Собираю кадры</span
+                ><span id="lgw-done">Ролик готов</span></span
+              >
             </div>
             <div id="lgw-bar"><div id="lgw-fill"></div></div>
           </div>
-          <div class="lgw-face lgw-pill" id="lgw-p1"><span class="lgw-pdot" style="background: var(--accent, #ff0000)"></span><span id="lgw-chip1">Субтитры</span></div>
-          <div class="lgw-face lgw-pill" id="lgw-p2"><span class="lgw-pdot" style="background: var(--fg, #f2f2f2)"></span><span id="lgw-chip2">Графика</span></div>
-          <div class="lgw-face lgw-pill" id="lgw-p3"><span class="lgw-pdot" style="background: var(--muted, #8a8a90)"></span><span id="lgw-chip3">Звук</span></div>
+          <div class="lgw-face lgw-pill" id="lgw-p1">
+            <span class="lgw-pdot" style="background: var(--accent, #ff0000)"></span
+            ><span id="lgw-chip1">Субтитры</span>
+          </div>
+          <div class="lgw-face lgw-pill" id="lgw-p2">
+            <span class="lgw-pdot" style="background: var(--fg, #f2f2f2)"></span
+            ><span id="lgw-chip2">Графика</span>
+          </div>
+          <div class="lgw-face lgw-pill" id="lgw-p3">
+            <span class="lgw-pdot" style="background: var(--muted, #8a8a90)"></span
+            ><span id="lgw-chip3">Звук</span>
+          </div>
         </div>
       </div>
     </div>
@@ -389,12 +431,26 @@
         }
         var stage = $("stage");
         var card = false;
-        
 
         var S = [
-          { label: str(V.label1, "Охват"), from: num(V.from1, 12), to: num(V.to1, 48), unit: str(V.unit1, "K") },
-          { label: str(V.label2, "Досмотры"), from: num(V.from2, 62), to: num(V.to2, 78), unit: str(V.unit2, "%") },
-          { label: str(V.label3, "Подписки"), from: num(V.from3, 1.2), to: num(V.to3, 1.9), unit: str(V.unit3, "K") },
+          {
+            label: str(V.label1, "Охват"),
+            from: num(V.from1, 12),
+            to: num(V.to1, 48),
+            unit: str(V.unit1, "K"),
+          },
+          {
+            label: str(V.label2, "Досмотры"),
+            from: num(V.from2, 62),
+            to: num(V.to2, 78),
+            unit: str(V.unit2, "%"),
+          },
+          {
+            label: str(V.label3, "Подписки"),
+            from: num(V.from3, 1.2),
+            to: num(V.to3, 1.9),
+            unit: str(V.unit3, "K"),
+          },
         ];
         S.forEach(function (s, i) {
           s.dec = Math.round(s.to * 10) % 10 !== 0 || Math.round(s.from * 10) % 10 !== 0 ? 1 : 0;
@@ -411,7 +467,10 @@
         }
         $("icon").src = str(V.icon, "assets/img/matintellect-avatar.svg");
         $("title").textContent = str(V.title, "Монтаж ролика");
-        $("desc").textContent = str(V.desc, "Пишу сцены, ставлю графику и субтитры. Готовый файл придёт в ветку «Видео»");
+        $("desc").textContent = str(
+          V.desc,
+          "Пишу сцены, ставлю графику и субтитры. Готовый файл придёт в ветку «Видео»",
+        );
         $("busy").textContent = str(V.busy, "Собираю кадры");
         $("done").textContent = str(V.done, "Ролик готов");
         $("chip1").textContent = str(V.chip1, "Субтитры");
@@ -446,7 +505,11 @@
           uWarm: { value: rgb(str(V.warm, "var(--accent, #ff0000)"), "var(--accent, #ff0000)") },
           uCool: { value: rgb(str(V.cool, "var(--muted, #8a8a90)"), "var(--muted, #8a8a90)") },
         };
-        var renderer = new THREE.WebGLRenderer({ canvas: three, antialias: false, preserveDrawingBuffer: true });
+        var renderer = new THREE.WebGLRenderer({
+          canvas: three,
+          antialias: false,
+          preserveDrawingBuffer: true,
+        });
         renderer.setSize(SW, SH, false);
         renderer.setPixelRatio(1);
         var scene = new THREE.Scene();
@@ -515,7 +578,8 @@
           new THREE.Mesh(
             new THREE.PlaneGeometry(2, 2),
             new THREE.ShaderMaterial({
-              vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position, 1.0); }",
+              vertexShader:
+                "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position, 1.0); }",
               fragmentShader: fs,
               uniforms: uniforms,
             }),
@@ -524,6 +588,21 @@
         renderer.render(scene, camera);
 
         var gctx = glass.getContext("2d");
+        // html-in-canvas has two forms: Chrome 155 and older read layoutsubtree, 157+ wants content="drawable" on the
+        // canvas and drawable on each captured child – the runtime's own detection (packages/core/src/htmlInCanvas.ts:7-25)
+        var probe = document.createElement("canvas");
+        if (
+          window.CanvasRenderingContext2D &&
+          "drawElementImage" in CanvasRenderingContext2D.prototype &&
+          "requestPaint" in probe &&
+          !("layoutSubtree" in probe) &&
+          "updateElementGeometry" in probe
+        ) {
+          glass.setAttribute("content", "drawable");
+          Array.prototype.forEach.call(glass.children, function (el) {
+            el.setAttribute("drawable", "");
+          });
+        }
         var lg = new LiquidGlass.LiquidGlassCanvas(glass);
         var lgReady = false;
         function paintGlass() {
@@ -549,9 +628,11 @@
         var exit = oneOf(V.exit, ["none", "out", "fade"], "none");
 
         // layout from measured words (brand fonts loaded): each glass panel takes the box of its words
-        // (runtimes.md:7 – build inside document.fonts.ready, register at the end)
-        void document.body.offsetHeight;
-        document.fonts.ready.then(function () {
+        // measured synchronously while the script runs: the runtime starts composition scripts once the fonts of
+        // the markup are ready and still lays the scene out then (docs/guides/gsap-animation.mdx:78, runtime/entry.ts:81);
+        // a fonts.ready callback runs after the first visibility pass, which hides a scene mounted later than 0 s
+        // with display:none, and every box reads 0
+        (function () {
           // column: wide – stats left, showcase right, chips under the stats; vertical – one 780 column
           // centred on the field; vertical card – 720 inside the card, no chips
           var COLX = 165,
@@ -560,7 +641,7 @@
             STW = 290,
             SCX = 1155,
             SCW = 600;
-          
+
           var ring = Math.min(150, STW - 60);
           $("ring").style.cssText = "width:" + ring + "px;height:" + ring + "px";
           $("ring-in").style.cssText = "width:" + (ring - 28) + "px;height:" + (ring - 28) + "px";
@@ -588,12 +669,11 @@
           });
           var PHT = ROWS.length * PH + (ROWS.length - 1) * 12;
           var top0, showY, pillY;
-          
+
           top0 = (SH - Math.max(STH + GAP + PHT, SCH)) / 2;
           showY = top0;
           pillY = top0 + STH + GAP;
-          
-          
+
           [0, 1, 2].forEach(function (i) {
             B["s" + (i + 1)] = [COLX + i * (STW + GAP), top0, STW, STH];
           });
@@ -601,7 +681,7 @@
           ROWS.forEach(function (row, r) {
             // wide: rows start at the column edge; vertical: each row centred in the column
             var px = COLX;
-            
+
             row.forEach(function (c) {
               B["p" + c[0]] = [px, pillY + r * (PH + 12), c[1], PH];
               px += c[1] + 20;
@@ -610,10 +690,22 @@
           var G = { s1: "gs1", s2: "gs2", s3: "gs3", show: "gsc", p1: "gp1", p2: "gp2", p3: "gp3" };
           Object.keys(B).forEach(function (k) {
             var b = B[k];
-            $(k).style.cssText += ";left:" + b[0] + "px;top:" + b[1] + "px;width:" + b[2] + "px;height:" + b[3] + "px";
+            $(k).style.cssText +=
+              ";left:" + b[0] + "px;top:" + b[1] + "px;width:" + b[2] + "px;height:" + b[3] + "px";
             var r = k.charAt(0) === "p" ? b[3] / 2 : 36;
             $(G[k]).style.cssText =
-              "left:" + b[0] + "px;top:" + b[1] + "px;width:" + b[2] + "px;height:" + b[3] + "px;border-radius:" + r + "px;--lg-corner-radius:" + r;
+              "left:" +
+              b[0] +
+              "px;top:" +
+              b[1] +
+              "px;width:" +
+              b[2] +
+              "px;height:" +
+              b[3] +
+              "px;border-radius:" +
+              r +
+              "px;--lg-corner-radius:" +
+              r;
             if (k.charAt(0) === "p") $(k).style.borderRadius = r + "px";
           });
 
@@ -644,7 +736,7 @@
           // wide: rise from below the frame (native); vertical: a short 120 px rise with a fade, so nothing
           // crosses the caption band on the way in or out
           var RISE = 0;
-          
+
           var FROM = RISE ? 0 : 1;
           gsap.set("#lgw-gs1, #lgw-gs2, #lgw-gs3, #lgw-gsc, #lgw-gp1, #lgw-gp2, #lgw-gp3", {
             top: OFF,
@@ -669,20 +761,48 @@
               tl.set("#lgw-gp3", { top: B.p3[1] + RISE }, t1 + 0.98);
             }
           }
-          tl.to("#lgw-gs1", { top: B.s1[1], "--lg-opacity": 1, duration: 0.46, ease: "power3.out" }, t1);
+          tl.to(
+            "#lgw-gs1",
+            { top: B.s1[1], "--lg-opacity": 1, duration: 0.46, ease: "power3.out" },
+            t1,
+          );
           tl.to($("s1"), { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, t1);
-          tl.to("#lgw-gs2", { top: B.s2[1], "--lg-opacity": 1, duration: 0.46, ease: "power3.out" }, t1 + 0.12);
+          tl.to(
+            "#lgw-gs2",
+            { top: B.s2[1], "--lg-opacity": 1, duration: 0.46, ease: "power3.out" },
+            t1 + 0.12,
+          );
           tl.to($("s2"), { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, t1 + 0.12);
-          tl.to("#lgw-gs3", { top: B.s3[1], "--lg-opacity": 1, duration: 0.46, ease: "power3.out" }, t1 + 0.24);
+          tl.to(
+            "#lgw-gs3",
+            { top: B.s3[1], "--lg-opacity": 1, duration: 0.46, ease: "power3.out" },
+            t1 + 0.24,
+          );
           tl.to($("s3"), { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, t1 + 0.24);
-          tl.to("#lgw-gsc", { top: B.show[1], "--lg-opacity": 1, duration: 0.5, ease: "power3.out" }, t1 + 0.38);
+          tl.to(
+            "#lgw-gsc",
+            { top: B.show[1], "--lg-opacity": 1, duration: 0.5, ease: "power3.out" },
+            t1 + 0.38,
+          );
           tl.to($("show"), { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, t1 + 0.38);
           if (!card) {
-            tl.to("#lgw-gp1", { top: B.p1[1], "--lg-opacity": 1, duration: 0.32, ease: "power3.out" }, t1 + 0.78);
+            tl.to(
+              "#lgw-gp1",
+              { top: B.p1[1], "--lg-opacity": 1, duration: 0.32, ease: "power3.out" },
+              t1 + 0.78,
+            );
             tl.to($("p1"), { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, t1 + 0.78);
-            tl.to("#lgw-gp2", { top: B.p2[1], "--lg-opacity": 1, duration: 0.32, ease: "power3.out" }, t1 + 0.88);
+            tl.to(
+              "#lgw-gp2",
+              { top: B.p2[1], "--lg-opacity": 1, duration: 0.32, ease: "power3.out" },
+              t1 + 0.88,
+            );
             tl.to($("p2"), { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, t1 + 0.88);
-            tl.to("#lgw-gp3", { top: B.p3[1], "--lg-opacity": 1, duration: 0.32, ease: "power3.out" }, t1 + 0.98);
+            tl.to(
+              "#lgw-gp3",
+              { top: B.p3[1], "--lg-opacity": 1, duration: 0.32, ease: "power3.out" },
+              t1 + 0.98,
+            );
             tl.to($("p3"), { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, t1 + 0.98);
           }
           // numbers count up and bars fill from cue 2
@@ -690,7 +810,18 @@
             var s = S[i],
               c = { v: s.from };
             apply(s, s.from);
-            tl.to(c, { v: s.to, duration: dur, ease: "power2.out", onUpdate: function () { apply(s, c.v); } }, at);
+            tl.to(
+              c,
+              {
+                v: s.to,
+                duration: dur,
+                ease: "power2.out",
+                onUpdate: function () {
+                  apply(s, c.v);
+                },
+              },
+              at,
+            );
           }
           counter(0, null, t2, 2.2, function (s, v) {
             $("v1").textContent = fmt(s, v);
@@ -704,23 +835,78 @@
             var deg = Math.round(share(s, v) * 360);
             $("v3").textContent = fmt(s, v) + s.unit;
             $("ring").style.background =
-              "conic-gradient(var(--accent, #ff0000) 0deg " + deg + "deg, rgba(255, 255, 255, 0.18) " + deg + "deg)";
+              "conic-gradient(var(--accent, #ff0000) 0deg " +
+              deg +
+              "deg, rgba(255, 255, 255, 0.18) " +
+              deg +
+              "deg)";
           });
-          tl.to($("fill"), { scaleX: 0.92, duration: t3 - t2 - 0.3, ease: "none" }, t2 + 0.3);
-          tl.to($("sdot"), { scale: 1.5, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 7 }, t2 + 0.5);
-          if (!card) tl.to(".lgw-pdot", { scale: 1.55, duration: 0.2, ease: "power2.out", stagger: 0.12, yoyo: true, repeat: 3 }, t2 + 1.3);
+          // start state in the tween, not in CSS (runtimes.md:10): a scene mounted later than 0 s is hidden when GSAP reads it
+          tl.fromTo(
+            $("fill"),
+            { scaleX: 0 },
+            { scaleX: 0.92, duration: t3 - t2 - 0.3, ease: "none" },
+            t2 + 0.3,
+          );
+          tl.to(
+            $("sdot"),
+            { scale: 1.5, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 7 },
+            t2 + 0.5,
+          );
+          if (!card)
+            tl.to(
+              ".lgw-pdot",
+              {
+                scale: 1.55,
+                duration: 0.2,
+                ease: "power2.out",
+                stagger: 0.12,
+                yoyo: true,
+                repeat: 3,
+              },
+              t2 + 1.3,
+            );
           // done: status changes, the bar closes, the showcase and then the stats nod
           tl.to($("busy"), { opacity: 0, duration: 0.15 }, t3);
           tl.to($("done"), { opacity: 1, duration: 0.15 }, t3);
           tl.to($("fill"), { scaleX: 1, duration: 0.2, ease: "power2.out" }, t3);
-          tl.to("#lgw-gsc", { top: B.show[1] - 10, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, t3);
-          tl.to($("show"), { y: -10, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, t3);
-          tl.to("#lgw-gs1, #lgw-gs2, #lgw-gs3", { top: top0 - 12, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, t3 + 0.5);
-          tl.to([$("s1"), $("s2"), $("s3")], { y: -12, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, t3 + 0.5);
+          tl.to(
+            "#lgw-gsc",
+            { top: B.show[1] - 10, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 },
+            t3,
+          );
+          tl.to(
+            $("show"),
+            { y: -10, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 },
+            t3,
+          );
+          tl.to(
+            "#lgw-gs1, #lgw-gs2, #lgw-gs3",
+            { top: top0 - 12, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 },
+            t3 + 0.5,
+          );
+          tl.to(
+            [$("s1"), $("s2"), $("s3")],
+            { y: -12, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 },
+            t3 + 0.5,
+          );
           if (exit === "out") {
-            tl.to("#lgw-gs1, #lgw-gs2, #lgw-gs3, #lgw-gsc, #lgw-gp1, #lgw-gp2, #lgw-gp3", { top: "+=" + (RISE || SH), "--lg-opacity": FROM, duration: 0.42, ease: "power2.in" }, t4);
-            tl.to($("words").children, { y: "+=" + (RISE || SH), opacity: FROM, duration: 0.42, ease: "power2.in" }, t4);
-            if (RISE) tl.set("#lgw-gs1, #lgw-gs2, #lgw-gs3, #lgw-gsc, #lgw-gp1, #lgw-gp2, #lgw-gp3", { top: OFF }, t4 + 0.42);
+            tl.to(
+              "#lgw-gs1, #lgw-gs2, #lgw-gs3, #lgw-gsc, #lgw-gp1, #lgw-gp2, #lgw-gp3",
+              { top: "+=" + (RISE || SH), "--lg-opacity": FROM, duration: 0.42, ease: "power2.in" },
+              t4,
+            );
+            tl.to(
+              $("words").children,
+              { y: "+=" + (RISE || SH), opacity: FROM, duration: 0.42, ease: "power2.in" },
+              t4,
+            );
+            if (RISE)
+              tl.set(
+                "#lgw-gs1, #lgw-gs2, #lgw-gs3, #lgw-gsc, #lgw-gp1, #lgw-gp2, #lgw-gp3",
+                { top: OFF },
+                t4 + 0.42,
+              );
             tl.to(stage, { opacity: 0, duration: 0.4, ease: "power2.in" }, t4 + 0.45);
           } else if (exit === "fade") {
             tl.to(stage, { opacity: 0, duration: 0.5, ease: "power2.in" }, t4);
@@ -728,7 +914,7 @@
           tl.set({}, {}, 30);
           window.__timelines = window.__timelines || {};
           window.__timelines["liquid-glass-widgets"] = tl;
-        });
+        })();
       })();
     </script>
   </body>

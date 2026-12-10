@@ -226,7 +226,6 @@
       }
 
       .store-title {
-        color: #111111;
         font-size: 38px;
         line-height: 1;
         font-weight: 900;
@@ -247,12 +246,13 @@
         display: flex;
         align-items: center;
         gap: 9px;
-        height: 45px;
+        height: 56px;
         padding: 0 16px;
         border-radius: 15px;
         background: #e9e9ed;
         color: #6e6e73;
-        font-size: 18px;
+        /* the search field is a variable: text meant to be read, 28 px (spec.md:48) */
+        font-size: 28px;
         font-weight: 700;
         margin-bottom: 16px;
       }
@@ -292,7 +292,7 @@
 
       .store-row {
         display: grid;
-        grid-template-columns: 72px 1fr auto;
+        grid-template-columns: 72px 1fr 78px;
         align-items: center;
         gap: 13px;
         min-height: 104px;
@@ -381,11 +381,9 @@
         letter-spacing: 0;
       }
 
-      /* the pill grows with its word, like the App Store's own button: ЗАГРУЗИТЬ in the Russian store */
       .get-button,
       .open-button {
-        min-width: 72px;
-        padding: 0 12px;
+        width: 72px;
         color: #007aff;
         background: #ececf1;
       }
@@ -455,7 +453,7 @@
 
       .install-button {
         position: relative;
-        width: 128px;
+        width: 94px;
         margin-top: 15px;
         color: #ffffff;
         background: #007aff;
@@ -475,13 +473,18 @@
         place-items: center;
       }
 
+      /* Open is what the description promises the page shows: 28 px, the button grows to it on install */
+      .open-label {
+        font-size: 28px;
+      }
+
       .open-label,
       .ring {
         opacity: 0;
       }
 
       .ring {
-        inset: 4px auto auto 51px;
+        inset: 4px auto auto 34px;
         width: 26px;
         height: 26px;
         transform: rotate(-90deg);
@@ -588,9 +591,15 @@
         gap: 10px;
         margin-top: 18px;
         color: #34c759;
-        font-size: 20px;
+        /* the ready line is a variable: 28 px (spec.md:48); a long one wraps under the ring, the card has room */
+        font-size: 28px;
+        line-height: 1.15;
         font-weight: 900;
         opacity: 0;
+      }
+
+      .check {
+        flex: none;
       }
 
       .check {
@@ -707,6 +716,25 @@
       }
       #root.card .headline {
         display: none;
+      }
+      .store-title {
+        color: #111111;
+      }
+      .store-row {
+        grid-template-columns: 72px 1fr auto;
+      }
+      /* the pill grows with its word, like the App Store's own button: ЗАГРУЗИТЬ in the Russian store */
+      .get-button,
+      .open-button {
+        width: auto;
+        min-width: 72px;
+        padding: 0 12px;
+      }
+      .install-button {
+        width: 128px;
+      }
+      .ring {
+        inset: 4px auto auto 51px;
       }
       #root.card .phone {
         top: 36px;
@@ -904,8 +932,10 @@
         window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
           ? window.__hyperframes.getVariables()
           : {};
+
       // an empty field stays empty: the stand-in is only for a field the host never set (Mat, 19.11)
       const text = (v, fb) => (typeof v === "string" ? v.trim() : fb);
+
       const cues = String(V.cues || "")
         .split(",")
         .map((v) => parseFloat(v));
@@ -921,8 +951,6 @@
       put(".app-name", text(V.app, "MatIntellect"));
       put(".q-text", text(V.query, "монтаж видео"));
       put(".status-text", text(V.status, "Готово к монтажу"));
-
-      gsap.defaults({ force3D: true });
 
       const tl = gsap.timeline({
         paused: true,
@@ -1054,7 +1082,11 @@
           4.28,
         )
         .to(".ring", { scale: 0.35, opacity: 0, duration: 0.16 }, 4.44)
-        .to(".install-button", { backgroundColor: "#34c759", width: 128, duration: 0.18 }, 4.5)
+        .to(
+          ".install-button",
+          { backgroundColor: "#34c759", width: 196, height: 52, duration: 0.18 },
+          4.5,
+        )
         .set(".open-label", { textContent: "ОТКРЫТЬ" }, 4.52)
         .to(".open-label", { opacity: 1, duration: 0.16 }, 4.56)
         .fromTo(

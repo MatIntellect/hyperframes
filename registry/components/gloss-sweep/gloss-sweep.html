@@ -210,10 +210,7 @@
             var SWEEP_BASE = 0.7;
             var duration = Math.max(
               0.001,
-              parseFloat(
-                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
-                  .dataset.duration || "2.5",
-              ),
+              parseFloat(document.getElementById("gloss-sweep-clip").dataset.duration || "2.5"),
             );
             var scale = duration < IN_BASE ? duration / IN_BASE : 1;
             var LAND = LAND_BASE * scale;

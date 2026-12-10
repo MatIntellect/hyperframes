@@ -17,7 +17,10 @@
     <title>Code Scroll To Line</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
@@ -47,7 +50,11 @@
       .bg-field {
         position: absolute;
         inset: 0;
-        background: radial-gradient(1200px 700px at 50% 18%, var(--surface, #18181a) 0%, var(--bg, #0c1014) 70%);
+        background: radial-gradient(
+          1200px 700px at 50% 18%,
+          var(--surface, #18181a) 0%,
+          var(--bg, #0c1014) 70%
+        );
       }
       .bg-grid {
         position: absolute;
@@ -248,7 +255,6 @@
       .filename {
         font-size: 28px;
       }
-      
     </style>
   </head>
   <body>
@@ -269,7 +275,9 @@
           <div class="dots">
             <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
           </div>
-          <span class="filename"><span class="accent" id="kdscro-fname">fetchWithRetry.js</span></span>
+          <span class="filename"
+            ><span class="accent" id="kdscro-fname">fetchWithRetry.js</span></span
+          >
         </div>
         <div class="code-surface" id="kdscro-surface"></div>
       </div>
@@ -283,13 +291,31 @@
           window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
             ? window.__hyperframes.getVariables()
             : {};
-        var DEF = {"seq": "scroll", "codes": ["import { createClient } from \"./client\"\nimport { logger } from \"./logger\"\n\nconst RETRIES = 3\n\nexport async function fetchWithRetry(url, opts = {}) {\n  const client = createClient(opts)\n  let lastError = null\n\n  for (let attempt = 1; attempt <= RETRIES; attempt++) {\n    try {\n      const res = await client.get(url)\n      if (res.ok) return res.body\n      lastError = new Error(\"bad status \" + res.status)\n    } catch (err) {\n      lastError = err\n      logger.warn(\"attempt \" + attempt + \" failed\")\n    }\n    await sleep(attempt * 250)\n  }\n\n  throw lastError\n}"], "fields": ["code"], "block": {"id": "code-scroll", "effect": "scroll", "seq": "scroll", "line": 12, "duration": 6}, "start": 0.45, "exitAt": 6, "filename": "fetchWithRetry.js", "lineBase": 1, "line1": 12};
-        var LANGS = { js: "javascript", ts: "typescript", python: "python", bash: "bash", json: "json" };
+        var DEF = {
+          seq: "scroll",
+          codes: [
+            'import { createClient } from "./client"\nimport { logger } from "./logger"\n\nconst RETRIES = 3\n\nexport async function fetchWithRetry(url, opts = {}) {\n  const client = createClient(opts)\n  let lastError = null\n\n  for (let attempt = 1; attempt <= RETRIES; attempt++) {\n    try {\n      const res = await client.get(url)\n      if (res.ok) return res.body\n      lastError = new Error("bad status " + res.status)\n    } catch (err) {\n      lastError = err\n      logger.warn("attempt " + attempt + " failed")\n    }\n    await sleep(attempt * 250)\n  }\n\n  throw lastError\n}',
+          ],
+          fields: ["code"],
+          block: { id: "code-scroll", effect: "scroll", seq: "scroll", line: 12, duration: 6 },
+          start: 0.45,
+          exitAt: 6,
+          filename: "fetchWithRetry.js",
+          lineBase: 1,
+          line1: 12,
+        };
+        var LANGS = {
+          js: "javascript",
+          ts: "typescript",
+          python: "python",
+          bash: "bash",
+          json: "json",
+        };
         var lang = LANGS[V.lang] ? V.lang : "js";
         var COLORS = {
           keyword: "#F97583",
           operator: "#F97583",
-          "function": "#B392F0",
+          function: "#B392F0",
           "class-name": "#B392F0",
           decorator: "#B392F0",
           number: "#79B8FF",
@@ -316,7 +342,8 @@
           var out = [];
           flat(Prism.tokenize(code, Prism.languages[LANGS[lang]]), null, []).forEach(function (t) {
             t.content.split(/(\n)/).forEach(function (part) {
-              if (part) out.push({ content: part, color: part === "\n" ? FG : t.color, fontStyle: 0 });
+              if (part)
+                out.push({ content: part, color: part === "\n" ? FG : t.color, fontStyle: 0 });
             });
           });
           return out;
@@ -329,7 +356,10 @@
           for (var i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
           for (var i = n - 1; i >= 0; i--)
             for (var j = m - 1; j >= 0; j--)
-              dp[i][j] = prev[i].content === cur[j].content ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+              dp[i][j] =
+                prev[i].content === cur[j].content
+                  ? dp[i + 1][j + 1] + 1
+                  : Math.max(dp[i + 1][j], dp[i][j + 1]);
           var i = 0,
             j = 0;
           while (i < n && j < m) {
@@ -346,7 +376,9 @@
         }
         var codes = DEF.codes.map(function (d, k) {
           var v = V[DEF.fields[k]];
-          return typeof v === "string" && v.replace(/\s/g, "") ? v.replace(/\r/g, "").replace(/\t/g, "  ") : d;
+          return typeof v === "string" && v.replace(/\s/g, "")
+            ? v.replace(/\r/g, "").replace(/\t/g, "  ")
+            : d;
         });
         var states = [];
         codes.forEach(function (code, k) {
@@ -359,11 +391,18 @@
           states.push({ code: code, tokens: tk });
         });
         window.__TOKENS = {};
-        window.__TOKENS[DEF.seq] = { lang: lang, theme: "github-dark", bg: "#24292e", fg: "#e1e4e8", states: states };
+        window.__TOKENS[DEF.seq] = {
+          lang: lang,
+          theme: "github-dark",
+          bg: "#24292e",
+          fg: "#e1e4e8",
+          states: states,
+        };
         var line = parseInt(V.line, 10);
         window.__BLOCK = DEF.block;
         window.__BLOCK.id = "code-scroll";
-        if (DEF.block.line) window.__BLOCK.line = (line >= 1 ? line : DEF.line1) - (1 - DEF.lineBase);
+        if (DEF.block.line)
+          window.__BLOCK.line = (line >= 1 ? line : DEF.line1) - (1 - DEF.lineBase);
         var cues = String(V.cues || "")
           .split(",")
           .map(function (v) {
@@ -375,9 +414,14 @@
           // default: 2 s after the last move of the content (the pad to the mount length is not content)
           var end = 0;
           tl.getChildren(false, true, true).forEach(function (c) {
-            if (!(c.startTime() === 0 && c.duration() >= tl.duration() - 0.001)) end = Math.max(end, c.endTime());
+            if (!(c.startTime() === 0 && c.duration() >= tl.duration() - 0.001))
+              end = Math.max(end, c.endTime());
           });
-          tl.to(document.getElementById("kdscro-root"), { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[1]) ? cues[1] : Math.max(DEF.exitAt, end + 2));
+          tl.to(
+            document.getElementById("kdscro-root"),
+            { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[1]) ? cues[1] : Math.max(DEF.exitAt, end + 2),
+          );
         };
         var root = document.getElementById("kdscro-root");
         // своя графика сцены – из меток темы: фон и кромка растворения
@@ -395,9 +439,11 @@
           .join(",");
         window.__kodAccentCss = getComputedStyle(probe).color;
         probe.remove();
-        
+
         var fname = document.getElementById("kdscro-fname");
-        if (fname) fname.textContent = typeof V.filename === "string" && V.filename.trim() ? V.filename.trim() : DEF.filename;
+        if (fname)
+          fname.textContent =
+            typeof V.filename === "string" && V.filename.trim() ? V.filename.trim() : DEF.filename;
       })();
     </script>
 
@@ -443,7 +489,12 @@
             keyToEl.set(t.key, span);
           }
           var last = codeEl.lastChild;
-          if (last && last.className === "line" && last.children.length === 0)
+          if (
+            last &&
+            last !== codeEl.firstChild &&
+            last.className === "line" &&
+            last.children.length === 0
+          )
             codeEl.removeChild(last);
           return keyToEl;
         }
@@ -551,8 +602,17 @@
             parseFloat(edCs.borderBottomWidth) -
             parseFloat(barCs.height);
           var LH = Math.max(parseFloat(lineCs.lineHeight) || 0, parseFloat(lineCs.minHeight) || 0);
-          var lineCenter = parseFloat(codeCs.top) + parseFloat(codeCs.paddingTop) + idx * LH + LH / 2;
-          var dy = surfH * 0.5 - lineCenter;
+          var pad = parseFloat(codeCs.top);
+          var lineCenter = pad + parseFloat(codeCs.paddingTop) + idx * LH + LH / 2;
+          // Scroll by whole rows, as an editor does: the target line as near the middle as the
+          // row grid allows, the top row at rest flush with the window's top edge (not cut by
+          // the title bar), never above line 1 or past the last row; the sliver under the last
+          // whole row is clipped, so no row rests half-cut at the bottom edge.
+          var rows = Math.floor(surfH / LH);
+          var n = Math.round((lineCenter - surfH * 0.5 - pad) / LH);
+          n = Math.max(0, Math.min(Math.max(0, lines.length - rows), n));
+          var dy = -pad - n * LH;
+          surface.style.clipPath = "inset(0 0 " + (surfH - rows * LH) + "px 0)";
           // the box is placed by layout inside its line: 8 px into the gutter side, flush with the
           // line's right end so the code's right padding keeps it clear of the window edge
           var box = document.createElement("div");
@@ -567,9 +627,12 @@
           tl.to(parts.scene, { opacity: 1, duration: FADE, ease: "power1.out" }, start);
           tl.set(box, { opacity: 0 }, 0);
           var at = start + FADE + 0.35;
+          // the start rests on the same row grid as the end (the nearest whole row at or below the
+          // natural top): with the 28 px top it left the clip cutting the last row in half before the scroll
+          var y0 = Math.ceil(pad / LH) * LH - pad;
           tl.fromTo(
             [code, parts.gutter],
-            { y: 0 },
+            { y: y0 },
             { y: dy, duration: SCROLL, ease: "power2.inOut" },
             at,
           );
@@ -609,9 +672,17 @@
             tl.fromTo(
               "#kdscro-editor",
               { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.985 },
-              { xPercent: -50, yPercent: -50, opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" },
+              {
+                xPercent: -50,
+                yPercent: -50,
+                opacity: 1,
+                scale: 1,
+                duration: 0.5,
+                ease: "power2.out",
+              },
               0,
             );
+
             buildEffect(tl, surface, spec);
             var dur = parseFloat(root.dataset.duration) || tl.duration();
             tl.to({}, { duration: dur }, 0); // pad to full composition length
