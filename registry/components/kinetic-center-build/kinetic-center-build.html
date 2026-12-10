@@ -257,7 +257,7 @@
               var pushDuration = 13 / 30;
               var authoredBuildDuration =
                 firstDuration + Math.max(0, words.length - 1) * pushDuration;
-              var availableBuildDuration = Math.max(0.25, duration - 0.5);
+              var availableBuildDuration = Math.max(0.25, duration - (0.5 + 0.3 * words.length)); // spec.md:48 – the built line holds 0.5 s + 0.3 s a word
               var timingScale = Math.min(1, availableBuildDuration / authoredBuildDuration);
               firstDuration *= timingScale;
               pushDuration *= timingScale;
