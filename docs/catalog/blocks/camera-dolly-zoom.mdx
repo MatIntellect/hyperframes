@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/camera-dolly-zoom.html"
   title="Dolly Zoom"
   variables={[{"id":"label","type":"string","role":"content","label":"Label","description":"Plate in the lower left corner of the scene. Empty hides it.","maxLength":30,"default":"Эффект Хичкока"},{"id":"direction","type":"enum","role":"style","label":"Dolly direction","description":"out pulls the camera back and zooms in, the background rushes in. in pushes the camera forward and zooms out, the background falls away.","default":"out","options":[{"value":"out","label":"Dolly out + zoom in (background rushes in)"},{"value":"in","label":"Dolly in + zoom out (background falls away)"}]},{"id":"strength","type":"number","role":"style","label":"Move strength (end / start distance ratio)","default":2,"min":1.1,"max":4,"step":0.1},{"id":"subjectDistance","type":"number","role":"style","label":"Camera-to-subject distance at the start of the move","default":1400,"min":600,"max":3000,"step":50,"unit":"px"},{"id":"easing","type":"enum","role":"style","label":"Dolly easing","default":"power2.inOut","options":[{"value":"none","label":"Linear"},{"value":"sine.inOut","label":"Sine in-out"},{"value":"power1.inOut","label":"Power1 in-out"},{"value":"power2.inOut","label":"Power2 in-out"},{"value":"power3.inOut","label":"Power3 in-out"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the dolly starts, 2 it ends and the shot holds, 3 the scene fades out (only when exit is fade). Empty keeps 0 and 4.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the last camera position to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":331}}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":332}}
   attribution={{"path":"registry/blocks/camera-dolly-zoom","tags":["camera","depth","3d","cinematic"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/camera-dolly-zoom/camera-dolly-zoom.html"
@@ -288,7 +288,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           "px;height:" +
           620 * k +
           "px;transform:translateZ(0px)";
-        sub.querySelector(".cdz-head").style.cssText = "width:" + 120 * k + "px;height:" + 120 * k + "px";
+        sub.querySelector(".cdz-head").style.cssText =
+          "width:" + 120 * k + "px;height:" + 120 * k + "px";
         sub.querySelector(".cdz-body").style.cssText =
           "width:" +
           240 * k +
