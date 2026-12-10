@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/device-frame-stage.html"
   title="Device Frame Stage"
   variables={[{"id":"device","type":"enum","role":"layout","label":"Device kind","default":"phone","options":[{"value":"phone","label":"Phone"},{"value":"tablet","label":"Tablet"}]},{"id":"cutout","type":"enum","role":"layout","label":"Camera cutout","default":"none","options":[{"value":"none","label":"None"},{"value":"island","label":"Island"},{"value":"notch","label":"Notch"}]},{"id":"body","type":"enum","role":"style","label":"Body material","default":"graphite","options":[{"value":"graphite","label":"Graphite"},{"value":"silver","label":"Silver"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":466}}
-  attribution={{"path":"registry/components/device-frame-stage","tags":["prop","device","mobile","tablet","ui-props","holdable"]}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":603}}
+  attribution={{"path":"registry/components/device-frame-stage","tags":["prop","device","mobile","tablet","ui-props","holdable","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/device-frame-stage/device-frame-stage.html"
 >
@@ -33,9 +33,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="device-frame-stage"
   data-composition-duration="5"
   data-composition-variables='[
-    { "id": "device", "type": "enum", "role": "layout", "label": "Device kind", "default": "phone", "options": [{ "value": "phone", "label": "Phone" }, { "value": "tablet", "label": "Tablet" }] },
-    { "id": "cutout", "type": "enum", "role": "layout", "label": "Camera cutout", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "island", "label": "Island" }, { "value": "notch", "label": "Notch" }] },
-    { "id": "body", "type": "enum", "role": "style", "label": "Body material", "default": "graphite", "options": [{ "value": "graphite", "label": "Graphite" }, { "value": "silver", "label": "Silver" }] }
+    { "id": "device", "type": "enum", "role": "layout", "label": "Device kind", "description": "phone or tablet: sets the outer proportions of the device and the logical viewport its screen content is authored at.", "default": "phone", "options": [{ "value": "phone", "label": "Phone" }, { "value": "tablet", "label": "Tablet" }] },
+    { "id": "cutout", "type": "enum", "role": "layout", "label": "Camera cutout", "description": "Camera cutout at the top of the screen. It must match the safe area of the screen content.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "island", "label": "Island" }, { "value": "notch", "label": "Notch" }] },
+    { "id": "body", "type": "enum", "role": "style", "label": "Body material", "description": "Tone of the device body material.", "default": "graphite", "options": [{ "value": "graphite", "label": "Graphite" }, { "value": "silver", "label": "Silver" }] }
   ]'
 >
   <!--
@@ -48,7 +48,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     hardware reveal, glare sweep, or camera-lens tour, ever.
 
     This file is a mountable HyperFrames sub-composition (see
-    skills/hyperframes-core/references/sub-compositions.md): a host
+    skills/hyperframes/references/format.md): a host
     composition embeds it via a clip carrying data-composition-src, a
     matching data-composition-id, and its own data-start / data-duration /
     data-track-index / data-width / data-height. Everything the render needs
@@ -56,8 +56,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     data-height are declarative reference metadata only (the linter's
     root-dimensions contract) -- the CSS never reads them, and the device
     sizes relative to whatever host box it actually lands in (cqh/cqw), so
-    it never needs to be opened or rendered standalone. See demo.html for
-    the reference mount.
+    it never needs to be opened or rendered standalone.
+
+    Reference mount, the device in the graphics field of a vertical frame,
+    its screen given by the host page (see "Screen slot" below):
+      <template data-slot="device-frame-stage-screen"><img src="assets/screen.png" alt="" /></template>
+      <div id="device" class="clip" data-composition-id="device-frame-stage"
+        data-composition-src="compositions/components/device-frame-stage.html"
+        data-variable-values='{"device":"phone","cutout":"island","body":"graphite"}'
+        data-start="<when the device rises>" data-duration="5" data-track-index="<a free track>"
+        data-width="780" data-height="1180"
+        style="position: absolute; left: 150px; top: 180px; width: 780px; height: 1180px"></div>
 
     Compiled from: fixture + mobile mechanics inventory #1 + device-frame-spec.md
     (~/dev/hyperframes-corpus-data/mobile/device-frame-spec.md), the
@@ -66,6 +75,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     Use when: a scene needs to stage mobile or tablet UI as a physical
     product (hero product demo, gesture-led interaction, screen swap) rather
     than a bare floating screenshot.
+
+    Screen slot: the caller puts the screen in an inert template anywhere in
+    the HOST page, no edit of this file:
+      <template data-slot="device-frame-stage-screen"> ... </template>
+    Content is authored at the device's logical viewport (390x844 phone,
+    768x1024 tablet); img/video children fill it. Without the template the
+    screen shows a dark grey skeleton of an app.
 
     Variables (data-composition-variables above):
       device  enum phone|tablet          default "phone"     canonical outer ratio + logical viewport
@@ -97,6 +113,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   <body>
     <template>
       <style>
+        @font-face {
+          font-family: "Bebas Neue";
+          src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+          font-weight: 700;
+          font-display: block;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range:
+            U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+            U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range:
+            U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+            U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+            U+2C60-2C7F, U+A720-A7FF;
+        }
         *,
         *::before,
         *::after {
@@ -201,7 +249,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           height: 100%;
           overflow: hidden;
           border-radius: var(--screen-radius);
-          background: var(--surface, #f5f6f8);
+          background: var(--surface, #18181a);
           box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.42);
           isolation: isolate;
           container-type: size;
@@ -241,24 +289,81 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           height: 100%;
         }
 
-        /* Visible only while the slot is empty (comments do not count toward
-           :empty); vanishes the moment an installing agent drops real content
-           in, no cleanup required. */
-        .device-screen-slot:empty {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border: 1px dashed var(--border, rgba(15, 23, 42, 0.16));
-          border-radius: calc(var(--screen-radius) * 0.4);
+        .device-screen-slot > img,
+        .device-screen-slot > video {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
         }
 
-        .device-screen-slot:empty::before {
-          content: "screen slot: replace with reconstructed UI";
-          padding: var(--space-2, 16px);
-          color: var(--muted, #94a3b8);
-          font-family: var(--font-body, Inter, system-ui, sans-serif);
-          font-size: 15px;
-          text-align: center;
+        /* Default screen: a dark grey skeleton of an app (header with the
+           app mark at L1, hero block, three list rows); placeholder, so no
+           accent (placeholder-material.md, Accent), drawn in logical screen
+           pixels as percentages so it fits the phone and the tablet viewport.
+           A host template with data-slot="device-frame-stage-screen" replaces
+           it (see the SLOT note in the script). */
+        .dfs-skel {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 3%;
+          padding: 8% 7%;
+          background: var(--surface, #18181a);
+        }
+
+        .dfs-skel-top {
+          display: flex;
+          align-items: center;
+          gap: 5%;
+          height: 5%;
+        }
+
+        .dfs-skel-mark {
+          height: 100%;
+          aspect-ratio: 1;
+          border-radius: 28%;
+          background: color-mix(in srgb, var(--fg, #f2f2f2) 72%, transparent);
+        }
+
+        .dfs-skel-line {
+          height: 34%;
+          border-radius: 999px;
+          background: color-mix(in srgb, var(--fg, #f2f2f2) 22%, var(--surface, #18181a));
+        }
+
+        .dfs-skel-top .dfs-skel-line {
+          width: 46%;
+        }
+
+        .dfs-skel-hero {
+          flex: 0 0 26%;
+          border-radius: 18px;
+          background: color-mix(in srgb, var(--fg, #f2f2f2) 6%, var(--surface, #18181a));
+        }
+
+        .dfs-skel-row {
+          display: flex;
+          align-items: center;
+          gap: 6%;
+          flex: 0 0 11%;
+          padding: 0 6%;
+          border-radius: 16px;
+          background: color-mix(in srgb, var(--fg, #f2f2f2) 6%, var(--surface, #18181a));
+        }
+
+        .dfs-skel-row::before {
+          content: "";
+          height: 46%;
+          aspect-ratio: 1;
+          border-radius: 26%;
+          background: color-mix(in srgb, var(--fg, #f2f2f2) 14%, var(--surface, #18181a));
+        }
+
+        .dfs-skel-row .dfs-skel-line {
+          width: 52%;
+          background: color-mix(in srgb, var(--muted, #8a8a90) 40%, var(--surface, #18181a));
         }
 
         .device-cutout {
@@ -310,12 +415,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               <div class="screen-viewport">
                 <div class="screen-safe-area">
                   <div class="device-screen-slot" data-screen-slot>
-                    <!-- EDIT ZONE: replace with reconstructed product UI, or
-                         nest a <div data-composition-src="..." data-duration="...">
-                         sub-composition host. Author content at the device's
-                         logical viewport (390x844 phone, 768x1024 tablet);
-                         this slot is pre-scaled for you, so keep coordinates
-                         in logical screen pixels, never canvas pixels. -->
+                    <div class="dfs-skel" aria-hidden="true">
+                      <div class="dfs-skel-top">
+                        <i class="dfs-skel-mark"></i><i class="dfs-skel-line"></i>
+                      </div>
+                      <div class="dfs-skel-hero"></div>
+                      <div class="dfs-skel-row"><i class="dfs-skel-line"></i></div>
+                      <div class="dfs-skel-row"><i class="dfs-skel-line"></i></div>
+                      <div class="dfs-skel-row"><i class="dfs-skel-line"></i></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -334,6 +442,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var frame = root.querySelector(".device-frame");
           var screen = root.querySelector(".device-screen");
           var viewport = root.querySelector(".screen-viewport");
+          var slot = root.querySelector("[data-screen-slot]");
+
+          // SLOT. The caller's screen lives in an inert template at HOST
+          // DOCUMENT level (the mount wipes the host clip's children and
+          // templates never render); the scoped document only sees this
+          // composition, so the lookup goes through ownerDocument. Author the
+          // content at the device's logical viewport (390x844 phone, 768x1024
+          // tablet): the slot is pre-scaled, keep logical screen pixels.
+          var hostDoc = root.ownerDocument;
+          var screenTpl = null;
+          try {
+            screenTpl = hostDoc.querySelector('template[data-slot="device-frame-stage-screen"]');
+          } catch (error) {
+            screenTpl = null;
+          }
+          if (screenTpl) {
+            slot.replaceChildren(hostDoc.importNode(screenTpl.content, true));
+          }
 
           var declared = {};
           try {
@@ -343,7 +469,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               },
             );
           } catch (error) {}
-          var vars = Object.assign({}, declared, window.__hfVariables || {});
+          // Official read (format.md:91): getVariables() merges the declared defaults with
+          // the host's per-mount data-variable-values; __hfVariables never carried them,
+          // so device, cutout and body always fell back to their defaults.
+          var vars =
+            window.__hyperframes && window.__hyperframes.getVariables
+              ? window.__hyperframes.getVariables()
+              : Object.assign({}, declared, window.__hfVariables || {});
 
           var device = vars.device === "tablet" ? "tablet" : "phone";
           var cutout = vars.cutout === "island" || vars.cutout === "notch" ? vars.cutout : "none";
@@ -359,10 +491,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           viewport.style.setProperty("--logical-width", String(logicalWidth));
           viewport.style.setProperty("--logical-height", String(logicalHeight));
 
+          // The layout width, not getBoundingClientRect: at mount the frame stands at
+          // its entry scale 0.94, and a transformed width left the screen 6% short.
           function updateScreenScale() {
-            var rect = screen.getBoundingClientRect();
-            if (rect.width > 0)
-              viewport.style.setProperty("--screen-scale", String(rect.width / logicalWidth));
+            var width = screen.clientWidth;
+            if (width > 0)
+              viewport.style.setProperty("--screen-scale", String(width / logicalWidth));
           }
           updateScreenScale();
           if (typeof ResizeObserver !== "undefined") {
@@ -381,7 +515,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var duration = Math.max(
             0.001,
             parseFloat(
-              root.dataset.duration || html.getAttribute("data-composition-duration") || "5",
+              ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                .dataset.duration ||
+                html.getAttribute("data-composition-duration") ||
+                "5",
             ),
           );
 
@@ -540,7 +677,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `prop` `device` `mobile` `tablet` `ui-props` `holdable`.
+Tagged `prop` `device` `mobile` `tablet` `ui-props` `holdable` `vertical`.
 
 ## Related topics
 

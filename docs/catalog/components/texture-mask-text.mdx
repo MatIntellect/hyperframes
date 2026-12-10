@@ -1,6 +1,6 @@
 ---
 title: "Texture Mask Text"
-description: "CSS luminance masks that cut holes through letterforms - 66 pre-built texture masks from ambientCG PBR color maps"
+description: "Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. CSS luminance masks that cut holes through letterforms - 66 pre-built texture masks from ambientCG PBR color maps"
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Texture Mask Text</h1>
-  <p>CSS luminance masks that cut holes through letterforms - 66 pre-built texture masks from ambientCG PBR color maps</p>
+  <p>Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. CSS luminance masks that cut holes through letterforms - 66 pre-built texture masks from ambientCG PBR color maps</p>
 </div>
 
 <CatalogDetail
@@ -19,7 +19,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   title="Texture Mask Text"
   variables={[]}
   meta={{"category":"Texture","badge":"Stable","codeLines":379}}
-  attribution={{"path":"registry/components/texture-mask-text","tags":["text","text-effect","effect","texture","mask"]}}
+  attribution={{"path":"registry/components/texture-mask-text","tags":["text","text-effect","effect","texture","mask","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/texture-mask-text/texture-mask-text.html"
 >
@@ -131,7 +131,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <style>
   .hf-texture-text {
-    color: #fff;
+    color: var(--fg, #f2f2f2);
     -webkit-mask-size: var(--mask-size, cover);
     mask-size: var(--mask-size, cover);
     -webkit-mask-position: var(--mask-position, center);
@@ -893,7 +893,7 @@ window.__timelines["my-composition"] = tl;
 
 {/* hf:generated-footer */}
 
-Tagged `text` `text-effect` `effect` `texture` `mask`.
+Tagged `text` `text-effect` `effect` `texture` `mask` `vertical`.
 
 ## Related topics
 

@@ -1,6 +1,6 @@
 ---
 title: "Colorama Wipe"
-description: "Headline reveal through a feathered, leaning wipe front that is blurred and colour-mapped as it passes, then settles to clean type and wipes off again — the After Effects masked-text + Compound Blur + Colorama 'shiny wipe' as a deterministic canvas effect on any text element"
+description: "Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. Headline reveal through a feathered, leaning wipe front that is blurred and colour-mapped in the brand red as it passes, then settles to clean type in the host text colour and wipes off again."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Colorama Wipe</h1>
-  <p>Headline reveal through a feathered, leaning wipe front that is blurred and colour-mapped as it passes, then settles to clean type and wipes off again — the After Effects masked-text + Compound Blur + Colorama 'shiny wipe' as a deterministic canvas effect on any text element</p>
+  <p>Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. Headline reveal through a feathered, leaning wipe front that is blurred and colour-mapped in the brand red as it passes, then settles to clean type in the host text colour and wipes off again.</p>
 </div>
 
 <CatalogDetail
@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/colorama-wipe.html"
   title="Colorama Wipe"
   variables={[]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":358}}
-  attribution={{"path":"registry/components/colorama-wipe","tags":["text","reveal","wipe","colorama","gradient","blur","headline","saas"]}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":375}}
+  attribution={{"path":"registry/components/colorama-wipe","tags":["text","reveal","wipe","colorama","gradient","blur","headline","saas","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/colorama-wipe/colorama-wipe.html"
 >
@@ -53,14 +53,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Options (all optional):
     at        seconds on the host timeline the wipe enters (default 0)
     in        entry wipe duration, s (0.75)      hold   fully revealed, s (2.0)      out   exit wipe, s (0.55)
-    cycle     Colorama output cycle, [[pos 0..1, [r,g,b]], ...] intensity -> colour (default: black -> navy ->
-              blue -> azure -> cyan -> violet -> lavender -> white)
+    cycle     Colorama output cycle, [[pos 0..1, [r,g,b]], ...] intensity -> colour (default: built from --brand: black ->
+              dark brand -> brand -> lifted brand -> brand -> pale brand -> white)
     feather   front softness as a multiple of the text height (2.4)
     tilt      lean of the front in degrees; the bottom of a glyph lags the top (40)
     blur      compound-blur maximum as a multiple of the text height (0.15)
     trail     fraction of the text width behind the front still blurred (0.55)
     noise     intensity jitter 0..1 (0.03)
-    crisp     fade a sharp copy on top once the front has cleared the text (true)
+    crisp     fade a sharp copy (in the element's own CSS colour) on top once the front has cleared the text (true)
     scale     effect canvas resolution as a fraction of the box (0.5); 1 for hero type over ~600 px
 
   Deterministic: no Math.random, no clocks; every frame is a pure function of the timeline time.
@@ -91,19 +91,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       in: 0.75,
       hold: 2.0,
       out: 0.55,
-      cycle: [
-        [0.0, [0, 0, 0]],
-        [0.18, [0, 0, 0]],
-        [0.28, [0, 2, 127]],
-        [0.4, [8, 20, 240]],
-        [0.5, [26, 122, 224]],
-        [0.58, [80, 225, 240]],
-        [0.66, [20, 24, 220]],
-        [0.76, [50, 50, 240]],
-        [0.87, [128, 128, 242]],
-        [0.95, [200, 198, 240]],
-        [1.0, [242, 238, 252]],
-      ],
+      cycle: null, // null: built from the element's --brand at attach (brandCycle), so the pass follows the reel palette
       feather: 2.4,
       tilt: 40,
       blur: 0.15,
@@ -129,6 +117,35 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         for (var c = 0; c < 3; c++) out[i * 3 + c] = ca[c] + (cb[c] - ca[c]) * u;
       }
       return out;
+    }
+    // the default pass is the brand colour at Colorama's intensity steps: black, shades, the colour itself, then lifts
+    // toward white; one source with the reel palette (--brand), no RGB written into the file
+    function brandCycle(el, ctx) {
+      var raw = getComputedStyle(el).getPropertyValue("--brand").trim() || "#ff0000";
+      ctx.fillStyle = "#ff0000";
+      ctx.fillStyle = raw;
+      var hex = /^#[0-9a-f]{6}$/i.test(ctx.fillStyle) ? ctx.fillStyle : "#ff0000";
+      var rgb = [1, 3, 5].map(function (i) {
+        return parseInt(hex.slice(i, i + 2), 16);
+      });
+      function shade(k) {
+        return rgb.map(function (v) {
+          return k <= 1 ? v * k : v + (255 - v) * (k - 1);
+        });
+      }
+      return [
+        [0.0, shade(0)],
+        [0.18, shade(0)],
+        [0.28, shade(0.43)],
+        [0.4, shade(0.78)],
+        [0.5, shade(1)],
+        [0.58, shade(1.2)],
+        [0.66, shade(0.82)],
+        [0.76, shade(1.16)],
+        [0.87, shade(1.5)],
+        [0.95, shade(1.78)],
+        [1.0, shade(1.95)],
+      ];
     }
     function hash(x, y, f) {
       var h = (x * 374761393 + y * 668265263 + f * 2147483647) | 0;
@@ -226,7 +243,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       });
       var mapC = mk(FW, FH),
         mapctx = mapC.getContext("2d", { willReadFrequently: true });
-      var LUT = lut(o.cycle);
+      var LUT = lut(o.cycle || brandCycle(el, cctx));
       var dxT = Math.cos(TILT),
         dyT = Math.sin(TILT);
 
@@ -346,7 +363,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             opOut = 1 - Math.min(1, Math.max(0, pOut / 0.35));
           cctx.globalAlpha = opIn * opOut;
           if (cctx.globalAlpha > 0) {
-            cctx.fillStyle = "#fff";
+            cctx.fillStyle = cs.color; // the clean copy lands in the host text colour
             cctx.font = font;
             cctx.textBaseline = "middle";
             cctx.textAlign = "center";
@@ -411,7 +428,7 @@ you paste it into.
 
 {/* hf:generated-footer */}
 
-Tagged `text` `reveal` `wipe` `colorama` `gradient` `blur` `headline` `saas`.
+Tagged `text` `reveal` `wipe` `colorama` `gradient` `blur` `headline` `saas` `vertical`.
 
 ## Related topics
 

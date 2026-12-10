@@ -1,6 +1,6 @@
 ---
 title: "Shimmer Sweep"
-description: "Animated light sweep across text or elements using a CSS gradient mask — ideal for AI accents and premium reveals"
+description: "Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. Animated pass of the brand colour across light text: a soft band sweeps the letters left to right and leaves the dark ground untouched."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Shimmer Sweep</h1>
-  <p>Animated light sweep across text or elements using a CSS gradient mask — ideal for AI accents and premium reveals</p>
+  <p>Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. Animated pass of the brand colour across light text: a soft band sweeps the letters left to right and leaves the dark ground untouched.</p>
 </div>
 
 <CatalogDetail
@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/shimmer-sweep.html"
   title="Shimmer Sweep"
   variables={[]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":66}}
-  attribution={{"path":"registry/components/shimmer-sweep","tags":["text","shimmer","highlight","effect"]}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":69}}
+  attribution={{"path":"registry/components/shimmer-sweep","tags":["text","shimmer","highlight","effect","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/shimmer-sweep/shimmer-sweep.html"
 >
@@ -36,7 +36,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   the sweep position for deterministic frame-by-frame rendering.
 
   Customize:
-  - --shimmer-color: highlight color (default rgba(255,255,255,0.6))
+  - --shimmer-color: colour of the pass (default the brand red; multiplied into the text, so it shows on
+    light type and leaves the dark ground untouched)
   - --shimmer-width: highlight band width as % (default 20%)
   - --shimmer-angle: sweep angle (default 120deg)
   - Timeline duration/ease: adjust in the script below
@@ -59,11 +60,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       var(--shimmer-angle, 120deg),
       transparent 0%,
       transparent calc(var(--shimmer-pos, -20%) - var(--shimmer-width, 20%) / 2),
-      var(--shimmer-color, rgba(255, 255, 255, 0.6)) var(--shimmer-pos, -20%),
+      var(--shimmer-color, var(--brand, #ff0000)) var(--shimmer-pos, -20%),
       transparent calc(var(--shimmer-pos, -20%) + var(--shimmer-width, 20%) / 2),
       transparent 100%
     );
-    mix-blend-mode: overlay;
+    /* multiply: a white overlay pass is invisible on the light type of a dark reel; a colour multiplied
+       into the letters reads, and over the dark ground it changes nothing */
+    mix-blend-mode: multiply;
   }
 </style>
 
@@ -119,7 +122,7 @@ you paste it into.
 
 {/* hf:generated-footer */}
 
-Tagged `text` `shimmer` `highlight` `effect`.
+Tagged `text` `shimmer` `highlight` `effect` `vertical`.
 
 ## Related topics
 

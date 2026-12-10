@@ -1,6 +1,6 @@
 ---
 title: "Freeze-Frame Dressing"
-description: "Timeline-driven paper, tape, and flash dressing for a freeze-frame or background-removed subject"
+description: "Transparent dressing for a freeze-frame: a flash hits, a torn paper sheet in brand colours screens over the shot and two strips of tape land on its corners. Cues set the hit; holds or fades."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Freeze-Frame Dressing</h1>
-  <p>Timeline-driven paper, tape, and flash dressing for a freeze-frame or background-removed subject</p>
+  <p>Transparent dressing for a freeze-frame: a flash hits, a torn paper sheet in brand colours screens over the shot and two strips of tape land on its corners. Cues set the hit; holds or fades.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="freeze-frame-dressing"
   compositionSrc="compositions/freeze-frame-dressing.html"
   title="Freeze-Frame Dressing"
-  variables={[]}
-  meta={{"duration":4,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":120}}
+  variables={[{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the flash hits on the freeze (paper and two strips of tape follow within 0.5 s), 2 the dressing fades out (only when exit is fade). Empty keeps 1.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the paper and tape to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":119}}
   attribution={{"path":"registry/blocks/freeze-frame-dressing","tags":["freeze-frame","cutout","scrapbook","paper","social","overlay","media-treatment-overlay"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/freeze-frame-dressing/freeze-frame-dressing.html"
@@ -28,122 +28,121 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html freeze-frame-dressing.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the flash hits on the freeze (paper and two strips of tape follow within 0.5 s), 2 the dressing fades out (only when exit is fade). Empty keeps 1.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the paper and tape to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      *,
-      *::before,
-      *::after {
+      * {
+        margin: 0;
+        padding: 0;
         box-sizing: border-box;
       }
-
       html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
       body {
         width: 1920px;
         height: 1080px;
-        margin: 0;
-        overflow: hidden;
-        background: transparent;
       }
-
-      #hf-freeze-paper {
+      #ffd-root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #ffd-box {
+        position: absolute;
+        inset: 0;
+      }
+      #ffd-paper {
         position: absolute;
         inset: 0;
         opacity: 0;
         background:
-          linear-gradient(115deg, rgb(248 84 73 / 86%) 0 16%, transparent 16%),
-          linear-gradient(345deg, rgb(255 221 82 / 92%) 0 17%, transparent 17%),
-          linear-gradient(rgb(244 240 224 / 78%), rgb(244 240 224 / 78%));
+          linear-gradient(115deg, color-mix(in srgb, var(--accent, #ff0000) 86%, transparent) 0 16%, transparent 16%),
+          linear-gradient(345deg, color-mix(in srgb, var(--muted, #8a8a90) 92%, transparent) 0 17%, transparent 17%),
+          linear-gradient(color-mix(in srgb, var(--fg, #f2f2f2) 78%, transparent), color-mix(in srgb, var(--fg, #f2f2f2) 78%, transparent));
         clip-path: polygon(2% 8%, 97% 2%, 94% 94%, 6% 98%);
         mix-blend-mode: screen;
-        pointer-events: none;
       }
-
-      .hf-freeze-tape {
+      .ffd-tape {
         position: absolute;
-        width: 12.5vmin;
-        height: 2.9vmin;
+        width: 135px;
+        height: 31px;
         opacity: 0;
-        background: rgb(255 236 168 / 76%);
-        border: 1px solid rgb(110 91 55 / 18%);
-        box-shadow: 0 0.3vmin 0.8vmin rgb(20 16 10 / 18%);
-        pointer-events: none;
+        background: color-mix(in srgb, var(--fg, #f2f2f2) 76%, transparent);
+        border: 1px solid color-mix(in srgb, var(--muted, #8a8a90) 30%, transparent);
+        box-shadow: 0 3px 9px rgb(0 0 0 / 18%);
       }
-
-      #hf-freeze-tape-a {
+      #ffd-tape-a {
         top: 8%;
         left: 12.5%;
-        transform: rotate(-8deg);
+        rotate: -8deg;
       }
-
-      #hf-freeze-tape-b {
+      #ffd-tape-b {
         right: 12.5%;
         bottom: 7%;
-        transform: rotate(7deg);
+        rotate: 7deg;
       }
-
-      #hf-freeze-flash {
+      #ffd-flash {
         position: absolute;
         inset: 0;
         opacity: 0;
-        background: #fff;
-        pointer-events: none;
+        background: var(--fg, #f2f2f2);
       }
+      
     </style>
   </head>
   <body>
-    <div
-      id="freeze-frame-dressing"
-      data-composition-id="freeze-frame-dressing"
-      data-start="0"
-      data-duration="4"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="hf-freeze-paper" aria-hidden="true"></div>
-      <div id="hf-freeze-tape-a" class="hf-freeze-tape" aria-hidden="true"></div>
-      <div id="hf-freeze-tape-b" class="hf-freeze-tape" aria-hidden="true"></div>
-      <div id="hf-freeze-flash" aria-hidden="true"></div>
+    <div id="ffd-root" data-composition-id="freeze-frame-dressing" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="ffd-box">
+        <div id="ffd-paper"></div>
+        <div id="ffd-tape-a" class="ffd-tape"></div>
+        <div id="ffd-tape-b" class="ffd-tape"></div>
+        <div id="ffd-flash"></div>
+      </div>
     </div>
-
     <script>
-      window.__timelines = window.__timelines || {};
+      (function () {
+        var root = document.getElementById("ffd-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var hit = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 1;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
 
-      var paper = document.getElementById("hf-freeze-paper");
-      var host = paper && paper.closest("[data-composition-id]");
-      if (!host) throw new Error("Freeze-Frame Dressing could not find its composition host");
-
-      var compositionId = host.getAttribute("data-composition-id");
-      var duration = Number(host.getAttribute("data-duration")) || 4;
-      var hit = Math.max(0.1, duration * 0.24);
-      var exit = Math.max(hit + 0.7, duration - 0.3);
-      var tl = gsap.timeline({ paused: true });
-
-      tl.to({}, { duration: duration, ease: "none" }, 0);
-      tl.to("#hf-freeze-flash", { opacity: 0.95, duration: 0.06, ease: "power2.out" }, hit);
-      tl.to("#hf-freeze-flash", { opacity: 0, duration: 0.24, ease: "power2.in" }, hit + 0.06);
-      tl.to("#hf-freeze-paper", { opacity: 0.64, duration: 0.18, ease: "power2.out" }, hit + 0.04);
-      tl.fromTo(
-        "#hf-freeze-tape-a",
-        { opacity: 0, scale: 1.18 },
-        { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" },
-        hit + 0.3,
-      );
-      tl.fromTo(
-        "#hf-freeze-tape-b",
-        { opacity: 0, scale: 1.18 },
-        { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" },
-        hit + 0.42,
-      );
-      tl.to(
-        ["#hf-freeze-paper", "#hf-freeze-tape-a", "#hf-freeze-tape-b"],
-        { opacity: 0, duration: 0.24, ease: "power2.in" },
-        exit,
-      );
-
-      window.__timelines[compositionId] = tl;
+        var tl = gsap.timeline({ paused: true });
+        tl.to("#ffd-flash", { opacity: 0.95, duration: 0.06, ease: "power2.out" }, hit);
+        tl.to("#ffd-flash", { opacity: 0, duration: 0.24, ease: "power2.in" }, hit + 0.06);
+        tl.to("#ffd-paper", { opacity: 0.64, duration: 0.18, ease: "power2.out" }, hit + 0.04);
+        tl.fromTo("#ffd-tape-a", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" }, hit + 0.3);
+        tl.fromTo("#ffd-tape-b", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" }, hit + 0.42);
+        if (exit === "fade")
+          tl.to(["#ffd-paper", "#ffd-tape-a", "#ffd-tape-b"], { opacity: 0, duration: 0.24, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > hit ? cues[1] : hit + 2.7);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["freeze-frame-dressing"] = tl;
+      })();
     </script>
   </body>
 </html>
@@ -165,14 +164,14 @@ That writes one file: `compositions/freeze-frame-dressing.html`.
 
 ## Add it to your video
 
-It runs for 4 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="freeze-frame-dressing"
   data-composition-src="compositions/freeze-frame-dressing.html"
   data-start="0"
-  data-duration="4"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

@@ -1,6 +1,6 @@
 ---
 title: "Rack Focus"
-description: "A focus pull with real aperture bokeh: the focal plane travels from a near subject to a far one, so one resolves as the other blows into hard-edged polygon discs that clip to a cat's eye toward the corners. A focus pull only reads against content at two clearly separated depths, so this block carries its own depth-layered night exterior and puts both subject depths on variables."
+description: "Focus pull with real aperture bokeh over a night exterior: the focal plane travels from a near string of lamps to far towers, one resolving as the other blows into hard-edged polygon discs that clip to a cat's eye at the corners. Lens, depths and cues are variables; holds."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Rack Focus</h1>
-  <p>A focus pull with real aperture bokeh: the focal plane travels from a near subject to a far one, so one resolves as the other blows into hard-edged polygon discs that clip to a cat's eye toward the corners. A focus pull only reads against content at two clearly separated depths, so this block carries its own depth-layered night exterior and puts both subject depths on variables.</p>
+  <p>Focus pull with real aperture bokeh over a night exterior: the focal plane travels from a near string of lamps to far towers, one resolving as the other blows into hard-edged polygon discs that clip to a cat's eye at the corners. Lens, depths and cues are variables; holds.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="rack-focus"
   compositionSrc="compositions/rack-focus.html"
   title="Rack Focus"
-  variables={[{"id":"nearfocus","type":"number","label":"Near focal distance","default":1.2,"min":0.2,"max":100,"step":0.05,"unit":"m"},{"id":"farfocus","type":"number","label":"Far focal distance","default":80,"min":0.3,"max":400,"step":0.5,"unit":"m"},{"id":"focallength","type":"number","label":"Focal length","default":85,"min":12,"max":300,"step":1,"unit":"mm"},{"id":"aperture","type":"number","label":"Aperture (f-number)","default":1.8,"min":0.95,"max":22,"step":0.05},{"id":"blades","type":"number","label":"Aperture blades (bokeh shape)","default":6,"min":3,"max":14,"step":1},{"id":"catseye","type":"number","label":"Cat eye clipping at the corners","default":0.62,"min":0,"max":1,"step":0.02},{"id":"pullstart","type":"number","label":"Pull start","default":1.2,"min":0,"max":30,"step":0.05,"unit":"s"},{"id":"pullduration","type":"number","label":"Pull duration","default":3.2,"min":0.1,"max":30,"step":0.05,"unit":"s"},{"id":"pullease","type":"string","label":"Pull easing (GSAP ease)","default":"power2.inOut","placeholder":"power2.inOut"},{"id":"bokeh","type":"number","label":"Bokeh exposure","default":1,"min":0,"max":3,"step":0.05},{"id":"backdrop","type":"color","label":"Backdrop","default":"#05060a"}]}
-  meta={{"duration":6,"width":1920,"height":1080,"category":"Showcases","badge":"Experimental","codeLines":605}}
+  variables={[{"id":"nearfocus","type":"number","role":"style","label":"Near focal distance","default":1.2,"min":0.2,"max":100,"step":0.05,"unit":"m"},{"id":"farfocus","type":"number","role":"style","label":"Far focal distance","default":80,"min":0.3,"max":400,"step":0.5,"unit":"m"},{"id":"focallength","type":"number","role":"style","label":"Focal length","default":85,"min":12,"max":300,"step":1,"unit":"mm"},{"id":"aperture","type":"number","role":"style","label":"Aperture (f-number)","default":1.8,"min":0.95,"max":22,"step":0.05},{"id":"blades","type":"number","role":"style","label":"Aperture blades (bokeh shape)","default":6,"min":3,"max":14,"step":1},{"id":"catseye","type":"number","role":"style","label":"Cat eye clipping at the corners","default":0.62,"min":0,"max":1,"step":0.02},{"id":"pullease","type":"string","role":"style","label":"Pull easing (GSAP ease)","default":"power2.inOut","maxLength":24},{"id":"bokeh","type":"number","role":"style","label":"Bokeh exposure","default":1,"min":0,"max":3,"step":0.05},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the focus pull starts, 2 it lands on the far subject and holds, 3 the scene fades out (only when exit is fade). Empty keeps 1.2 and 4.4.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the far focus to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":505}}
   attribution={{"path":"registry/blocks/rack-focus","tags":["webgl","shader","camera","depth","cinematic","showcase"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/rack-focus/rack-focus.html"
@@ -28,168 +28,91 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html rack-focus.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "nearfocus", "type": "number", "role": "style", "label": "Near focal distance", "default": 1.2, "min": 0.2, "max": 100, "step": 0.05, "unit": "m" },
+    { "id": "farfocus", "type": "number", "role": "style", "label": "Far focal distance", "default": 80, "min": 0.3, "max": 400, "step": 0.5, "unit": "m" },
+    { "id": "focallength", "type": "number", "role": "style", "label": "Focal length", "default": 85, "min": 12, "max": 300, "step": 1, "unit": "mm" },
+    { "id": "aperture", "type": "number", "role": "style", "label": "Aperture (f-number)", "default": 1.8, "min": 0.95, "max": 22, "step": 0.05 },
+    { "id": "blades", "type": "number", "role": "style", "label": "Aperture blades (bokeh shape)", "default": 6, "min": 3, "max": 14, "step": 1 },
+    { "id": "catseye", "type": "number", "role": "style", "label": "Cat eye clipping at the corners", "default": 0.62, "min": 0, "max": 1, "step": 0.02 },
+    { "id": "pullease", "type": "string", "role": "style", "label": "Pull easing (GSAP ease)", "default": "power2.inOut", "maxLength": 24 },
+    { "id": "bokeh", "type": "number", "role": "style", "label": "Bokeh exposure", "default": 1, "min": 0, "max": 3, "step": 0.05 },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the focus pull starts, 2 it lands on the far subject and holds, 3 the scene fades out (only when exit is fade). Empty keeps 1.2 and 4.4.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the far focus to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Rack Focus</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <!--
-      RACK FOCUS: a focus pull with real aperture bokeh.
-
-      WHAT THIS NEEDS TO READ AT ALL
-      ------------------------------
-      A focus pull is a depth effect. It only reads when the frame holds
-      content at two clearly separated depths: something near the lens and
-      something far behind it. Point it at flat, single-plane content and
-      nothing happens, exactly like a dolly zoom on a flat card.
-
-      This block therefore carries its own depth-layered scene, a night
-      exterior built from light sources spread from 1.15 m to 90 m, so it
-      works standalone. Every depth is a variable: `nearfocus` is where the
-      pull starts, `farfocus` is where it ends, and the scene's two subjects
-      sit at those depths. Change them and the subjects move with them.
-
-      WHY THIS IS NOT A BLUR
-      ----------------------
-      A CSS/Gaussian blur softens everything uniformly. A real defocus turns
-      each point of light into an image of the APERTURE, scaled by its circle
-      of confusion, so a bright point becomes a hard-edged polygon disc whose
-      size grows with distance from the focal plane, and which clips to a
-      cat's-eye toward the frame corners. Every light in this scene is
-      splatted as an aperture-shaped sprite at its own circle of confusion.
-
-      CIRCLE OF CONFUSION, from three.js BokehShader2 (MIT), Martins Upitis
-      --------------------------------------------------------------------
-      Read from examples/jsm/shaders/BokehShader2.js:
-
-          float CoC = 0.03;              // circle of confusion in mm
-                                         // (35mm film = 0.03mm)
-          float f = focalLength;         // mm
-          float d = fDepth * 1000.0;     // focal plane in mm
-          float o = depth  * 1000.0;     // object depth in mm
-          float a = (o * f) / (o - f);
-          float b = (d * f) / (d - f);
-          float c = (d - f) / (d * fstop * CoC);
-          blur = abs(a - b) * c;
-
-      `blur` comes out in units of that 0.03 mm acceptable-sharpness circle,
-      so the defocus DIAMETER on the sensor is `blur * 0.03` mm, which this
-      block converts to pixels with the sensor width. Same constants, same
-      formula, independently written, no code copied. This agrees with the
-      Zeiss thin-lens form CoC = (f²/N)·|1/S - 1/U| for S >> f.
-
-      Aperture shape is the community-standard regular-polygon boundary
-      d(θ) = cos(π/n) / cos(mod(θ, 2π/n) - π/n), n = blade count (real
-      irises ship 5, 6, 8 or 9 blades). Cat's-eye clipping is the aperture
-      intersected with two barrel openings offset along the radial direction,
-      which is the actual mechanism of mechanical vignetting.
-
-      DETERMINISM
-      -----------
-      State at frame N is computed from N. The focal distance is a closed-form
-      function of t, every circle of confusion follows from a static depth and
-      that focal distance, and the scene point cloud is built once from a
-      seeded PRNG. No accumulation, no clocks, no unseeded randomness.
+      Перевод фокуса с настоящим боке диафрагмы (родник HF rack-focus): круг нерассеяния по формуле
+      BokehShader2 из three.js (MIT, Martins Upitis), диафрагма – правильный многоугольник, «кошачий глаз»
+      к углам. Огни ламп и окон – свет настоящих ламп, как в кадре съёмки; фон и неон вывески – метки темы.
     -->
     <style>
-      *,
-      *::before,
-      *::after {
+      * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #000;
+        background: transparent;
         overflow: hidden;
       }
-      #rf-root {
-        position: relative;
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
       }
-      #rf-backdrop {
+      #rkf-root {
         position: absolute;
         inset: 0;
-        background: #05060a;
+        overflow: hidden;
       }
-      #rf-canvas {
+      #rkf-canvas {
         position: absolute;
         top: 0;
         left: 0;
         width: 1920px;
         height: 1080px;
       }
+      
     </style>
   </head>
   <body>
-    <div
-      id="rf-root"
-      data-composition-id="rack-focus"
-      data-root="true"
-      data-width="1920"
-      data-height="1080"
-      data-start="0"
-      data-duration="6"
-      data-composition-variables='[
-        {"id":"nearfocus","type":"number","label":"Near focal distance","default":1.2,"min":0.2,"max":100,"step":0.05,"unit":"m"},
-        {"id":"farfocus","type":"number","label":"Far focal distance","default":80,"min":0.3,"max":400,"step":0.5,"unit":"m"},
-        {"id":"focallength","type":"number","label":"Focal length","default":85,"min":12,"max":300,"step":1,"unit":"mm"},
-        {"id":"aperture","type":"number","label":"Aperture (f-number)","default":1.8,"min":0.95,"max":22,"step":0.05},
-        {"id":"blades","type":"number","label":"Aperture blades (bokeh shape)","default":6,"min":3,"max":14,"step":1},
-        {"id":"catseye","type":"number","label":"Cat eye clipping at the corners","default":0.62,"min":0,"max":1,"step":0.02},
-        {"id":"pullstart","type":"number","label":"Pull start","default":1.2,"min":0,"max":30,"step":0.05,"unit":"s"},
-        {"id":"pullduration","type":"number","label":"Pull duration","default":3.2,"min":0.1,"max":30,"step":0.05,"unit":"s"},
-        {"id":"pullease","type":"string","label":"Pull easing (GSAP ease)","default":"power2.inOut","placeholder":"power2.inOut"},
-        {"id":"bokeh","type":"number","label":"Bokeh exposure","default":1,"min":0,"max":3,"step":0.05},
-        {"id":"backdrop","type":"color","label":"Backdrop","default":"#05060a"}
-      ]'
-    >
-      <div id="rf-backdrop"></div>
-      <canvas id="rf-canvas" width="1920" height="1080"></canvas>
-
-      <!-- Driver clip: gives HyperFrames a timed element to own on track 0. -->
-      <div
-        id="rf-drv"
-        class="clip"
-        data-start="0"
-        data-duration="6"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
+    <div id="rkf-root" data-composition-id="rack-focus" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <canvas id="rkf-canvas" width="1920" height="1080"></canvas>
     </div>
-
     <script>
       (function () {
-        var DUR = 6;
-        var W = 1920;
-        var H = 1080;
+        var DUR = 30;
+        var root = document.getElementById("rkf-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        var W = 1920,
+          H = 1080,
+          LENS = 1920,
+          CY = H / 2;
+        
 
-        // 36mm-wide sensor, 16:9 active area. Pixels per millimetre is the
-        // only thing the projection needs, and it is the same on both axes.
         var SENSOR_W_MM = 36;
-        var PX_PER_MM = W / SENSOR_W_MM;
+        var PX_PER_MM = LENS / SENSOR_W_MM;
 
-        // BokehShader2's acceptable-sharpness circle, in mm (35mm film).
         var COC_MM = 0.03;
 
-        // Defocus is clamped so a wildly out-of-range focus setting cannot
-        // splat sprites the size of the frame. BokehShader2 clamps the same
-        // quantity with its `maxblur` uniform.
-        var MAX_COC_R_PX = 0.1 * H;
-        // Smallest sprite half-width. Below roughly one pixel a splat is an
-        // aliasing machine, so points in focus bottom out here.
+        var MAX_COC_R_PX = 0.1 * 1080 * (LENS / 1920);
         var MIN_R_PX = 0.75;
 
-        var V = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
-        var CS = getComputedStyle(document.getElementById("rf-root"));
+        var CS = getComputedStyle(root);
 
-        // The runtime defines every declared variable as `--<slug>` on the
-        // root (packages/core/src/tokenSlug.ts), so a host stylesheet can
-        // override one there too. Read the custom property first, fall back
-        // to the declared value when it is unset.
         function raw(id) {
           var css = CS.getPropertyValue("--" + id.toLowerCase()).trim();
           return css !== "" ? css : V[id];
@@ -205,21 +128,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var FSTOP = num("aperture", 1.8);
         var BLADES = Math.max(3, Math.round(num("blades", 6)));
         var CATSEYE = num("catseye", 0.62);
-        var PULL_START = num("pullstart", 1.2);
-        var PULL_DUR = Math.max(0.001, num("pullduration", 3.2));
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var PULL_START = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 1.2;
+        var PULL_DUR = isFinite(cues[1]) && cues[1] > PULL_START + 0.1 ? cues[1] - PULL_START : 3.2;
         var BOKEH = num("bokeh", 1);
         var EASE_NAME = String(raw("pullease") || "power2.inOut");
-        var BACKDROP =
-          typeof raw("backdrop") === "string" && raw("backdrop") ? raw("backdrop") : "#05060a";
-
-        document.getElementById("rf-backdrop").style.background = BACKDROP;
+        // фон и неон вывески – метки темы
+        var BACKDROP = CS.getPropertyValue("--bg").trim() || "#0c1014";
 
         var EASE = gsap.parseEase(EASE_NAME) || gsap.parseEase("power2.inOut");
 
-        // A focus ring is roughly linear in dioptres, not in metres: a rack
-        // from 1.2m to 80m spends its first millimetre of barrel rotation
-        // crossing most of the distance. Interpolating 1/distance is what
-        // makes the pull travel evenly instead of snapping to the far plane.
         function focusAt(t) {
           var u = Math.min(1, Math.max(0, (t - PULL_START) / PULL_DUR));
           var e = EASE(u);
@@ -227,11 +149,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return 1 / inv;
         }
 
-        // ── Scene ────────────────────────────────────────────────────────
-        // A night exterior: a string of practical lights right in front of
-        // the lens, a lit city block far behind it, and scattered lights
-        // through every depth between so the pull reads as a continuous
-        // travel rather than a cut between two planes.
 
         function mulberry32(a) {
           return function () {
@@ -247,35 +164,28 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return lo + (hi - lo) * rnd();
         }
 
-        // x, y in metres (y up, origin on the optical axis), z in metres,
-        // r0 = the light's own physical radius in metres, b = peak
-        // brightness when perfectly in focus (values above 1 are highlights
-        // that clip, which is exactly why they stay visible once spread
-        // across a bokeh disc), rgb = colour.
         var P = [];
         function light(x, y, z, r0, b, c) {
           P.push(x, y, z, r0, b, c[0], c[1], c[2]);
         }
 
-        var TUNGSTEN = [1.0, 0.74, 0.45];
-        var FILAMENT = [1.0, 0.9, 0.74];
-        var WIRE = [0.86, 0.74, 0.6];
-        var WARM_WIN = [1.0, 0.79, 0.52];
-        var COOL_WIN = [0.6, 0.75, 1.0];
-        var SIGN_A = [0.35, 0.95, 1.0];
-        var SIGN_B = [1.0, 0.42, 0.72];
+        // свет – метки темы: лампы, нити и светлые окна – --fg, провод и тёмные окна – --muted
+        var FG = hexToRgb(CS.getPropertyValue("--fg").trim() || "#f2f2f2");
+        var MUTED = hexToRgb(CS.getPropertyValue("--muted").trim() || "#8a8a90");
+        var TUNGSTEN = FG;
+        var FILAMENT = FG;
+        var WIRE = MUTED;
+        var WARM_WIN = FG;
+        var COOL_WIN = MUTED;
+        var SIGN_A = hexToRgb(CS.getPropertyValue("--accent").trim() || "#ff0000");
+        var SIGN_B = SIGN_A.map(function (c) {
+          return c + (1 - c) * 0.55;
+        });
 
-        // Half the frame's width, in metres, at depth z. Both subjects are
-        // laid out against the reference framing (85mm, 1.2m / 80m) and then
-        // scaled by this, so retuning the lens or either focal distance moves
-        // the subjects with the frame instead of pushing them out of it.
         function halfW(z) {
           return (0.5 * SENSOR_W_MM * z) / FOCAL;
         }
 
-        // Near subject: a catenary string of bulbs at `nearfocus`. The wire is
-        // what makes "sharp" unmistakable, a one-pixel line either resolves
-        // or it does not, and the filament inside each bulb is the second cue.
         var NEAR_Z = NEAR;
         var NS = halfW(NEAR_Z) / 0.25412;
         var X_END = 0.4;
@@ -303,9 +213,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           light((bx + 0.0022) * NS, by * NS, bz, 0.0006 * NS, 7, FILAMENT);
         }
 
-        // Far subject: three lit towers plus a dense LED sign strip, sitting
-        // around `farfocus`. The sign's pitch is fine enough that it only
-        // resolves into separate lamps when focus actually arrives.
         var FAR_Z = FAR;
         var FS = halfW(FAR_Z) / 16.941;
         function tower(cx, hw, topY, botY, cols, rows, z, lit) {
@@ -322,21 +229,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         tower(-9.5 * FS, 3.5 * FS, 9.6 * FS, -4.0 * FS, 6, 14, FAR_Z * 1.03, 0.34);
         tower(2.0 * FS, 4.5 * FS, 6.4 * FS, -4.0 * FS, 8, 12, FAR_Z * 0.98, 0.3);
         tower(12.5 * FS, 3.0 * FS, 11.0 * FS, -4.0 * FS, 5, 15, FAR_Z * 1.08, 0.36);
-        for (var s = 0; s < 40; s++) {
-          var sx = (-5.5 + (11 * s) / 39) * FS;
-          var mixc = s / 39;
+        // the neon sign: lights closer than their diameter (11 / 79 = 0.14 < 0.2) – in focus a chain of touching beads that
+        // reads as a line, not a dotted trail (the developers' 40 left gaps wider than a light)
+        for (var s = 0; s < 80; s++) {
+          var sx = (-5.5 + (11 * s) / 79) * FS;
+          var mixc = s / 79;
           var sc = [
             SIGN_A[0] + (SIGN_B[0] - SIGN_A[0]) * mixc,
             SIGN_A[1] + (SIGN_B[1] - SIGN_A[1]) * mixc,
             SIGN_A[2] + (SIGN_B[2] - SIGN_A[2]) * mixc,
           ];
-          light(sx, -5.0 * FS, FAR_Z * 0.99, 0.1 * FS, 7, sc);
-          light(sx, -5.55 * FS, FAR_Z * 0.99, 0.1 * FS, 7, sc);
+          light(sx, -5.0 * FS, FAR_Z * 0.99, 0.1 * FS, 3.5, sc);
+          light(sx, -5.55 * FS, FAR_Z * 0.99, 0.1 * FS, 3.5, sc);
         }
 
-        // Everything between. Depth is drawn log-uniform between the two
-        // subjects and the screen position is uniform, so the mid-ground
-        // stays evenly spread whatever the two focal distances are.
         var Z_LO = Math.min(NEAR_Z, FAR_Z) * 1.9;
         var Z_HI = Math.max(NEAR_Z, FAR_Z) * 0.85;
         for (var m = 0; m < 90; m++) {
@@ -354,8 +260,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           );
         }
 
-        // ── GL ───────────────────────────────────────────────────────────
-        var canvas = document.getElementById("rf-canvas");
+        var canvas = document.getElementById("rkf-canvas");
+        canvas.width = W;
+        canvas.height = H;
         var gl =
           canvas.getContext("webgl", {
             alpha: true,
@@ -377,6 +284,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           "attribute vec2 aSize;", // x = own radius (m), y = in-focus peak
           "attribute vec3 aColor;",
           "uniform vec2 uRes;",
+          "uniform vec2 uC;",
           "uniform float uPxPerMm;",
           "uniform float uFocal;", // mm
           "uniform float uFocus;", // metres
@@ -396,7 +304,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           "void main() {",
           "  float z = max(aPos.z, 0.001);",
           "  float ppm = uPxPerMm * uFocal / z;", // pixels per metre at this depth
-          "  vec2 centre = uRes * 0.5 + aPos.xy * ppm;",
+          "  vec2 centre = uC + aPos.xy * ppm;",
           "  float r0 = max(aSize.x * ppm, uMinR);",
           "",
           "  // BokehShader2's circle of confusion, in units of uCoCmm.",
@@ -426,7 +334,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           "",
           "  // Mechanical vignetting: the barrel openings clip the aperture",
           "  // harder the further the sprite sits from the optical axis.",
-          "  vec2 off = centre - uRes * 0.5;",
+          "  vec2 off = centre - uC;",
           "  float rad = length(off);",
           "  vRadial = rad > 1.0 ? off / rad : vec2(1.0, 0.0);",
           "  vCat = uCatsEye * min(1.0, rad / (length(uRes) * 0.5));",
@@ -512,8 +420,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           gl.useProgram(prog);
 
-          // Six vertices per light: two triangles carrying the same point
-          // payload and four distinct corner offsets.
           var CORNERS = [
             [-1, -1],
             [1, -1],
@@ -560,6 +466,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           [
             "uRes",
+            "uC",
             "uPxPerMm",
             "uFocal",
             "uFocus",
@@ -576,6 +483,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           gl.viewport(0, 0, W, H);
           gl.uniform2f(uni.uRes, W, H);
+          gl.uniform2f(uni.uC, W / 2, CY);
           gl.uniform1f(uni.uPxPerMm, PX_PER_MM);
           gl.uniform1f(uni.uFocal, FOCAL);
           gl.uniform1f(uni.uFstop, FSTOP);
@@ -586,17 +494,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           gl.uniform1f(uni.uBlades, BLADES);
           gl.uniform1f(uni.uBokeh, BOKEH);
 
-          // Light adds to light. Overlapping bokeh discs are brighter where
-          // they cross, which is the whole texture of a bokeh field.
           gl.disable(gl.DEPTH_TEST);
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.ONE, gl.ONE);
           ready = true;
         }
 
-        // Every frame is computed from t alone: the focal distance is a
-        // closed-form function of t, and each sprite's circle of confusion
-        // falls out of its own static depth and that distance.
         function draw(t) {
           if (!ready) return;
           gl.uniform1f(uni.uFocus, focusAt(t));
@@ -609,11 +512,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         window.__timelines = window.__timelines || {};
         var tl = gsap.timeline({ paused: true });
 
-        // The canvas is repainted from a property SETTER, not from onUpdate:
-        // gsap's seek(t) suppresses events by default, so an onUpdate callback
-        // silently never fires on a scrub and the canvas freezes on frame 0.
-        // Tweened values are always written during render, suppressed or not,
-        // so this fires on every seek, and hands us the frame time directly.
         var driver = { _t: 0 };
         Object.defineProperty(driver, "t", {
           get: function () {
@@ -625,6 +523,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           },
         });
         tl.to(driver, { t: DUR, duration: DUR, ease: "none" }, 0);
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+        if (exit === "fade") tl.to(canvas, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) && cues[2] > PULL_START + PULL_DUR ? cues[2] : PULL_START + PULL_DUR + 2);
         window.__timelines["rack-focus"] = tl;
 
         draw(0);
@@ -650,14 +550,14 @@ That writes one file: `compositions/rack-focus.html`.
 
 ## Add it to your video
 
-It runs for 6 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="rack-focus"
   data-composition-src="compositions/rack-focus.html"
   data-start="0"
-  data-duration="6"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -666,52 +566,6 @@ It runs for 6 seconds at 1920×1080. Paste this into your composition:
 
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
-
-## Change how it looks
-
-Set these CSS variables on the block:
-
-- `--nearfocus` — Near focal distance in metres (where the pull starts and the near subject sits). Defaults to `1.2`.
-- `--farfocus` — Far focal distance in metres (where the pull ends and the far subject sits). Defaults to `80`.
-- `--focallength` — Focal length in mm (longer lens = shallower depth of field). Defaults to `85`.
-- `--aperture` — Aperture f-number (lower = bigger bokeh). Defaults to `1.8`.
-- `--blades` — Aperture blade count, the bokeh polygon's sides. Defaults to `6`.
-- `--catseye` — Cat's-eye clipping at the frame corners (mechanical vignetting). Defaults to `0.62`.
-- `--pullstart` — Seconds held on the near subject before the pull starts. Defaults to `1.2`.
-- `--pullduration` — Pull duration in seconds. Defaults to `3.2`.
-- `--pullease` — Pull easing (any GSAP ease name). Defaults to `power2.inOut`.
-- `--bokeh` — Bokeh exposure. Defaults to `1`.
-- `--backdrop` — Backdrop. Defaults to `#05060a`.
-
-## Variables
-
-Every one of these has a default, so the piece works untouched. Set the ones you
-want to change on the element:
-
-| Variable | Default | Accepts | What it does |
-| --- | --- | --- | --- |
-| `nearfocus` | `1.2` | 0.2m to 100m, step 0.05m |  |
-| `farfocus` | `80` | 0.3m to 400m, step 0.5m |  |
-| `focallength` | `85` | 12mm to 300mm, step 1mm |  |
-| `aperture` | `1.8` | 0.95 to 22, step 0.05 |  |
-| `blades` | `6` | 3 to 14, step 1 |  |
-| `catseye` | `0.62` | 0 to 1, step 0.02 |  |
-| `pullstart` | `1.2` | 0s to 30s, step 0.05s |  |
-| `pullduration` | `3.2` | 0.1s to 30s, step 0.05s |  |
-| `pullease` | `power2.inOut` | string |  |
-| `bokeh` | `1` | 0 to 3, step 0.05 |  |
-| `backdrop` | `#05060a` | color |  |
-
-Set them with `data-variable-values` on the element that mounts it. These are the
-defaults, so this behaves exactly like the preview above until you change one:
-
-```html wrap
-<div
-  data-composition-id="rack-focus"
-  data-composition-src="compositions/rack-focus.html"
-  data-variable-values='{"nearfocus":1.2,"farfocus":80,"focallength":85,"aperture":1.8,"blades":6,"catseye":0.62,"pullstart":1.2,"pullduration":3.2,"pullease":"power2.inOut","bokeh":1,"backdrop":"#05060a"}'
-></div>
-```
 
 {/* hf:generated-footer */}
 

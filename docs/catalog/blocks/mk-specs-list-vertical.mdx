@@ -1,0 +1,430 @@
+---
+title: "Specs List (vertical)"
+description: "Vertical specs list: optional headline, then rows (label with its value under it) slide in one by one with a red underline sweep. Headline and rows are variables; placement full (6 rows), top or bottom (4 rows); cues set first and last row; holds."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Specs List (vertical)</h1>
+  <p>Vertical specs list: optional headline, then rows (label with its value under it) slide in one by one with a red underline sweep. Headline and rows are variables; placement full (6 rows), top or bottom (4 rows); cues set first and last row; holds.</p>
+</div>
+
+<CatalogDetail
+  compositionId="mk-specs-list-vertical"
+  compositionSrc="compositions/mk-specs-list-vertical.html"
+  title="Specs List (vertical)"
+  variables={[]}
+  meta={{"duration":30,"width":1080,"height":1920,"category":"Typography & Text","badge":"Stable","codeLines":354}}
+  attribution={{"path":"registry/blocks/mk-specs-list-vertical","tags":["text","list","specs","checklist","minimal","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-specs-list-vertical.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-specs-list-vertical.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/mk-specs-list-vertical/mk-specs-list-vertical.html"
+>
+
+<CatalogSlot slot="code">
+
+```html mk-specs-list-vertical.html
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "full: own ground to the frame edge, the list in the 780x1072 field (y 288-1360), up to 6 rows. top / bottom: the list on a brand card 780x760 at y 288-1048 / 600-1360, up to 4 rows, rest of the frame transparent; taller than the 652 field beside the speaker, so place it full, the face is never under a card.", "default": "full", "options": [{ "value": "full", "label": "Full screen" }, { "value": "top", "label": "Top" }, { "value": "bottom", "label": "Bottom" }] },
+    { "id": "title", "type": "string", "role": "content", "label": "Headline", "description": "Headline above the list, Bebas Neue, one line; the vertical sets it smaller to keep a long headline on one line. Empty hides it.", "maxLength": 24, "default": "Что внутри" },
+    { "id": "rows", "type": "string", "role": "content", "label": "Rows", "description": "Rows separated by ;, each as Label | value (value optional). Up to 6 rows; label up to 20 characters, value up to 28.", "maxLength": 340, "default": "Монтаж | сам, без человека; Графика | из готовой базы; Субтитры | по словам речи; Звук | только эффекты; Рендер | один раз" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the headline and the first row land, 2 the last row lands (rows between are spread evenly), 3 the list fades out (only when exit is fade). Empty keeps 0.3 and 0.25 s per row.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the list to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        width: 1080px;
+        height: 1920px;
+      }
+      #mslv-root {
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+        color: var(--fg, #f2f2f2);
+      }
+      #mslv-root .mslv-ground {
+        position: absolute;
+        inset: 0;
+        background: var(--bg, #0c1014);
+      }
+      #mslv-field {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      #mslv-title {
+        font-family: var(--font-display, "Bebas Neue"), sans-serif;
+        font-weight: 700;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+        clip-path: inset(-0.3em 100% -0.3em 0);
+      }
+      .mslv-row {
+        opacity: 0;
+      }
+      .mslv-text {
+        display: flex;
+        align-items: baseline;
+        column-gap: 20px;
+      }
+      .mslv-label {
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .mslv-value {
+        color: var(--muted, #8a8a90);
+        line-height: 1.2;
+      }
+      .mslv-line {
+        position: relative;
+        height: 4px;
+        background: var(--border, #2e2e32);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .mslv-fill {
+        position: absolute;
+        inset: 0;
+        background: var(--accent, #ff0000);
+        transform-origin: left center;
+      }
+
+      /* the list fills the 780 field (montazher.md:22 "large, all the free space"): sized so the longest rows
+         (6 full screen, 4 on the card; label 20, value 28 characters) still end inside the field: a value of 28
+         sets 687 of the 780 px on one line, one of 32 set 768 and real words wrapped to a second line (20.11) */
+      #mslv-field {
+        left: 150px;
+        width: 780px;
+        top: 288px;
+        height: 1072px;
+      }
+      .mslv-text {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 6px;
+      }
+      #mslv-title {
+        font-size: 110px;
+        margin-bottom: 36px;
+      }
+      .mslv-row + .mslv-row {
+        margin-top: 30px;
+      }
+      .mslv-label {
+        font-size: 56px;
+      }
+      .mslv-value {
+        font-size: 42px;
+      }
+      .mslv-line {
+        margin-top: 16px;
+      }
+      /* the author's 760 card keeps its size: the headline and four rows fill it with the author's air; it is
+         taller than the 652 field beside the speaker, so it hangs from y 288 (top) or stands on y 1360 (bottom)
+         and is placed full: the face is never under a card (vertical.md:19) */
+      #mslv-root.mslv-card #mslv-field {
+        height: 760px;
+        padding: 44px;
+        background: var(--surface, #18181a);
+        border: 2px solid var(--border, #2e2e32);
+        border-radius: 32px;
+      }
+      #mslv-root.mslv-bottom #mslv-field {
+        top: 600px;
+      }
+      #mslv-root.mslv-card #mslv-title {
+        font-size: 72px;
+        margin-bottom: 26px;
+      }
+      #mslv-root.mslv-card .mslv-row + .mslv-row {
+        margin-top: 22px;
+      }
+      #mslv-root.mslv-card .mslv-label {
+        font-size: 46px;
+      }
+      #mslv-root.mslv-card .mslv-value {
+        font-size: 34px;
+      }
+      #mslv-root.mslv-card .mslv-line {
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="mslv-root"
+      data-composition-id="mk-specs-list-vertical"
+      data-width="1080"
+      data-height="1920"
+      data-start="0"
+      data-duration="30"
+    >
+      <div class="mslv-ground"></div>
+      <div id="mslv-field">
+        <div id="mslv-title">Что внутри</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById("mslv-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        var MAXROWS = 6;
+
+        var placement = oneOf(V.placement, ["full", "top", "bottom"], "full");
+        if (placement !== "full") {
+          root.classList.add("mslv-card", "mslv-" + placement);
+          root.querySelector(".mslv-ground").remove();
+          MAXROWS = 4;
+        }
+        /* the headline stays on one line in the 780 column: the largest size up to the set one that fits, measured once
+           the display face has loaded (fitTextFontSize – runtimes.md:14, contributing.md:66), never under 28px
+           (vertical.md:18); render waits on buildReady (path-tracing.md:18) */
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["mk-specs-list-vertical-title"] = document.fonts
+          .load('700 100px "Bebas Neue"', String(V.title || "Что внутри"))
+          .then(function () {
+            var el = document.getElementById("mslv-title");
+            if (!el.textContent || !(window.__hyperframes && window.__hyperframes.fitTextFontSize))
+              return;
+            var cs = getComputedStyle(el);
+            var fit = window.__hyperframes.fitTextFontSize(el.textContent.toUpperCase(), {
+              fontFamily: cs.fontFamily,
+              fontWeight: 700,
+              maxWidth: el.clientWidth,
+              baseFontSize: parseFloat(cs.fontSize),
+              minFontSize: 28,
+              step: 1,
+            });
+            el.style.fontSize = fit.fontSize + "px";
+          });
+
+        var DEF =
+          "Монтаж | сам, без человека; Графика | из готовой базы; Субтитры | по словам речи; Звук | только эффекты; Рендер | один раз";
+        var title = typeof V.title === "string" ? V.title : "Что внутри";
+        var titleEl = document.getElementById("mslv-title");
+        titleEl.textContent = title;
+        if (!title) titleEl.style.display = "none";
+        var rows = String(typeof V.rows === "string" ? V.rows : DEF)
+          .split(";")
+          .map(function (r) {
+            var p = r.split("|");
+            return { label: (p[0] || "").trim(), value: p.slice(1).join("|").trim() };
+          })
+          .filter(function (r) {
+            return r.label;
+          })
+          .slice(0, MAXROWS);
+
+        var field = document.getElementById("mslv-field");
+        var rowEls = [],
+          fills = [];
+        rows.forEach(function (r, i) {
+          var row = document.createElement("div");
+          row.className = "mslv-row";
+          row.id = "mslv-row-" + i;
+          var text = document.createElement("div");
+          text.className = "mslv-text";
+          var label = document.createElement("span");
+          label.className = "mslv-label";
+          label.textContent = r.label;
+          text.appendChild(label);
+          if (r.value) {
+            var value = document.createElement("span");
+            value.className = "mslv-value";
+            value.textContent = r.value;
+            text.appendChild(value);
+          }
+          row.appendChild(text);
+          var line = document.createElement("div");
+          line.className = "mslv-line";
+          var fill = document.createElement("div");
+          fill.className = "mslv-fill";
+          line.appendChild(fill);
+          row.appendChild(line);
+          field.appendChild(row);
+          rowEls.push(row);
+          fills.push(fill);
+        });
+        // The full list was laid out for the author's 1180 field. In the 1072 field (y 288-1360) the air between its
+        // groups (under the headline, between the rows) gives up what the list needs to stand 20 px inside the field
+        // edges, as six single-line rows under a headline stood in 1180, and never more than the 108 px the field lost.
+        // Measured once the faces have loaded: a value near its 28 characters stays on one line. Type, line heights and rows
+        // stay the author's
+        if (placement === "full" && rowEls.length > 1) {
+          var face = getComputedStyle(rowEls[0]).fontFamily;
+          window.__hf.buildReady["mk-specs-list-vertical-air"] = Promise.all([
+            window.__hf.buildReady["mk-specs-list-vertical-title"],
+            document.fonts.load("700 56px " + face, field.textContent),
+            document.fonts.load("400 42px " + face, field.textContent),
+          ]).then(function () {
+            var first = title ? titleEl : rowEls[0],
+              last = rowEls[rowEls.length - 1],
+              tg = title ? parseFloat(getComputedStyle(titleEl).marginBottom) : 0,
+              rg = parseFloat(getComputedStyle(rowEls[1]).marginTop),
+              air = tg + rg * (rowEls.length - 1),
+              give = Math.min(
+                108,
+                air,
+                last.offsetTop + last.offsetHeight - first.offsetTop + 40 - field.clientHeight,
+              );
+            if (give <= 0) return;
+            if (title) titleEl.style.marginBottom = tg * (1 - give / air) + "px";
+            rowEls.slice(1).forEach(function (r) {
+              r.style.marginTop = rg * (1 - give / air) + "px";
+            });
+          });
+        }
+
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.3;
+        var cLast =
+          rows.length > 1 && isFinite(cues[1]) && cues[1] > c0
+            ? cues[1]
+            : c0 + 0.25 * (rows.length - 1);
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+
+        var tl = gsap.timeline({ paused: true });
+        tl.to(
+          titleEl,
+          { clipPath: "inset(-0.3em 0% -0.3em 0)", duration: 0.6, ease: "power1.inOut" },
+          Math.max(0, c0 - 0.3),
+        );
+        rowEls.forEach(function (row, i) {
+          var t = rows.length > 1 ? c0 + ((cLast - c0) * i) / (rows.length - 1) : c0;
+          tl.fromTo(
+            row,
+            { opacity: 0, x: -36 },
+            { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+            t,
+          );
+          tl.fromTo(
+            fills[i],
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.7, ease: "power2.inOut" },
+            t + 0.15,
+          );
+        });
+        if (exit === "fade")
+          tl.to(
+            field,
+            { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[2]) ? cues[2] : cLast + 3,
+          );
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["mk-specs-list-vertical"] = tl;
+      })();
+    </script>
+  </body>
+</html>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add mk-specs-list-vertical" item="mk-specs-list-vertical" />
+
+That writes one file: `compositions/mk-specs-list-vertical.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Add it to your video
+
+It runs for 30 seconds at 1080×1920. Paste this into your composition:
+
+```html index.html
+<div
+  data-composition-id="mk-specs-list-vertical"
+  data-composition-src="compositions/mk-specs-list-vertical.html"
+  data-start="0"
+  data-duration="30"
+  data-track-index="1"
+  data-width="1080"
+  data-height="1920"
+></div>
+```
+
+Move it in time with `data-start`. Put it on a different timeline row with
+`data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
+
+{/* hf:generated-footer */}
+
+Tagged `text` `list` `specs` `checklist` `minimal` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

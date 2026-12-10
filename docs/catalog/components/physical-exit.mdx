@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="physical-exit"
   compositionSrc="compositions/components/physical-exit.html"
   title="Physical Exit"
-  variables={[{"id":"mode","type":"enum","role":"motion","label":"Exit mode","description":"Physical behavior used to carry the card offscreen.","default":"toss","options":[{"value":"toss","label":"Toss"},{"value":"drop","label":"Drop"},{"value":"slide","label":"Slide"}]},{"id":"text","type":"string","role":"content","label":"Card text","description":"Word displayed on the exiting card.","default":"Later"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Color applied to the card edge.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":247}}
-  attribution={{"path":"registry/components/physical-exit","tags":["motion-primitive","exit","momentum","toss","drop","slide"]}}
+  variables={[{"id":"mode","type":"enum","role":"motion","label":"Exit mode","description":"Physical behavior used to carry the card offscreen.","default":"toss","options":[{"value":"toss","label":"Toss"},{"value":"drop","label":"Drop"},{"value":"slide","label":"Slide"}]},{"id":"text","type":"string","role":"content","label":"Card text","description":"Word displayed on the exiting card.","default":"Потом","maxLength":12}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":288}}
+  attribution={{"path":"registry/components/physical-exit","tags":["motion-primitive","exit","momentum","toss","drop","slide","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/physical-exit/physical-exit.html"
 >
@@ -39,7 +39,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Variables:
     - mode (toss | drop | slide, default toss): the physical exit behavior.
     - text (string, default "Later"): the word displayed on the card.
-    - accent (green | blue | violet, default green): the card edge color.
+    The card edge rides the reel brand red (--brand).
 
   Envelope (fixed IN and OUT, elastic HOLD only, never timeScale):
     IN_BASE  = 0.45s  the card settles into its resting pose
@@ -58,9 +58,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="physical-exit"
   data-composition-duration="3"
   data-composition-variables='[
-    { "id": "mode", "type": "enum", "role": "motion", "label": "Exit mode", "description": "Physical behavior used to carry the card offscreen.", "default": "toss", "options": [{ "value": "toss", "label": "Toss" }, { "value": "drop", "label": "Drop" }, { "value": "slide", "label": "Slide" }] },
-    { "id": "text", "type": "string", "role": "content", "label": "Card text", "description": "Word displayed on the exiting card.", "default": "Later" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Color applied to the card edge.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] }
+    {"id": "mode", "type": "enum", "role": "motion", "label": "Exit mode", "description": "Physical behavior used to carry the card offscreen.", "default": "toss", "options": [{"value": "toss", "label": "Toss"}, {"value": "drop", "label": "Drop"}, {"value": "slide", "label": "Slide"}]},
+    {"id": "text", "type": "string", "role": "content", "label": "Card text", "description": "Word displayed on the exiting card.", "default": "Потом", "maxLength": 12}
   ]'
 >
   <head>
@@ -71,6 +70,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="physical-exit" data-duration="3" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -83,8 +114,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -104,13 +135,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             min-height: 32cqh;
             padding: 5cqh 6cqw;
             overflow: hidden;
-            border: 0.22cqmin solid color-mix(in srgb, var(--pe-accent) 62%, #ffffff);
+            border: 0.22cqmin solid var(--border, #2e2e32);
             border-radius: 4cqmin;
-            background: #f8fafc;
+            background: var(--surface, #18181a);
             box-shadow:
-              0 2.4cqh 7cqh color-mix(in srgb, #020617 48%, transparent),
+              0 2.4cqh 7cqh rgba(0, 0, 0, 0.48),
               inset 1.2cqw 0 0 var(--pe-accent);
-            color: #0b0c0e;
+            color: var(--fg, #f2f2f2);
             transform-origin: 50% 50%;
             will-change: transform;
           }
@@ -118,15 +149,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .pe-label {
             display: block;
             max-width: 48cqw;
-            overflow: hidden;
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: 11cqmin;
-            font-weight: 760;
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
+            font-size: max(28px, 11cqmin);
+            font-weight: 700;
             line-height: 1;
-            letter-spacing: -0.045em;
+            letter-spacing: 0;
             text-align: center;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
           }
         </style>
 
@@ -142,6 +172,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("physical-exit-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -156,20 +194,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 : {};
 
             var mode = vars.mode === "drop" || vars.mode === "slide" ? vars.mode : "toss";
-            var text = vars.text == null ? "Later" : String(vars.text);
-            var accent = vars.accent === "blue" || vars.accent === "violet" ? vars.accent : "green";
-            var accentColors = {
-              green: "var(--brand, #34d399)",
-              blue: "var(--accent, #60a5fa)",
-              violet: "var(--accent-2, #a78bfa)",
-            };
+            var text = vars.text == null ? "Потом" : String(vars.text);
+            // One palette: the card edge rides the reel brand red.
+            var accentColors = { brand: "var(--brand, #ff0000)" };
+            var accent = "brand";
 
             label.textContent = text;
             card.style.setProperty("--pe-accent", accentColors[accent]);
 
             var IN_BASE = 0.45;
             var OUT_BASE = 0.85;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3",
+              ),
+            );
             var baseDuration = IN_BASE + OUT_BASE;
             var envelopeScale = duration < baseDuration ? duration / baseDuration : 1;
             var IN = IN_BASE * envelopeScale;
@@ -305,8 +346,7 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `mode` | `toss` | `toss`, `drop`, `slide` | Physical behavior used to carry the card offscreen. |
-| `text` | `Later` | string | Word displayed on the exiting card. |
-| `accent` | `green` | `green`, `blue`, `violet` | Color applied to the card edge. |
+| `text` | `Потом` | string | Word displayed on the exiting card. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -315,13 +355,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="physical-exit"
   data-composition-src="compositions/components/physical-exit.html"
-  data-variable-values='{"mode":"toss","text":"Later","accent":"green"}'
+  data-variable-values='{"mode":"toss","text":"Потом"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `exit` `momentum` `toss` `drop` `slide`.
+Tagged `motion-primitive` `exit` `momentum` `toss` `drop` `slide` `vertical`.
 
 ## Related topics
 

@@ -1,6 +1,6 @@
 ---
-title: "Organic Light Leak Overlay"
-description: "Finite CSS light-leak overlay for memory beats and motivated transitions"
+title: "Organic Light Leak"
+description: "Transparent film light-leak overlay in brand colours: white and red glows bloom in over the shot, then settle to a soft glow that keeps drifting. Cues set bloom and fade; holds or fades."
 mode: "frame"
 ---
 
@@ -8,17 +8,17 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Organic Light Leak Overlay</h1>
-  <p>Finite CSS light-leak overlay for memory beats and motivated transitions</p>
+  <h1>Organic Light Leak</h1>
+  <p>Transparent film light-leak overlay in brand colours: white and red glows bloom in over the shot, then settle to a soft glow that keeps drifting. Cues set bloom and fade; holds or fades.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/organic-light-leak-overlay.json"
   compositionId="organic-light-leak-overlay"
   compositionSrc="compositions/organic-light-leak-overlay.html"
-  title="Organic Light Leak Overlay"
-  variables={[]}
-  meta={{"duration":4,"width":1920,"height":1080,"category":"CSS Transitions","badge":"Stable","codeLines":125}}
+  title="Organic Light Leak"
+  variables={[{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the leak blooms in (peaks 1 s later, then settles to a soft glow that keeps drifting), 2 it fades out (only when exit is fade). Empty keeps 0.3.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the soft drifting glow to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"CSS Transitions","badge":"Stable","codeLines":118}}
   attribution={{"path":"registry/blocks/organic-light-leak-overlay","tags":["light-leak","film","memory","transition","overlay","media-treatment-overlay"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/organic-light-leak-overlay/organic-light-leak-overlay.html"
@@ -28,127 +28,120 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html organic-light-leak-overlay.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the leak blooms in (peaks 1 s later, then settles to a soft glow that keeps drifting), 2 it fades out (only when exit is fade). Empty keeps 0.3.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none keeps the soft drifting glow to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      *,
-      *::before,
-      *::after {
+      * {
+        margin: 0;
+        padding: 0;
         box-sizing: border-box;
       }
-
       html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
       body {
         width: 1920px;
         height: 1080px;
-        margin: 0;
-        overflow: hidden;
-        background: transparent;
       }
-
-      #hf-light-leak {
+      #oll-root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #oll-box {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #oll-leak {
         position: absolute;
         inset: -16%;
         opacity: 0;
         overflow: hidden;
-        pointer-events: none;
         mix-blend-mode: screen;
       }
-
-      #hf-light-leak .hf-leak-layer {
+      .oll-layer {
         position: absolute;
         inset: -20%;
-        will-change: opacity, transform;
       }
-
-      #hf-light-leak .hf-leak-amber {
+      #oll-warm {
         background:
-          radial-gradient(ellipse 52% 110% at 10% 58%, rgb(255 241 197 / 92%), transparent 45%),
-          radial-gradient(ellipse 72% 120% at 24% 54%, rgb(255 126 57 / 78%), transparent 66%);
-        filter: blur(2.8vmin);
+          radial-gradient(ellipse 52% 110% at 10% 58%, color-mix(in srgb, var(--fg, #f2f2f2) 92%, transparent), transparent 45%),
+          radial-gradient(ellipse 72% 120% at 24% 54%, color-mix(in srgb, var(--accent, #ff0000) 70%, transparent), transparent 66%);
+        filter: blur(30px);
       }
-
-      #hf-light-leak .hf-leak-red {
-        background: radial-gradient(
-          ellipse 58% 105% at 78% 34%,
-          rgb(255 79 61 / 72%),
-          rgb(255 44 92 / 28%) 48%,
-          transparent 76%
-        );
-        filter: blur(4vmin);
+      #oll-red {
+        background: radial-gradient(ellipse 58% 105% at 78% 34%, color-mix(in srgb, var(--accent, #ff0000) 72%, transparent), color-mix(in srgb, var(--accent, #ff0000) 28%, transparent) 48%, transparent 76%);
+        filter: blur(43px);
       }
-
-      #hf-light-leak .hf-leak-gold {
+      #oll-band {
         background: linear-gradient(
           104deg,
           transparent 24%,
-          rgb(255 144 62 / 30%) 40%,
-          rgb(255 247 205 / 72%) 51%,
-          rgb(255 124 48 / 22%) 62%,
+          color-mix(in srgb, var(--accent, #ff0000) 30%, transparent) 40%,
+          color-mix(in srgb, var(--fg, #f2f2f2) 72%, transparent) 51%,
+          color-mix(in srgb, var(--accent, #ff0000) 22%, transparent) 62%,
           transparent 78%
         );
-        filter: blur(2vmin);
+        filter: blur(22px);
       }
+      
     </style>
   </head>
   <body>
-    <div
-      id="organic-light-leak-overlay"
-      data-composition-id="organic-light-leak-overlay"
-      data-start="0"
-      data-duration="4"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="hf-light-leak" aria-hidden="true">
-        <div class="hf-leak-layer hf-leak-amber"></div>
-        <div class="hf-leak-layer hf-leak-red"></div>
-        <div class="hf-leak-layer hf-leak-gold"></div>
+    <div id="oll-root" data-composition-id="organic-light-leak-overlay" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="oll-box">
+        <div id="oll-leak" data-layout-allow-overflow>
+          <div id="oll-warm" class="oll-layer" data-layout-allow-overflow></div>
+          <div id="oll-red" class="oll-layer" data-layout-allow-overflow></div>
+          <div id="oll-band" class="oll-layer" data-layout-allow-overflow></div>
+        </div>
       </div>
     </div>
-
     <script>
-      window.__timelines = window.__timelines || {};
+      (function () {
+        var root = document.getElementById("oll-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.3;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+        var leak = "#oll-leak";
 
-      var leak = document.getElementById("hf-light-leak");
-      var host = leak && leak.closest("[data-composition-id]");
-      if (!host) throw new Error("Organic Light Leak could not find its composition host");
-
-      var compositionId = host.getAttribute("data-composition-id");
-      var duration = Number(host.getAttribute("data-duration")) || 4;
-      var tl = gsap.timeline({ paused: true });
-
-      tl.to({}, { duration: duration, ease: "none" }, 0);
-      tl.fromTo(
-        leak,
-        { opacity: 0 },
-        { opacity: 0.9, duration: duration * 0.24, ease: "sine.out" },
-        duration * 0.08,
-      );
-      tl.to(leak, { opacity: 0.46, duration: duration * 0.2, ease: "sine.inOut" }, duration * 0.42);
-      tl.to(leak, { opacity: 0, duration: duration * 0.26, ease: "sine.in" }, duration * 0.68);
-      tl.fromTo(
-        ".hf-leak-amber",
-        { xPercent: -20, scale: 0.92, rotation: -4 },
-        { xPercent: 18, scale: 1.1, rotation: 2, duration: duration, ease: "sine.inOut" },
-        0,
-      );
-      tl.fromTo(
-        ".hf-leak-red",
-        { xPercent: 20, yPercent: -8, scale: 1.08 },
-        { xPercent: -16, yPercent: 8, scale: 0.94, duration: duration, ease: "sine.inOut" },
-        0,
-      );
-      tl.fromTo(
-        ".hf-leak-gold",
-        { xPercent: -28, rotation: -6 },
-        { xPercent: 24, rotation: 4, duration: duration, ease: "sine.inOut" },
-        0,
-      );
-
-      window.__timelines[compositionId] = tl;
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(leak, { opacity: 0 }, { opacity: 0.9, duration: 1, ease: "sine.out" }, c0);
+        tl.to(leak, { opacity: 0.46, duration: 0.8, ease: "sine.inOut" }, c0 + 1.4);
+        // слои плывут туда и обратно по 4 с – стык петли без скачка
+        tl.fromTo("#oll-warm", { xPercent: -20, scale: 0.92, rotation: -4 }, { xPercent: 18, scale: 1.1, rotation: 2, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+        tl.fromTo("#oll-red", { xPercent: 20, yPercent: -8, scale: 1.08 }, { xPercent: -16, yPercent: 8, scale: 0.94, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+        tl.fromTo("#oll-band", { xPercent: -28, rotation: -6 }, { xPercent: 24, rotation: 4, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+        if (exit === "fade") tl.to(leak, { opacity: 0, duration: 1, ease: "sine.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 2.7);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["organic-light-leak-overlay"] = tl;
+      })();
     </script>
   </body>
 </html>
@@ -170,14 +163,14 @@ That writes one file: `compositions/organic-light-leak-overlay.html`.
 
 ## Add it to your video
 
-It runs for 4 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="organic-light-leak-overlay"
   data-composition-src="compositions/organic-light-leak-overlay.html"
   data-start="0"
-  data-duration="4"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

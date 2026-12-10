@@ -1,0 +1,264 @@
+---
+title: "Organic Light Leak (vertical)"
+description: "Vertical film light-leak overlay: white and red glows bloom in and settle to a soft drifting glow. Placement full covers the frame; top or bottom glows inside a 780x652 card slot. Cues set bloom and fade; holds or fades."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Organic Light Leak (vertical)</h1>
+  <p>Vertical film light-leak overlay: white and red glows bloom in and settle to a soft drifting glow. Placement full covers the frame; top or bottom glows inside a 780x652 card slot. Cues set bloom and fade; holds or fades.</p>
+</div>
+
+<CatalogDetail
+  compositionId="organic-light-leak-overlay-vertical"
+  compositionSrc="compositions/organic-light-leak-overlay-vertical.html"
+  title="Organic Light Leak (vertical)"
+  variables={[]}
+  meta={{"duration":30,"width":1080,"height":1920,"category":"CSS Transitions","badge":"Stable","codeLines":188}}
+  attribution={{"path":"registry/blocks/organic-light-leak-overlay-vertical","tags":["light-leak","film","memory","transition","overlay","media-treatment-overlay","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/organic-light-leak-overlay-vertical.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/organic-light-leak-overlay-vertical.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/organic-light-leak-overlay-vertical/organic-light-leak-overlay-vertical.html"
+>
+
+<CatalogSlot slot="code">
+
+```html organic-light-leak-overlay-vertical.html
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "Transparent overlay. full: the leak washes over the whole frame. top / bottom: it glows inside a 780x652 card at y 288-940 / 708-1360, over a shot in that slot.", "default": "full", "options": [{ "value": "full", "label": "Full screen" }, { "value": "top", "label": "Top" }, { "value": "bottom", "label": "Bottom" }] },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the leak blooms in (peaks 1 s later, then settles to a soft glow that keeps drifting), 2 it fades out (only when exit is fade). Empty keeps 0.3.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none keeps the soft drifting glow to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        width: 1080px;
+        height: 1920px;
+      }
+      #ollv-root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #ollv-box {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #ollv-leak {
+        position: absolute;
+        inset: -16%;
+        opacity: 0;
+        overflow: hidden;
+        mix-blend-mode: screen;
+      }
+      .ollv-layer {
+        position: absolute;
+        inset: -20%;
+      }
+      #ollv-warm {
+        background:
+          radial-gradient(
+            ellipse 52% 110% at 10% 58%,
+            color-mix(in srgb, var(--fg, #f2f2f2) 92%, transparent),
+            transparent 45%
+          ),
+          radial-gradient(
+            ellipse 72% 120% at 24% 54%,
+            color-mix(in srgb, var(--accent, #ff0000) 70%, transparent),
+            transparent 66%
+          );
+        filter: blur(30px);
+      }
+      #ollv-red {
+        background: radial-gradient(
+          ellipse 58% 105% at 78% 34%,
+          color-mix(in srgb, var(--accent, #ff0000) 72%, transparent),
+          color-mix(in srgb, var(--accent, #ff0000) 28%, transparent) 48%,
+          transparent 76%
+        );
+        filter: blur(43px);
+      }
+      #ollv-band {
+        background: linear-gradient(
+          104deg,
+          transparent 24%,
+          color-mix(in srgb, var(--accent, #ff0000) 30%, transparent) 40%,
+          color-mix(in srgb, var(--fg, #f2f2f2) 72%, transparent) 51%,
+          color-mix(in srgb, var(--accent, #ff0000) 22%, transparent) 62%,
+          transparent 78%
+        );
+        filter: blur(22px);
+      }
+
+      #ollv-root.ollv-card #ollv-box {
+        left: 150px;
+        width: 780px;
+        height: 652px;
+        top: 288px;
+        border-radius: 32px;
+      }
+      #ollv-root.ollv-bottom #ollv-box {
+        top: 708px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="ollv-root"
+      data-composition-id="organic-light-leak-overlay-vertical"
+      data-width="1080"
+      data-height="1920"
+      data-start="0"
+      data-duration="30"
+    >
+      <div id="ollv-box">
+        <div id="ollv-leak" data-layout-allow-overflow>
+          <div id="ollv-warm" class="ollv-layer" data-layout-allow-overflow></div>
+          <div id="ollv-red" class="ollv-layer" data-layout-allow-overflow></div>
+          <div id="ollv-band" class="ollv-layer" data-layout-allow-overflow></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById("ollv-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+
+        var placement = oneOf(V.placement, ["full", "top", "bottom"], "full");
+        if (placement !== "full") root.classList.add("ollv-card", "ollv-" + placement);
+
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.3;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+        var leak = "#ollv-leak";
+
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(leak, { opacity: 0 }, { opacity: 0.9, duration: 1, ease: "sine.out" }, c0);
+        tl.to(leak, { opacity: 0.46, duration: 0.8, ease: "sine.inOut" }, c0 + 1.4);
+        // слои плывут туда и обратно по 4 с – стык петли без скачка
+        tl.fromTo(
+          "#ollv-warm",
+          { xPercent: -20, scale: 0.92, rotation: -4 },
+          {
+            xPercent: 18,
+            scale: 1.1,
+            rotation: 2,
+            duration: 4,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: 7,
+          },
+          0,
+        );
+        tl.fromTo(
+          "#ollv-red",
+          { xPercent: 20, yPercent: -8, scale: 1.08 },
+          {
+            xPercent: -16,
+            yPercent: 8,
+            scale: 0.94,
+            duration: 4,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: 7,
+          },
+          0,
+        );
+        tl.fromTo(
+          "#ollv-band",
+          { xPercent: -28, rotation: -6 },
+          { xPercent: 24, rotation: 4, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 7 },
+          0,
+        );
+        if (exit === "fade")
+          tl.to(
+            leak,
+            { opacity: 0, duration: 1, ease: "sine.in" },
+            isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 2.7,
+          );
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["organic-light-leak-overlay-vertical"] = tl;
+      })();
+    </script>
+  </body>
+</html>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add organic-light-leak-overlay-vertical" item="organic-light-leak-overlay-vertical" />
+
+That writes one file: `compositions/organic-light-leak-overlay-vertical.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Add it to your video
+
+It runs for 30 seconds at 1080×1920. Paste this into your composition:
+
+```html index.html
+<div
+  data-composition-id="organic-light-leak-overlay-vertical"
+  data-composition-src="compositions/organic-light-leak-overlay-vertical.html"
+  data-start="0"
+  data-duration="30"
+  data-track-index="1"
+  data-width="1080"
+  data-height="1920"
+></div>
+```
+
+Move it in time with `data-start`. Put it on a different timeline row with
+`data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
+
+{/* hf:generated-footer */}
+
+Tagged `light-leak` `film` `memory` `transition` `overlay` `media-treatment-overlay` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

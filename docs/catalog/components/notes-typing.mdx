@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="notes-typing"
   compositionSrc="compositions/components/notes-typing.html"
   title="Notes Typing"
-  variables={[{"id":"title","type":"string","role":"content","label":"Title","description":"Bold note title. A | breaks the line.","default":"Things nobody told me|about video."},{"id":"lines","type":"string","role":"content","label":"Lines","description":"Pipe-separated body lines, typed one after another.","default":"my videos sucked|my tools cost $$$|and re-edits never end."},{"id":"speed","type":"number","role":"timing","label":"Speed","description":"Typing speed multiplier. 1 is the measured human rhythm.","default":1,"min":0.5,"max":2,"step":0.1}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":347}}
+  variables={[{"id":"title","type":"string","role":"content","label":"Title","description":"Bold note title. A | breaks the line. Up to 60 characters.","default":"Что никто не сказал|про видео","maxLength":60},{"id":"lines","type":"string","role":"content","label":"Lines","description":"Pipe-separated body lines, typed one after another. Up to 6 lines and 240 characters.","default":"ролики выходили слабыми|программы стоили дорого|и переделкам не было конца"},{"id":"speed","type":"number","role":"timing","label":"Speed","description":"Typing speed multiplier. 1 is the measured human rhythm.","default":1,"min":0.5,"max":2,"step":0.1}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":377}}
   attribution={{"author":"Miao Yang","path":"registry/components/notes-typing","tags":["motion-primitive","notes","typing","mock-ui","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/notes-typing/notes-typing.html"
@@ -47,7 +47,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="en"
   data-composition-id="notes-typing"
   data-composition-duration="10"
-  data-composition-variables='[{"id": "title", "type": "string", "role": "content", "label": "Title", "description": "Bold note title. A | breaks the line.", "default": "Things nobody told me|about video."}, {"id": "lines", "type": "string", "role": "content", "label": "Lines", "description": "Pipe-separated body lines, typed one after another.", "default": "my videos sucked|my tools cost $$$|and re-edits never end."}, {"id": "speed", "type": "number", "role": "timing", "label": "Speed", "description": "Typing speed multiplier. 1 is the measured human rhythm.", "default": 1, "min": 0.5, "max": 2, "step": 0.1}]'
+  data-composition-variables='[{"id": "title", "type": "string", "role": "content", "label": "Title", "description": "Bold note title. A | breaks the line. Up to 60 characters.", "default": "Что никто не сказал|про видео", "maxLength": 60}, {"id": "lines", "type": "string", "role": "content", "label": "Lines", "description": "Pipe-separated body lines, typed one after another. Up to 6 lines and 240 characters.", "default": "ролики выходили слабыми|программы стоили дорого|и переделкам не было конца"}, {"id": "speed", "type": "number", "role": "timing", "label": "Speed", "description": "Typing speed multiplier. 1 is the measured human rhythm.", "default": 1, "min": 0.5, "max": 2, "step": 0.1}]'
 >
   <head>
     <meta charset="UTF-8" />
@@ -57,6 +57,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="notes-typing" data-duration="10" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -69,13 +101,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             background: #fefefe;
-            font-family: var(
-              --font-body,
-              -apple-system,
-              BlinkMacSystemFont,
-              "Segoe UI",
-              sans-serif
-            );
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
           .nty-nav {
@@ -118,7 +144,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             top: 16cqh;
           }
           .nty-title {
-            font-size: 8.4cqmin;
+            font-size: max(28px, 8.4cqmin);
             font-weight: 700;
             letter-spacing: -0.005em;
             color: #191919;
@@ -126,7 +152,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             margin: 0 0 3.4cqh;
           }
           .nty-line {
-            font-size: 4.9cqmin;
+            font-size: max(28px, 4.9cqmin);
             color: #191919;
             line-height: 1.5;
             margin: 0 0 2.6cqh;
@@ -160,7 +186,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             justify-content: space-around;
           }
           .nty-fmt .aa {
-            font-size: 4.6cqmin;
+            font-size: max(28px, 4.6cqmin);
             font-weight: 700;
             color: #111;
           }
@@ -199,13 +225,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         </div>
         <div class="nty-body" id="nty-body">
           <div class="nty-title" id="nty-title" data-layout-allow-overlap>
-            Things nobody told me<br />about video.
+            Что никто не сказал<br />про видео
           </div>
           <div id="nty-lines"></div>
           <div id="nty-caret"></div>
         </div>
         <div class="nty-fmt">
-          <span class="aa">A<small>a</small></span>
+          <span class="aa" data-layout-ignore>A<small>a</small></span>
           <svg viewBox="0 0 64 54">
             <circle cx="10" cy="12" r="9" fill="none" stroke="#111" stroke-width="4" />
             <path
@@ -276,7 +302,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               if (typeof v !== "string") return fb;
               var t = v.trim();
               if (!t) return fb;
-              return t.length > mx ? t.slice(0, mx) : t;
+              if (t.length > mx)
+                throw new Error(
+                  "text over " + mx + " characters (the field limit): " + t.slice(0, 24) + "…",
+                ); // refuse, never cut silently
+              return t;
             }
             function clampNumber(v, min, max, fb) {
               var n = typeof v === "number" ? v : parseFloat(v);
@@ -285,7 +315,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             }
             var titleEl = document.getElementById("nty-title");
             titleEl.innerHTML = "";
-            text(vars.title, "Things nobody told me|about video.", 60)
+            text(vars.title, "Что никто не сказал|про видео", 60)
               .split("|")
               .forEach(function (line, i) {
                 if (i > 0) titleEl.appendChild(document.createElement("br"));
@@ -293,16 +323,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               });
             var lines = text(
               vars.lines,
-              "my videos sucked|my tools cost $$$|and re-edits never end.",
+              "ролики выходили слабыми|программы стоили дорого|и переделкам не было конца",
               240,
             )
               .split("|")
               .map(function (l) {
                 return l.trim();
               })
-              .filter(Boolean)
-              .slice(0, 6);
-            if (lines.length === 0) lines = ["my videos sucked"];
+              .filter(Boolean);
+            if (lines.length > 6) throw new Error("more than 6 lines: the note holds 6"); // refuse, never drop silently
+            if (lines.length === 0) lines = ["ролики выходили слабыми"];
             var speed = clampNumber(vars.speed, 0.5, 2, 1);
 
             var linesEl = document.getElementById("nty-lines");
@@ -404,8 +434,8 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `title` | `Things nobody told me|about video.` | string | Bold note title. A | breaks the line. |
-| `lines` | `my videos sucked|my tools cost $$$|and re-edits never end.` | string | Pipe-separated body lines, typed one after another. |
+| `title` | `Что никто не сказал|про видео` | string | Bold note title. A | breaks the line. Up to 60 characters. |
+| `lines` | `ролики выходили слабыми|программы стоили дорого|и переделкам не было конца` | string | Pipe-separated body lines, typed one after another. Up to 6 lines and 240 characters. |
 | `speed` | `1` | 0.5 to 2, step 0.1 | Typing speed multiplier. 1 is the measured human rhythm. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -415,7 +445,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="notes-typing"
   data-composition-src="compositions/components/notes-typing.html"
-  data-variable-values='{"title":"Things nobody told me|about video.","lines":"my videos sucked|my tools cost $$$|and re-edits never end.","speed":1}'
+  data-variable-values='{"title":"Что никто не сказал|про видео","lines":"ролики выходили слабыми|программы стоили дорого|и переделкам не было конца","speed":1}'
 ></div>
 ```
 

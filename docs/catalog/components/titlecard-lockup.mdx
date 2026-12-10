@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="titlecard-lockup"
   compositionSrc="compositions/components/titlecard-lockup.html"
   title="Titlecard Lockup"
-  variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"Display wordmark that settles dead-center.","default":"HYPERFRAMES"},{"id":"label","type":"string","role":"content","label":"Label","description":"Mono caption under the rule. Empty hides it.","default":"WRITE HTML. RENDER VIDEO."},{"id":"kicker","type":"string","role":"content","label":"Kicker","description":"Small mono label above the wordmark. Empty hides it.","default":"INTRODUCING"},{"id":"rule","type":"enum","role":"style","label":"Rule","description":"Hairline rule drawn left to right under the wordmark.","default":"show","options":[{"value":"show","label":"Show"},{"value":"hide","label":"Hide"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Contract color carried by the hairline rule.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"Optional departure. Frame roots own transitions, so none is the default.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":321}}
-  attribution={{"path":"registry/components/titlecard-lockup","tags":["motion-primitive","typography","title-card","lockup","breather","orient"]}}
+  variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"Display wordmark that settles dead-center.","default":"MATINTELLECT","maxLength":12},{"id":"label","type":"string","role":"content","label":"Label","description":"Mono caption under the rule. Empty hides it.","default":"МОНТАЖ С ИИ. РОЛИК ЗА МИНУТУ.","maxLength":48},{"id":"kicker","type":"string","role":"content","label":"Kicker","description":"Small label above the wordmark. Empty hides it.","default":"ПРЕДСТАВЛЯЕМ","maxLength":16},{"id":"rule","type":"enum","role":"style","label":"Rule","description":"Hairline rule drawn left to right under the wordmark.","default":"show","options":[{"value":"show","label":"Show"},{"value":"hide","label":"Hide"}]},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"Optional departure. Frame roots own transitions, so none is the default.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":365}}
+  attribution={{"path":"registry/components/titlecard-lockup","tags":["motion-primitive","typography","title-card","lockup","breather","orient","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/titlecard-lockup/titlecard-lockup.html"
 >
@@ -31,17 +31,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   titlecard-lockup: HyperFrames video primitive (intros and reveals / breather)
 
-  The calm breather titlecard. An optional mono kicker fades up, the wordmark
+  The calm breather titlecard. An optional small kicker fades up, the wordmark
   settles dead-center with ONE restrained move (scale 0.96 to 1, smooth
-  ease-out), a hairline rule draws left to right beneath it, a mono label
+  ease-out), a hairline rule draws left to right beneath it, a small label
   fades in under the rule, then the lockup holds truly still. Low motion is
   the payload: no second development phase, no spring chains, and the hold
   is dead still. The stillness is the confidence.
 
   Variables:
     - wordmark (string): the centered display wordmark.
-    - label (string): mono caption under the rule. Empty hides it.
-    - kicker (string): small mono label above the wordmark. Empty hides it.
+    - label (string): caption under the rule. Empty hides it.
+    - kicker (string): small label above the wordmark. Empty hides it.
     - rule (show | hide): the hairline rule and its draw.
     - accent (green | blue | violet): contract color carried by the rule.
     - exit (none | fade | up, default none): optional departure.
@@ -66,12 +66,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="titlecard-lockup"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "wordmark", "type": "string", "role": "content", "label": "Wordmark", "description": "Display wordmark that settles dead-center.", "default": "HYPERFRAMES" },
-    { "id": "label", "type": "string", "role": "content", "label": "Label", "description": "Mono caption under the rule. Empty hides it.", "default": "WRITE HTML. RENDER VIDEO." },
-    { "id": "kicker", "type": "string", "role": "content", "label": "Kicker", "description": "Small mono label above the wordmark. Empty hides it.", "default": "INTRODUCING" },
-    { "id": "rule", "type": "enum", "role": "style", "label": "Rule", "description": "Hairline rule drawn left to right under the wordmark.", "default": "show", "options": [{ "value": "show", "label": "Show" }, { "value": "hide", "label": "Hide" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Contract color carried by the hairline rule.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "Optional departure. Frame roots own transitions, so none is the default.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "wordmark", "type": "string", "role": "content", "label": "Wordmark", "description": "Display wordmark that settles dead-center.", "default": "MATINTELLECT", "maxLength": 12},
+    {"id": "label", "type": "string", "role": "content", "label": "Label", "description": "Mono caption under the rule. Empty hides it.", "default": "МОНТАЖ С ИИ. РОЛИК ЗА МИНУТУ.", "maxLength": 48},
+    {"id": "kicker", "type": "string", "role": "content", "label": "Kicker", "description": "Small label above the wordmark. Empty hides it.", "default": "ПРЕДСТАВЛЯЕМ", "maxLength": 16},
+    {"id": "rule", "type": "enum", "role": "style", "label": "Rule", "description": "Hairline rule drawn left to right under the wordmark.", "default": "show", "options": [{"value": "show", "label": "Show"}, {"value": "hide", "label": "Hide"}]},
+    {"id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "Optional departure. Frame roots own transitions, so none is the default.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -82,6 +81,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="titlecard-lockup" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -94,8 +125,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
           }
 
@@ -109,7 +140,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: grid;
             place-items: center;
             overflow: hidden;
-            background: var(--bg, #0b0c0e);
+            background: var(--bg, #0c1014);
           }
 
           .tl-lockup {
@@ -127,9 +158,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             /* Light-safe ink derived from the host's own fg/bg instead of
                --muted (whose fallback is dark-tuned and fails contrast on
                light hosts). 62% fg clears 4.5:1 on both dark and light. */
-            color: color-mix(in srgb, var(--fg, #f8fafc) 62%, var(--bg, #0b0c0e));
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
-            font-size: 2.6cqmin;
+            color: color-mix(in srgb, var(--fg, #f2f2f2) 62%, var(--bg, #0c1014));
+            /* Labels: Montserrat (brand: monospace is for code only); 3.6cqmin is the
+               28px floor of vertical.md:18 in the 780px graphics field, larger anywhere else. */
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: 3.6cqmin;
             font-weight: 600;
             line-height: 1;
             letter-spacing: 0.3em;
@@ -141,12 +174,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .tl-wordmark {
             display: block;
             max-width: 92cqw;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             font-size: var(--tl-wordmark-size, min(14cqw, 22cqh));
             font-weight: 600;
             line-height: 1;
-            letter-spacing: -0.03em;
+            letter-spacing: 0;
             white-space: nowrap;
             transform-origin: 50% 50%;
             will-change: transform, opacity;
@@ -162,8 +195,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .tl-rule-svg line {
             stroke: color-mix(
               in srgb,
-              var(--tl-accent, var(--brand, #71f5a7)) 60%,
-              var(--fg, #f8fafc)
+              var(--tl-accent, var(--brand, #ff0000)) 60%,
+              var(--fg, #f2f2f2)
             );
             stroke-width: 2;
             stroke-opacity: 0.62;
@@ -173,9 +206,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: block;
             margin-top: var(--space-2, 3.2cqh);
             /* Same fg/bg-derived ink as the kicker: contrast-safe on any host. */
-            color: color-mix(in srgb, var(--fg, #f8fafc) 62%, var(--bg, #0b0c0e));
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
-            font-size: 2.2cqmin;
+            color: color-mix(in srgb, var(--fg, #f2f2f2) 62%, var(--bg, #0c1014));
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: 3.6cqmin;
             font-weight: 600;
             line-height: 1.4;
             letter-spacing: 0.34em;
@@ -208,6 +241,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("titlecard-lockup-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -230,14 +271,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               return String(value).trim().replace(/\s+/g, " ");
             }
 
-            var wordmarkText = readText(vars.wordmark, "HYPERFRAMES");
-            var labelText = readText(vars.label, "WRITE HTML. RENDER VIDEO.");
-            var kickerText = readText(vars.kicker, "INTRODUCING");
+            var wordmarkText = readText(vars.wordmark, "MATINTELLECT");
+            var labelText = readText(vars.label, "МОНТАЖ С ИИ. РОЛИК ЗА МИНУТУ.");
+            var kickerText = readText(vars.kicker, "ПРЕДСТАВЛЯЕМ");
             var ruleShown = vars.rule !== "hide";
             var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
+              green: "var(--brand, #ff0000)",
+              blue: "var(--brand, #ff0000)",
+              violet: "var(--accent-2, #ff0000)",
             };
             var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
               ? vars.accent
@@ -267,7 +308,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             var IN_BASE = 1.8;
             var OUT_BASE = exit === "none" ? 0 : 0.5;
-            var parsedDuration = Number.parseFloat(root.dataset.duration);
+            var parsedDuration = Number.parseFloat(
+              ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                .dataset.duration,
+            );
             var duration = Number.isFinite(parsedDuration) ? Math.max(0.001, parsedDuration) : 4;
             var totalBase = IN_BASE + OUT_BASE;
             var phaseScale = duration < totalBase ? duration / totalBase : 1;
@@ -378,11 +422,10 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `wordmark` | `HYPERFRAMES` | string | Display wordmark that settles dead-center. |
-| `label` | `WRITE HTML. RENDER VIDEO.` | string | Mono caption under the rule. Empty hides it. |
-| `kicker` | `INTRODUCING` | string | Small mono label above the wordmark. Empty hides it. |
+| `wordmark` | `MATINTELLECT` | string | Display wordmark that settles dead-center. |
+| `label` | `МОНТАЖ С ИИ. РОЛИК ЗА МИНУТУ.` | string | Mono caption under the rule. Empty hides it. |
+| `kicker` | `ПРЕДСТАВЛЯЕМ` | string | Small label above the wordmark. Empty hides it. |
 | `rule` | `show` | `show`, `hide` | Hairline rule drawn left to right under the wordmark. |
-| `accent` | `green` | `green`, `blue`, `violet` | Contract color carried by the hairline rule. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Frame roots own transitions, so none is the default. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -392,13 +435,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="titlecard-lockup"
   data-composition-src="compositions/components/titlecard-lockup.html"
-  data-variable-values='{"wordmark":"HYPERFRAMES","label":"WRITE HTML. RENDER VIDEO.","kicker":"INTRODUCING","rule":"show","accent":"green","exit":"none"}'
+  data-variable-values='{"wordmark":"MATINTELLECT","label":"МОНТАЖ С ИИ. РОЛИК ЗА МИНУТУ.","kicker":"ПРЕДСТАВЛЯЕМ","rule":"show","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `typography` `title-card` `lockup` `breather` `orient`.
+Tagged `motion-primitive` `typography` `title-card` `lockup` `breather` `orient` `vertical`.
 
 ## Related topics
 

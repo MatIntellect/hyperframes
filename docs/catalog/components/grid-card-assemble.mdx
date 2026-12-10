@@ -1,6 +1,6 @@
 ---
 title: "Grid Card Assemble"
-description: "N capability cards (thin-line icon that draws on, mono label, optional muted body) stagger-assemble into a grid or vertical list with a fade plus short slide into slot, then hold perfectly still."
+description: "Grid card assemble for vertical reels: three to twelve dark brand cards with thin brand-red line icons cascade into a grid or a list and hold still. Items (\"Label: body\"), layout, columns, cues and exit are fields; in a portrait field the grid is one or two columns and labels wrap at 28 px. Montserrat, sized for the 780 px graphics field."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Grid Card Assemble</h1>
-  <p>N capability cards (thin-line icon that draws on, mono label, optional muted body) stagger-assemble into a grid or vertical list with a fade plus short slide into slot, then hold perfectly still.</p>
+  <p>Grid card assemble for vertical reels: three to twelve dark brand cards with thin brand-red line icons cascade into a grid or a list and hold still. Items ("Label: body"), layout, columns, cues and exit are fields; in a portrait field the grid is one or two columns and labels wrap at 28 px. Montserrat, sized for the 780 px graphics field.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="grid-card-assemble"
   compositionSrc="compositions/components/grid-card-assemble.html"
   title="Grid Card Assemble"
-  variables={[{"id":"items","type":"string","role":"content","label":"Items","description":"Comma-separated cards (3 to 12). \"Label: body\" adds a one-line muted body under the label.","default":"Capture,Compose,Render,Publish"},{"id":"layout","type":"enum","role":"layout","label":"Layout","description":"Grid wraps by columns; list stacks vertically.","default":"grid","options":[{"value":"grid","label":"Grid"},{"value":"list","label":"List"}]},{"id":"columns","type":"number","role":"layout","label":"Columns","description":"Grid column count (grid layout only). 0 picks automatically: one row up to 3 items, then ceil(sqrt(N)).","default":0,"min":0,"max":4,"step":1},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated per-item entrance times in seconds. Blank entries use the default cascade.","default":""},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Accent token family used by the card icons.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"How the assembled layout leaves the frame. Default none: the hold ends the film.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":468}}
-  attribution={{"path":"registry/components/grid-card-assemble","tags":["motion-primitive","layout","grid","list","stagger","assemble","feature-tour"]}}
+  variables={[{"id":"items","type":"string","role":"content","label":"Items","description":"Comma-separated cards (3 to 12). \"Label: body\" adds a one-line muted body under the label.","default":"Съёмка,Монтаж,Рендер,Публикация"},{"id":"layout","type":"enum","role":"layout","label":"Layout","description":"Grid wraps by columns; list stacks vertically.","default":"grid","options":[{"value":"grid","label":"Grid"},{"value":"list","label":"List"}]},{"id":"columns","type":"number","role":"layout","label":"Columns","description":"Grid column count (grid layout only). 0 picks automatically: one row up to 3 items, then ceil(sqrt(N)).","default":0,"min":0,"max":4,"step":1},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated per-item entrance times in seconds. Blank entries use the default cascade.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"How the assembled layout leaves the frame. Default none: the hold ends the film.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":519}}
+  attribution={{"path":"registry/components/grid-card-assemble","tags":["motion-primitive","layout","grid","list","stagger","assemble","feature-tour","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/grid-card-assemble/grid-card-assemble.html"
 >
@@ -41,7 +41,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   holds perfectly STILL: no float, no push-in.
 
   Variables (declared in data-composition-variables below):
-    - items (string, default "Capture,Compose,Render,Publish"): comma list of
+    - items (string, default "Съёмка,Монтаж,Рендер,Публикация"): comma list of
       cards. An entry formatted "Label: body text" renders the label plus a
       one-line muted body; a plain entry renders label only. 3 to 12 items
       render gracefully; extras past 12 are dropped. Body text must not
@@ -50,15 +50,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       stacks horizontal rows vertically.
     - columns (number, default 0 = auto): grid column count, grid layout only.
       0 picks one row up to 3 items, then ceil(sqrt(N)) so 4 items form 2x2
-      and 9 items form 3x3.
+      and 9 items form 3x3; in a portrait box (a vertical reel) 0 picks one
+      column up to 3 items and two columns beyond, so labels stay readable.
     - cues (string, default ""): comma-separated per-item entrance times in
       seconds relative to mount start. A blank or invalid entry falls back to
       that item's default cascade slot: the cascade spreads so the last card
       lands near 60% of the authored duration (short mounts compress toward
       ~0.1s gaps). Values are clamped so every card lands before any exit
       begins.
-    - accent (green | blue | violet, default green): icon stroke family.
-      green -> --brand, blue -> --accent, violet -> --accent-2.
     - exit ("none" | "fade" | "up", default "none"): frame roots own
       transitions; the default hold-ends-the-film.
 
@@ -90,12 +89,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="grid-card-assemble"
   data-composition-duration="4.5"
   data-composition-variables='[
-    { "id": "items", "type": "string", "role": "content", "label": "Items", "description": "Comma-separated cards (3 to 12). \"Label: body\" adds a one-line muted body under the label.", "default": "Capture,Compose,Render,Publish" },
-    { "id": "layout", "type": "enum", "role": "layout", "label": "Layout", "description": "Grid wraps by columns; list stacks vertically.", "default": "grid", "options": [{ "value": "grid", "label": "Grid" }, { "value": "list", "label": "List" }] },
-    { "id": "columns", "type": "number", "role": "layout", "label": "Columns", "description": "Grid column count (grid layout only). 0 picks automatically: one row up to 3 items, then ceil(sqrt(N)).", "default": 0, "min": 0, "max": 4, "step": 1 },
-    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated per-item entrance times in seconds. Blank entries use the default cascade.", "default": "" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Accent token family used by the card icons.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "How the assembled layout leaves the frame. Default none: the hold ends the film.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "items", "type": "string", "role": "content", "label": "Items", "description": "Comma-separated cards (3 to 12). \"Label: body\" adds a one-line muted body under the label.", "default": "Съёмка,Монтаж,Рендер,Публикация"},
+    {"id": "layout", "type": "enum", "role": "layout", "label": "Layout", "description": "Grid wraps by columns; list stacks vertically.", "default": "grid", "options": [{"value": "grid", "label": "Grid"}, {"value": "list", "label": "List"}]},
+    {"id": "columns", "type": "number", "role": "layout", "label": "Columns", "description": "Grid column count (grid layout only). 0 picks automatically: one row up to 3 items, then ceil(sqrt(N)).", "default": 0, "min": 0, "max": 4, "step": 1},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated per-item entrance times in seconds. Blank entries use the default cascade.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "How the assembled layout leaves the frame. Default none: the hold ends the film.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]},
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -106,6 +105,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="grid-card-assemble" data-duration="4.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -119,9 +150,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             background: var(--bg, transparent);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
+          }
+
+
+          #root.hf-no-ground {
+
+            background: transparent;
+
           }
 
           .gca-clip {
@@ -148,14 +186,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             min-height: 0;
             padding: var(--gca-pad, 4cqh);
             overflow: hidden;
-            border: 1px solid var(--border, #38404e);
+            border: 1px solid var(--border, #2e2e32);
             border-radius: var(--radius, 1.8cqmin);
             /* Token surface with a subtle top light so the card reads as a
                real plane against the stage (no color-mix: keeps the
                contrast auditor honest). */
             background:
               linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.01) 60%),
-              var(--surface, #141a23);
+              var(--surface, #18181a);
             will-change: transform, opacity;
           }
 
@@ -167,7 +205,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .gca-icon path {
             fill: none;
-            stroke: var(--gca-accent, var(--brand, #71f5a7));
+            stroke: var(--gca-accent, var(--brand, #ff0000));
             stroke-width: 2.2;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -177,27 +215,27 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             min-width: 0;
           }
 
+          /* Labels and bodies wrap by words at the 28 px floor instead of being cut. */
           .gca-label {
-            overflow: hidden;
-            color: var(--fg, #f8fafc);
-            font-size: var(--gca-font, 2.2cqh);
-            font-weight: 500;
-            line-height: 1.25;
-            letter-spacing: 0.16em;
+            color: var(--fg, #f2f2f2);
+            font-size: var(--gca-font, max(28px, 2.2cqh));
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            white-space: nowrap;
+            text-wrap: balance;
+            overflow-wrap: anywhere;
           }
 
           .gca-body {
             margin-top: var(--gca-body-gap, 1.1cqh);
-            overflow: hidden;
-            color: var(--muted, #94a3b8);
-            font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
-            font-size: var(--gca-body-font, 2.6cqh);
+            color: var(--muted, #8a8a90);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: var(--gca-body-font, max(28px, 2.6cqh));
             font-weight: 400;
-            line-height: 1.4;
+            line-height: 1.3;
             letter-spacing: 0.01em;
-            white-space: nowrap;
+            text-wrap: pretty;
           }
 
           /* List rows read horizontally: icon left, text block beside it. */
@@ -223,6 +261,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <div class="gca-stage" data-slot="items" role="list"></div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("grid-card-assemble-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -237,10 +283,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
             var itemsValue =
               vars.items == null || String(vars.items).trim() === ""
-                ? "Capture,Compose,Render,Publish"
+                ? "Съёмка,Монтаж,Рендер,Публикация"
                 : String(vars.items);
             var rawItems = itemsValue
               .split(",")
@@ -251,7 +298,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 return token !== "";
               })
               .slice(0, 12);
-            if (rawItems.length === 0) rawItems = ["Capture", "Compose", "Render", "Publish"];
+            if (rawItems.length === 0) rawItems = ["Съёмка", "Монтаж", "Рендер", "Публикация"];
 
             // "Label: body" entries carry a one-line muted body; plain
             // entries are label-only cards.
@@ -270,17 +317,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var isList = layout === "list";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
-            // Each enum choice routes to a DIFFERENT contract token so the
-            // variable stays meaningful under a theme.
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
-            root.style.setProperty("--gca-accent", accentColors[accent]);
+            // One palette: the icon strokes ride the reel's brand red.
+            root.style.setProperty("--gca-accent", "var(--brand, #ff0000)");
 
             // Six generic thin-line glyphs cycled by index (48-box paths).
             var ICONS = [
@@ -345,7 +383,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // Layout geometry: columns wrap the grid; list is one column.
             // 3 or fewer sit on one row; beyond that ceil(sqrt(N)) keeps the
             // grid near-square (4 -> 2x2, 9 -> 3x3, 12 -> 4x3).
-            var autoColumns = count <= 3 ? count : Math.ceil(Math.sqrt(count));
+            var portrait = root.clientHeight > root.clientWidth;
+            var autoColumns = portrait
+              ? count <= 3
+                ? 1
+                : 2
+              : count <= 3
+                ? count
+                : Math.ceil(Math.sqrt(count));
             var requested = Math.round(Number(vars.columns)) || 0;
             var columns =
               layout === "list"
@@ -393,14 +438,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var labelCqh = rowH * (isList ? 0.23 : 0.09);
             root.style.setProperty(
               "--gca-font",
-              "min(" + labelCqw.toFixed(3) + "cqw, " + labelCqh.toFixed(3) + "cqh)",
+              "max(28px, min(" + labelCqw.toFixed(3) + "cqw, " + labelCqh.toFixed(3) + "cqh))",
             );
             if (maxBody > 0) {
               var bodyCqw = Math.min(2.2, textW / (maxBody * 0.56));
               var bodyCqh = rowH * (isList ? 0.19 : 0.095);
               root.style.setProperty(
                 "--gca-body-font",
-                "min(" + bodyCqw.toFixed(3) + "cqw, " + bodyCqh.toFixed(3) + "cqh)",
+                "max(28px, min(" + bodyCqw.toFixed(3) + "cqw, " + bodyCqh.toFixed(3) + "cqh))",
               );
             }
 
@@ -409,7 +454,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var GAP = 0.1;
             var TILE_BASE = 0.65;
             var OUT_BASE = 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4.5",
+              ),
+            );
             var OUT = exit === "none" ? 0 : Math.min(OUT_BASE, duration * 0.25);
             var avail = duration - OUT;
             var TILE = Math.min(TILE_BASE, Math.max(0.2, avail - BASE_START));
@@ -525,11 +576,10 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `items` | `Capture,Compose,Render,Publish` | string | Comma-separated cards (3 to 12). "Label: body" adds a one-line muted body under the label. |
+| `items` | `Съёмка,Монтаж,Рендер,Публикация` | string | Comma-separated cards (3 to 12). "Label: body" adds a one-line muted body under the label. |
 | `layout` | `grid` | `grid`, `list` | Grid wraps by columns; list stacks vertically. |
 | `columns` | `0` | 0 to 4, step 1 | Grid column count (grid layout only). 0 picks automatically: one row up to 3 items, then ceil(sqrt(N)). |
 | `cues` | `` | string | Comma-separated per-item entrance times in seconds. Blank entries use the default cascade. |
-| `accent` | `green` | `green`, `blue`, `violet` | Accent token family used by the card icons. |
 | `exit` | `none` | `none`, `fade`, `up` | How the assembled layout leaves the frame. Default none: the hold ends the film. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -539,13 +589,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="grid-card-assemble"
   data-composition-src="compositions/components/grid-card-assemble.html"
-  data-variable-values='{"items":"Capture,Compose,Render,Publish","layout":"grid","columns":0,"cues":"","accent":"green","exit":"none"}'
+  data-variable-values='{"items":"Съёмка,Монтаж,Рендер,Публикация","layout":"grid","columns":0,"cues":"","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `layout` `grid` `list` `stagger` `assemble` `feature-tour`.
+Tagged `motion-primitive` `layout` `grid` `list` `stagger` `assemble` `feature-tour` `vertical`.
 
 ## Related topics
 

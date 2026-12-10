@@ -1,6 +1,6 @@
 ---
 title: "Number Wheel"
-description: "A rolling digit counter primitive for metrics, prices, counts, and scoreboards"
+description: "Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. A rolling digit counter primitive for metrics, prices, counts, and scoreboards"
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Number Wheel</h1>
-  <p>A rolling digit counter primitive for metrics, prices, counts, and scoreboards</p>
+  <p>Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. A rolling digit counter primitive for metrics, prices, counts, and scoreboards</p>
 </div>
 
 <CatalogDetail
@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/number-wheel.html"
   title="Number Wheel"
   variables={[{"id":"spin","type":"enum","role":"motion","label":"Spin","description":"How many full 0 to 9 revolutions each column adds before it lands, which is how far the reel travels in the same time.","default":"single","options":[{"value":"single","label":"Single"},{"value":"double","label":"Double"},{"value":"triple","label":"Triple"}]},{"id":"spacing","type":"enum","role":"layout","label":"Spacing","description":"Gap between the digit columns.","default":"standard","options":[{"value":"tight","label":"Tight"},{"value":"standard","label":"Standard"},{"value":"wide","label":"Wide"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Digit colour: inherit keeps the surrounding text colour, ink suits light frames, paper suits dark ones, accent rides --brand.","default":"inherit","options":[{"value":"inherit","label":"Inherit"},{"value":"ink","label":"Ink"},{"value":"paper","label":"Paper"},{"value":"accent","label":"Accent"}]}]}
-  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":122}}
-  attribution={{"path":"registry/components/number-wheel","tags":["video-primitive","motion-primitive","number","counter","data"]}}
+  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":125}}
+  attribution={{"path":"registry/components/number-wheel","tags":["video-primitive","motion-primitive","number","counter","data","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/number-wheel/number-wheel.html"
 >
@@ -77,7 +77,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   }
   .hf-number-wheel-strip {
     display: grid;
-    transform: translateY(0em);
     will-change: transform;
   }
   .hf-number-wheel-strip span {
@@ -98,9 +97,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     const gaps = { tight: "0em", standard: "0.02em", wide: "0.14em" };
     const tones = {
       inherit: "inherit",
-      ink: "#18181b",
-      paper: "#fafafa",
-      accent: "var(--brand, #34d399)",
+      ink: "var(--bg, #0c1014)",
+      paper: "var(--fg, #f2f2f2)",
+      accent: "var(--brand, #ff0000)",
     };
     const pick = (table, value, fallback) =>
       Object.prototype.hasOwnProperty.call(table, value) ? table[value] : table[fallback];
@@ -117,7 +116,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       el.textContent = "";
       for (const char of value) {
         if (!/\d/.test(char)) {
-          el.append(document.createTextNode(char));
+          // a span, not a bare text node: a flex container drops whitespace-only text, so "1 250 000" lost its spaces
+          const sep = document.createElement("span");
+          sep.style.whiteSpace = "pre";
+          sep.textContent = char;
+          el.append(sep);
           continue;
         }
         const stops = cycles * 10 + Number(char);
@@ -197,7 +200,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `video-primitive` `motion-primitive` `number` `counter` `data`.
+Tagged `video-primitive` `motion-primitive` `number` `counter` `data` `vertical`.
 
 ## Related topics
 

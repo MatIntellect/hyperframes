@@ -1,6 +1,6 @@
 ---
 title: "Lottie Character Walk"
-description: "A jointed flat character walks in on planted feet, stops and points at a card; the body acting is a Lottie file and the stage is GSAP."
+description: "A jointed flat character in brand greys walks in on planted feet, stops and points at a brand card with a Bebas title and a grey line; the body acting is the developers' Lottie file, the stage is GSAP. Title and text are variables; holds or fades."
 mode: "frame"
 ---
 
@@ -9,16 +9,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Lottie Character Walk</h1>
-  <p>A jointed flat character walks in on planted feet, stops and points at a card; the body acting is a Lottie file and the stage is GSAP.</p>
+  <p>A jointed flat character in brand greys walks in on planted feet, stops and points at a brand card with a Bebas title and a grey line; the body acting is the developers' Lottie file, the stage is GSAP. Title and text are variables; holds or fades.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/lottie-character-walk.json"
   compositionId="lottie-character-walk"
-  compositionSrc="compositions/lottie-character-walk/lottie-character-walk.html"
+  compositionSrc="compositions/lottie-character-walk.html"
   title="Lottie Character Walk"
-  variables={[{"id":"title","type":"string","label":"Card title","default":"Meet your guide","maxLength":28},{"id":"body","type":"string","label":"Card text","default":"Walks in on planted feet, then points the way.","maxLength":90}]}
-  meta={{"duration":7.5,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":142}}
+  variables={[{"id":"title","type":"string","role":"content","label":"Card title","description":"Card title in Bebas Neue.","maxLength":28,"default":"Это ваш гид"},{"id":"body","type":"string","role":"content","label":"Card text","description":"Grey text under the title. Empty hides it.","maxLength":90,"default":"Входит уверенным шагом, останавливается и показывает, куда смотреть"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"The character keeps its native 7.5 s acting from the mount start (the runtime seeks the Lottie file to composition time): walks in, stops and points at 5.2 s, when the card lands. Comma-separated seconds from mount start: 1 the block fades out (only when exit is fade). Empty keeps 11 – the card text reads 5 s.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the pointing character and the card to the end of the mount; fade fades the block out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":239}}
   attribution={{"path":"registry/blocks/lottie-character-walk","tags":["character","character-animation","mascot","walk-cycle","gesture","pointing","puppet","lottie","explainer"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/lottie-character-walk/lottie-character-walk.html"
@@ -29,140 +29,237 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 ```html lottie-character-walk.html
 <!doctype html>
 <html
-  lang="en"
-  data-composition-variables='[{"id":"title","type":"string","label":"Card title","default":"Meet your guide","maxLength":28},{"id":"body","type":"string","label":"Card text","default":"Walks in on planted feet, then points the way.","maxLength":90}]'
+  lang="ru"
+  data-composition-variables='[
+    { "id": "title", "type": "string", "role": "content", "label": "Card title", "description": "Card title in Bebas Neue.", "maxLength": 28, "default": "Это ваш гид" },
+    { "id": "body", "type": "string", "role": "content", "label": "Card text", "description": "Grey text under the title. Empty hides it.", "maxLength": 90, "default": "Входит уверенным шагом, останавливается и показывает, куда смотреть" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "The character keeps its native 7.5 s acting from the mount start (the runtime seeks the Lottie file to composition time): walks in, stops and points at 5.2 s, when the card lands. Comma-separated seconds from mount start: 1 the block fades out (only when exit is fade). Empty keeps 11 – the card text reads 5 s.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the pointing character and the card to the end of the mount; fade fades the block out.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>lottie-character-walk</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-      #lcw-root {
-        position: relative;
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
         width: 1920px;
         height: 1080px;
+      }
+      #lcw-root {
+        position: absolute;
+        inset: 0;
         overflow: hidden;
-        background: #fcfcfd;
-        font-family: Inter, sans-serif;
-        color: #111827;
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+        color: var(--fg, #f2f2f2);
+      }
+      #lcw-ground,
+      #lcw-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
       }
       #lcw-ground {
+        background: var(--bg, #0c1014);
+      }
+      #lcw-line {
         position: absolute;
         left: 0;
         right: 0;
-        top: 906px;
         height: 1px;
-        background: rgba(17, 24, 39, 0.14);
+        background: color-mix(in srgb, var(--fg, #f2f2f2) 14%, transparent);
       }
+      /* родная сцена Lottie – 1920x1080, переносится целиком */
       #lcw-mascot {
         position: absolute;
-        inset: 0;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 0 0;
+      }
+      /* персонаж – своя графика: цвета частей из меток темы (файл разработчиков не тронут) */
+      #lcw-mascot .lcw-near path:not([fill="none"]) {
+        fill: var(--fg, #f2f2f2);
+      }
+      #lcw-mascot .lcw-near path[stroke] {
+        stroke: var(--bg, #0c1014);
+      }
+      #lcw-mascot .lcw-far path:not([fill="none"]) {
+        fill: var(--muted, #8a8a90);
+      }
+      #lcw-mascot .lcw-eye path:not([fill="none"]) {
+        fill: var(--bg, #0c1014);
+      }
+      #lcw-mascot .lcw-shadow path:not([fill="none"]) {
+        fill: #000000;
       }
       #lcw-card {
         position: absolute;
-        left: 1100px;
-        top: 300px;
-        width: 660px;
-        padding: 56px 60px 60px;
         border-radius: 28px;
-        background: rgba(17, 24, 39, 0.08);
-        border: 1px solid rgba(17, 24, 39, 0.14);
+        background: var(--surface, #18181a);
+        border: 2px solid var(--border, #2e2e32);
         opacity: 0;
       }
       #lcw-title {
-        font-size: 64px;
-        font-weight: 600;
-        line-height: 1.05;
-        letter-spacing: -0.02em;
+        font-family: var(--font-display, "Bebas Neue"), sans-serif;
+        font-weight: 400;
+        line-height: 1;
+        text-transform: uppercase;
+        overflow-wrap: break-word;
       }
       #lcw-rule {
         width: 120px;
         height: 8px;
-        margin: 28px 0 30px;
         border-radius: 4px;
-        background: #ff5a36;
+        background: var(--accent, #ff0000);
         transform-origin: left center;
       }
       #lcw-body {
         font-size: 34px;
         line-height: 1.35;
-        color: rgba(17, 24, 39, 0.72);
+        color: var(--muted, #8a8a90);
+        overflow-wrap: break-word;
       }
+      
+      #lcw-line {
+        top: 906px;
+      }
+      #lcw-card {
+        left: 1100px;
+        top: 300px;
+        width: 660px;
+        padding: 56px 60px 60px;
+      }
+      #lcw-title {
+        font-size: 84px;
+      }
+      #lcw-rule {
+        margin: 28px 0 30px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="lcw-root"
-      data-composition-id="lottie-character-walk"
-      data-start="0"
-      data-duration="7.5"
-      data-width="1920"
-      data-height="1080"
-    >
+    <div id="lcw-root" data-composition-id="lottie-character-walk" data-width="1920" data-height="1080" data-start="0" data-duration="30">
       <div id="lcw-ground"></div>
-      <div id="lcw-card">
-        <div id="lcw-title">Meet your guide</div>
-        <div id="lcw-rule"></div>
-        <div id="lcw-body">Walks in on planted feet, then points the way.</div>
+      <div id="lcw-stage">
+        <div id="lcw-line" data-layout-ignore></div>
+        <div id="lcw-card">
+          <div id="lcw-title"></div>
+          <div id="lcw-rule"></div>
+          <div id="lcw-body"></div>
+        </div>
+        <div id="lcw-mascot" data-layout-allow-overflow data-layout-ignore></div>
       </div>
-      <div id="lcw-mascot"></div>
     </div>
     <script>
       (function () {
-        var vars =
+        var root = document.getElementById("lcw-root");
+        var V =
           window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
             ? window.__hyperframes.getVariables()
             : {};
-        if (vars.title) document.getElementById("lcw-title").textContent = vars.title;
-        if (vars.body) document.getElementById("lcw-body").textContent = vars.body;
+        function txt(v, d) {
+          return typeof v === "string" ? v.trim() : d;
+        }
+        document.getElementById("lcw-title").textContent = txt(V.title, "Это ваш гид") || "Это ваш гид";
+        var body = txt(V.body, "Входит уверенным шагом, останавливается и показывает, куда смотреть");
+        document.getElementById("lcw-body").textContent = body;
+        if (!body) document.getElementById("lcw-body").style.display = "none";
 
-        // Beside this file when mounted; a runtime without assetUrl keeps the plain path.
-        const assetUrl = (path) =>
-          typeof __hyperframes !== "undefined" && __hyperframes.assetUrl
-            ? __hyperframes.assetUrl(path)
-            : path;
-        // The character's body acting (walk, stop, point, idle) lives in the Lottie file.
-        // The runtime seeks every player on window.__hfLottie to composition time.
+        // сцена Lottie в окне: в широкой – как у разработчиков; в вертикали персонаж в левом нижнем углу поля,
+        // в карточке – в 0,75 и обрезан окном карточки (не идёт по прозрачной части кадра)
+        var mx = 0,
+          my = 0,
+          k = 1,
+          T0 = 0;
+        
+        var box = document.getElementById("lcw-mascot");
+        box.style.transform = "translate(" + mx + "px, " + my + "px) scale(" + k + ")";
+
+        // Игру тела (шаг, остановка, жест, покой) ведёт файл Lottie разработчиков; время ему ставит программа
         var mascot = lottie.loadAnimation({
-          container: document.getElementById("lcw-mascot"),
+          container: box,
           renderer: "svg",
           loop: false,
           autoplay: false,
-          path: assetUrl("assets/mascot.json"),
+          // файл ставится в assets/ проекта – путь от корня проекта (contributing.md:96-97: assetUrl искал бы рядом с файлом)
+          path: "assets/mascot.json",
+          // вертикаль: родной путь шага рассчитан на широкий кадр, первые 2,5 с персонаж за краем кадра –
+          // файл играется с 2,5 с (кадр 75 из 225), время карточки сдвинуто на столько же
+          initialSegment: [T0 * 30, 225],
+        });
+        var PARTS = {
+          near: ["arm.near.fore", "arm.near.upper", "head", "torso", "leg.near.foot", "leg.near.shin", "leg.near.thigh"],
+          far: ["leg.far.foot", "leg.far.shin", "leg.far.thigh", "arm.far.fore", "arm.far.upper"],
+          eye: ["eye"],
+          shadow: ["shadow"],
+        };
+        mascot.addEventListener("DOMLoaded", function () {
+          (mascot.renderer.elements || []).forEach(function (el) {
+            if (!el || !el.data || !el.layerElement) return;
+            Object.keys(PARTS).forEach(function (part) {
+              if (PARTS[part].indexOf(el.data.nm) >= 0) el.layerElement.classList.add("lcw-" + part);
+            });
+          });
         });
         window.__hfLottie = window.__hfLottie || [];
         window.__hfLottie.push(mascot);
 
-        // The stage around the character is GSAP, timed to the Lottie's point at 5.2 s.
-        var tl = gsap.timeline({ paused: true });
-        tl.fromTo(
-          "#lcw-card",
-          { opacity: 0, x: 40, scale: 0.96 },
-          { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: "power3.out" },
-          5.2,
-        );
-        tl.fromTo(
-          ["#lcw-title", "#lcw-body"],
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.1 },
-          5.3,
-        );
-        tl.fromTo("#lcw-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 5.5);
-        tl.to({}, { duration: 0 }, 7.5);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var exit = ["none", "fade"].indexOf(String(V.exit)) >= 0 ? String(V.exit) : "none";
 
+        // карточка – на родной жест (5,2 с)
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo("#lcw-card", { opacity: 0, x: 40, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 5.2 - T0);
+        tl.fromTo(["#lcw-title", "#lcw-body"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.1 }, 5.3 - T0);
+        tl.fromTo("#lcw-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 5.5 - T0);
+        if (exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[0]) && cues[0] > 5.8 - T0 ? cues[0] : 11 - T0);
+        tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
         window.__timelines["lottie-character-walk"] = tl;
       })();
@@ -177,7 +274,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add lottie-character-walk" item="lottie-character-walk" />
 
-That writes `compositions/lottie-character-walk/lottie-character-walk.html`, plus 1 supporting file under `compositions/lottie-character-walk/assets/`.
+That writes `compositions/lottie-character-walk.html`, plus 1 supporting file under `assets/`.
 
 </CatalogSlot>
 
@@ -187,14 +284,14 @@ That writes `compositions/lottie-character-walk/lottie-character-walk.html`, plu
 
 ## Add it to your video
 
-It runs for 7.5 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="lottie-character-walk"
-  data-composition-src="compositions/lottie-character-walk/lottie-character-walk.html"
+  data-composition-src="compositions/lottie-character-walk.html"
   data-start="0"
-  data-duration="7.5"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -203,27 +300,6 @@ It runs for 7.5 seconds at 1920×1080. Paste this into your composition:
 
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
-
-## Variables
-
-Every one of these has a default, so the piece works untouched. Set the ones you
-want to change on the element:
-
-| Variable | Default | Accepts | What it does |
-| --- | --- | --- | --- |
-| `title` | `Meet your guide` | string |  |
-| `body` | `Walks in on planted feet, then points the way.` | string |  |
-
-Set them with `data-variable-values` on the element that mounts it. These are the
-defaults, so this behaves exactly like the preview above until you change one:
-
-```html wrap
-<div
-  data-composition-id="lottie-character-walk"
-  data-composition-src="compositions/lottie-character-walk/lottie-character-walk.html"
-  data-variable-values='{"title":"Meet your guide","body":"Walks in on planted feet, then points the way."}'
-></div>
-```
 
 {/* hf:generated-footer */}
 

@@ -1,6 +1,6 @@
 ---
 title: "Page Slide"
-description: "A transitions.dev-inspired page slide primitive with outgoing and incoming panels"
+description: "Page slide for vertical reels: a brand-red page slides in over the brand-card page, which steps back. Labels and corner are fields. Brand palette, Montserrat, sized for the 780 px graphics field. Mount it with data-composition-src on a host with data-composition-id=\"page-slide\", once for each place it plays."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Page Slide</h1>
-  <p>A transitions.dev-inspired page slide primitive with outgoing and incoming panels</p>
+  <p>Page slide for vertical reels: a brand-red page slides in over the brand-card page, which steps back. Labels and corner are fields. Brand palette, Montserrat, sized for the 780 px graphics field. Mount it with data-composition-src on a host with data-composition-id="page-slide", once for each place it plays.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="page-slide"
   compositionSrc="compositions/components/page-slide.html"
   title="Page Slide"
-  variables={[{"id":"label_a","type":"string","role":"content","label":"Outgoing label","description":"Label printed on the page that slides out.","default":"Dashboard"},{"id":"label_b","type":"string","role":"content","label":"Incoming label","description":"Label printed on the page that slides in.","default":"Analytics"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Gradient family painted on the incoming page. The outgoing page stays slate.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"corner","type":"enum","role":"style","label":"Corner","description":"Corner radius of the frame the pages slide inside.","default":"round","options":[{"value":"square","label":"Square"},{"value":"soft","label":"Soft"},{"value":"round","label":"Round"}]}]}
-  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":120}}
-  attribution={{"path":"registry/components/page-slide","tags":["video-primitive","transition-primitive","transitions-dev-port","page","slide"]}}
+  variables={[{"id":"label_a","type":"string","role":"content","label":"Outgoing label","description":"Label printed on the page that slides out.","default":"Главная","maxLength":16},{"id":"label_b","type":"string","role":"content","label":"Incoming label","description":"Label printed on the page that slides in.","default":"Аналитика","maxLength":16},{"id":"corner","type":"enum","role":"style","label":"Corner","description":"Corner radius of the frame the pages slide inside.","default":"round","options":[{"value":"square","label":"Square"},{"value":"soft","label":"Soft"},{"value":"round","label":"Round"}]}]}
+  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":196}}
+  attribution={{"path":"registry/components/page-slide","tags":["video-primitive","transition-primitive","transitions-dev-port","page","slide","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/page-slide/page-slide.html"
 >
@@ -30,7 +30,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   Page Slide - transitions.dev-inspired primitive for HyperFrames.
 
-  Paste the markup, CSS and script into a composition. Use the timeline
+  Mount this file with data-composition-src, once for each place it plays (note at the bottom). Use the timeline
   integration note at the bottom as the starting point for deterministic GSAP
   animation.
 
@@ -39,114 +39,190 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   property the CSS above consumes. The timeline recipe stays untouched: it keeps
   sliding the incoming page over the outgoing one.
 
-    - label_a (any text, default Dashboard): the outgoing page label.
-    - label_b (any text, default Analytics): the incoming page label.
-    - accent (green | blue | violet, default green): the gradient family painted
-      on the incoming page. The outgoing page stays slate so the two always read
-      apart.
+    - label_a (any text, default Главная): the outgoing page label.
+    - label_b (any text, default Аналитика): the incoming page label.
+    - colour: the outgoing page is the brand card, the incoming page brand red
+      (--brand of the reel palette), so the two always read apart.
     - corner (square | soft | round, default round): the corner radius of the
       frame the pages slide inside.
 
-  On every default the result is identical to the original: Dashboard sliding
-  out, a teal to green Analytics sliding in, inside a 30px rounded frame.
+  On every default: Главная sliding out, a brand-red Аналитика sliding in, inside a
+  700x440 frame with 40px corners (a 780 px reel field).
 -->
-
-<div
-  class="hf-transition-page-slide"
-  data-composition-variables='[
-    { "id": "label_a", "type": "string", "role": "content", "label": "Outgoing label", "description": "Label printed on the page that slides out.", "default": "Dashboard" },
-    { "id": "label_b", "type": "string", "role": "content", "label": "Incoming label", "description": "Label printed on the page that slides in.", "default": "Analytics" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Gradient family painted on the incoming page. The outgoing page stays slate.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "corner", "type": "enum", "role": "style", "label": "Corner", "description": "Corner radius of the frame the pages slide inside.", "default": "round", "options": [{ "value": "square", "label": "Square" }, { "value": "soft", "label": "Soft" }, { "value": "round", "label": "Round" }] }
+<div data-composition-id="page-slide">
+  <div
+    class="hf-transition-page-slide"
+    data-composition-variables='[
+    {"id": "label_a", "type": "string", "role": "content", "label": "Outgoing label", "description": "Label printed on the page that slides out.", "default": "Главная", "maxLength": 16},
+    {"id": "label_b", "type": "string", "role": "content", "label": "Incoming label", "description": "Label printed on the page that slides in.", "default": "Аналитика", "maxLength": 16},
+    {"id": "corner", "type": "enum", "role": "style", "label": "Corner", "description": "Corner radius of the frame the pages slide inside.", "default": "round", "options": [{"value": "square", "label": "Square"}, {"value": "soft", "label": "Soft"}, {"value": "round", "label": "Round"}]}
   ]'
->
-  <section class="hf-transition-page old"><span>Dashboard</span></section>
-  <section class="hf-transition-page new"><span>Analytics</span></section>
-</div>
+  >
+    <section class="hf-transition-page old" data-layout-allow-overflow>
+      <span>Главная</span>
+    </section>
+    <section class="hf-transition-page new" data-layout-allow-overflow data-layout-allow-occlusion>
+      <span data-layout-allow-overlap>Аналитика</span>
+    </section>
+  </div>
 
-<style>
-  .hf-transition-page-slide {
-    position: relative;
-    width: 560px;
-    height: 320px;
-    overflow: hidden;
-    border-radius: var(--hf-page-radius, 30px);
-    background: #111827;
-    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.22);
-    font-family: Inter, system-ui, sans-serif;
-  }
-  .hf-transition-page {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-  }
-  .hf-transition-page span {
-    padding: 14px 20px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    font-size: 28px;
-    font-weight: 900;
-  }
-  .hf-transition-page.old {
-    background: linear-gradient(135deg, #0f172a, #334155);
-  }
-  .hf-transition-page.new {
-    background: linear-gradient(135deg, var(--hf-page-from, #155e75), var(--hf-page-to, #10b981));
-  }
-</style>
-
-<script>
-  (function () {
-    "use strict";
-
-    var vars =
-      window.__hyperframes && window.__hyperframes.getVariables
-        ? window.__hyperframes.getVariables()
-        : {};
-
-    // Unrecognised overrides return to their declared defaults.
-    var accents = {
-      green: { from: "#155e75", to: "#10b981" },
-      blue: { from: "#1e3a8a", to: "#38bdf8" },
-      violet: { from: "#4c1d95", to: "#a78bfa" },
-    };
-    var corners = { square: "0px", soft: "14px", round: "30px" };
-
-    function text(value, fallback) {
-      return typeof value === "string" && value !== "" ? value : fallback;
+  <style>
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
     }
-    function pick(table, value, fallback) {
-      return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
-
-    var labelA = text(vars.label_a, "Dashboard");
-    var labelB = text(vars.label_b, "Analytics");
-    var accent = accents[pick(accents, vars.accent, "green")];
-    var corner = corners[pick(corners, vars.corner, "round")];
-
-    var roots = document.querySelectorAll(".hf-transition-page-slide");
-    for (var i = 0; i < roots.length; i += 1) {
-      var root = roots[i];
-      root.style.setProperty("--hf-page-radius", corner);
-      root.style.setProperty("--hf-page-from", accent.from);
-      root.style.setProperty("--hf-page-to", accent.to);
-      var oldLabel = root.querySelector(".hf-transition-page.old span");
-      var newLabel = root.querySelector(".hf-transition-page.new span");
-      if (oldLabel) oldLabel.textContent = labelA;
-      if (newLabel) newLabel.textContent = labelB;
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
-  })();
-</script>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+        U+2C60-2C7F, U+A720-A7FF;
+    }
+    /* Vertical reel: sized for the 780 px graphics field (labels 32 px), brand palette: the outgoing page
+     is the brand card, the incoming page runs deep red into brand red. */
+    .hf-transition-page-slide {
+      position: relative;
+      width: 700px;
+      max-width: 100%;
+      height: 440px;
+      overflow: hidden;
+      border-radius: var(--hf-page-radius, 40px);
+      background: var(--bg, #0c1014);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+      font-family: "Montserrat", system-ui, sans-serif;
+    }
+    .hf-transition-page {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+    .hf-transition-page span {
+      max-width: 100%;
+      padding: 18px 30px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--fg, #f2f2f2) 14%, transparent);
+      color: var(--fg, #f2f2f2);
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .hf-transition-page.old {
+      background: linear-gradient(
+        135deg,
+        var(--surface, #18181a),
+        color-mix(in srgb, var(--fg, #f2f2f2) 10%, var(--surface, #18181a))
+      );
+    }
+    .hf-transition-page.new {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--brand, #ff0000) 35%, var(--surface, #18181a)),
+        var(--brand, #ff0000)
+      );
+    }
+  </style>
 
-<!--
-  Timeline integration:
-  tl.fromTo('.hf-transition-page-slide', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 0.25);
-  tl.fromTo('.hf-transition-page.new', { xPercent: 100 }, { xPercent: 0, duration: 0.74, ease: 'power3.inOut' }, 0.78);
-  tl.to('.hf-transition-page.old', { xPercent: -28, scale: 0.94, duration: 0.74, ease: 'power3.inOut' }, 0.78);
-  tl.fromTo('.hf-transition-page.new span', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power2.out' }, 1.24);
+  <script>
+    (function () {
+      "use strict";
+
+      var vars =
+        window.__hyperframes && window.__hyperframes.getVariables
+          ? window.__hyperframes.getVariables()
+          : {};
+
+      // Unrecognised overrides return to their declared defaults.
+      // One accent: the reel palette (the CSS above).
+      var corners = { square: "0px", soft: "20px", round: "40px" };
+
+      function text(value, fallback) {
+        return typeof value === "string" && value !== "" ? value : fallback;
+      }
+      function pick(table, value, fallback) {
+        return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+      }
+
+      var labelA = text(vars.label_a, "Главная");
+      var labelB = text(vars.label_b, "Аналитика");
+      var corner = corners[pick(corners, vars.corner, "round")];
+
+      var roots = document.querySelectorAll(".hf-transition-page-slide");
+      for (var i = 0; i < roots.length; i += 1) {
+        var root = roots[i];
+        root.style.setProperty("--hf-page-radius", corner);
+        var oldLabel = root.querySelector(".hf-transition-page.old span");
+        var newLabel = root.querySelector(".hf-transition-page.new span");
+        if (oldLabel) oldLabel.textContent = labelA;
+        if (newLabel) newLabel.textContent = labelB;
+      }
+    })();
+  </script>
+
+  <!--
+  Timeline integration: built in, see the script below. It registers its own paused timeline as
+  window.__timelines["page-slide"]; mount this file with data-composition-src on a host with
+  data-composition-id="page-slide", once for each place it plays: each mount keeps its own
+  elements, timeline and variables (docs/concepts/compositions.mdx: "Use a separate file when
+  you want to reuse it").
 -->
+
+  <script>
+    /* own timeline (component-quality-bar.md X1): the host clip carries data-composition-id="page-slide" */
+    (function () {
+      var startTime = 0;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        ".hf-transition-page-slide",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
+        0.25,
+      );
+      tl.fromTo(
+        ".hf-transition-page.new",
+        { xPercent: 100 },
+        { xPercent: 0, duration: 0.74, ease: "power3.inOut" },
+        0.78,
+      );
+      tl.to(
+        ".hf-transition-page.old",
+        { xPercent: -28, scale: 0.94, duration: 0.74, ease: "power3.inOut" },
+        0.78,
+      );
+      tl.fromTo(
+        ".hf-transition-page.new span",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" },
+        1.24,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["page-slide"] = tl;
+    })();
+  </script>
+</div>
 ```
 
 </CatalogSlot>
@@ -178,9 +254,8 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `label_a` | `Dashboard` | string | Label printed on the page that slides out. |
-| `label_b` | `Analytics` | string | Label printed on the page that slides in. |
-| `accent` | `green` | `green`, `blue`, `violet` | Gradient family painted on the incoming page. The outgoing page stays slate. |
+| `label_a` | `Главная` | string | Label printed on the page that slides out. |
+| `label_b` | `Аналитика` | string | Label printed on the page that slides in. |
 | `corner` | `round` | `square`, `soft`, `round` | Corner radius of the frame the pages slide inside. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -190,13 +265,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="page-slide"
   data-composition-src="compositions/components/page-slide.html"
-  data-variable-values='{"label_a":"Dashboard","label_b":"Analytics","accent":"green","corner":"round"}'
+  data-variable-values='{"label_a":"Главная","label_b":"Аналитика","corner":"round"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `video-primitive` `transition-primitive` `transitions-dev-port` `page` `slide`.
+Tagged `video-primitive` `transition-primitive` `transitions-dev-port` `page` `slide` `vertical`.
 
 ## Related topics
 

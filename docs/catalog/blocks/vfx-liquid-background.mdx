@@ -1,6 +1,6 @@
 ---
-title: "Liquid Background"
-description: "Organic liquid simulation with vertex displacement on a subdivided plane. HTML content floats above rippling fluid surface with real-time wave dynamics."
+title: "Liquid Stats to Post"
+description: "A stats page - label, big Bebas number with a red change badge, red area chart and three stat cards - floats on a liquid surface with waves and a slow camera tilt, then melts into a social post with avatar, name, handle, text and numbers. All texts, numbers and the avatar are variables; holds or fades."
 mode: "frame"
 ---
 
@@ -8,19 +8,18 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Liquid Background</h1>
-  <p>Organic liquid simulation with vertex displacement on a subdivided plane. HTML content floats above rippling fluid surface with real-time wave dynamics.</p>
+  <h1>Liquid Stats to Post</h1>
+  <p>A stats page - label, big Bebas number with a red change badge, red area chart and three stat cards - floats on a liquid surface with waves and a slow camera tilt, then melts into a social post with avatar, name, handle, text and numbers. All texts, numbers and the avatar are variables; holds or fades.</p>
 </div>
 
 <CatalogDetail
   compositionId="vfx-liquid-background"
   compositionSrc="compositions/vfx-liquid-background.html"
-  title="Liquid Background"
+  title="Liquid Stats to Post"
   variables={[]}
-  meta={{"duration":12,"width":1920,"height":1080,"category":"HTML-in-Canvas","badge":"Experimental","codeLines":1244}}
-  attribution={{"path":"registry/blocks/vfx-liquid-background","tags":["html-in-canvas","liquid","webgl","displacement","background"]}}
-  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-liquid-background.mp4"
-  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-liquid-background.png"
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":548}}
+  attribution={{"path":"registry/blocks/vfx-liquid-background","tags":["webgl","liquid","transition","stats","social","post"]}}
+  needsFlag="canvas-draw-element"
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/vfx-liquid-background/vfx-liquid-background.html"
 >
@@ -29,1247 +28,551 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html vfx-liquid-background.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "label", "type": "string", "role": "content", "label": "Stats label", "description": "Small caps label above the big number of the stats page.", "maxLength": 24, "default": "Просмотры за месяц" },
+    { "id": "number", "type": "string", "role": "content", "label": "Big number", "description": "The big number, Montserrat, one line; set no wider than the field.", "maxLength": 11, "default": "2 847 391" },
+    { "id": "change", "type": "string", "role": "content", "label": "Change badge", "description": "Red badge next to the number.", "maxLength": 8, "default": "+12,4%" },
+    { "id": "stat1", "type": "string", "role": "content", "label": "Card 1 label", "description": "Label of the first stats card (wide and full vertical only).", "maxLength": 14, "default": "Ролики" },
+    { "id": "value1", "type": "string", "role": "content", "label": "Card 1 value", "description": "Value of the first stats card, Montserrat.", "maxLength": 8, "default": "148" },
+    { "id": "stat2", "type": "string", "role": "content", "label": "Card 2 label", "description": "Label of the second stats card.", "maxLength": 14, "default": "Подписчики" },
+    { "id": "value2", "type": "string", "role": "content", "label": "Card 2 value", "description": "Value of the second stats card, Montserrat.", "maxLength": 8, "default": "+3 210" },
+    { "id": "stat3", "type": "string", "role": "content", "label": "Card 3 label", "description": "Label of the third stats card.", "maxLength": 14, "default": "Досмотры" },
+    { "id": "value3", "type": "string", "role": "content", "label": "Card 3 value", "description": "Value of the third stats card, Montserrat.", "maxLength": 8, "default": "71%" },
+    { "id": "avatar", "type": "image", "role": "content", "label": "Avatar", "description": "Round avatar of the post the stats page melts into.", "default": "assets/img/matintellect-avatar.svg" },
+    { "id": "name", "type": "string", "role": "content", "label": "Author name", "description": "Post author name.", "portrays": ["subject_name"], "maxLength": 18, "default": "MatIntellect" },
+    { "id": "handle", "type": "string", "role": "content", "label": "Handle", "description": "Grey handle next to the name.", "maxLength": 18, "default": "@MatIntellect" },
+    { "id": "post", "type": "string", "role": "content", "label": "Post text", "description": "Post text, Montserrat, up to four lines in every layout.", "maxLength": 110, "default": "Месяц без монтажёра: 148 роликов из записей, субтитры и графика собраны сами. Досматривают 71%" },
+    { "id": "stats", "type": "string", "role": "content", "label": "Post numbers", "description": "Grey line of numbers under the post.", "maxLength": 34, "default": "1,2 тыс. репостов · 8,4 тыс. лайков" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the surface starts to flow (stats page melts into the post 5-7 s later, waves settle by 12 s), 2 the block fades out (only when exit is fade). Empty keeps 0 and 12.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the still post to the end of the mount; fade fades the block out.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        background: transparent;
+        overflow: hidden;
+      }
+      #lqb-root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #lqb-frame {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #000000;
+      }
+      
+      #lqb-canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      #lqb-avatar {
+        display: none;
+      }
+    </style>
   </head>
-  <body style="margin: 0; overflow: hidden">
-    <div
-      id="root"
-      data-composition-id="vfx-liquid-background"
-      data-root="true"
-      data-start="0"
-      data-duration="12"
-      data-width="1920"
-      data-height="1080"
-    >
-      <!-- ═══════════════ PANEL A: Fintech Dashboard ═══════════════ -->
-      <div
-        id="panel-a"
-        data-panel-a
-        style="
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 1920px;
-          height: 1080px;
-          opacity: 0;
-          pointer-events: none;
-        "
-      >
-        <div
-          style="
-            width: 100%;
-            height: 100%;
-            background: #0a0e17;
-            color: #e2e8f0;
-            font-family:
-              &quot;Inter&quot;,
-              -apple-system,
-              BlinkMacSystemFont,
-              sans-serif;
-            padding: 60px 80px;
-            display: flex;
-            flex-direction: column;
-          "
-        >
-          <!-- Top bar -->
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              margin-bottom: 48px;
-            "
-          >
-            <div style="display: flex; align-items: center; gap: 12px">
-              <div
-                style="
-                  width: 36px;
-                  height: 36px;
-                  border-radius: 10px;
-                  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-                "
-              ></div>
-              <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Vault</span>
-            </div>
-            <div style="display: flex; gap: 32px; font-size: 15px; color: #64748b">
-              <span style="color: #e2e8f0">Portfolio</span>
-              <span>Markets</span>
-              <span>Activity</span>
-              <span>Settings</span>
-            </div>
-            <div
-              style="
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                background: #1e293b;
-                border: 2px solid #334155;
-              "
-            ></div>
-          </div>
-
-          <!-- Balance section -->
-          <div style="margin-bottom: 40px">
-            <div
-              style="
-                font-size: 14px;
-                color: #64748b;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                margin-bottom: 8px;
-              "
-            >
-              Total Balance
-            </div>
-            <div style="display: flex; align-items: baseline; gap: 16px">
-              <span
-                style="font-size: 72px; font-weight: 800; letter-spacing: -0.03em; color: #f8fafc"
-                >$2,847,391.24</span
-              >
-              <span
-                style="
-                  padding: 6px 14px;
-                  border-radius: 20px;
-                  background: rgba(34, 197, 94, 0.15);
-                  color: #4ade80;
-                  font-size: 16px;
-                  font-weight: 600;
-                "
-                >+12.4%</span
-              >
-            </div>
-          </div>
-
-          <!-- Chart area -->
-          <div style="flex: 1; min-height: 0; margin-bottom: 40px; position: relative">
-            <svg
-              viewBox="0 0 1760 360"
-              style="width: 100%; height: 100%"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.4" />
-                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M0,280 C150,260 300,180 450,200 C600,220 700,120 880,140 C1060,160 1150,60 1320,80 C1490,100 1600,40 1760,30 L1760,360 L0,360 Z"
-                fill="url(#chart-grad)"
-              />
-              <path
-                d="M0,280 C150,260 300,180 450,200 C600,220 700,120 880,140 C1060,160 1150,60 1320,80 C1490,100 1600,40 1760,30"
-                fill="none"
-                stroke="#6366f1"
-                stroke-width="3"
-              />
-            </svg>
-          </div>
-
-          <!-- Holdings row -->
-          <div style="display: flex; gap: 24px">
-            <div style="flex: 1; background: #111827; border-radius: 16px; padding: 24px">
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  margin-bottom: 12px;
-                "
-              >
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <div
-                    style="
-                      width: 32px;
-                      height: 32px;
-                      border-radius: 8px;
-                      background: #1e293b;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-size: 12px;
-                      font-weight: 700;
-                      color: #94a3b8;
-                    "
-                  >
-                    AA
-                  </div>
-                  <div>
-                    <div style="font-weight: 600; font-size: 16px">AAPL</div>
-                    <div style="font-size: 13px; color: #64748b">Apple Inc.</div>
-                  </div>
-                </div>
-                <span style="color: #4ade80; font-size: 14px; font-weight: 600">+2.31%</span>
-              </div>
-              <div style="font-size: 28px; font-weight: 700">$189.84</div>
-            </div>
-            <div style="flex: 1; background: #111827; border-radius: 16px; padding: 24px">
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  margin-bottom: 12px;
-                "
-              >
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <div
-                    style="
-                      width: 32px;
-                      height: 32px;
-                      border-radius: 8px;
-                      background: #1e293b;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-size: 12px;
-                      font-weight: 700;
-                      color: #94a3b8;
-                    "
-                  >
-                    NV
-                  </div>
-                  <div>
-                    <div style="font-weight: 600; font-size: 16px">NVDA</div>
-                    <div style="font-size: 13px; color: #64748b">NVIDIA Corp.</div>
-                  </div>
-                </div>
-                <span style="color: #4ade80; font-size: 14px; font-weight: 600">+5.67%</span>
-              </div>
-              <div style="font-size: 28px; font-weight: 700">$721.33</div>
-            </div>
-            <div style="flex: 1; background: #111827; border-radius: 16px; padding: 24px">
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  margin-bottom: 12px;
-                "
-              >
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <div
-                    style="
-                      width: 32px;
-                      height: 32px;
-                      border-radius: 8px;
-                      background: #1e293b;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-size: 12px;
-                      font-weight: 700;
-                      color: #94a3b8;
-                    "
-                  >
-                    TS
-                  </div>
-                  <div>
-                    <div style="font-weight: 600; font-size: 16px">TSLA</div>
-                    <div style="font-size: 13px; color: #64748b">Tesla Inc.</div>
-                  </div>
-                </div>
-                <span style="color: #f87171; font-size: 14px; font-weight: 600">-1.42%</span>
-              </div>
-              <div style="font-size: 28px; font-weight: 700">$248.50</div>
-            </div>
-          </div>
-
-          <!-- Bottom nav -->
-          <div
-            style="
-              display: flex;
-              justify-content: center;
-              gap: 48px;
-              margin-top: 32px;
-              padding-top: 24px;
-              border-top: 1px solid #1e293b;
-            "
-          >
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 4px;
-                color: #6366f1;
-              "
-            >
-              <div
-                style="
-                  width: 24px;
-                  height: 24px;
-                  border-radius: 6px;
-                  background: #6366f1;
-                  opacity: 0.2;
-                "
-              ></div>
-              <span style="font-size: 12px; font-weight: 500">Home</span>
-            </div>
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 4px;
-                color: #64748b;
-              "
-            >
-              <div style="width: 24px; height: 24px; border-radius: 6px; background: #334155"></div>
-              <span style="font-size: 12px">Trade</span>
-            </div>
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 4px;
-                color: #64748b;
-              "
-            >
-              <div style="width: 24px; height: 24px; border-radius: 6px; background: #334155"></div>
-              <span style="font-size: 12px">Wallet</span>
-            </div>
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 4px;
-                color: #64748b;
-              "
-            >
-              <div style="width: 24px; height: 24px; border-radius: 6px; background: #334155"></div>
-              <span style="font-size: 12px">Profile</span>
-            </div>
-          </div>
-        </div>
+  <body>
+    <div id="lqb-root" data-composition-id="vfx-liquid-background" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="lqb-frame">
+        <canvas id="lqb-canvas" aria-hidden="true"></canvas>
+        <img id="lqb-avatar" data-var-src="avatar" src="assets/img/matintellect-avatar.svg" alt="" />
       </div>
-
-      <!-- ═══════════════ PANEL B: Social Feed ═══════════════ -->
-      <div
-        id="panel-b"
-        data-panel-b
-        style="
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 1920px;
-          height: 1080px;
-          opacity: 0;
-          pointer-events: none;
-        "
-      >
-        <div
-          style="
-            width: 100%;
-            height: 100%;
-            background: #0f1419;
-            color: #e7e9ea;
-            font-family:
-              &quot;Inter&quot;,
-              -apple-system,
-              BlinkMacSystemFont,
-              sans-serif;
-            padding: 60px 80px;
-            display: flex;
-            flex-direction: column;
-          "
-        >
-          <!-- Profile header -->
-          <div
-            style="
-              display: flex;
-              align-items: center;
-              gap: 16px;
-              margin-bottom: 32px;
-              padding-bottom: 28px;
-              border-bottom: 1px solid #2f3336;
-            "
-          >
-            <div
-              style="
-                width: 56px;
-                height: 56px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, #1d9bf0, #7856ff);
-              "
-            ></div>
-            <div>
-              <div style="font-size: 22px; font-weight: 700">Sarah Chen</div>
-              <div style="font-size: 16px; color: #71767b">@sarahchen</div>
-            </div>
-            <div
-              style="
-                margin-left: auto;
-                padding: 8px 20px;
-                border-radius: 20px;
-                background: #1d9bf0;
-                color: #fff;
-                font-size: 15px;
-                font-weight: 600;
-              "
-            >
-              Follow
-            </div>
-          </div>
-
-          <!-- Compose -->
-          <div
-            style="
-              display: flex;
-              align-items: center;
-              gap: 16px;
-              padding: 20px 0;
-              margin-bottom: 24px;
-              border-bottom: 1px solid #2f3336;
-            "
-          >
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: #1e293b"></div>
-            <span style="font-size: 20px; color: #71767b">What's happening?</span>
-          </div>
-
-          <!-- Post 1 -->
-          <div style="padding: 24px 0; border-bottom: 1px solid #2f3336">
-            <div style="display: flex; gap: 14px">
-              <div
-                style="
-                  width: 44px;
-                  height: 44px;
-                  border-radius: 50%;
-                  background: linear-gradient(135deg, #1d9bf0, #7856ff);
-                  flex-shrink: 0;
-                "
-              ></div>
-              <div style="flex: 1">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px">
-                  <span style="font-weight: 700; font-size: 16px">Sarah Chen</span>
-                  <span style="color: #71767b; font-size: 15px">@sarahchen · 2h</span>
-                </div>
-                <div style="font-size: 17px; line-height: 1.5; margin-bottom: 14px">
-                  Just shipped the new real-time collaboration feature. The CRDT sync engine handles
-                  50k concurrent edits without breaking a sweat. This is what engineering craft
-                  looks like.
-                </div>
-                <div style="display: flex; gap: 48px; color: #71767b; font-size: 14px">
-                  <span>42 replies</span>
-                  <span style="color: #00ba7c">1.2K retweets</span>
-                  <span style="color: #f91880">8.4K likes</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Post 2 -->
-          <div style="padding: 24px 0; border-bottom: 1px solid #2f3336">
-            <div style="display: flex; gap: 14px">
-              <div
-                style="
-                  width: 44px;
-                  height: 44px;
-                  border-radius: 50%;
-                  background: linear-gradient(135deg, #ff6b35, #ffc107);
-                  flex-shrink: 0;
-                "
-              ></div>
-              <div style="flex: 1">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px">
-                  <span style="font-weight: 700; font-size: 16px">Alex Rivera</span>
-                  <span style="color: #71767b; font-size: 15px">@alexrivera · 4h</span>
-                </div>
-                <div style="font-size: 17px; line-height: 1.5; margin-bottom: 14px">
-                  The secret to great developer tools: make the easy things instant and the hard
-                  things possible. Stop adding config options and start removing them.
-                </div>
-                <div style="display: flex; gap: 48px; color: #71767b; font-size: 14px">
-                  <span>18 replies</span>
-                  <span style="color: #00ba7c">847 retweets</span>
-                  <span style="color: #f91880">3.1K likes</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Post 3 -->
-          <div style="padding: 24px 0">
-            <div style="display: flex; gap: 14px">
-              <div
-                style="
-                  width: 44px;
-                  height: 44px;
-                  border-radius: 50%;
-                  background: linear-gradient(135deg, #10b981, #06b6d4);
-                  flex-shrink: 0;
-                "
-              ></div>
-              <div style="flex: 1">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px">
-                  <span style="font-weight: 700; font-size: 16px">Maya Patel</span>
-                  <span style="color: #71767b; font-size: 15px">@mayapatel · 6h</span>
-                </div>
-                <div style="font-size: 17px; line-height: 1.5; margin-bottom: 14px">
-                  Benchmarked our new rendering pipeline against the previous version. 4.7x faster
-                  on large scenes. Sometimes the best optimization is rewriting the architecture
-                  from scratch.
-                </div>
-                <div style="display: flex; gap: 48px; color: #71767b; font-size: 14px">
-                  <span>31 replies</span>
-                  <span style="color: #00ba7c">2.3K retweets</span>
-                  <span style="color: #f91880">11K likes</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ═══════════════ THREE.JS CANVAS ═══════════════ -->
-      <canvas
-        id="liquid-canvas"
-        class="clip"
-        data-start="0"
-        data-duration="12"
-        data-track-index="0"
-        style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 10"
-      ></canvas>
-
-      <!-- ═══════════════ STYLES ═══════════════ -->
-      <style>
-        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block");
-
-        [data-composition-id="vfx-liquid-background"] {
-          background: #000;
-          position: relative;
-          overflow: hidden;
+    </div>
+    <script>
+      // обе страницы рисуются сами на холстах; аватар – картинка из поля, ждём её вместе со шрифтами
+      var lqbav = document.getElementById("lqb-avatar");
+      Promise.all([
+        document.fonts.load('700 120px "Bebas Neue"'),
+        document.fonts.load('400 32px "Montserrat"'),
+        document.fonts.load('600 32px "Montserrat"'),
+        document.fonts.load('700 32px "Montserrat"'),
+        // знак – отдельной картинкой по адресу поля: элемент img только носит адрес (data-var-src), рисует холст
+        new Promise(function (res) {
+          var im = new Image();
+          im.onload = function () {
+            lqbav.lqbim = im;
+            res();
+          };
+          im.onerror = function () {
+            console.warn("avatar not loaded: " + im.src);
+            res();
+          };
+          im.src = lqbav.currentSrc || lqbav.src;
+        }),
+      ]).then(function () {
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function txt(v, d) {
+          return typeof v === "string" && v.trim() ? v.trim() : d;
         }
-      </style>
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        var $ = function (id) {
+          return document.getElementById("lqb-" + id);
+        };
+        var root = $("root"),
+          frame = $("frame"),
+          canvas = $("canvas"),
+          av = $("avatar");
+        var css = getComputedStyle(root);
+        function tok(n, d) {
+          var v = css.getPropertyValue(n).trim();
+          return v || d;
+        }
+        var C = { bg: tok("--bg", "#0c1014"), surface: tok("--surface", "#18181a"), border: tok("--border", "#2e2e32"), fg: tok("--fg", "#f2f2f2"), muted: tok("--muted", "#8a8a90"), accent: tok("--accent", "#ff0000") };
+        function rgba(c, a) {
+          var i = document.createElement("i");
+          i.style.color = c;
+          frame.appendChild(i);
+          var m = (getComputedStyle(i).color.match(/[\d.]+/g) || [255, 0, 0]).slice(0, 3);
+          i.remove();
+          return "rgba(" + m.join(",") + "," + a + ")";
+        }
 
-      <!-- ═══════════════ SCRIPTS ═══════════════ -->
-      <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+        // поле содержимого (в пикселях кадра) и размеры шрифтов на каждую раскладку
+        var W = 1920,
+          H = 1080,
+          L = { x: 200, y: 130, w: 1520, h: 820, num: 190, lab: 32, badge: 34, cards: 3, cardRow: true, statLab: 30, statVal: 84, name: 40, handle: 32, post: 48, small: 30 };
+        
+        canvas.width = W;
+        canvas.height = H;
+        canvas.style.width = W + "px";
+        canvas.style.height = H + "px";
 
-      <script>
-        window.__timelines = window.__timelines || {};
-
-        setTimeout(function () {
-          // ── Capture panel textures via html2canvas-like rasterization ──
-          // We use hidden canvases + drawImage of the panels for texture source.
-          // Since drawElementImage requires chrome flags, we rasterize the panels
-          // into canvas textures using SVG foreignObject serialization.
-
-          var W = 1920;
-          var H = 1080;
-          var canvas = document.getElementById("liquid-canvas");
-
-          // ── Rasterize an HTML panel into a canvas texture ──
-          function rasterizePanel(panelEl) {
-            return new Promise(function (resolve) {
-              // Clone the panel, make it visible for serialization
-              var clone = panelEl.cloneNode(true);
-              clone.style.opacity = "1";
-              clone.style.position = "relative";
-              clone.style.left = "0";
-              clone.style.top = "0";
-
-              var svgNS = "http://www.w3.org/2000/svg";
-              var xhtmlNS = "http://www.w3.org/1999/xhtml";
-
-              var svg = document.createElementNS(svgNS, "svg");
-              svg.setAttribute("width", W);
-              svg.setAttribute("height", H);
-              svg.setAttribute("xmlns", svgNS);
-
-              var fo = document.createElementNS(svgNS, "foreignObject");
-              fo.setAttribute("width", "100%");
-              fo.setAttribute("height", "100%");
-
-              // Wrap in a body-like container with the font
-              var wrapper = document.createElementNS(xhtmlNS, "div");
-              wrapper.setAttribute("xmlns", xhtmlNS);
-              wrapper.style.cssText =
-                "width:" + W + "px;height:" + H + "px;margin:0;padding:0;overflow:hidden;";
-              wrapper.innerHTML = clone.innerHTML;
-              fo.appendChild(wrapper);
-              svg.appendChild(fo);
-
-              var svgData = new XMLSerializer().serializeToString(svg);
-              var img = new Image();
-              var blob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
-              var url = URL.createObjectURL(blob);
-
-              img.onload = function () {
-                var c = document.createElement("canvas");
-                c.width = W;
-                c.height = H;
-                var ctx = c.getContext("2d");
-                ctx.drawImage(img, 0, 0, W, H);
-                URL.revokeObjectURL(url);
-                resolve(c);
-              };
-              img.onerror = function () {
-                // Fallback: solid color canvas
-                var c = document.createElement("canvas");
-                c.width = W;
-                c.height = H;
-                var ctx = c.getContext("2d");
-                ctx.fillStyle = panelEl.id === "panel-a" ? "#0a0e17" : "#0f1419";
-                ctx.fillRect(0, 0, W, H);
-                URL.revokeObjectURL(url);
-                resolve(c);
-              };
-              img.src = url;
-            });
-          }
-
-          // ── Fallback: create panel textures from direct canvas drawing ──
-          function drawPanelATexture() {
-            var c = document.createElement("canvas");
-            c.width = W;
-            c.height = H;
-            var ctx = c.getContext("2d");
-
-            // Background
-            ctx.fillStyle = "#0a0e17";
-            ctx.fillRect(0, 0, W, H);
-
-            // Logo
-            var grad = ctx.createLinearGradient(80, 60, 116, 96);
-            grad.addColorStop(0, "#6366f1");
-            grad.addColorStop(1, "#8b5cf6");
-            roundRect(ctx, 80, 60, 36, 36, 10, grad);
-
-            ctx.fillStyle = "#e2e8f0";
-            ctx.font = "700 22px Inter, sans-serif";
-            ctx.fillText("Vault", 126, 86);
-
-            // Nav
-            ctx.font = "400 15px Inter, sans-serif";
-            ctx.fillStyle = "#e2e8f0";
-            ctx.fillText("Portfolio", 600, 82);
-            ctx.fillStyle = "#64748b";
-            ctx.fillText("Markets", 700, 82);
-            ctx.fillText("Activity", 800, 82);
-            ctx.fillText("Settings", 900, 82);
-
-            // Balance label
-            ctx.fillStyle = "#64748b";
-            ctx.font = "400 14px Inter, sans-serif";
-            ctx.letterSpacing = "0.08em";
-            ctx.fillText("TOTAL BALANCE", 80, 150);
-
-            // Balance amount
-            ctx.fillStyle = "#f8fafc";
-            ctx.font = "800 72px Inter, sans-serif";
-            ctx.fillText("$2,847,391.24", 80, 230);
-
-            // Badge
-            ctx.fillStyle = "rgba(34,197,94,0.15)";
-            roundRect(ctx, 780, 195, 100, 32, 16, "rgba(34,197,94,0.15)");
-            ctx.fillStyle = "#4ade80";
-            ctx.font = "600 16px Inter, sans-serif";
-            ctx.fillText("+12.4%", 793, 217);
-
-            // Chart area - gradient fill
-            ctx.beginPath();
-            ctx.moveTo(80, 500);
-            ctx.bezierCurveTo(280, 480, 460, 400, 640, 420);
-            ctx.bezierCurveTo(820, 440, 920, 340, 1100, 360);
-            ctx.bezierCurveTo(1280, 380, 1370, 280, 1540, 300);
-            ctx.bezierCurveTo(1710, 320, 1780, 260, 1840, 250);
-            ctx.lineTo(1840, 600);
-            ctx.lineTo(80, 600);
-            ctx.closePath();
-            var chartGrad = ctx.createLinearGradient(0, 250, 0, 600);
-            chartGrad.addColorStop(0, "rgba(99,102,241,0.4)");
-            chartGrad.addColorStop(1, "rgba(99,102,241,0)");
-            ctx.fillStyle = chartGrad;
-            ctx.fill();
-
-            // Chart line
-            ctx.beginPath();
-            ctx.moveTo(80, 500);
-            ctx.bezierCurveTo(280, 480, 460, 400, 640, 420);
-            ctx.bezierCurveTo(820, 440, 920, 340, 1100, 360);
-            ctx.bezierCurveTo(1280, 380, 1370, 280, 1540, 300);
-            ctx.bezierCurveTo(1710, 320, 1780, 260, 1840, 250);
-            ctx.strokeStyle = "#6366f1";
-            ctx.lineWidth = 3;
-            ctx.stroke();
-
-            // Holding cards
-            var cardY = 660;
-            var cards = [
-              {
-                sym: "AAPL",
-                name: "Apple Inc.",
-                price: "$189.84",
-                change: "+2.31%",
-                color: "#4ade80",
-              },
-              {
-                sym: "NVDA",
-                name: "NVIDIA Corp.",
-                price: "$721.33",
-                change: "+5.67%",
-                color: "#4ade80",
-              },
-              {
-                sym: "TSLA",
-                name: "Tesla Inc.",
-                price: "$248.50",
-                change: "-1.42%",
-                color: "#f87171",
-              },
-            ];
-            var cardW = 540;
-            for (var i = 0; i < 3; i++) {
-              var cx = 80 + i * (cardW + 24);
-              roundRect(ctx, cx, cardY, cardW, 150, 16, "#111827");
-
-              ctx.fillStyle = "#1e293b";
-              roundRect(ctx, cx + 24, cardY + 24, 32, 32, 8, "#1e293b");
-
-              ctx.fillStyle = "#94a3b8";
-              ctx.font = "700 12px Inter, sans-serif";
-              ctx.fillText(cards[i].sym.substring(0, 2), cx + 32, cardY + 46);
-
-              ctx.fillStyle = "#e2e8f0";
-              ctx.font = "600 16px Inter, sans-serif";
-              ctx.fillText(cards[i].sym, cx + 68, cardY + 40);
-
-              ctx.fillStyle = "#64748b";
-              ctx.font = "400 13px Inter, sans-serif";
-              ctx.fillText(cards[i].name, cx + 68, cardY + 58);
-
-              ctx.fillStyle = cards[i].color;
-              ctx.font = "600 14px Inter, sans-serif";
-              ctx.fillText(cards[i].change, cx + cardW - 80, cardY + 44);
-
-              ctx.fillStyle = "#e2e8f0";
-              ctx.font = "700 28px Inter, sans-serif";
-              ctx.fillText(cards[i].price, cx + 24, cardY + 120);
-            }
-
-            // Bottom nav bar
-            ctx.strokeStyle = "#1e293b";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(80, 880);
-            ctx.lineTo(1840, 880);
-            ctx.stroke();
-
-            var navItems = ["Home", "Trade", "Wallet", "Profile"];
-            var navCx = W / 2 - ((navItems.length - 1) * 48) / 2;
-            for (var n = 0; n < navItems.length; n++) {
-              var nx = navCx + (n - 1.5) * 96;
-              ctx.fillStyle = n === 0 ? "rgba(99,102,241,0.2)" : "#334155";
-              roundRect(ctx, nx - 12, 900, 24, 24, 6, ctx.fillStyle);
-              ctx.fillStyle = n === 0 ? "#6366f1" : "#64748b";
-              ctx.font = (n === 0 ? "500" : "400") + " 12px Inter, sans-serif";
-              ctx.fillText(navItems[n], nx - 12, 944);
-            }
-
-            return c;
-          }
-
-          function drawPanelBTexture() {
-            var c = document.createElement("canvas");
-            c.width = W;
-            c.height = H;
-            var ctx = c.getContext("2d");
-
-            // Background
-            ctx.fillStyle = "#0f1419";
-            ctx.fillRect(0, 0, W, H);
-
-            // Profile header
-            var profileGrad = ctx.createLinearGradient(80, 60, 136, 116);
-            profileGrad.addColorStop(0, "#1d9bf0");
-            profileGrad.addColorStop(1, "#7856ff");
-            ctx.beginPath();
-            ctx.arc(108, 88, 28, 0, Math.PI * 2);
-            ctx.fillStyle = profileGrad;
-            ctx.fill();
-
-            ctx.fillStyle = "#e7e9ea";
-            ctx.font = "700 22px Inter, sans-serif";
-            ctx.fillText("Sarah Chen", 150, 82);
-            ctx.fillStyle = "#71767b";
-            ctx.font = "400 16px Inter, sans-serif";
-            ctx.fillText("@sarahchen", 150, 104);
-
-            // Follow button
-            roundRect(ctx, 1720, 68, 100, 40, 20, "#1d9bf0");
-            ctx.fillStyle = "#fff";
-            ctx.font = "600 15px Inter, sans-serif";
-            ctx.fillText("Follow", 1744, 94);
-
-            // Separator
-            ctx.strokeStyle = "#2f3336";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(80, 140);
-            ctx.lineTo(1840, 140);
-            ctx.stroke();
-
-            // Compose
-            ctx.beginPath();
-            ctx.arc(102, 178, 22, 0, Math.PI * 2);
-            ctx.fillStyle = "#1e293b";
-            ctx.fill();
-            ctx.fillStyle = "#71767b";
-            ctx.font = "400 20px Inter, sans-serif";
-            ctx.fillText("What's happening?", 140, 184);
-
-            ctx.beginPath();
-            ctx.moveTo(80, 216);
-            ctx.lineTo(1840, 216);
-            ctx.strokeStyle = "#2f3336";
-            ctx.stroke();
-
-            // Posts
-            var posts = [
-              {
-                name: "Sarah Chen",
-                handle: "@sarahchen",
-                time: "2h",
-                grad: ["#1d9bf0", "#7856ff"],
-                text: "Just shipped the new real-time collaboration feature. The CRDT sync engine handles 50k concurrent edits without breaking a sweat.",
-                replies: "42",
-                retweets: "1.2K",
-                likes: "8.4K",
-              },
-              {
-                name: "Alex Rivera",
-                handle: "@alexrivera",
-                time: "4h",
-                grad: ["#ff6b35", "#ffc107"],
-                text: "The secret to great developer tools: make the easy things instant and the hard things possible. Stop adding config options.",
-                replies: "18",
-                retweets: "847",
-                likes: "3.1K",
-              },
-              {
-                name: "Maya Patel",
-                handle: "@mayapatel",
-                time: "6h",
-                grad: ["#10b981", "#06b6d4"],
-                text: "Benchmarked our new rendering pipeline against the previous version. 4.7x faster on large scenes. Architecture rewrite pays off.",
-                replies: "31",
-                retweets: "2.3K",
-                likes: "11K",
-              },
-            ];
-
-            var py = 240;
-            for (var p = 0; p < posts.length; p++) {
-              var post = posts[p];
-              // Avatar
-              var ag = ctx.createLinearGradient(80, py + 4, 124, py + 48);
-              ag.addColorStop(0, post.grad[0]);
-              ag.addColorStop(1, post.grad[1]);
-              ctx.beginPath();
-              ctx.arc(102, py + 26, 22, 0, Math.PI * 2);
-              ctx.fillStyle = ag;
-              ctx.fill();
-
-              // Name and handle
-              ctx.fillStyle = "#e7e9ea";
-              ctx.font = "700 16px Inter, sans-serif";
-              ctx.fillText(post.name, 140, py + 20);
-              ctx.fillStyle = "#71767b";
-              ctx.font = "400 15px Inter, sans-serif";
-              ctx.fillText(
-                post.handle + " · " + post.time,
-                140 + ctx.measureText(post.name).width + 10,
-                py + 20,
-              );
-
-              // Post text
-              ctx.fillStyle = "#e7e9ea";
-              ctx.font = "400 17px Inter, sans-serif";
-              wrapText(ctx, post.text, 140, py + 50, 1680, 26);
-
-              // Engagement
-              var ey = py + 120;
-              ctx.font = "400 14px Inter, sans-serif";
-              ctx.fillStyle = "#71767b";
-              ctx.fillText(post.replies + " replies", 140, ey);
-              ctx.fillStyle = "#00ba7c";
-              ctx.fillText(post.retweets + " retweets", 340, ey);
-              ctx.fillStyle = "#f91880";
-              ctx.fillText(post.likes + " likes", 560, ey);
-
-              // Separator
-              py += 160;
-              if (p < 2) {
-                ctx.beginPath();
-                ctx.moveTo(80, py);
-                ctx.lineTo(1840, py);
-                ctx.strokeStyle = "#2f3336";
-                ctx.stroke();
-              }
-              py += 20;
-            }
-
-            return c;
-          }
-
-          function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-            var words = text.split(" ");
-            var line = "";
-            for (var n = 0; n < words.length; n++) {
-              var testLine = line + words[n] + " ";
-              if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-                ctx.fillText(line.trim(), x, y);
-                line = words[n] + " ";
-                y += lineHeight;
-              } else {
-                line = testLine;
-              }
-            }
-            ctx.fillText(line.trim(), x, y);
-          }
-
-          function roundRect(ctx, x, y, w, h, r, fill) {
-            ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.lineTo(x + w - r, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-            ctx.lineTo(x + w, y + h - r);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-            ctx.lineTo(x + r, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-            ctx.lineTo(x, y + r);
-            ctx.quadraticCurveTo(x, y, x + r, y);
-            ctx.closePath();
-            if (fill) {
-              ctx.fillStyle = fill;
-              ctx.fill();
-            }
-          }
-
-          // ── Build textures (canvas-drawn fallback — works everywhere) ──
-          var canvasA = drawPanelATexture();
-          var canvasB = drawPanelBTexture();
-
-          // ═══════════════════════════════════════════════════════
-          // THREE.JS LIQUID SIMULATION
-          // ═══════════════════════════════════════════════════════
-
-          var renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
-            antialias: true,
-            alpha: false,
+        // плоскость у разработчиков на 16% больше кадра (края не видны при наклоне): текстура рисуется с этим запасом,
+        // а содержимое – в пикселях кадра, со сдвигом на запас, чтобы край его не резал
+        var K = 1.164,
+          TW = Math.round(W * K),
+          TH = Math.round(H * K),
+          OX = (TW - W) / 2,
+          OY = (TH - H) / 2;
+        function sheet() {
+          var p = document.createElement("canvas");
+          p.width = TW;
+          p.height = TH;
+          var g = p.getContext("2d");
+          g.fillStyle = C.bg;
+          g.fillRect(0, 0, TW, TH);
+          g.translate(OX, OY);
+          return g;
+        }
+        function rr(g, x, y, w, h, r) {
+          g.beginPath();
+          g.moveTo(x + r, y);
+          g.arcTo(x + w, y, x + w, y + h, r);
+          g.arcTo(x + w, y + h, x, y + h, r);
+          g.arcTo(x, y + h, x, y, r);
+          g.arcTo(x, y, x + w, y, r);
+          g.closePath();
+        }
+        function wrap(g, text, font, maxW) {
+          g.font = font;
+          var lines = [],
+            cur = "";
+          text.split(/\s+/).forEach(function (w) {
+            var t = cur ? cur + " " + w : w;
+            if (cur && g.measureText(t).width > maxW) {
+              lines.push(cur);
+              cur = w;
+            } else cur = t;
           });
-          renderer.setSize(W, H, false);
-          renderer.setPixelRatio(1);
-          renderer.setClearColor(0x000000, 1);
+          if (cur) lines.push(cur);
+          return lines;
+        }
 
-          var scene = new THREE.Scene();
+        // страница А – статистика: подпись, крупное число со значком, график, карточки
+        var gA = sheet();
+        (function (g) {
+          var y = L.y,
+            x = L.x;
+          g.font = '600 ' + L.lab + 'px "Montserrat"';
+          g.fillStyle = C.muted;
+          g.fillText(txt(V.label, "Просмотры за месяц").toUpperCase(), x, y + L.lab);
+          y += L.lab * 1.6;
+          // digits are Montserrat (owner rule: Bebas only for headlines and captions); wider than Bebas,
+          // so the number is measured and set no wider than the field
+          var num = txt(V.number, "2 847 391");
+          g.font = '700 ' + L.num + 'px "Montserrat"';
+          var ns = Math.min(L.num, Math.floor((L.num * L.w) / g.measureText(num).width));
+          g.font = '700 ' + ns + 'px "Montserrat"';
+          g.fillStyle = C.fg;
+          g.fillText(num, x, y + ns * 0.86);
+          var nw = g.measureText(num).width;
+          var bt = txt(V.change, "+12,4%");
+          g.font = '600 ' + L.badge + 'px "Montserrat"';
+          var bw = g.measureText(bt).width + L.badge * 1.2,
+            bh = L.badge * 1.8;
+          // значок – справа от числа, а если не влезает в ширину поля – под ним
+          var bx = x + nw + 28,
+            by = y + ns * 0.86 - bh;
+          if (bx + bw > x + L.w) {
+            bx = x;
+            by = y + ns * 0.95 + 12;
+            y += bh + 12;
+          }
+          rr(g, bx, by, bw, bh, bh / 2);
+          g.fillStyle = C.accent;
+          g.fill();
+          g.fillStyle = C.fg;
+          g.fillText(bt, bx + L.badge * 0.6, by + bh / 2 + L.badge * 0.36);
+          y += ns * 0.95 + 36;
+          // карточки снизу поля; график – между числом и карточками
+          var cardsH = 0,
+            ch = L.statLab * 1.4 + L.statVal * 0.95 + 56,
+            GAP = 24;
+          if (L.cards) cardsH = L.cardRow ? ch : 3 * ch + 2 * GAP;
+          var chartTop = y,
+            chartBot = L.y + L.h - cardsH - (L.cards ? 40 : 0);
+          var pts = [
+            [0, 0.72],
+            [0.12, 0.66],
+            [0.25, 0.5],
+            [0.36, 0.56],
+            [0.5, 0.36],
+            [0.62, 0.42],
+            [0.75, 0.22],
+            [0.88, 0.28],
+            [1, 0.06],
+          ].map(function (p) {
+            return [x + p[0] * L.w, chartTop + p[1] * (chartBot - chartTop)];
+          });
+          function path() {
+            g.beginPath();
+            g.moveTo(pts[0][0], pts[0][1]);
+            for (var i = 1; i < pts.length; i++) {
+              var a = pts[i - 1],
+                b = pts[i],
+                mx = (a[0] + b[0]) / 2;
+              g.bezierCurveTo(mx, a[1], mx, b[1], b[0], b[1]);
+            }
+          }
+          path();
+          g.lineTo(x + L.w, chartBot);
+          g.lineTo(x, chartBot);
+          g.closePath();
+          var cg = g.createLinearGradient(0, chartTop, 0, chartBot);
+          cg.addColorStop(0, rgba(C.accent, 0.35));
+          cg.addColorStop(1, rgba(C.accent, 0));
+          g.fillStyle = cg;
+          g.fill();
+          path();
+          g.strokeStyle = C.accent;
+          g.lineWidth = 5;
+          g.stroke();
+          if (!L.cards) return;
+          var cy = L.y + L.h - cardsH,
+            cw = L.cardRow ? (L.w - 2 * GAP) / 3 : L.w;
+          [
+            [txt(V.stat1, "Ролики"), txt(V.value1, "148")],
+            [txt(V.stat2, "Подписчики"), txt(V.value2, "+3 210")],
+            [txt(V.stat3, "Досмотры"), txt(V.value3, "71%")],
+          ].forEach(function (c, i) {
+            var cx = L.cardRow ? x + i * (cw + GAP) : x,
+              yy = L.cardRow ? cy : cy + i * (ch + GAP);
+            rr(g, cx, yy, cw, ch, 20);
+            g.fillStyle = C.surface;
+            g.fill();
+            g.lineWidth = 2;
+            g.strokeStyle = C.border;
+            g.stroke();
+            g.font = '400 ' + L.statLab + 'px "Montserrat"';
+            g.fillStyle = C.muted;
+            g.fillText(c[0], cx + 28, yy + 28 + L.statLab);
+            g.font = '700 ' + L.statVal + 'px "Montserrat"';
+            g.fillStyle = C.fg;
+            g.fillText(c[1], cx + 28, yy + 28 + L.statLab * 1.4 + L.statVal * 0.85);
+          });
+        })(gA);
 
-          // Camera: slight perspective to show surface deformation
-          var camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
-          camera.position.set(0, 0, 2.8);
-          camera.lookAt(0, 0, 0);
+        // страница Б – пост: знак, имя, ник, текст, строка цифр; по середине поля
+        var gB = sheet();
+        (function (g) {
+          var AV = Math.round(L.name * 2.4),
+            x = L.x;
+          var NAME = '700 ' + L.name + 'px "Montserrat"',
+            HAND = '400 ' + L.handle + 'px "Montserrat"',
+            POST = '400 ' + L.post + 'px "Montserrat"',
+            SM = '400 ' + L.small + 'px "Montserrat"';
+          // the whole post is drawn: 110 characters wrap to at most four lines in every layout, nothing is cut
+          var pl = wrap(g, txt(V.post, "Месяц без монтажёра: 148 роликов из записей, субтитры и графика собраны сами. Досматривают 71%"), POST, L.w);
+          var PLH = L.post * 1.4;
+          var total = AV + 40 + pl.length * PLH + 30 + L.small * 1.3;
+          var y = L.y + (L.h - total) / 2;
+          g.save();
+          g.beginPath();
+          g.arc(x + AV / 2, y + AV / 2, AV / 2, 0, Math.PI * 2);
+          g.closePath();
+          g.fillStyle = C.surface;
+          g.fill();
+          g.clip();
+          if (av.lqbim) g.drawImage(av.lqbim, x, y, AV, AV);
+          g.restore();
+          var tx = x + AV + 28;
+          g.font = NAME;
+          g.fillStyle = C.fg;
+          g.fillText(txt(V.name, "MatIntellect"), tx, y + AV / 2 - 6);
+          g.font = HAND;
+          g.fillStyle = C.muted;
+          g.fillText(txt(V.handle, "@MatIntellect"), tx, y + AV / 2 + L.handle + 4);
+          y += AV + 40;
+          g.font = POST;
+          g.fillStyle = C.fg;
+          pl.forEach(function (l) {
+            g.fillText(l, x, y + L.post * 1.05);
+            y += PLH;
+          });
+          y += 30;
+          g.font = SM;
+          g.fillStyle = C.muted;
+          g.fillText(txt(V.stats, "1,2 тыс. репостов · 8,4 тыс. лайков"), x, y + L.small);
+        })(gB);
 
-          // Create textures from panel canvases
-          var textureA = new THREE.CanvasTexture(canvasA);
-          textureA.minFilter = THREE.LinearFilter;
-          textureA.magFilter = THREE.LinearFilter;
-
-          var textureB = new THREE.CanvasTexture(canvasB);
-          textureB.minFilter = THREE.LinearFilter;
-          textureB.magFilter = THREE.LinearFilter;
-
-          // ── Shader material ──
-          var vertexShader = [
+        // жидкая плоскость разработчиков: сетка 100x60, волны по z, наклон камеры, перетекание А → Б (WebGL1, без three.js)
+        var gl = canvas.getContext("webgl", { alpha: false, preserveDrawingBuffer: true, antialias: true });
+        var S = { wave: 0, ripple: 0, mix: 0, rx: 0, ry: 0, t: 0 };
+        var render = function () {};
+        if (gl) {
+          var VS = [
+            "attribute vec2 a_pos;",
+            "attribute vec2 a_uv;",
+            "uniform mat4 uMVP;",
             "uniform float uTime;",
-            "uniform float uWaveIntensity;",
-            "uniform float uRippleIntensity;",
+            "uniform float uWave;",
+            "uniform float uRipple;",
             "varying vec2 vUv;",
-            "varying float vDisplacement;",
-            "",
-            "void main() {",
-            "  vUv = uv;",
-            "  vec3 pos = position;",
-            "",
-            "  // Wave 1: large slow horizontal wave",
-            "  float wave1 = sin(pos.x * 3.0 + uTime * 1.2) * 0.04 * uWaveIntensity;",
-            "",
-            "  // Wave 2: medium diagonal wave",
-            "  float wave2 = sin((pos.x + pos.y) * 5.0 + uTime * 1.8) * 0.025 * uWaveIntensity;",
-            "",
-            "  // Wave 3: small fast ripples",
-            "  float wave3 = sin(pos.x * 12.0 - uTime * 3.0) * sin(pos.y * 10.0 + uTime * 2.5) * 0.015 * uRippleIntensity;",
-            "",
-            "  float displacement = wave1 + wave2 + wave3;",
-            "  pos.z += displacement;",
-            "  vDisplacement = displacement;",
-            "",
-            "  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);",
+            "varying float vDisp;",
+            "void main(){",
+            "  vUv=a_uv;",
+            "  vec3 pos=vec3(a_pos,0.0);",
+            "  float w1=sin(pos.x*3.0+uTime*1.2)*0.04*uWave;",
+            "  float w2=sin((pos.x+pos.y)*5.0+uTime*1.8)*0.025*uWave;",
+            "  float w3=sin(pos.x*12.0-uTime*3.0)*sin(pos.y*10.0+uTime*2.5)*0.015*uRipple;",
+            "  float d=w1+w2+w3;",
+            "  pos.z+=d;",
+            "  vDisp=d;",
+            "  gl_Position=uMVP*vec4(pos,1.0);",
             "}",
           ].join("\n");
-
-          var fragmentShader = [
-            "uniform sampler2D uTextureA;",
-            "uniform sampler2D uTextureB;",
+          var FS = [
+            "precision highp float;",
+            "uniform sampler2D uA;",
+            "uniform sampler2D uB;",
             "uniform float uTime;",
             "uniform float uMix;",
-            "uniform float uWaveIntensity;",
-            "uniform float uRippleIntensity;",
+            "uniform float uWave;",
+            "uniform float uRipple;",
             "varying vec2 vUv;",
-            "varying float vDisplacement;",
-            "",
-            "void main() {",
-            "  // Distort UVs to match vertex displacement for consistency",
-            "  vec2 distortedUv = vUv;",
-            "  distortedUv.x += sin(vUv.y * 10.0 + uTime * 1.8) * 0.008 * uWaveIntensity;",
-            "  distortedUv.y += sin(vUv.x * 8.0 + uTime * 1.2) * 0.006 * uWaveIntensity;",
-            "",
-            "  // Small ripple distortion",
-            "  distortedUv.x += sin(vUv.x * 20.0 - uTime * 3.0) * 0.003 * uRippleIntensity;",
-            "  distortedUv.y += cos(vUv.y * 18.0 + uTime * 2.5) * 0.003 * uRippleIntensity;",
-            "",
-            "  vec4 colorA = texture2D(uTextureA, distortedUv);",
-            "  vec4 colorB = texture2D(uTextureB, distortedUv);",
-            "",
-            "  // Crossfade between panels",
-            "  vec4 color = mix(colorA, colorB, uMix);",
-            "",
-            "  // Subtle specular highlight from displacement",
-            "  float highlight = vDisplacement * 3.0;",
-            "  color.rgb += vec3(highlight * 0.15, highlight * 0.12, highlight * 0.2);",
-            "",
-            "  // Slight vignette",
-            "  float vignette = 1.0 - 0.3 * length((vUv - 0.5) * 1.4);",
-            "  color.rgb *= vignette;",
-            "",
-            "  gl_FragColor = color;",
+            "varying float vDisp;",
+            "void main(){",
+            "  vec2 d=vUv;",
+            "  d.x+=sin(vUv.y*10.0+uTime*1.8)*0.008*uWave;",
+            "  d.y+=sin(vUv.x*8.0+uTime*1.2)*0.006*uWave;",
+            "  d.x+=sin(vUv.x*20.0-uTime*3.0)*0.003*uRipple;",
+            "  d.y+=cos(vUv.y*18.0+uTime*2.5)*0.003*uRipple;",
+            "  vec4 c=mix(texture2D(uA,d),texture2D(uB,d),uMix);",
+            // блик от волны – нейтральный (у разработчиков с фиолетовым оттенком их темы)
+            "  c.rgb+=vec3(0.15)*vDisp*3.0;",
+            "  c.rgb*=1.0-0.3*length((vUv-0.5)*1.4);",
+            "  gl_FragColor=vec4(c.rgb,1.0);",
             "}",
           ].join("\n");
-
-          var uniforms = {
-            uTime: { value: 0.0 },
-            uTextureA: { value: textureA },
-            uTextureB: { value: textureB },
-            uMix: { value: 0.0 },
-            uWaveIntensity: { value: 0.0 },
-            uRippleIntensity: { value: 0.0 },
+          var sh = function (type, src) {
+            var s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+            return s;
           };
-
-          var material = new THREE.ShaderMaterial({
-            vertexShader: vertexShader,
-            fragmentShader: fragmentShader,
-            uniforms: uniforms,
-            side: THREE.FrontSide,
+          var prog = gl.createProgram();
+          gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+          gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(prog);
+          // камера разработчиков: угол 45°, расстояние 2.8; плоскость = видимая область x 1.164
+          var FOV = (45 * Math.PI) / 180,
+            DIST = 2.8,
+            FH = 2 * Math.tan(FOV / 2) * DIST,
+            FW = FH * (W / H),
+            PW = FW * K,
+            PH = FH * K;
+          var NX = 100,
+            NY = 60,
+            v = [],
+            idx = [];
+          for (var j = 0; j <= NY; j++)
+            for (var i = 0; i <= NX; i++) v.push((i / NX - 0.5) * PW, (0.5 - j / NY) * PH, i / NX, j / NY);
+          for (var j2 = 0; j2 < NY; j2++)
+            for (var i2 = 0; i2 < NX; i2++) {
+              var a = j2 * (NX + 1) + i2,
+                b = a + 1,
+                c = a + NX + 1,
+                d = c + 1;
+              idx.push(a, c, b, b, c, d);
+            }
+          var vb = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+          var ib = gl.createBuffer();
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+          var tex = function (src) {
+            var t = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, t);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            return t;
+          };
+          var tA = tex(gA.canvas),
+            tB = tex(gB.canvas);
+          var U = {};
+          ["uMVP", "uTime", "uWave", "uRipple", "uA", "uB", "uMix"].forEach(function (n) {
+            U[n] = gl.getUniformLocation(prog, n);
           });
-
-          // Subdivided plane: 100x60 segments for smooth deformation
-          // Size matches camera frustum at z=0 for the perspective camera
-          var planeW = 4.8;
-          var planeH = planeW * (H / W);
-          var geometry = new THREE.PlaneGeometry(planeW, planeH, 100, 60);
-          var mesh = new THREE.Mesh(geometry, material);
-          scene.add(mesh);
-
-          // ── Render function ──
-          function renderAt(t) {
-            uniforms.uTime.value = t;
-            renderer.render(scene, camera);
+          var aPos = gl.getAttribLocation(prog, "a_pos"),
+            aUv = gl.getAttribLocation(prog, "a_uv");
+          // матрицы по столбцам (как ждёт WebGL)
+          function mul(a, b) {
+            var o = new Array(16);
+            for (var r = 0; r < 4; r++)
+              for (var k = 0; k < 4; k++) {
+                var s = 0;
+                for (var m = 0; m < 4; m++) s += a[m * 4 + r] * b[k * 4 + m];
+                o[k * 4 + r] = s;
+              }
+            return o;
           }
+          var f = 1 / Math.tan(FOV / 2),
+            n = 0.1,
+            fa = 100;
+          var P = [f / (W / H), 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, (2 * fa * n) / (n - fa), 0];
+          function rotX(t) {
+            var c = Math.cos(t),
+              s = Math.sin(t);
+            return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1];
+          }
+          function rotY(t) {
+            var c = Math.cos(t),
+              s = Math.sin(t);
+            return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1];
+          }
+          var T = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -DIST, 1];
+          gl.enable(gl.DEPTH_TEST);
+          render = function () {
+            // вид камеры = обратный её повороту (x, затем y) после отъезда на DIST
+            var view = mul(mul(rotY(-S.ry), rotX(-S.rx)), T);
+            gl.viewport(0, 0, W, H);
+            gl.clearColor(0, 0, 0, 1);
+            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+            gl.useProgram(prog);
+            gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+            gl.enableVertexAttribArray(aPos);
+            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
+            gl.enableVertexAttribArray(aUv);
+            gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+            gl.uniformMatrix4fv(U.uMVP, false, new Float32Array(mul(P, view)));
+            gl.uniform1f(U.uTime, S.t);
+            gl.uniform1f(U.uWave, S.wave);
+            gl.uniform1f(U.uRipple, S.ripple);
+            gl.uniform1f(U.uMix, S.mix);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, tA);
+            gl.uniform1i(U.uA, 0);
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, tB);
+            gl.uniform1i(U.uB, 1);
+            gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+          };
+        }
 
-          // ═══════════════════════════════════════════════════════
-          // GSAP DRIVER TIMELINE
-          // ═══════════════════════════════════════════════════════
-
-          var tl = gsap.timeline({ paused: true });
-
-          // Phase 1 (0-2s): Panel A appears, gentle waves begin
-          tl.to(
-            uniforms.uWaveIntensity,
-            {
-              value: 1.0,
-              duration: 2,
-              ease: "power2.out",
-            },
-            0,
-          );
-
-          tl.to(
-            uniforms.uRippleIntensity,
-            {
-              value: 0.6,
-              duration: 2.5,
-              ease: "power2.out",
-            },
-            0.5,
-          );
-
-          // Phase 2 (2-4.5s): Waves flowing, camera tilts slightly
-          tl.to(
-            camera.rotation,
-            {
-              x: 0.06,
-              y: -0.04,
-              duration: 2.5,
-              ease: "power1.inOut",
-            },
-            2,
-          );
-
-          // Phase 3 (4.5-5.5s): Waves intensify for transition
-          tl.to(
-            uniforms.uWaveIntensity,
-            {
-              value: 2.5,
-              duration: 1.0,
-              ease: "power2.in",
-            },
-            4.5,
-          );
-
-          tl.to(
-            uniforms.uRippleIntensity,
-            {
-              value: 2.0,
-              duration: 1.0,
-              ease: "power2.in",
-            },
-            4.5,
-          );
-
-          // Phase 4 (5-7s): Crossfade from Panel A to Panel B
-          tl.to(
-            uniforms.uMix,
-            {
-              value: 1.0,
-              duration: 2.0,
-              ease: "power2.inOut",
-            },
-            5,
-          );
-
-          // Phase 5 (6.5-8.5s): Waves settle back down
-          tl.to(
-            uniforms.uWaveIntensity,
-            {
-              value: 1.0,
-              duration: 2.0,
-              ease: "power2.out",
-            },
-            6.5,
-          );
-
-          tl.to(
-            uniforms.uRippleIntensity,
-            {
-              value: 0.5,
-              duration: 2.0,
-              ease: "power2.out",
-            },
-            6.5,
-          );
-
-          // Camera returns to center
-          tl.to(
-            camera.rotation,
-            {
-              x: -0.03,
-              y: 0.03,
-              duration: 2.5,
-              ease: "power1.inOut",
-            },
-            6.5,
-          );
-
-          // Phase 6 (9-11s): Gentle breathing waves on Panel B
-          tl.to(
-            uniforms.uWaveIntensity,
-            {
-              value: 0.7,
-              duration: 2.0,
-              ease: "sine.inOut",
-            },
-            9,
-          );
-
-          tl.to(
-            uniforms.uRippleIntensity,
-            {
-              value: 0.3,
-              duration: 2.0,
-              ease: "sine.inOut",
-            },
-            9,
-          );
-
-          // Phase 7 (10.5-12s): Waves fade to still
-          tl.to(
-            uniforms.uWaveIntensity,
-            {
-              value: 0.0,
-              duration: 1.5,
-              ease: "power2.inOut",
-            },
-            10.5,
-          );
-
-          tl.to(
-            uniforms.uRippleIntensity,
-            {
-              value: 0.0,
-              duration: 1.5,
-              ease: "power2.inOut",
-            },
-            10.5,
-          );
-
-          tl.to(
-            camera.rotation,
-            {
-              x: 0,
-              y: 0,
-              duration: 1.5,
-              ease: "power2.inOut",
-            },
-            10.5,
-          );
-
-          // Driver tween: runs the full 12s, drives uTime and renders each frame
-          tl.to(
-            { frame: 0 },
-            {
-              frame: 1,
-              duration: 12,
-              ease: "none",
-              onUpdate: function () {
-                var time = tl.time();
-                uniforms.uTime.value = time;
-                renderer.render(scene, camera);
-              },
-            },
-            0,
-          );
-
-          window.__timelines["vfx-liquid-background"] = tl;
-
-          // ── hf-seek integration for Three.js adapter ──
-          window.addEventListener("hf-seek", function (e) {
-            var t = e.detail.time;
-            tl.seek(t);
-            uniforms.uTime.value = t;
-            renderer.render(scene, camera);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (x) {
+            return parseFloat(x);
           });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
 
-          // Initial render
-          renderAt(0);
-        }, 0);
-      </script>
-    </div>
+        // ход разработчиков, 12 с
+        var s = gsap.timeline();
+        s.to(S, { t: 12, duration: 12, ease: "none" }, 0);
+        s.to(S, { wave: 1, duration: 2, ease: "power2.out" }, 0);
+        s.to(S, { ripple: 0.6, duration: 2.5, ease: "power2.out" }, 0.5);
+        s.to(S, { rx: 0.06, ry: -0.04, duration: 2.5, ease: "power1.inOut" }, 2);
+        s.to(S, { wave: 2.5, duration: 1, ease: "power2.in" }, 4.5);
+        s.to(S, { ripple: 2, duration: 1, ease: "power2.in" }, 4.5);
+        s.to(S, { mix: 1, duration: 2, ease: "power2.inOut" }, 5);
+        s.to(S, { wave: 1, duration: 2, ease: "power2.out" }, 6.5);
+        s.to(S, { ripple: 0.5, duration: 2, ease: "power2.out" }, 6.5);
+        s.to(S, { rx: -0.03, ry: 0.03, duration: 2.5, ease: "power1.inOut" }, 6.5);
+        // у разработчиков 2 с – наезжали на затухание с 10.5 с; кончаются ровно к нему
+        s.to(S, { wave: 0.7, duration: 1.5, ease: "sine.inOut" }, 9);
+        s.to(S, { ripple: 0.3, duration: 1.5, ease: "sine.inOut" }, 9);
+        s.to(S, { wave: 0, duration: 1.5, ease: "power2.inOut" }, 10.5);
+        s.to(S, { ripple: 0, duration: 1.5, ease: "power2.inOut" }, 10.5);
+        s.to(S, { rx: 0, ry: 0, duration: 1.5, ease: "power2.inOut" }, 10.5);
+
+        var tl = gsap.timeline({ paused: true, onUpdate: render });
+        tl.add(s, c0);
+        if (exit === "fade") tl.to(frame, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 12);
+        tl.set({}, {}, 30);
+        render();
+        window.__timelines = window.__timelines || {};
+        window.__timelines["vfx-liquid-background"] = tl;
+      });
+    </script>
   </body>
 </html>
 ```
@@ -1280,7 +583,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add vfx-liquid-background" item="vfx-liquid-background" />
 
-That writes one file: `compositions/vfx-liquid-background.html`.
+That writes `compositions/vfx-liquid-background.html`, plus 1 supporting file under `assets/img/`.
 
 </CatalogSlot>
 
@@ -1288,22 +591,16 @@ That writes one file: `compositions/vfx-liquid-background.html`.
 
 <div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
 
-<Danger>
-  Live preview needs the `chrome://flags/#canvas-draw-element` flag switched on.
-  Without it this item's screen renders black. Rendering from the CLI switches
-  it on for you. [How it works](/guides/html-in-canvas)
-</Danger>
-
 ## Add it to your video
 
-It runs for 12 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="vfx-liquid-background"
   data-composition-src="compositions/vfx-liquid-background.html"
   data-start="0"
-  data-duration="12"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -1313,16 +610,9 @@ It runs for 12 seconds at 1920×1080. Paste this into your composition:
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
 
-## Change the colors
-
-Set these CSS variables on the block:
-
-- `--bg-color` — Background. Defaults to `#0a0e17`.
-- `--text-color` — Text color. Defaults to `#e2e8f0`.
-
 {/* hf:generated-footer */}
 
-Tagged `html-in-canvas` `liquid` `webgl` `displacement` `background`.
+Tagged `webgl` `liquid` `transition` `stats` `social` `post`.
 
 ## Related topics
 

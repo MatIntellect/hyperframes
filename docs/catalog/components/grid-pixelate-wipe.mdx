@@ -1,6 +1,6 @@
 ---
 title: "Grid Pixelate Wipe"
-description: "Transition effect where the screen dissolves into a grid of squares that fade out with staggered timing — use between scenes"
+description: "Transition effect where the screen dissolves into a grid of squares that fade out with staggered timing — use between scenes. A composition of its own: mount it over both scenes once for each cut, in a host 1.2 s long that starts 0.6 s before the cut; the frame is fully covered at 0.6 s, where the cut goes."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Grid Pixelate Wipe</h1>
-  <p>Transition effect where the screen dissolves into a grid of squares that fade out with staggered timing — use between scenes</p>
+  <p>Transition effect where the screen dissolves into a grid of squares that fade out with staggered timing — use between scenes. A composition of its own: mount it over both scenes once for each cut, in a host 1.2 s long that starts 0.6 s before the cut; the frame is fully covered at 0.6 s, where the cut goes.</p>
 </div>
 
 <CatalogDetail
@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/grid-pixelate-wipe.html"
   title="Grid Pixelate Wipe"
   variables={[]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":80}}
-  attribution={{"path":"registry/components/grid-pixelate-wipe","tags":["transition","wipe","grid","pixelate"]}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":106}}
+  attribution={{"path":"registry/components/grid-pixelate-wipe","tags":["transition","wipe","grid","pixelate","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/grid-pixelate-wipe/grid-pixelate-wipe.html"
 >
@@ -27,86 +27,112 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <CatalogSlot slot="code">
 
 ```html grid-pixelate-wipe.html
+<!doctype html>
 <!--
-  Grid Pixelate Wipe — transition effect.
+  Grid Pixelate Wipe: a transition between two scenes. Opaque cells grow from the center until
+  they cover the whole frame, hold, then shrink from the edges with the next scene behind them.
 
-  Usage: place this overlay in your composition. To transition between
-  scenes, animate .grid-cell scale from 0→1 (cover) then 1→0 (reveal)
-  using GSAP stagger with a "from" pattern.
+  Usage: mount it over both scenes, once for each cut it covers. The host fills the frame
+  (style="position: absolute; inset: 0"), sits on a track above the scenes and runs 1.2 s. The
+  frame is fully covered from 0.55 s to 0.65 s after the host's start: put the cut between the
+  scenes at 0.6 s, so the host starts 0.6 s before the cut.
 
-  Customize:
-  - COLS / ROWS: grid density (default 16×9), edit in the script below
-  - --grid-color: cell fill color (default black)
-  - Stagger "from": "center" for radial, "edges" for inward, "random" for scatter
+  Customize in the installed copy:
+  - COLS / ROWS: grid density (default 16×9, turned to 9×16 in a box taller
+    than wide so the cells stay square), edit in the script below
+  - --grid-color: cell fill color (default the reel brand red --brand: opaque
+    cells that read on the reel ground --bg)
+  - Stagger "from": "center" for radial, "edges" for inward
+
+  Mount contract: the runtime clones only this template. #root fills the host
+  box and has no data-width or data-height. One paused timeline registers under
+  the literal grid-pixelate-wipe key. The cells start at scale 0 from the first
+  tween (fromTo), not from CSS: GSAP overwrites a CSS transform it animates.
 -->
+<html lang="en" data-composition-id="grid-pixelate-wipe" data-composition-duration="1.2">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grid Pixelate Wipe</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="grid-pixelate-wipe" data-duration="1.2" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+          }
 
-<div
-  id="grid-pixelate-overlay"
-  style="
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 999;
-    display: grid;
-  "
-></div>
+          .gpw-grid {
+            --grid-color: var(--brand, #ff0000);
+            position: absolute;
+            inset: 0;
+            display: grid;
+          }
 
-<style>
-  #grid-pixelate-overlay {
-    --grid-color: black;
-  }
+          .gpw-cell {
+            background: var(--grid-color);
+            transform-origin: center center;
+          }
+        </style>
 
-  #grid-pixelate-overlay .grid-cell {
-    background: var(--grid-color);
-    transform: scale(0);
-    transform-origin: center center;
-  }
-</style>
+        <div class="gpw-grid" data-layout-allow-occlusion></div>
 
-<script>
-  (function () {
-    const COLS = 16;
-    const ROWS = 9;
-    const overlay = document.getElementById("grid-pixelate-overlay");
-    if (!overlay) return;
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            // The cells are this mount's own: a film mounts the wipe once for each cut.
+            var grid = document.getElementById("root").querySelector(".gpw-grid");
+            var tall = grid.clientHeight > grid.clientWidth;
+            var COLS = tall ? 9 : 16;
+            var ROWS = tall ? 16 : 9;
 
-    overlay.style.gridTemplateColumns = `repeat(${COLS}, 1fr)`;
-    overlay.style.gridTemplateRows = `repeat(${ROWS}, 1fr)`;
+            grid.style.gridTemplateColumns = "repeat(" + COLS + ", 1fr)";
+            grid.style.gridTemplateRows = "repeat(" + ROWS + ", 1fr)";
 
-    for (let i = 0; i < COLS * ROWS; i++) {
-      const cell = document.createElement("div");
-      cell.className = "grid-cell";
-      overlay.appendChild(cell);
-    }
-  })();
-</script>
+            var cells = [];
+            for (var i = 0; i < COLS * ROWS; i++) {
+              var cell = document.createElement("div");
+              cell.className = "gpw-cell";
+              grid.appendChild(cell);
+              cells.push(cell);
+            }
 
-<!--
-  Timeline integration example:
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo(
+              cells,
+              { scale: 0 },
+              {
+                scale: 1,
+                duration: 0.3,
+                stagger: { amount: 0.25, from: "center" },
+                ease: "power2.inOut",
+              },
+              0,
+            );
 
-  // Cover screen with grid (transition out of scene A)
-  tl.to("#grid-pixelate-overlay .grid-cell", {
-    scale: 1,
-    duration: 0.6,
-    stagger: { amount: 0.6, from: "center" },
-    ease: "power2.inOut",
-  }, 3.0);
+            // The last cell has covered by 0.55 s; the host cuts between its scenes at 0.6 s.
+            // Reveal the next scene by removing the grid
+            tl.to(
+              cells,
+              {
+                scale: 0,
+                duration: 0.3,
+                stagger: { amount: 0.25, from: "edges" },
+                ease: "power2.inOut",
+              },
+              0.65,
+            );
 
-  // Swap scene content at midpoint
-  tl.set("#scene-a", { opacity: 0 }, 3.6);
-  tl.set("#scene-b", { opacity: 1 }, 3.6);
-
-  // Reveal scene B by removing grid
-  tl.to("#grid-pixelate-overlay .grid-cell", {
-    scale: 0,
-    duration: 0.6,
-    stagger: { amount: 0.6, from: "edges" },
-    ease: "power2.inOut",
-  }, 3.6);
--->
+            window.__timelines = window.__timelines || {};
+            window.__timelines["grid-pixelate-wipe"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
 ```
 
 </CatalogSlot>
@@ -126,14 +152,13 @@ That writes one file: `compositions/components/grid-pixelate-wipe.html`.
 ## Paste it into your composition
 
 Open `compositions/components/grid-pixelate-wipe.html` and copy what is inside into your own composition.
-The file opens with a comment header that walks you through it.
 
 A component has no size or duration of its own. It takes both from the composition
 you paste it into.
 
 {/* hf:generated-footer */}
 
-Tagged `transition` `wipe` `grid` `pixelate`.
+Tagged `transition` `wipe` `grid` `pixelate` `vertical`.
 
 ## Related topics
 

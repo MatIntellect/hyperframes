@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="kinetic-center-build"
   compositionSrc="compositions/components/kinetic-center-build.html"
   title="Kinetic Center Build"
-  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Short phrase that builds one word at a time.","default":"Words push left."},{"id":"font_size","type":"number","role":"style","label":"Font size","description":"Maximum text size in pixels. Longer phrases shrink to stay inside the frame.","default":72,"min":36,"max":160,"step":2,"unit":"px"},{"id":"entry_offset","type":"number","role":"motion","label":"Entry offset","description":"Horizontal distance each new word travels before it lands.","default":88,"min":20,"max":160,"step":4,"unit":"px"},{"id":"color","type":"color","role":"style","label":"Color","description":"Text color for the full phrase.","default":"#171717"},{"id":"font_weight","type":"enum","role":"style","label":"Font weight","description":"Weight used by every word in the phrase.","default":"600","options":[{"value":"500","label":"Medium"},{"value":"600","label":"Semibold"},{"value":"700","label":"Bold"},{"value":"800","label":"Extra bold"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":284}}
-  attribution={{"author":"Remocn","authorUrl":"https://github.com/Remocn/remocn","path":"registry/components/kinetic-center-build","tags":["motion-primitive","text-effects","kinetic-type","reveal","remocn-port"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Short phrase that builds one word at a time.","default":"Монтаж с ИИ за минуту.","maxLength":28},{"id":"font_size","type":"number","role":"style","label":"Font size","description":"Maximum text size in pixels. Longer phrases shrink to stay inside the frame.","default":72,"min":36,"max":160,"step":2,"unit":"px"},{"id":"entry_offset","type":"number","role":"motion","label":"Entry offset","description":"Horizontal distance each new word travels before it lands.","default":88,"min":20,"max":160,"step":4,"unit":"px"},{"id":"color","type":"string","role":"style","label":"Color","description":"Text color for the full phrase. Any CSS colour; by default the theme token --fg.","default":"var(--fg, #f2f2f2)"},{"id":"font_weight","type":"enum","role":"style","label":"Font weight","description":"Weight used by every word in the phrase.","default":"600","options":[{"value":"500","label":"Medium"},{"value":"600","label":"Semibold"},{"value":"700","label":"Bold"},{"value":"800","label":"Extra bold"}]}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":335}}
+  attribution={{"author":"Remocn","authorUrl":"https://github.com/Remocn/remocn","path":"registry/components/kinetic-center-build","tags":["motion-primitive","text-effects","kinetic-type","reveal","remocn-port","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/kinetic-center-build/kinetic-center-build.html"
 >
@@ -64,10 +64,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="kinetic-center-build"
   data-composition-duration="2"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "Short phrase that builds one word at a time.", "default": "Words push left." },
+    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "Short phrase that builds one word at a time.", "default": "Монтаж с ИИ за минуту.", "maxLength": 28 },
     { "id": "font_size", "type": "number", "role": "style", "label": "Font size", "description": "Maximum text size in pixels. Longer phrases shrink to stay inside the frame.", "default": 72, "min": 36, "max": 160, "step": 2, "unit": "px" },
     { "id": "entry_offset", "type": "number", "role": "motion", "label": "Entry offset", "description": "Horizontal distance each new word travels before it lands.", "default": 88, "min": 20, "max": 160, "step": 4, "unit": "px" },
-    { "id": "color", "type": "color", "role": "style", "label": "Color", "description": "Text color for the full phrase.", "default": "#171717" },
+    { "id": "color", "type": "string", "role": "style", "label": "Color", "description": "Text color for the full phrase. Any CSS colour; by default the theme token --fg.", "default": "var(--fg, #f2f2f2)" },
     { "id": "font_weight", "type": "enum", "role": "style", "label": "Font weight", "description": "Weight used by every word in the phrase.", "default": "600", "options": [{ "value": "500", "label": "Medium" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }, { "value": "800", "label": "Extra bold" }] }
   ]'
 >
@@ -77,12 +77,39 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   </head>
   <body>
     <template>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&amp;display=block"
-      />
-
       <style>
+        @font-face {
+          font-family: "Bebas Neue";
+          src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+          font-weight: 700;
+          font-display: block;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range:
+            U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+            U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range:
+            U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+            U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+            U+2C60-2C7F, U+A720-A7FF;
+        }
         *,
         *::before,
         *::after {
@@ -95,8 +122,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           overflow: hidden;
           container-type: size;
           isolation: isolate;
-          color: var(--color, #171717);
-          font-family: var(--font-display, Geist, system-ui, sans-serif);
+          color: var(--color, var(--fg, #f2f2f2));
+          font-family: var(--font-display, "Bebas Neue", sans-serif);
           pointer-events: none;
         }
 
@@ -139,6 +166,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <div id="kcb-stage" class="kcb-stage" role="img"></div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("kcb-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
         <script>
@@ -147,6 +182,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             var root = document.getElementById("root");
             var stage = document.getElementById("kcb-stage");
+            // Slot length: the host slot as the host-slot copy above wrote it onto this item's own clip,
+            // read once, here (caret-swap:195 "Read host timing before the runtime flattens its attributes").
+            var slotDuration = Math.max(
+              0.001,
+              parseFloat(document.getElementById("kcb-clip").dataset.duration || "2"),
+            );
             var vars =
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
@@ -159,7 +200,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             }
 
             var text = typeof vars.text === "string" ? vars.text.trim() : "";
-            if (!text) text = "Words push left.";
+            if (!text) text = "Монтаж с ИИ за минуту.";
 
             var words = text.split(/\s+/);
             var requestedFontSize = numberBetween(vars.font_size, 72, 36, 160);
@@ -172,139 +213,149 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             stage.style.fontWeight = fontWeight;
             stage.setAttribute("aria-label", text);
 
-            var canvas = document.createElement("canvas");
-            var context = canvas.getContext("2d");
-            var measureFont = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-            var gapRatio = 10 / 72;
+            // Word widths are measured in the face that draws them (Bebas Neue) once it has loaded;
+            // the timeline is registered at the end of that callback (format.md:151) and render waits
+            // on buildReady.
+            function build() {
+              var canvas = document.createElement("canvas");
+              var context = canvas.getContext("2d");
+              var measureFont = '"Bebas Neue", sans-serif';
+              var gapRatio = 10 / 72;
 
-            function measure(fontSize) {
-              if (!context) {
+              function measure(fontSize) {
+                if (!context) {
+                  return words.map(function (word) {
+                    return word.length * fontSize * 0.55;
+                  });
+                }
+                context.font = fontWeight + " " + fontSize + "px " + measureFont;
                 return words.map(function (word) {
-                  return word.length * fontSize * 0.55;
+                  return context.measureText(word).width;
                 });
               }
-              context.font = fontWeight + " " + fontSize + "px " + measureFont;
-              return words.map(function (word) {
-                return context.measureText(word).width;
-              });
-            }
 
-            var fontSize = requestedFontSize;
-            var widths = measure(fontSize);
-            var gap = fontSize * gapRatio;
-            var fullWidth = widths.reduce(
-              function (total, width) {
-                return total + width;
-              },
-              gap * Math.max(0, words.length - 1),
-            );
-            var maxWidth = Math.max(1, root.clientWidth * 0.9);
-
-            if (fullWidth > maxWidth) {
-              fontSize = Math.max(24, fontSize * (maxWidth / fullWidth));
-              widths = measure(fontSize);
-              gap = fontSize * gapRatio;
-            }
-
-            stage.style.fontSize = fontSize + "px";
-
-            var positionsAt = [];
-            for (var count = 1; count <= words.length; count += 1) {
-              var total = gap * (count - 1);
-              for (var widthIndex = 0; widthIndex < count; widthIndex += 1) {
-                total += widths[widthIndex];
-              }
-
-              var cursor = -total / 2;
-              var positions = [];
-              for (var positionIndex = 0; positionIndex < count; positionIndex += 1) {
-                positions.push(cursor + widths[positionIndex] / 2);
-                cursor += widths[positionIndex] + gap;
-              }
-              positionsAt.push(positions);
-            }
-
-            var elements = words.map(function (word, index) {
-              var element = document.createElement("span");
-              element.id = "kcb-word-" + index;
-              element.className = "kcb-word";
-              element.textContent = word;
-              element.setAttribute("aria-hidden", "true");
-              stage.appendChild(element);
-              return element;
-            });
-
-            gsap.registerPlugin(CustomEase);
-            var entryEase = CustomEase.create("kcb-entry-ease", "M0,0 C0.2,0.8 0.2,1 1,1");
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "2"));
-            var firstDuration = 10 / 30;
-            var pushDuration = 13 / 30;
-            var authoredBuildDuration =
-              firstDuration + Math.max(0, words.length - 1) * pushDuration;
-            var availableBuildDuration = Math.max(0.25, duration - 0.5);
-            var timingScale = Math.min(1, availableBuildDuration / authoredBuildDuration);
-            firstDuration *= timingScale;
-            pushDuration *= timingScale;
-
-            var tl = gsap.timeline({ paused: true });
-
-            elements.forEach(function (element, index) {
-              var targetX = positionsAt[index][index];
-              var start = index === 0 ? 0 : firstDuration + (index - 1) * pushDuration;
-              var moveDuration = index === 0 ? firstDuration : pushDuration;
-              var fromX = index === 0 ? targetX : targetX + entryOffset;
-              var fromY = index === 0 ? 6 : 0;
-
-              tl.fromTo(
-                element,
-                {
-                  x: fromX,
-                  y: fromY,
-                  xPercent: -50,
-                  yPercent: -50,
-                  scale: 0.992,
-                  opacity: 0,
-                  "--kcb-blur": "3.5px",
+              var fontSize = requestedFontSize;
+              var widths = measure(fontSize);
+              var gap = fontSize * gapRatio;
+              var fullWidth = widths.reduce(
+                function (total, width) {
+                  return total + width;
                 },
-                {
-                  x: targetX,
-                  y: 0,
-                  xPercent: -50,
-                  yPercent: -50,
-                  scale: 1,
-                  opacity: 1,
-                  "--kcb-blur": "0px",
-                  duration: moveDuration,
-                  ease: entryEase,
-                  immediateRender: index === 0,
-                },
-                start,
+                gap * Math.max(0, words.length - 1),
               );
+              var maxWidth = Math.max(1, root.clientWidth * 0.9);
 
-              if (index === 0) return;
+              if (fullWidth > maxWidth) {
+                fontSize = Math.max(28, fontSize * (maxWidth / fullWidth));
+                widths = measure(fontSize);
+                gap = fontSize * gapRatio;
+              }
 
-              for (var priorIndex = 0; priorIndex < index; priorIndex += 1) {
-                var priorElement = elements[priorIndex];
-                var nextX = positionsAt[index][priorIndex];
-                var blurPeak = start + moveDuration / 2;
+              stage.style.fontSize = fontSize + "px";
 
-                tl.to(priorElement, { x: nextX, duration: moveDuration, ease: entryEase }, start);
-                tl.to(
-                  priorElement,
-                  { "--kcb-blur": "0.8px", duration: moveDuration / 2, ease: "none" },
+              var positionsAt = [];
+              for (var count = 1; count <= words.length; count += 1) {
+                var total = gap * (count - 1);
+                for (var widthIndex = 0; widthIndex < count; widthIndex += 1) {
+                  total += widths[widthIndex];
+                }
+
+                var cursor = -total / 2;
+                var positions = [];
+                for (var positionIndex = 0; positionIndex < count; positionIndex += 1) {
+                  positions.push(cursor + widths[positionIndex] / 2);
+                  cursor += widths[positionIndex] + gap;
+                }
+                positionsAt.push(positions);
+              }
+
+              var elements = words.map(function (word, index) {
+                var element = document.createElement("span");
+                element.id = "kcb-word-" + index;
+                element.className = "kcb-word";
+                element.textContent = word;
+                element.setAttribute("aria-hidden", "true");
+                stage.appendChild(element);
+                return element;
+              });
+
+              gsap.registerPlugin(CustomEase);
+              var entryEase = CustomEase.create("kcb-entry-ease", "M0,0 C0.2,0.8 0.2,1 1,1");
+              var duration = slotDuration;
+              var firstDuration = 10 / 30;
+              var pushDuration = 13 / 30;
+              var authoredBuildDuration =
+                firstDuration + Math.max(0, words.length - 1) * pushDuration;
+              var availableBuildDuration = Math.max(0.25, duration - (0.5 + 0.3 * words.length)); // spec.md:48 – the built line holds 0.5 s + 0.3 s a word
+              var timingScale = Math.min(1, availableBuildDuration / authoredBuildDuration);
+              firstDuration *= timingScale;
+              pushDuration *= timingScale;
+
+              var tl = gsap.timeline({ paused: true });
+
+              elements.forEach(function (element, index) {
+                var targetX = positionsAt[index][index];
+                var start = index === 0 ? 0 : firstDuration + (index - 1) * pushDuration;
+                var moveDuration = index === 0 ? firstDuration : pushDuration;
+                var fromX = index === 0 ? targetX : targetX + entryOffset;
+                var fromY = index === 0 ? 6 : 0;
+
+                tl.fromTo(
+                  element,
+                  {
+                    x: fromX,
+                    y: fromY,
+                    xPercent: -50,
+                    yPercent: -50,
+                    scale: 0.992,
+                    opacity: 0,
+                    "--kcb-blur": "3.5px",
+                  },
+                  {
+                    x: targetX,
+                    y: 0,
+                    xPercent: -50,
+                    yPercent: -50,
+                    scale: 1,
+                    opacity: 1,
+                    "--kcb-blur": "0px",
+                    duration: moveDuration,
+                    ease: entryEase,
+                    immediateRender: index === 0,
+                  },
                   start,
                 );
-                tl.to(
-                  priorElement,
-                  { "--kcb-blur": "0px", duration: moveDuration / 2, ease: "none" },
-                  blurPeak,
-                );
-              }
-            });
 
-            tl.seek(0);
-            window.__timelines = window.__timelines || {};
-            window.__timelines["kinetic-center-build"] = tl;
+                if (index === 0) return;
+
+                for (var priorIndex = 0; priorIndex < index; priorIndex += 1) {
+                  var priorElement = elements[priorIndex];
+                  var nextX = positionsAt[index][priorIndex];
+                  var blurPeak = start + moveDuration / 2;
+
+                  tl.to(priorElement, { x: nextX, duration: moveDuration, ease: entryEase }, start);
+                  tl.to(
+                    priorElement,
+                    { "--kcb-blur": "0.8px", duration: moveDuration / 2, ease: "none" },
+                    start,
+                  );
+                  tl.to(
+                    priorElement,
+                    { "--kcb-blur": "0px", duration: moveDuration / 2, ease: "none" },
+                    blurPeak,
+                  );
+                }
+              });
+
+              tl.seek(0);
+              window.__timelines = window.__timelines || {};
+              window.__timelines["kinetic-center-build"] = tl;
+            }
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["kinetic-center-build"] = document.fonts
+              .load(fontWeight + ' 72px "Bebas Neue"', text)
+              .then(build);
           })();
         </script>
       </div>
@@ -341,10 +392,10 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `Words push left.` | string | Short phrase that builds one word at a time. |
+| `text` | `Монтаж с ИИ за минуту.` | string | Short phrase that builds one word at a time. |
 | `font_size` | `72` | 36px to 160px, step 2px | Maximum text size in pixels. Longer phrases shrink to stay inside the frame. |
 | `entry_offset` | `88` | 20px to 160px, step 4px | Horizontal distance each new word travels before it lands. |
-| `color` | `#171717` | color | Text color for the full phrase. |
+| `color` | `var(--fg, #f2f2f2)` | string | Text color for the full phrase. Any CSS colour; by default the theme token --fg. |
 | `font_weight` | `600` | `500`, `600`, `700`, `800` | Weight used by every word in the phrase. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -354,13 +405,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="kinetic-center-build"
   data-composition-src="compositions/components/kinetic-center-build.html"
-  data-variable-values='{"text":"Words push left.","font_size":72,"entry_offset":88,"color":"#171717","font_weight":"600"}'
+  data-variable-values='{"text":"Монтаж с ИИ за минуту.","font_size":72,"entry_offset":88,"color":"var(--fg, #f2f2f2)","font_weight":"600"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `text-effects` `kinetic-type` `reveal` `remocn-port`.
+Tagged `motion-primitive` `text-effects` `kinetic-type` `reveal` `remocn-port` `vertical`.
 
 Created by [Remocn](https://github.com/Remocn/remocn).
 

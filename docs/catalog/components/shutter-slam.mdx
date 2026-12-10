@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="shutter-slam"
   compositionSrc="compositions/components/shutter-slam.html"
   title="Shutter Slam"
-  variables={[{"id":"text","type":"string","role":"content","label":"Word","description":"The word driven through the six beats.","default":"MOTION"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Word color.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"blur","type":"enum","role":"motion","label":"Blur","description":"Integrate each frame over the shutter window, or capture one instant per frame.","default":"shutter","options":[{"value":"shutter","label":"Shutter"},{"value":"none","label":"None"}]},{"id":"cues","type":"string","role":"motion","label":"Cues","description":"Comma seconds from mount start for each of the six beats; empty keeps the authored rhythm.","default":""},{"id":"exit","type":"enum","role":"motion","label":"Exit","description":"How the word leaves.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":869}}
-  attribution={{"path":"registry/components/shutter-slam","tags":["effect","motion-blur","shutter","after-effects","slam","animation"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Word","description":"The word driven through the six beats.","default":"Движение","maxLength":12},{"id":"blur","type":"enum","role":"motion","label":"Blur","description":"Integrate each frame over the shutter window, or capture one instant per frame.","default":"shutter","options":[{"value":"shutter","label":"Shutter"},{"value":"none","label":"None"}]},{"id":"cues","type":"string","role":"motion","label":"Cues","description":"Comma seconds from mount start for each of the six beats; empty keeps the authored rhythm.","default":""},{"id":"exit","type":"enum","role":"motion","label":"Exit","description":"How the word leaves.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":906}}
+  attribution={{"path":"registry/components/shutter-slam","tags":["effect","motion-blur","shutter","after-effects","slam","animation","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/shutter-slam/shutter-slam.html"
 >
@@ -40,7 +40,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
   Variables:
     text: the slammed word
-    accent: green, blue, or violet word color
     blur: shutter (integrated) or none (one instant per frame)
     cues: comma seconds from mount start for each of the six beats
     exit: none, fade, or up
@@ -74,8 +73,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="shutter-slam"
   data-composition-duration="6"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Word", "description": "The word driven through the six beats.", "default": "MOTION" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Word color.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "text", "type": "string", "role": "content", "label": "Word", "description": "The word driven through the six beats.", "default": "Движение", "maxLength": 12 },
     { "id": "blur", "type": "enum", "role": "motion", "label": "Blur", "description": "Integrate each frame over the shutter window, or capture one instant per frame.", "default": "shutter", "options": [{ "value": "shutter", "label": "Shutter" }, { "value": "none", "label": "None" }] },
     { "id": "cues", "type": "string", "role": "motion", "label": "Cues", "description": "Comma seconds from mount start for each of the six beats; empty keeps the authored rhythm.", "default": "" },
     { "id": "exit", "type": "enum", "role": "motion", "label": "Exit", "description": "How the word leaves.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
@@ -89,6 +87,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="shutter-slam" data-duration="6" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -101,7 +131,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
           }
 
@@ -125,7 +155,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .ss-word {
-            color: var(--ss-accent, #71f5a7);
+            /* The word is ink, not accent: a whole red word under shutter blur
+               smears into low-contrast red ghosts. */
+            color: var(--fg, #f2f2f2);
             font-size: var(--ss-font-size, min(14cqw, 26cqh));
             font-weight: 900;
             line-height: 1;
@@ -148,6 +180,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("shutter-slam-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -778,19 +818,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
-            var text = vars.text == null ? "MOTION" : String(vars.text);
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #b895ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
+            var text = vars.text == null ? "Движение" : String(vars.text);
             var blurred = vars.blur !== "none";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
-            root.style.setProperty("--ss-accent", accentColors[accent]);
             word.textContent = text;
 
             // One em per character keeps any word inside the box at rest, which is what
@@ -813,7 +844,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var BEATS_BASE = CUES_BASE[5] + TURN_Z;
             var OUT_BASE = exit === "none" ? 0 : 0.4;
 
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "6"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "6",
+              ),
+            );
             var baseTotal = BEATS_BASE + OUT_BASE;
             var beatScale = duration < baseTotal ? duration / baseTotal : 1;
 
@@ -919,9 +956,32 @@ Open `compositions/components/shutter-slam.html` and copy what is inside into yo
 A component has no size or duration of its own. It takes both from the composition
 you paste it into.
 
+## Variables
+
+Every one of these has a default, so the piece works untouched. Set the ones you
+want to change on the element:
+
+| Variable | Default | Accepts | What it does |
+| --- | --- | --- | --- |
+| `text` | `Движение` | string | The word driven through the six beats. |
+| `blur` | `shutter` | `shutter`, `none` | Integrate each frame over the shutter window, or capture one instant per frame. |
+| `cues` | `` | string | Comma seconds from mount start for each of the six beats; empty keeps the authored rhythm. |
+| `exit` | `none` | `none`, `fade`, `up` | How the word leaves. |
+
+Set them with `data-variable-values` on the element that mounts it. These are the
+defaults, so this behaves exactly like the preview above until you change one:
+
+```html wrap
+<div
+  data-composition-id="shutter-slam"
+  data-composition-src="compositions/components/shutter-slam.html"
+  data-variable-values='{"text":"Движение","blur":"shutter","cues":"","exit":"none"}'
+></div>
+```
+
 {/* hf:generated-footer */}
 
-Tagged `effect` `motion-blur` `shutter` `after-effects` `slam` `animation`.
+Tagged `effect` `motion-blur` `shutter` `after-effects` `slam` `animation` `vertical`.
 
 ## Related topics
 

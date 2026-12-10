@@ -1,6 +1,6 @@
 ---
 title: "Cinemagraph"
-description: "A still photograph with one living region: the frame is frozen while a single feathered window keeps moving - here, steam rising over a cup - drawn from the seek time alone with a period that divides the duration, so the render loops seamlessly. Swap the placeholder scene for a freeze-frame still masked over a looping video to cinemagraph real footage."
+description: "A still photograph with one living region: the frame is frozen while a single feathered window keeps moving - here, steam rising over a cup - drawn from the seek time alone with a 10 s period, so the render loops seamlessly. Swap the placeholder scene for a freeze-frame still masked over a looping video to cinemagraph real footage. Holds or fades."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Cinemagraph</h1>
-  <p>A still photograph with one living region: the frame is frozen while a single feathered window keeps moving - here, steam rising over a cup - drawn from the seek time alone with a period that divides the duration, so the render loops seamlessly. Swap the placeholder scene for a freeze-frame still masked over a looping video to cinemagraph real footage.</p>
+  <p>A still photograph with one living region: the frame is frozen while a single feathered window keeps moving - here, steam rising over a cup - drawn from the seek time alone with a 10 s period, so the render loops seamlessly. Swap the placeholder scene for a freeze-frame still masked over a looping video to cinemagraph real footage. Holds or fades.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="cinemagraph"
   compositionSrc="compositions/cinemagraph.html"
   title="Cinemagraph"
-  variables={[]}
-  meta={{"duration":10,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":298}}
+  variables={[{"id":"loop","type":"string","role":"content","label":"Loop video","description":"Project path of a muted looping video (e.g. assets/loop.mp4), the base layer that lives inside the window; it repeats to the end of the mount. Empty keeps the drawn cup with rising steam.","default":""},{"id":"still","type":"image","role":"content","label":"Freeze-frame","description":"The first frame of the loop video as an image; it covers the frame except the window, so only the window moves. Empty with a loop video – the loop plays over the whole frame.","default":""},{"id":"wx","type":"number","role":"layout","label":"Window centre x","description":"Centre of the living window, % of the frame width (in the vertical card – of the card).","default":50,"min":0,"max":100,"step":1,"unit":"%"},{"id":"wy","type":"number","role":"layout","label":"Window centre y","description":"Centre of the living window, % of the frame height.","default":40,"min":0,"max":100,"step":1,"unit":"%"},{"id":"ww","type":"number","role":"layout","label":"Window width","description":"Width of the living window, % of the frame width.","default":30,"min":5,"max":100,"step":1,"unit":"%"},{"id":"wh","type":"number","role":"layout","label":"Window height","description":"Height of the living window, % of the frame height.","default":40,"min":5,"max":100,"step":1,"unit":"%"},{"id":"feather","type":"number","role":"style","label":"Window feather","description":"Soft edge of the window, % of its radius: 0 – hard oval edge, 100 – fades from the centre.","default":40,"min":0,"max":100,"step":1,"unit":"%"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Seconds from mount start when the scene fades out (only when exit is fade; empty – 9.5 s, the end of the first 10 s loop). The steam loops every 10 s.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the looping scene to the end of the mount; fade fades it out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":412}}
   attribution={{"path":"registry/blocks/cinemagraph","tags":["effect","cinemagraph","photo","loop","freeze-frame"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/cinemagraph/cinemagraph.html"
@@ -28,9 +28,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html cinemagraph.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "loop", "type": "string", "role": "content", "label": "Loop video", "description": "Project path of a muted looping video (e.g. assets/loop.mp4), the base layer that lives inside the window; it repeats to the end of the mount. Empty keeps the drawn cup with rising steam.", "default": "" },
+    { "id": "still", "type": "image", "role": "content", "label": "Freeze-frame", "description": "The first frame of the loop video as an image; it covers the frame except the window, so only the window moves. Empty with a loop video – the loop plays over the whole frame.", "default": "" },
+    { "id": "wx", "type": "number", "role": "layout", "label": "Window centre x", "description": "Centre of the living window, % of the frame width (in the vertical card – of the card).", "default": 50, "min": 0, "max": 100, "step": 1, "unit": "%" },
+    { "id": "wy", "type": "number", "role": "layout", "label": "Window centre y", "description": "Centre of the living window, % of the frame height.", "default": 40, "min": 0, "max": 100, "step": 1, "unit": "%" },
+    { "id": "ww", "type": "number", "role": "layout", "label": "Window width", "description": "Width of the living window, % of the frame width.", "default": 30, "min": 5, "max": 100, "step": 1, "unit": "%" },
+    { "id": "wh", "type": "number", "role": "layout", "label": "Window height", "description": "Height of the living window, % of the frame height.", "default": 40, "min": 5, "max": 100, "step": 1, "unit": "%" },
+    { "id": "feather", "type": "number", "role": "style", "label": "Window feather", "description": "Soft edge of the window, % of its radius: 0 – hard oval edge, 100 – fades from the centre.", "default": 40, "min": 0, "max": 100, "step": 1, "unit": "%" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Seconds from mount start when the scene fades out (only when exit is fade; empty – 9.5 s, the end of the first 10 s loop). The steam loops every 10 s.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the looping scene to the end of the mount; fade fades it out.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <!--
       cinemagraph — a still photograph with ONE living region.
@@ -49,6 +63,33 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       One living region per frame. Two is a gif.
     -->
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
       *,
       *::before,
       *::after {
@@ -56,17 +97,36 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #0b0e14;
+        width: 1920px;
+        height: 1080px;
+        background: transparent;
         overflow: hidden;
       }
-      #root-cinemagraph {
+      #cmg-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #0b0e14;
-        --hf-ink: #f8fafc;
+        --hf-ink: var(--fg, #f2f2f2);
+      }
+      /* рамка кадра: весь кадр, в вертикали top/bottom – карточка */
+      #cmg-clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg, #0c1014);
+      }
+      
+      /* сцена разработчиков 1920x1080; в вертикали увеличена или уменьшена целиком */
+      #cmg-scene {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 0 0;
       }
       /* ---- the still photograph (placeholder scene, monochrome ink ramp) ---- */
       .cmg-photo {
@@ -90,6 +150,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         right: 0;
         bottom: 0;
         height: 320px;
+        
         background: color-mix(in srgb, var(--hf-ink) 8%, transparent);
         border-top: 1px solid color-mix(in srgb, var(--hf-ink) 14%, transparent);
       }
@@ -210,41 +271,49 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         background: radial-gradient(
           ellipse 78% 72% at 50% 46%,
           transparent 62%,
-          rgba(4, 6, 10, 0.5) 100%
+          rgb(0 0 0 / 50%) 100%
         );
         pointer-events: none;
+      }
+      /* своё видео: петля под стоп-кадром, окно движения прорезано в стоп-кадре (родной способ из комментария выше) */
+      #cmg-loop,
+      #cmg-still {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
     </style>
   </head>
   <body>
-    <div
-      id="root-cinemagraph"
-      data-composition-id="cinemagraph"
-      data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div class="cmg-photo" id="cmg-photo">
-        <div class="cmg-lightfall"></div>
-        <div class="cmg-pane"></div>
-        <div class="cmg-table"></div>
-        <div class="cmg-saucer"></div>
-        <div class="cmg-cup"></div>
-        <div class="cmg-rim"></div>
-        <div class="cmg-book"></div>
-        <div class="cmg-line" style="bottom: 150px; width: 460px"></div>
-        <div class="cmg-line" style="bottom: 108px; width: 300px"></div>
+    <div id="cmg-root" data-composition-id="cinemagraph" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div id="cmg-clip">
+        <div id="cmg-scene" data-layout-allow-overflow>
+          <div class="cmg-photo" id="cmg-photo">
+            <div class="cmg-lightfall"></div>
+            <div class="cmg-pane"></div>
+            <div class="cmg-table"></div>
+            <div class="cmg-saucer"></div>
+            <div class="cmg-cup"></div>
+            <div class="cmg-rim"></div>
+            <div class="cmg-book"></div>
+            <div class="cmg-line" style="bottom: 150px; width: 460px"></div>
+            <div class="cmg-line" style="bottom: 108px; width: 300px"></div>
+          </div>
+          <div id="cmg-window">
+            <canvas id="cmg-canvas" width="340" height="420"></canvas>
+          </div>
+        </div>
+        <div class="cmg-vignette"></div>
+        <video id="cmg-loop" class="clip" data-var-src="loop" data-start="0" data-duration="30" data-track-index="1" muted playsinline loop></video>
+        <img id="cmg-still" data-var-src="still" alt="" />
       </div>
-      <div id="cmg-window">
-        <canvas id="cmg-canvas" width="340" height="420"></canvas>
-      </div>
-      <div class="cmg-vignette"></div>
       <div
-        id="drv-cinemagraph"
+        id="drv-cmg"
         class="clip"
         data-start="0"
-        data-duration="10"
+        data-duration="30"
         data-track-index="0"
         style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
       ></div>
@@ -252,6 +321,46 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <script>
       (function () {
         window.__timelines = window.__timelines || {};
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        var clip = document.getElementById("cmg-clip"),
+          scene = document.getElementById("cmg-scene");
+        
+        // своё видео: петля под стоп-кадром, в стоп-кадре – мягкое овальное окно; без видео – родная сцена с паром
+        var loopEl = document.getElementById("cmg-loop"),
+          stillEl = document.getElementById("cmg-still");
+        var hasLoop = typeof V.loop === "string" && V.loop.trim() !== "";
+        var stillUrl = V.still && typeof V.still === "object" ? V.still.url : V.still;
+        if (!hasLoop) loopEl.remove();
+        if (!hasLoop || !stillUrl) stillEl.remove();
+        if (hasLoop) {
+          scene.style.display = "none";
+          clip.querySelector(".cmg-vignette").style.display = "none";
+        }
+        if (hasLoop && stillUrl) {
+          var num = function (v, d, lo, hi) {
+            v = parseFloat(v);
+            return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d;
+          };
+          var wx = num(V.wx, 50, 0, 100),
+            wy = num(V.wy, 40, 0, 100),
+            ww = num(V.ww, 30, 5, 100),
+            wh = num(V.wh, 40, 5, 100),
+            fe = num(V.feather, 40, 0, 100);
+          var mask =
+            "radial-gradient(ellipse " + ww / 2 + "% " + wh / 2 + "% at " + wx + "% " + wy + "%, transparent " + (100 - fe) + "%, #000 100%)";
+          stillEl.style.webkitMaskImage = mask;
+          stillEl.style.maskImage = mask;
+        }
+
+        // цвет пара – из темы (у разработчиков тот же светлый цвет, что у предметов)
+        var probe = document.createElement("i");
+        probe.style.color = "var(--fg, #f2f2f2)";
+        clip.appendChild(probe);
+        var INK = (getComputedStyle(probe).color.match(/\d+/g) || [242, 242, 242]).slice(0, 3).join(",");
+        probe.remove();
 
         // Seeded PRNG — never Math.random()
         function mulberry32(a) {
@@ -295,7 +404,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           for (var i = 0; i < WISPS.length; i++) {
             var w = WISPS[i];
             // p in [0,1): this wisp's position in its own rise cycle
-            var p = (st.t / DUR) * w.cycles + w.phase;
+            var p = ((st.t % DUR) / DUR) * w.cycles + w.phase;
             p = p - Math.floor(p);
             var y = H - 40 - p * w.rise;
             var sway = Math.sin(2 * Math.PI * (p * w.swayFreq + w.phase)) * w.sway * p;
@@ -304,8 +413,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var a = w.alpha * Math.sin(Math.PI * p);
             var r = w.width * (0.7 + p * 1.6);
             var g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4);
-            g.addColorStop(0, "rgba(248,250,252," + a.toFixed(4) + ")");
-            g.addColorStop(1, "rgba(248,250,252,0)");
+            g.addColorStop(0, "rgba(" + INK + "," + a.toFixed(4) + ")");
+            g.addColorStop(1, "rgba(" + INK + ",0)");
             ctx.fillStyle = g;
             ctx.beginPath();
             ctx.ellipse(x, y, r * 1.1, r * 2.2, sway * 0.004, 0, 2 * Math.PI);
@@ -313,8 +422,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
         }
 
+        // пар считается от времени по модулю 10 с – петля повторяется весь показ
         var tl = gsap.timeline({ paused: true });
-        tl.to(st, { t: DUR, duration: DUR, ease: "none" }, 0);
+        tl.to(st, { t: 30, duration: 30, ease: "none" }, 0);
+        if (V.exit === "fade") {
+          var c1 = parseFloat(String(V.cues || "").split(",")[0]);
+          tl.to(clip, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(c1) && c1 > 0 ? c1 : 9.5);
+        }
 
         window.__timelines["cinemagraph"] = tl;
 
@@ -343,14 +457,14 @@ That writes one file: `compositions/cinemagraph.html`.
 
 ## Add it to your video
 
-It runs for 10 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="cinemagraph"
   data-composition-src="compositions/cinemagraph.html"
   data-start="0"
-  data-duration="10"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

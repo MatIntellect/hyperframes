@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="logo-brand-close"
   compositionSrc="compositions/components/logo-brand-close.html"
   title="Logo Brand Close"
-  variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"Brand name whose letters cascade into the centered lockup.","default":"HYPERFRAMES"},{"id":"tagline","type":"string","role":"content","label":"Tagline","description":"Optional tagline that settles beneath the wordmark. Empty hides it.","default":"Write HTML. Render video."},{"id":"url","type":"string","role":"content","label":"URL","description":"Optional mono URL line beneath the tagline. Empty hides it.","default":"hyperframes.heygen.com"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Contract color used by the brand period at the end of the wordmark.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"Optional departure. Films end on the still hold, so the default is none.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":367}}
-  attribution={{"path":"registry/components/logo-brand-close","tags":["motion-primitive","typography","brand","logo","end-card","close"]}}
+  variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"Brand name whose letters cascade into the centered lockup.","default":"MATINTELLECT","maxLength":12},{"id":"tagline","type":"string","role":"content","label":"Tagline","description":"Optional tagline that settles beneath the wordmark. Empty hides it.","default":"Ролики, которые смотрят до конца","maxLength":48},{"id":"url","type":"string","role":"content","label":"URL","description":"Optional URL line beneath the tagline. Empty hides it.","default":"matintellect.com","maxLength":40},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"Optional departure. Films end on the still hold, so the default is none.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":406}}
+  attribution={{"path":"registry/components/logo-brand-close","tags":["motion-primitive","typography","brand","logo","end-card","close","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/logo-brand-close/logo-brand-close.html"
 >
@@ -44,7 +44,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     - wordmark (string): the brand name that cascades into place.
     - tagline (string): optional line beneath the wordmark; empty hides it.
     - url (string): optional mono URL line; empty hides it.
-    - accent (green | blue | violet): color of the brand period.
     - exit (none | fade | up, default none): films end on the hold.
 
   Envelope, fixed IN with elastic HOLD only (OUT exists only when exit is
@@ -65,11 +64,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="logo-brand-close"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "wordmark", "type": "string", "role": "content", "label": "Wordmark", "description": "Brand name whose letters cascade into the centered lockup.", "default": "HYPERFRAMES" },
-    { "id": "tagline", "type": "string", "role": "content", "label": "Tagline", "description": "Optional tagline that settles beneath the wordmark. Empty hides it.", "default": "Write HTML. Render video." },
-    { "id": "url", "type": "string", "role": "content", "label": "URL", "description": "Optional mono URL line beneath the tagline. Empty hides it.", "default": "hyperframes.heygen.com" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Contract color used by the brand period at the end of the wordmark.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "Optional departure. Films end on the still hold, so the default is none.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "wordmark", "type": "string", "role": "content", "label": "Wordmark", "description": "Brand name whose letters cascade into the centered lockup.", "default": "MATINTELLECT", "maxLength": 12},
+    {"id": "tagline", "type": "string", "role": "content", "label": "Tagline", "description": "Optional tagline that settles beneath the wordmark. Empty hides it.", "default": "Ролики, которые смотрят до конца", "maxLength": 48},
+    {"id": "url", "type": "string", "role": "content", "label": "URL", "description": "Optional URL line beneath the tagline. Empty hides it.", "default": "matintellect.com", "maxLength": 40},
+    {"id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "Optional departure. Films end on the still hold, so the default is none.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -80,6 +78,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="logo-brand-close" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -92,8 +122,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -103,7 +133,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: grid;
             place-items: center;
             overflow: hidden;
-            background: var(--bg, #0b0c0e);
+            background: var(--bg, #0c1014);
           }
 
           .lbc-lockup {
@@ -122,8 +152,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             align-items: baseline;
             justify-content: center;
             margin: 0;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             font-size: var(--lbc-wordmark-size, min(10.5cqw, 40cqh));
             font-weight: 600;
             line-height: 1.04;
@@ -149,8 +179,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .lbc-tagline {
             max-width: 88cqw;
             margin: var(--space-2, 3cqmin) 0 0;
-            color: var(--fg, #f8fafc);
-            font-size: min(3.4cqw, 5.4cqmin);
+            color: var(--fg, #f2f2f2);
+            font-size: max(28px, min(3.4cqw, 5.4cqmin));
             font-weight: 500;
             line-height: 1.3;
             letter-spacing: 0.01em;
@@ -159,12 +189,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .lbc-url {
             margin: var(--space-3, 4.6cqmin) 0 0;
-            color: var(--muted, #94a3b8);
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
-            font-size: min(2.4cqw, 3.2cqmin);
+            color: var(--muted, #8a8a90);
+            /* An address is words, not code: Montserrat, light tracking. */
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, min(2.4cqw, 3.2cqmin));
             font-weight: 500;
-            line-height: 1;
-            letter-spacing: 0.28em;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            overflow-wrap: anywhere;
             will-change: opacity;
           }
         </style>
@@ -183,6 +215,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("logo-brand-close-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -200,25 +240,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             var wordmark =
               vars.wordmark == null
-                ? "HYPERFRAMES"
+                ? "MATINTELLECT"
                 : String(vars.wordmark).trim().replace(/\s+/g, " ");
-            if (wordmark.length === 0) wordmark = "HYPERFRAMES";
+            if (wordmark.length === 0) wordmark = "MATINTELLECT";
             var tagline =
               vars.tagline == null
-                ? "Write HTML. Render video."
+                ? "Ролики, которые смотрят до конца"
                 : String(vars.tagline).trim().replace(/\s+/g, " ");
-            var url = vars.url == null ? "hyperframes.heygen.com" : String(vars.url).trim();
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
+            var url = vars.url == null ? "matintellect.com" : String(vars.url).trim();
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
-            root.style.setProperty("--lbc-accent", accentColors[accent]);
+            // One palette: the brand period rides the reel's brand red.
+            root.style.setProperty("--lbc-accent", "var(--brand, #ff0000)");
             wordmarkElement.setAttribute("aria-label", wordmark);
             wordmarkElement.setAttribute("role", "img");
 
@@ -291,7 +324,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var TAGLINE_DURATION_BASE = 0.9;
             var URL_AT_BASE = 1.7;
             var URL_DURATION_BASE = 0.85;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -424,10 +463,9 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `wordmark` | `HYPERFRAMES` | string | Brand name whose letters cascade into the centered lockup. |
-| `tagline` | `Write HTML. Render video.` | string | Optional tagline that settles beneath the wordmark. Empty hides it. |
-| `url` | `hyperframes.heygen.com` | string | Optional mono URL line beneath the tagline. Empty hides it. |
-| `accent` | `green` | `green`, `blue`, `violet` | Contract color used by the brand period at the end of the wordmark. |
+| `wordmark` | `MATINTELLECT` | string | Brand name whose letters cascade into the centered lockup. |
+| `tagline` | `Ролики, которые смотрят до конца` | string | Optional tagline that settles beneath the wordmark. Empty hides it. |
+| `url` | `matintellect.com` | string | Optional URL line beneath the tagline. Empty hides it. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Films end on the still hold, so the default is none. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -437,13 +475,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="logo-brand-close"
   data-composition-src="compositions/components/logo-brand-close.html"
-  data-variable-values='{"wordmark":"HYPERFRAMES","tagline":"Write HTML. Render video.","url":"hyperframes.heygen.com","accent":"green","exit":"none"}'
+  data-variable-values='{"wordmark":"MATINTELLECT","tagline":"Ролики, которые смотрят до конца","url":"matintellect.com","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `typography` `brand` `logo` `end-card` `close`.
+Tagged `motion-primitive` `typography` `brand` `logo` `end-card` `close` `vertical`.
 
 ## Related topics
 

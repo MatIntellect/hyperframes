@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/star-rating-fill.html"
   title="Star Rating Fill"
   variables={[{"id":"rating","type":"number","role":"content","label":"Rating","description":"Target rating in star units from 0 to 5.","default":4.8,"min":0,"max":5,"step":0.1},{"id":"starCount","type":"number","role":"layout","label":"Star count","description":"Number of stars shown in the row.","default":5,"min":1,"max":10,"step":1},{"id":"showValue","type":"enum","role":"content","label":"Show value","description":"Show or hide the synchronized numeric rating.","default":"yes","options":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}]}]}
-  meta={{"category":"Data","badge":"Stable","codeLines":298}}
-  attribution={{"path":"registry/components/star-rating-fill","tags":["data","rating","stars","fractional","fill","prove"]}}
+  meta={{"category":"Data","badge":"Stable","codeLines":345}}
+  attribution={{"path":"registry/components/star-rating-fill","tags":["data","rating","stars","fractional","fill","prove","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/star-rating-fill/star-rating-fill.html"
 >
@@ -65,7 +65,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   the root and timeline key. Variables come from getVariables().
 -->
 <html
-  lang="en"
+  lang="ru"
   data-composition-variables='[
     { "id": "rating", "type": "number", "role": "content", "label": "Rating", "description": "Target rating in star units from 0 to 5.", "default": 4.8, "min": 0, "max": 5, "step": 0.1 },
     { "id": "starCount", "type": "number", "role": "layout", "label": "Star count", "description": "Number of stars shown in the row.", "default": 5, "min": 1, "max": 10, "step": 1 },
@@ -86,6 +86,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         data-fps="30"
       >
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -100,8 +132,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            color: var(--fg, CanvasText);
-            font-family: var(--font-display, system-ui);
+            color: var(--fg, #f2f2f2);
+            font-family: var(
+              --font-body,
+              "Montserrat",
+              sans-serif
+            ); /* the only text is the figure: Montserrat (Mat 11.11) */
           }
 
           .srf-clip {
@@ -135,13 +171,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .srf-base {
-            color: color-mix(in srgb, var(--muted, currentColor) 68%, var(--surface, transparent));
+            color: color-mix(in srgb, var(--muted, #8a8a90) 68%, var(--surface, transparent));
           }
 
           .srf-fill {
             position: absolute;
             inset: 0;
-            color: var(--brand, currentColor);
+            color: var(--brand, #ff0000);
             clip-path: inset(0 100% 0 0);
           }
 
@@ -163,8 +199,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .srf-value {
             min-width: 2.2em;
-            color: var(--fg, currentColor);
-            font-size: min(9cqw, 16cqh);
+            color: var(--fg, #f2f2f2);
+            font-size: max(28px, min(9cqw, 16cqh));
             font-weight: 720;
             font-variant-numeric: tabular-nums;
             letter-spacing: -0.04em;
@@ -185,7 +221,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               <div class="srf-layer srf-base" aria-hidden="true"></div>
               <div class="srf-layer srf-fill" aria-hidden="true"></div>
             </div>
-            <div class="srf-value" aria-hidden="true">0.0</div>
+            <div class="srf-value" aria-hidden="true">0,0</div>
           </div>
         </div>
 
@@ -199,6 +235,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </span>
         </template>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("star-rating-fill-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -256,7 +300,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var FILL_START_BASE = 0.2;
             var FILL_DURATION_BASE = 1.1;
             var POP_DURATION_BASE = 0.2;
-            var durationValue = Number(root.dataset.duration);
+            var durationValue = Number(
+              ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                .dataset.duration,
+            );
             var duration = Number.isFinite(durationValue) && durationValue > 0 ? durationValue : 4;
             var scale = duration < IN_BASE + OUT_BASE ? duration / (IN_BASE + OUT_BASE) : 1;
             var IN = IN_BASE * scale;
@@ -288,7 +335,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   duration: FILL_DURATION,
                   ease: "power2.out",
                   onUpdate: function () {
-                    valueElement.textContent = valueState.current.toFixed(1);
+                    valueElement.textContent = valueState.current.toFixed(1).replace(".", ","); // Russian decimal comma
                   },
                 },
                 FILL_START,
@@ -372,7 +419,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `data` `rating` `stars` `fractional` `fill` `prove`.
+Tagged `data` `rating` `stars` `fractional` `fill` `prove` `vertical`.
 
 ## Related topics
 

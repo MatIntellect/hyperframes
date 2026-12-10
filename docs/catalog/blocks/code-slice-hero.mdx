@@ -1,6 +1,6 @@
 ---
 title: "Code Slice Hero"
-description: "A tiled headline surface flips cell by cell under a sweeping depth field to reveal the rear headline."
+description: "A tiled light surface carries a Bebas headline; an imaginary cursor sweeps across, nearby tiles lift and tilt, and the cells under the type flip over to reveal the rear headline. One instanced WebGL 2 draw plus a projected-shadow pass. Headlines, sweep, cursor, tiles, shadow, cues and exit are variables."
 mode: "frame"
 ---
 
@@ -9,16 +9,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Code Slice Hero</h1>
-  <p>A tiled headline surface flips cell by cell under a sweeping depth field to reveal the rear headline.</p>
+  <p>A tiled light surface carries a Bebas headline; an imaginary cursor sweeps across, nearby tiles lift and tilt, and the cells under the type flip over to reveal the rear headline. One instanced WebGL 2 draw plus a projected-shadow pass. Headlines, sweep, cursor, tiles, shadow, cues and exit are variables.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/code-slice-hero.json"
   compositionId="code-slice-hero"
-  compositionSrc="compositions/code-slice-hero/code-slice-hero.html"
+  compositionSrc="compositions/code-slice-hero.html"
   title="Code Slice Hero"
-  variables={[{"id":"headline","type":"string","label":"Copy - Front headline","default":"MAKE IT","maxLength":32},{"id":"reverseHeadline","type":"string","label":"Copy - Rear headline","default":"MATTER.","maxLength":32},{"id":"direction","type":"enum","label":"Motion - Sweep direction","default":"left-to-right","options":[{"value":"left-to-right","label":"Left to right"},{"value":"right-to-left","label":"Right to left"}]},{"id":"sweepDuration","type":"number","label":"Motion - Sweep duration","default":4.2,"min":2.6,"max":4.5,"step":0.05,"unit":"s"},{"id":"sweepEaseStrength","type":"number","label":"Motion - Sweep easing strength","default":3,"min":0,"max":3,"step":0.05,"description":"0 = linear. Higher values start faster and slow more strongly toward the end."},{"id":"flipDuration","type":"number","label":"Motion - Each tile flip","default":0.75,"min":0.65,"max":1.65,"step":0.05,"unit":"s"},{"id":"cursorRadius","type":"number","label":"Cursor - Influence radius","default":210,"min":160,"max":480,"step":10,"unit":"px"},{"id":"cursorFalloff","type":"number","label":"Cursor - Influence falloff","default":1.4,"min":0.4,"max":3.5,"step":0.05},{"id":"cursorDepth","type":"number","label":"Cursor - Depth (+ toward camera)","default":80,"min":-320,"max":320,"step":10,"unit":"px"},{"id":"tiltStrength","type":"number","label":"Cursor - Pull / tilt strength","default":55,"min":0,"max":55,"step":1,"unit":"deg"},{"id":"noiseStrength","type":"number","label":"Motion - Organic variation","default":2,"min":0,"max":2,"step":0.05},{"id":"flipBounce","type":"number","label":"Motion - Elastic flip bounce","default":0.15,"min":0,"max":0.8,"step":0.05},{"id":"cellSize","type":"number","label":"Slices - Square cell size","default":112,"min":24,"max":120,"step":4,"unit":"px"},{"id":"formationScale","type":"number","label":"Slices - Local formation scale","default":1,"min":0.94,"max":1,"step":0.001},{"id":"fontSize","type":"number","label":"Type - Maximum size","default":310,"min":160,"max":480,"step":5,"unit":"px"},{"id":"behindColor","type":"color","label":"Surface - Behind-tile background","default":"#212121"},{"id":"shadowStrength","type":"number","label":"Surface - Cast shadow strength","default":0.19,"min":0,"max":0.65,"step":0.01},{"id":"shadowSoftness","type":"number","label":"Surface - Cast shadow softness","default":4,"min":0.5,"max":4,"step":0.1,"unit":"px"}]}
-  meta={{"duration":8,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":530}}
+  variables={[{"id":"headline","type":"string","role":"content","label":"Front headline","description":"Headline on the surface before the sweep, Bebas Neue at a fixed size; a long one wraps to the next line.","maxLength":24,"default":"Сделай это"},{"id":"reverseHeadline","type":"string","role":"content","label":"Rear headline","description":"Headline the flipped tiles reveal.","maxLength":24,"default":"Важным"},{"id":"direction","type":"enum","role":"style","label":"Sweep direction","default":"left-to-right","options":[{"value":"left-to-right","label":"Left to right"},{"value":"right-to-left","label":"Right to left"}]},{"id":"sweepDuration","type":"number","role":"timing","label":"Sweep duration","default":4.2,"min":2.6,"max":4.5,"step":0.05,"unit":"s"},{"id":"sweepEaseStrength","type":"number","role":"style","label":"Sweep easing strength","default":3,"min":0,"max":3,"step":0.05,"description":"0 = linear. Higher values start faster and slow more strongly toward the end."},{"id":"flipDuration","type":"number","role":"timing","label":"Each tile flip","default":0.75,"min":0.65,"max":1.65,"step":0.05,"unit":"s"},{"id":"cursorRadius","type":"number","role":"style","label":"Cursor influence radius","default":210,"min":160,"max":480,"step":10,"unit":"px"},{"id":"cursorFalloff","type":"number","role":"style","label":"Cursor influence falloff","default":1.4,"min":0.4,"max":3.5,"step":0.05},{"id":"cursorDepth","type":"number","role":"style","label":"Cursor depth (+ toward camera)","default":80,"min":-320,"max":320,"step":10,"unit":"px"},{"id":"tiltStrength","type":"number","role":"style","label":"Cursor pull / tilt strength","default":55,"min":0,"max":55,"step":1,"unit":"deg"},{"id":"noiseStrength","type":"number","role":"style","label":"Organic variation","default":2,"min":0,"max":2,"step":0.05},{"id":"flipBounce","type":"number","role":"style","label":"Elastic flip bounce","default":0.15,"min":0,"max":0.8,"step":0.05},{"id":"cellSize","type":"number","role":"style","label":"Square cell size","description":"Tile size at the wide 300 px type; smaller type scales the tiles with it.","default":112,"min":24,"max":120,"step":4,"unit":"px"},{"id":"formationScale","type":"number","role":"style","label":"Local formation scale","default":1,"min":0.94,"max":1,"step":0.001},{"id":"behindColor","type":"string","role":"style","label":"Behind-tile background","description":"Seen in the gaps while tiles lift. Any CSS colour; by default the theme token --surface.","default":"var(--surface, #18181a)"},{"id":"shadowStrength","type":"number","role":"style","label":"Cast shadow strength","default":0.19,"min":0,"max":0.65,"step":0.01},{"id":"shadowSoftness","type":"number","role":"style","label":"Cast shadow softness","default":4,"min":0.5,"max":4,"step":0.1,"unit":"px"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the cursor sweep starts (the rear headline is whole about sweep duration + flip later), 2 the surface fades out (only when exit is fade; empty – 2 s after the last tile settles). Empty keeps 1.35.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the rear headline to the end of the mount; fade fades the surface out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":479}}
   attribution={{"path":"registry/blocks/code-slice-hero","tags":["3d-motion","transition","typography","tiles","flip","webgl2","shadows","two-headlines"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/code-slice-hero/code-slice-hero.html"
@@ -28,20 +28,63 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html code-slice-hero.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "headline", "type": "string", "role": "content", "label": "Front headline", "description": "Headline on the surface before the sweep, Bebas Neue at a fixed size; a long one wraps to the next line.", "maxLength": 24, "default": "Сделай это" },
+    { "id": "reverseHeadline", "type": "string", "role": "content", "label": "Rear headline", "description": "Headline the flipped tiles reveal.", "maxLength": 24, "default": "Важным" },
+    { "id": "direction", "type": "enum", "role": "style", "label": "Sweep direction", "default": "left-to-right", "options": [{ "value": "left-to-right", "label": "Left to right" }, { "value": "right-to-left", "label": "Right to left" }] },
+    { "id": "sweepDuration", "type": "number", "role": "timing", "label": "Sweep duration", "default": 4.2, "min": 2.6, "max": 4.5, "step": 0.05, "unit": "s" },
+    { "id": "sweepEaseStrength", "type": "number", "role": "style", "label": "Sweep easing strength", "default": 3, "min": 0, "max": 3, "step": 0.05, "description": "0 = linear. Higher values start faster and slow more strongly toward the end." },
+    { "id": "flipDuration", "type": "number", "role": "timing", "label": "Each tile flip", "default": 0.75, "min": 0.65, "max": 1.65, "step": 0.05, "unit": "s" },
+    { "id": "cursorRadius", "type": "number", "role": "style", "label": "Cursor influence radius", "default": 210, "min": 160, "max": 480, "step": 10, "unit": "px" },
+    { "id": "cursorFalloff", "type": "number", "role": "style", "label": "Cursor influence falloff", "default": 1.4, "min": 0.4, "max": 3.5, "step": 0.05 },
+    { "id": "cursorDepth", "type": "number", "role": "style", "label": "Cursor depth (+ toward camera)", "default": 80, "min": -320, "max": 320, "step": 10, "unit": "px" },
+    { "id": "tiltStrength", "type": "number", "role": "style", "label": "Cursor pull / tilt strength", "default": 55, "min": 0, "max": 55, "step": 1, "unit": "deg" },
+    { "id": "noiseStrength", "type": "number", "role": "style", "label": "Organic variation", "default": 2, "min": 0, "max": 2, "step": 0.05 },
+    { "id": "flipBounce", "type": "number", "role": "style", "label": "Elastic flip bounce", "default": 0.15, "min": 0, "max": 0.8, "step": 0.05 },
+    { "id": "cellSize", "type": "number", "role": "style", "label": "Square cell size", "description": "Tile size at the wide 300 px type; smaller type scales the tiles with it.", "default": 112, "min": 24, "max": 120, "step": 4, "unit": "px" },
+    { "id": "formationScale", "type": "number", "role": "style", "label": "Local formation scale", "default": 1, "min": 0.94, "max": 1, "step": 0.001 },
+    { "id": "behindColor", "type": "string", "role": "style", "label": "Behind-tile background", "description": "Seen in the gaps while tiles lift. Any CSS colour; by default the theme token --surface.", "default": "var(--surface, #18181a)" },
+    { "id": "shadowStrength", "type": "number", "role": "style", "label": "Cast shadow strength", "default": 0.19, "min": 0, "max": 0.65, "step": 0.01 },
+    { "id": "shadowSoftness", "type": "number", "role": "style", "label": "Cast shadow softness", "default": 4, "min": 0.5, "max": 4, "step": 0.1, "unit": "px" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the cursor sweep starts (the rear headline is whole about sweep duration + flip later), 2 the surface fades out (only when exit is fade; empty – 2 s after the last tile settles). Empty keeps 1.35.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the rear headline to the end of the mount; fade fades the surface out.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Code Slice Hero</title>
     <script src="assets/gsap-3.14.2.min.js"></script>
-    <script src="shadows.js"></script>
-    <script src="surface.js"></script>
+    <script src="assets/code-slice-shadows.js"></script>
+    <script src="assets/code-slice-surface.js"></script>
     <style>
       @font-face {
-        font-family: SliceGeist;
-        src: url("./assets/Geist-Bold.ttf") format("truetype");
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
         font-weight: 700;
         font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         box-sizing: border-box;
@@ -50,23 +93,31 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
       html,
       body {
-        background: #fff;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: transparent;
       }
       #csh-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #fff;
       }
-      #csh-stage {
+      #csh-clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      
+      #csh-stage,
+      #csh-flat {
         position: absolute;
         inset: 0;
       }
       #csh-flat {
-        position: absolute;
-        inset: 0;
-        background: #fff var(--csh-front) no-repeat 0 0 / 1920px 1080px;
+        background-repeat: no-repeat;
+        background-position: 0 0;
       }
       .csh-accessible {
         position: absolute;
@@ -79,55 +130,86 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     </style>
   </head>
   <body>
-    <div
-      id="csh-root"
-      data-composition-variables='[{"id":"headline","type":"string","label":"Copy - Front headline","default":"MAKE IT","maxLength":32},{"id":"reverseHeadline","type":"string","label":"Copy - Rear headline","default":"MATTER.","maxLength":32},{"id":"direction","type":"enum","label":"Motion - Sweep direction","default":"left-to-right","options":[{"value":"left-to-right","label":"Left to right"},{"value":"right-to-left","label":"Right to left"}]},{"id":"sweepDuration","type":"number","label":"Motion - Sweep duration","default":4.2,"min":2.6,"max":4.5,"step":0.05,"unit":"s"},{"id":"sweepEaseStrength","type":"number","label":"Motion - Sweep easing strength","default":3,"min":0,"max":3,"step":0.05,"description":"0 = linear. Higher values start faster and slow more strongly toward the end."},{"id":"flipDuration","type":"number","label":"Motion - Each tile flip","default":0.75,"min":0.65,"max":1.65,"step":0.05,"unit":"s"},{"id":"cursorRadius","type":"number","label":"Cursor - Influence radius","default":210,"min":160,"max":480,"step":10,"unit":"px"},{"id":"cursorFalloff","type":"number","label":"Cursor - Influence falloff","default":1.4,"min":0.4,"max":3.5,"step":0.05},{"id":"cursorDepth","type":"number","label":"Cursor - Depth (+ toward camera)","default":80,"min":-320,"max":320,"step":10,"unit":"px"},{"id":"tiltStrength","type":"number","label":"Cursor - Pull / tilt strength","default":55,"min":0,"max":55,"step":1,"unit":"deg"},{"id":"noiseStrength","type":"number","label":"Motion - Organic variation","default":2,"min":0,"max":2,"step":0.05},{"id":"flipBounce","type":"number","label":"Motion - Elastic flip bounce","default":0.15,"min":0,"max":0.8,"step":0.05},{"id":"cellSize","type":"number","label":"Slices - Square cell size","default":112,"min":24,"max":120,"step":4,"unit":"px"},{"id":"formationScale","type":"number","label":"Slices - Local formation scale","default":1,"min":0.94,"max":1,"step":0.001},{"id":"fontSize","type":"number","label":"Type - Maximum size","default":310,"min":160,"max":480,"step":5,"unit":"px"},{"id":"behindColor","type":"color","label":"Surface - Behind-tile background","default":"#212121"},{"id":"shadowStrength","type":"number","label":"Surface - Cast shadow strength","default":0.19,"min":0,"max":0.65,"step":0.01},{"id":"shadowSoftness","type":"number","label":"Surface - Cast shadow softness","default":4,"min":0.5,"max":4,"step":0.1,"unit":"px"}]'
-      data-composition-id="code-slice-hero"
-      data-start="0"
-      data-duration="8"
-      data-width="1920"
-      data-height="1080"
-    >
-      <section
-        id="csh-stage"
-        class="clip"
-        data-start="0"
-        data-duration="8"
-        data-track-index="1"
-        aria-hidden="true"
-      ></section>
-      <div id="csh-flat" aria-hidden="true"></div>
+    <div id="csh-root" data-composition-id="code-slice-hero" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div id="csh-clip">
+        <section id="csh-stage" class="clip" data-start="0" data-duration="30" data-track-index="1" aria-hidden="true"></section>
+        <div id="csh-flat" aria-hidden="true"></div>
+      </div>
       <h1 id="csh-accessible" class="csh-accessible"></h1>
     </div>
     <script>
       (() => {
         "use strict";
+        const V = window.__hyperframes?.getVariables?.() || {};
+        const root = document.getElementById("csh-root"),
+          clip = document.getElementById("csh-clip");
+        const oneOf = (v, list, d) => (list.indexOf(v) >= 0 ? v : d);
+
+        // раскладка: размер поверхности, кегль и середина надписи
+        
         const W = 1920,
           H = 1080,
-          DURATION = 8,
-          SWEEP_START = 1.35;
-        const schema = JSON.parse(
-          document.getElementById("csh-root").getAttribute("data-composition-variables"),
-        );
-        const defaults = Object.fromEntries(schema.map((v) => [v.id, v.default]));
-        const values = { ...defaults, ...(window.__hyperframes?.getVariables?.() || {}) };
+          FS = 300,
+          TW = 1600,
+          CX = 960,
+          CY = 540;
+        
+        
+
+        // цвета темы: бумага --fg, буквы --bg (у разработчиков белая бумага и чёрные буквы)
+        const cs = getComputedStyle(root);
+        const hexOf = (name, d) => {
+          const i = document.createElement("i");
+          i.style.color = cs.getPropertyValue(name).trim() || d;
+          root.appendChild(i);
+          const m = getComputedStyle(i).color.match(/\d+/g) || [];
+          i.remove();
+          return "#" + m.slice(0, 3).map((n) => Number(n).toString(16).padStart(2, "0")).join("");
+        };
+        const PAPER = hexOf("--fg", "#f2f2f2"),
+          INK = hexOf("--bg", "#0c1014");
+        const FONT = (cs.getPropertyValue("--font-display").trim() || '"Bebas Neue"').split(",")[0].replace(/["']/g, "").trim();
+
+        const DURATION = 30;
+        const cuesIn = String(V.cues || "")
+          .split(",")
+          .map((v) => parseFloat(v));
+        const SWEEP_START = isFinite(cuesIn[0]) && cuesIn[0] >= 0 ? cuesIn[0] : 1.35;
+        const exitMode = oneOf(V.exit, ["none", "fade"], "none");
+
+        const D = {
+          headline: "Сделай это",
+          reverseHeadline: "Важным",
+          sweepDuration: 4.2,
+          sweepEaseStrength: 3,
+          flipDuration: 0.75,
+          cursorRadius: 210,
+          cursorFalloff: 1.4,
+          cursorDepth: 80,
+          tiltStrength: 55,
+          noiseStrength: 2,
+          flipBounce: 0.15,
+          cellSize: 112,
+          formationScale: 1,
+          shadowStrength: 0.19,
+          shadowSoftness: 4,
+        };
+        const values = { ...D, ...V };
         const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-        const number = (key, a, b) =>
-          Number.isFinite(Number(values[key])) ? clamp(Number(values[key]), a, b) : defaults[key];
+        const number = (key, a, b) => (values[key] !== "" && values[key] !== null && Number.isFinite(Number(values[key])) ? clamp(Number(values[key]), a, b) : D[key]);
         const smooth = (v) => {
           const u = clamp(v);
           return u * u * u * (10 + u * (-15 + 6 * u));
         };
-        const headline = String(values.headline ?? defaults.headline)
+        const headline = String(values.headline ?? D.headline)
           .replace(/\s+/g, " ")
-          .trim()
-          .slice(0, 32);
-        const reverseHeadline = String(values.reverseHeadline ?? defaults.reverseHeadline)
+          .trim();
+        const reverseHeadline = String(values.reverseHeadline ?? D.reverseHeadline)
           .replace(/\s+/g, " ")
-          .trim()
-          .slice(0, 32);
+          .trim();
         const direction = values.direction === "right-to-left" ? -1 : 1;
-        const cellSize = Math.round(number("cellSize", 24, 120));
+        // плитка растёт вместе с кеглем (у разработчиков 112 px при 300+ px)
+        const cellSize = Math.max(16, Math.round((number("cellSize", 24, 120) * FS) / 300));
         const columns = Math.ceil(W / cellSize),
           rows = Math.ceil(H / cellSize);
         const gridX = Math.floor((W - columns * cellSize) / 2),
@@ -143,33 +225,29 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         const fieldReach = cursorRadius * Math.sqrt(-Math.log(0.06) / cursorFalloff);
         const noiseStrength = number("noiseStrength", 0, 2),
           flipBounce = number("flipBounce", 0, 0.8);
-        const maxFont = number("fontSize", 160, 480);
-        // Match the workbench color control: both #RGB and #RRGGBB are valid.
-        const rawBehindColor = String(values.behindColor ?? "")
-          .trim()
-          .toLowerCase();
-        const behindColor = /^#[0-9a-f]{3}$/.test(rawBehindColor)
-          ? "#" +
-            rawBehindColor
-              .slice(1)
-              .split("")
-              .map((c) => c + c)
-              .join("")
-          : /^#[0-9a-f]{6}$/.test(rawBehindColor)
-            ? rawBehindColor
-            : "#ffffff";
+        // Any CSS colour, by default the theme token: a probe resolves it against the reel's palette (the developers'
+        // way, halftone-dissolve.html:258-262); the surface shader takes #rrggbb, so the resolved rgb() is written so.
+        const probe = document.createElement("span");
+        document.getElementById("csh-stage").appendChild(probe);
+        probe.style.color = String(values.behindColor ?? "").trim() || "var(--surface, #18181a)";
+        const behindColor =
+          "#" +
+          (getComputedStyle(probe).color.match(/[\d.]+/g) || [24, 24, 26])
+            .slice(0, 3)
+            .map((v) => Math.round(+v).toString(16).padStart(2, "0"))
+            .join("");
+        probe.remove();
         const shadowStrength = number("shadowStrength", 0, 0.65),
           shadowSoftness = number("shadowSoftness", 0.5, 4);
-        const stage = document.getElementById("csh-stage"),
-          root = document.getElementById("csh-root");
+        const stage = document.getElementById("csh-stage");
         const accessible = document.getElementById("csh-accessible"),
           flat = document.getElementById("csh-flat");
+        flat.style.backgroundSize = W + "px " + H + "px";
         const tiles = [],
           cells = [];
         const cursorLeft = -cursorRadius * 1.8,
           cursorSpan = W + cursorRadius * 3.6;
-        let disposed = false,
-          timeline,
+        let timeline,
           lastTime = 0,
           finishTime = 0;
         let firstMotion = SWEEP_START,
@@ -177,7 +255,30 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           lastRenderedTime = NaN,
           frameMode;
         let surface;
-        const renderStats = { evaluatedTiles: 0, drawCalls: 0, restTiles: 0 };
+
+        // строки при постоянном кегле: перенос между словами, слишком длинное слово режется
+        function wrap(ctx, text) {
+          const lines = [];
+          let line = "";
+          for (const word of text.split(" ")) {
+            const next = line ? line + " " + word : word;
+            if (ctx.measureText(next).width <= TW) {
+              line = next;
+              continue;
+            }
+            if (line) lines.push(line);
+            line = "";
+            for (const ch of Array.from(word)) {
+              if (line && ctx.measureText(line + ch).width > TW) {
+                lines.push(line);
+                line = "";
+              }
+              line += ch;
+            }
+          }
+          if (line) lines.push(line);
+          return lines;
+        }
 
         // Shared front and rear surfaces, as in Code Slice Hero's UV windows.
         // Raster alpha selects flip eligibility only, never a moving mask.
@@ -186,24 +287,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           canvas.width = W;
           canvas.height = H;
           const ctx = canvas.getContext("2d", { willReadFrequently: true });
-          let size = maxFont;
-          ctx.font = `700 ${size}px SliceGeist`;
-          const measured = ctx.measureText(text);
-          if (measured.width > W - 320) size *= (W - 320) / measured.width;
-          ctx.font = `700 ${size}px SliceGeist`;
+          ctx.font = `700 ${FS}px "${FONT}"`;
           ctx.textAlign = "center";
           ctx.textBaseline = "alphabetic";
-          const box = ctx.measureText(text);
-          const baseline = H / 2 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2;
-          ctx.fillStyle = "#101010";
-          ctx.fillText(text, W / 2, baseline);
+          const lines = wrap(ctx, text);
+          const box = ctx.measureText(text || " ");
+          const lh = FS * 0.95;
+          const baseline0 = CY - ((lines.length - 1) * lh) / 2 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2;
+          ctx.fillStyle = INK;
+          lines.forEach((l, i) => ctx.fillText(l, CX, baseline0 + i * lh));
           const ink = ctx.getImageData(0, 0, W, H).data;
           let inkPixels = 0;
           for (let i = 3; i < ink.length; i += 4) if (ink[i] > 0) inkPixels++;
           ctx.globalCompositeOperation = "destination-over";
-          ctx.fillStyle = "#fff";
+          ctx.fillStyle = PAPER;
           ctx.fillRect(0, 0, W, H);
-          return { canvas, ink, inkPixels, url: canvas.toDataURL("image/png"), size };
+          return { canvas, ink, inkPixels, url: canvas.toDataURL("image/png") };
         }
 
         function countInk(ink, x0, y0, x1, y1) {
@@ -222,8 +321,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
 
         // Same Gaussian^falloff + smooth cutoff as the source hover (falloff 1.4).
-        // Distances are in composition pixels, so the field stays circular even
-        // when square cell size / grid density changes.
         function fieldAt(x, y, cursorX, cursorY) {
           const distanceSquared = (x - cursorX) ** 2 + (y - cursorY) ** 2;
           const raw = Math.exp((-cursorFalloff * distanceSquared) / (cursorRadius * cursorRadius));
@@ -232,20 +329,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
 
         // One analytic ease-out and its inverse drive every passage/window time.
-        // Strength zero preserves linear travel exactly; strength one is quadratic.
-        const easeSweep = (u) =>
-          sweepPower === 1 ? clamp(u) : 1 - Math.pow(1 - clamp(u), sweepPower);
-        const inverseSweep = (u) =>
-          sweepPower === 1 ? clamp(u) : 1 - Math.pow(1 - clamp(u), 1 / sweepPower);
+        const easeSweep = (u) => (sweepPower === 1 ? clamp(u) : 1 - Math.pow(1 - clamp(u), sweepPower));
+        const inverseSweep = (u) => (sweepPower === 1 ? clamp(u) : 1 - Math.pow(1 - clamp(u), 1 / sweepPower));
         function cursorTimeAtX(x) {
           const rank = (direction === 1 ? x - cursorLeft : W - x - cursorLeft) / cursorSpan;
           return SWEEP_START + sweepDuration * inverseSweep(rank);
         }
+        // курсор идёт по середине надписи (у разработчиков – по середине кадра, где она и стоит)
         function cursorAt(time) {
           const progress = easeSweep((time - SWEEP_START) / sweepDuration);
           return {
             x: cursorLeft + cursorSpan * (direction === 1 ? progress : 1 - progress),
-            y: H / 2,
+            y: CY,
             z: cursorDepth,
           };
         }
@@ -255,20 +350,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           const progress = tile.active ? clamp((t - tile.flipStart) / tile.flipDuration) : 0;
           const turn = smooth(progress / 0.64);
           // Analytic damped oscillation: overshoot, return past 180, settle exactly.
-          // The attack/tail both have zero slope, so bounce=0 is a clean half-turn.
           const ringT = clamp((progress - 0.64) / 0.36);
-          const ringEnvelope =
-            smooth(ringT / 0.12) * Math.exp(-3.3 * ringT) * (1 - smooth((ringT - 0.72) / 0.28));
+          const ringEnvelope = smooth(ringT / 0.12) * Math.exp(-3.3 * ringT) * (1 - smooth((ringT - 0.72) / 0.28));
           const bounce = flipBounce * 36 * Math.sin(ringT * Math.PI * 3.3) * ringEnvelope;
           const flight = Math.sin(Math.PI * progress) ** 0.7;
           const cursor = cursorAt(t);
           const radial = fieldAt(tile.cx, tile.cy, cursor.x, cursor.y);
           const automatic = t >= SWEEP_START && t <= SWEEP_START + sweepDuration;
-          // A short approach replaces the long, separate anticipation phase.
           const approach = smooth((t - tile.passTime + 0.2) / 0.16);
-          const pull =
-            (automatic ? radial * approach * (1 - smooth(progress / 0.32)) : 0) *
-            (tile.active ? 1 : 0.55);
+          const pull = (automatic ? radial * approach * (1 - smooth(progress / 0.32)) : 0) * (tile.active ? 1 : 0.55);
           const dx = cursor.x - tile.cx,
             dy = cursor.y - tile.cy;
           const variation = noiseStrength * Math.max(pull, flight * tile.peak);
@@ -277,24 +367,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             n2 = Math.sin(t * 10.3 + tile.phase * 1.71);
           const jitter = variation * (n1 * 0.7 + n2 * 0.3);
           const formation = Math.max(pull, flight * (0.55 + 0.45 * tile.peak));
-          // CSS positive Z points toward the camera. The prior 2D tilt signs
-          // depressed the cursor-facing edge despite lifting the tile center.
-          // A signed depth field now raises that edge for a positive cursor Z;
-          // moving the cursor through the plane smoothly reverses this torque.
           const depthGain = cursor.z / 160;
-          const pullTiltX =
-            depthGain *
-            ((dy / cursorRadius) * tiltStrength * 1.6 * pull +
-              tile.seedX * tiltStrength * 0.16 * pull);
-          // Ink yaw cannot reverse against its half-turn after cursor passage.
-          // Release its seeded torque over 80 ms; blank tiles retain signed pull.
+          const pullTiltX = depthGain * ((dy / cursorRadius) * tiltStrength * 1.6 * pull + tile.seedX * tiltStrength * 0.16 * pull);
           const yawDx = tile.active ? direction * Math.max(0, -direction * dx) : -dx;
           const yawHandoff = tile.active ? 1 - smooth((t - tile.passTime + 0.04) / 0.12) : 1;
-          const pullTiltY =
-            depthGain *
-            ((yawDx / cursorRadius) * tiltStrength * 1.8 * pull +
-              tile.seedY * tiltStrength * 0.12 * pull) *
-            yawHandoff;
+          const pullTiltY = depthGain * ((yawDx / cursorRadius) * tiltStrength * 1.8 * pull + tile.seedY * tiltStrength * 0.12 * pull) * yawHandoff;
           const pullZ = (tiltStrength / 30) * cursor.z * 0.45 * pull;
           const rx = pullTiltX + tile.seedX * variation * 3 * flight + jitter;
           const ry = direction * (180 * turn + bounce) + pullTiltY + jitter * 0.7;
@@ -303,18 +380,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             x: clamp(dx * 0.08 * pull, -tile.width * 0.18, tile.width * 0.18) + jitter * 0.2,
             y: clamp(dy * 0.07 * pull, -tile.height * 0.11, tile.height * 0.11) + jitter * 0.16,
             z: pullZ + 17 * flight * tile.peak,
-            cursorDepth: cursor.z,
-            pullTiltX,
-            pullTiltY,
-            pullZ,
             rx,
             ry,
             rz,
-            turn,
-            bounce,
-            radial,
-            pull,
-            peak: tile.peak,
             formation,
             scale: 1 - (1 - formationScale) * formation,
             shade: 1 - 0.12 * Math.abs(Math.sin((ry * Math.PI) / 180)) - 0.018 * formation,
@@ -325,108 +393,58 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           const rest = tile.active && rear ? 1 : 0;
           if (tile.restState === rest) return;
           tile.restState = rest;
-          surface.set(tile.index, {
-            x: 0,
-            y: 0,
-            z: 0,
-            rx: 0,
-            ry: rest * direction * 180,
-            rz: 0,
-            scale: 1,
-            formation: 0,
-            shade: 1,
-          });
+          surface.set(tile.index, { x: 0, y: 0, z: 0, rx: 0, ry: rest * direction * 180, rz: 0, scale: 1, formation: 0, shade: 1 });
         }
 
         function renderAt(time) {
-          if (disposed) return;
           lastTime = clamp(time, 0, DURATION);
           if (lastTime === lastRenderedTime) return;
           lastRenderedTime = lastTime;
-          renderStats.evaluatedTiles = 0;
-          renderStats.drawCalls = 0;
-          renderStats.restTiles = 0;
-          const mode =
-            lastTime <= firstMotion ? "front" : lastTime >= lastMotion ? "rear" : "moving";
+          const mode = lastTime <= firstMotion ? "front" : lastTime >= lastMotion ? "rear" : "moving";
           if (mode !== frameMode) {
             frameMode = mode;
             stage.style.visibility = mode === "moving" ? "visible" : "hidden";
             flat.style.visibility = mode === "moving" ? "hidden" : "visible";
-            if (mode !== "moving")
-              flat.style.backgroundImage = `var(--csh-${mode === "front" ? "front" : "back"})`;
+            if (mode !== "moving") flat.style.backgroundImage = `var(--csh-${mode === "front" ? "front" : "back"})`;
           }
-          // One unsegmented atlas is shown only while EVERY tile is flat. This
-          // removes compositor hairlines in the workbench's scaled first frame.
-          // It is hidden for the whole active wave: no backing text or mask fade.
           for (const tile of tiles) {
             if (mode !== "moving" || lastTime < tile.motionStart || lastTime > tile.motionEnd) {
               setRest(tile, mode === "rear" || lastTime > tile.flipStart + tile.flipDuration);
-              renderStats.restTiles++;
               continue;
             }
             tile.restState = null;
             surface.set(tile.index, poseAt(tile, lastTime));
-            renderStats.evaluatedTiles++;
           }
-          if (mode === "moving") renderStats.drawCalls = surface.draw();
-          const copy =
-            lastTime < SWEEP_START + sweepDuration / 2 + flipDuration / 2
-              ? headline
-              : reverseHeadline;
+          if (mode === "moving") surface.draw();
+          const copy = lastTime < SWEEP_START + sweepDuration / 2 + flipDuration / 2 ? headline : reverseHeadline;
           if (accessible.textContent !== copy) accessible.textContent = copy;
-          stage.dataset.time = lastTime.toFixed(4);
         }
 
         function build() {
-          if (disposed) return;
           const front = textSurface(headline),
             back = textSurface(reverseHeadline);
           root.style.setProperty("--csh-front", `url("${front.url}")`);
           root.style.setProperty("--csh-back", `url("${back.url}")`);
-          let coveredFront = 0,
-            coveredBack = 0;
           firstMotion = Infinity;
           lastMotion = 0;
           for (let row = 0; row < rows; row++)
             for (let col = 0; col < columns; col++) {
-              // One exhaustive integer pixel partition. No alpha threshold, corner
-              // sampling, skipped row, or per-letter box can punch holes in the type.
+              // One exhaustive integer pixel partition: no holes in the type.
               const x = gridX + col * cellSize,
                 x1 = x + cellSize;
               const y = gridY + row * cellSize,
                 y1 = y + cellSize;
               const frontInk = countInk(front.ink, x, y, x1, y1),
                 backInk = countInk(back.ink, x, y, x1, y1);
-              coveredFront += frontInk;
-              coveredBack += backInk;
-              const cell = {
-                col,
-                row,
-                x,
-                y,
-                width: x1 - x,
-                height: y1 - y,
-                frontInk,
-                backInk,
-                active: frontInk + backInk > 0,
-              };
+              const cell = { col, row, x, y, width: x1 - x, height: y1 - y, frontInk, backInk, active: frontInk + backInk > 0 };
               cells.push(cell);
-              // Build the whole square surface. White cells participate in radial
-              // lift/tilt at a restrained strength, but progress is locked to zero
-              // above so they never enter the headline's half-turn or bounce.
               const cx = x + cell.width / 2,
                 cy = y + cell.height / 2;
-              const peak = fieldAt(cx, cy, cx, H / 2);
+              const peak = fieldAt(cx, cy, cx, CY);
               const passTime = cursorTimeAtX(cx);
-              const columnSeconds = Math.abs(
-                cursorTimeAtX(cx + cellSize / 2) - cursorTimeAtX(cx - cellSize / 2),
-              );
+              const columnSeconds = Math.abs(cursorTimeAtX(cx + cellSize / 2) - cursorTimeAtX(cx - cellSize / 2));
               // The turn starts at passage, with at most 12 ms of seeded stagger.
-              const flipStart =
-                passTime +
-                hash(col, row, 269.5, 183.3) *
-                  Math.min(0.012, columnSeconds * 0.08) *
-                  Math.min(noiseStrength, 1);
+              const flipStart = passTime + hash(col, row, 269.5, 183.3) * Math.min(0.012, columnSeconds * 0.08) * Math.min(noiseStrength, 1);
               const duration = flipDuration * (1 + 0.18 * (1 - peak));
               const tile = {
                 ...cell,
@@ -442,22 +460,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 seedY: hash(col, row, 37.7, 631.5) * 2 - 1,
                 seedZ: hash(col, row, 97.3, 127.9) * 2 - 1,
               };
-              // The Gaussian is exactly zero outside this circle. Precompute each
-              // cell's entry/exit times once, independent of playback history.
-              const dy = cy - H / 2;
+              // The Gaussian is exactly zero outside this circle.
+              const dy = cy - CY;
               let enter = Infinity,
                 exit = -Infinity;
               if (Math.abs(dy) < fieldReach) {
                 const dx = Math.sqrt(fieldReach * fieldReach - dy * dy);
-                enter = Math.max(
-                  SWEEP_START,
-                  passTime - 0.2,
-                  cursorTimeAtX(direction === 1 ? cx - dx : cx + dx),
-                );
-                exit = Math.min(
-                  SWEEP_START + sweepDuration,
-                  cursorTimeAtX(direction === 1 ? cx + dx : cx - dx),
-                );
+                enter = Math.max(SWEEP_START, passTime - 0.2, cursorTimeAtX(direction === 1 ? cx - dx : cx + dx));
+                exit = Math.min(SWEEP_START + sweepDuration, cursorTimeAtX(direction === 1 ? cx + dx : cx - dx));
               }
               tile.motionStart = Math.min(enter, tile.active ? flipStart : Infinity);
               tile.motionEnd = Math.max(exit, tile.active ? flipStart + duration : -Infinity);
@@ -466,93 +476,32 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               if (tile.active) finishTime = Math.max(finishTime, flipStart + duration);
               tiles.push(tile);
             }
-          const inkTiles = tiles.filter((tile) => tile.active);
-          root.style.backgroundColor = behindColor;
+          clip.style.backgroundColor = behindColor;
           surface = window.CodeSliceSurface(stage, front.canvas, back.canvas, tiles, {
             behindColor,
             shadowStrength,
             shadowSoftness,
+            width: W,
+            height: H,
+            paper: PAPER,
           });
           const state = { time: 0 };
           timeline = gsap.timeline({ paused: true });
-          timeline.to(
-            state,
-            {
-              time: DURATION,
-              duration: DURATION,
-              ease: "none",
-              onUpdate: () => renderAt(state.time),
-            },
-            0,
-          );
-          timeline
-            .addLabel("seamless-front", 0)
-            .addLabel("cursor-sweep", SWEEP_START)
-            .addLabel("cursor-passed", SWEEP_START + sweepDuration)
-            .addLabel("seamless-rear", finishTime);
+          timeline.to(state, { time: DURATION, duration: DURATION, ease: "none", onUpdate: () => renderAt(state.time) }, 0);
+          if (exitMode === "fade") timeline.to(clip, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cuesIn[1]) && cuesIn[1] > SWEEP_START ? cuesIn[1] : finishTime + 2);
           window.__timelines = window.__timelines || {};
           window.__timelines["code-slice-hero"] = timeline;
-          window.__codeSliceHero = {
-            duration: DURATION,
-            cellSize,
-            columns,
-            rows,
-            activeCount: tiles.length,
-            flipCount: inkTiles.length,
-            backgroundCount: tiles.length - inkTiles.length,
-            copy: [headline, reverseHeadline],
-            fontSizes: [front.size, back.size],
-            finishTime,
-            coverage: {
-              front: { inkPixels: front.inkPixels, covered: coveredFront },
-              back: { inkPixels: back.inkPixels, covered: coveredBack },
-            },
-            cells,
-            cursorAt,
-            cursorTimeAtX,
-            sweepEaseStrength: sweepPower - 1,
-            renderStats,
-            shadowStats: surface.shadowStats,
-            behindColor,
-            renderer: "webgl2-instanced",
-            sample: (time) =>
-              tiles.map((tile) => ({
-                col: tile.col,
-                row: tile.row,
-                flips: tile.active,
-                passTime: tile.passTime,
-                flipStart: tile.flipStart,
-                flipDuration: tile.flipDuration,
-                ...poseAt(tile, time),
-              })),
-            renderAt,
-          };
           renderAt(0);
         }
 
         // The cursor is imaginary and belongs exclusively to the timeline.
-        // No mouse/pointer input or wall-clock accumulation can affect a frame.
         function seek(event) {
-          if (!timeline || typeof event.detail?.time !== "number") return;
-          const time = clamp(event.detail.time, 0, DURATION);
-          timeline.totalTime(time, true);
-          renderAt(time);
+          // the runtime has already put this timeline at the block's own time; event.detail.time is the reel's
+          if (!timeline) return;
+          renderAt(clamp(timeline.time(), 0, DURATION));
         }
         window.addEventListener("hf-seek", seek);
-        window.__codeSliceInstance = {
-          dispose() {
-            disposed = true;
-            timeline?.kill();
-            surface?.dispose();
-            window.removeEventListener("hf-seek", seek);
-            stage.replaceChildren();
-            tiles.length = 0;
-            cells.length = 0;
-            root.style.removeProperty("--csh-front");
-            root.style.removeProperty("--csh-back");
-          },
-        };
-        window.__codeSliceReady = document.fonts.load("700 420px SliceGeist").then(build);
+        document.fonts.load(`700 100px "${FONT}"`, headline + reverseHeadline).then(build);
       })();
     </script>
   </body>
@@ -565,7 +514,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add code-slice-hero" item="code-slice-hero" />
 
-That writes `compositions/code-slice-hero/code-slice-hero.html`, plus 7 supporting files under `compositions/code-slice-hero/assets/` and `compositions/code-slice-hero/`.
+That writes `compositions/code-slice-hero.html`, plus 4 supporting files under `assets/`.
 
 </CatalogSlot>
 
@@ -575,14 +524,14 @@ That writes `compositions/code-slice-hero/code-slice-hero.html`, plus 7 supporti
 
 ## Add it to your video
 
-It runs for 8 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="code-slice-hero"
-  data-composition-src="compositions/code-slice-hero/code-slice-hero.html"
+  data-composition-src="compositions/code-slice-hero.html"
   data-start="0"
-  data-duration="8"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

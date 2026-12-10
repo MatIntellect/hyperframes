@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="stitched-text-draw"
   compositionSrc="compositions/components/stitched-text-draw.html"
   title="Stitched Text Draw"
-  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Uppercased A-Z 0-9 and space, clamped to 12 characters.","default":"STITCH"},{"id":"stitch","type":"enum","role":"style","label":"Stitch","description":"Dash/gap scale, thread width, and jitter amplitude.","default":"fine","options":[{"value":"fine","label":"Fine"},{"value":"coarse","label":"Coarse"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Thread color: green rides --brand, blue rides --accent, violet rides --accent-2.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the stitched word holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":865}}
-  attribution={{"path":"registry/components/stitched-text-draw","tags":["motion-primitive","experiment","type","craft","stitch","deterministic"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Uppercased А-Я, Ё, A-Z, 0-9, space and . , ! ? : - –. Words wrap into lines; the thread never thins under 4 px.","default":"СТЕЖОК","maxLength":12},{"id":"stitch","type":"enum","role":"style","label":"Stitch","description":"Dash/gap scale, thread width, and jitter amplitude.","default":"fine","options":[{"value":"fine","label":"Fine"},{"value":"coarse","label":"Coarse"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the stitched word holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":1201}}
+  attribution={{"path":"registry/components/stitched-text-draw","tags":["motion-primitive","experiment","type","craft","stitch","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/stitched-text-draw/stitched-text-draw.html"
 >
@@ -54,12 +54,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   the painter primes and updates the attribute via setAttribute.
 
   Variables (declared in data-composition-variables below):
-    - text (string, default "STITCH"): uppercased; A-Z 0-9 and space,
-      other characters render as spaces; clamped to 12 characters.
+    - text (string, default "СТЕЖОК"): uppercased; А-Я, Ё, A-Z, 0-9,
+      space and . , ! ? : - –; any other character renders as a space.
+      Words wrap into lines, the line count that keeps letters largest wins;
+      the thread never thins under 4 px (6 px coarse).
     - stitch ("fine" | "coarse", default "fine"): dash/gap scale, thread
       width, and jitter amplitude.
-    - accent ("green" | "blue" | "violet", default "green"): thread color;
-      green rides --brand, blue rides --accent, violet rides --accent-2.
     - exit ("none" | "fade" | "up", default "none").
 
   Envelope, fixed IN and OUT with elastic HOLD only (never timeScale):
@@ -92,10 +92,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="stitched-text-draw"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "Uppercased A-Z 0-9 and space, clamped to 12 characters.", "default": "STITCH" },
-    { "id": "stitch", "type": "enum", "role": "style", "label": "Stitch", "description": "Dash/gap scale, thread width, and jitter amplitude.", "default": "fine", "options": [{ "value": "fine", "label": "Fine" }, { "value": "coarse", "label": "Coarse" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Thread color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the stitched word holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "text", "type": "string", "role": "content", "label": "Text", "description": "Uppercased А-Я, Ё, A-Z, 0-9, space and . , ! ? : - –. Words wrap into lines; the thread never thins under 4 px.", "default": "СТЕЖОК", "maxLength": 12},
+    {"id": "stitch", "type": "enum", "role": "style", "label": "Stitch", "description": "Dash/gap scale, thread width, and jitter amplitude.", "default": "fine", "options": [{"value": "fine", "label": "Fine"}, {"value": "coarse", "label": "Coarse"}]},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the stitched word holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -106,6 +105,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="stitched-text-draw" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -118,8 +149,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
           }
 
@@ -162,6 +193,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("stitched-text-draw-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -176,23 +215,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
-            var text = (vars.text == null || vars.text === "" ? "STITCH" : String(vars.text))
-              .toUpperCase()
-              .slice(0, 12);
+            var text = (
+              vars.text == null || vars.text === "" ? "СТЕЖОК" : String(vars.text)
+            ).toUpperCase();
             var stitch = vars.stitch === "coarse" ? "coarse" : "fine";
-            // Each enum choice routes to a DIFFERENT contract token so the
-            // variable stays meaningful under a theme.
-            var accentColors = {
-              green: "var(--brand, #52525b)",
-              blue: "var(--accent, #52525b)",
-              violet: "var(--accent-2, #52525b)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
-            root.style.setProperty("--std-accent", accentColors[accent]);
+            // One palette: the stitched word is --fg; the loose thread and the
+            // needle ring ride the reel's brand red (no translucent red mixes).
+            root.style.setProperty("--std-accent", "var(--brand, #ff0000)");
             stage.setAttribute("aria-label", text);
 
             // Stitch registers: dash/gap in glyph units (glyph box 70x100).
@@ -559,6 +590,251 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ]),
               ],
             };
+            // Cyrillic, same 70x100 box. Without it every Russian letter fell
+            // through to a space and a Russian word drew an empty frame.
+            // Letters that share a Latin shape reuse it.
+            "АAВBЕEКKМMНHОOРPСCТTХX".match(/../g).forEach(function (pair) {
+              GLYPHS[pair[0]] = GLYPHS[pair[1]];
+            });
+            GLYPHS["З"] = GLYPHS["3"];
+            GLYPHS["Ё"] = GLYPHS.E.concat([
+              [
+                [22, -12],
+                [26, -12],
+              ],
+              [
+                [42, -12],
+                [46, -12],
+              ],
+            ]);
+            GLYPHS["Б"] = [
+              [
+                [60, 2],
+                [8, 2],
+                [8, 98],
+              ],
+              join([[8, 50]], arcPts(38, 74, 26, 24, -90, 90), [[8, 98]]),
+            ];
+            GLYPHS["Г"] = [
+              [
+                [62, 2],
+                [8, 2],
+                [8, 98],
+              ],
+            ];
+            GLYPHS["Д"] = [
+              [
+                [12, 84],
+                [26, 2],
+                [56, 2],
+                [56, 84],
+              ],
+              [
+                [4, 104],
+                [4, 84],
+                [66, 84],
+                [66, 104],
+              ],
+            ];
+            GLYPHS["Ж"] = [
+              [
+                [35, 2],
+                [35, 98],
+              ],
+              [
+                [6, 2],
+                [35, 50],
+                [6, 98],
+              ],
+              [
+                [64, 2],
+                [35, 50],
+                [64, 98],
+              ],
+            ];
+            GLYPHS["И"] = [
+              [
+                [8, 2],
+                [8, 98],
+                [62, 2],
+                [62, 98],
+              ],
+            ];
+            GLYPHS["Й"] = GLYPHS["И"].concat([arcPts(35, -14, 12, 8, 0, 180)]);
+            GLYPHS["Л"] = [
+              [
+                [4, 98],
+                [24, 2],
+                [62, 2],
+                [62, 98],
+              ],
+            ];
+            GLYPHS["П"] = [
+              [
+                [8, 98],
+                [8, 2],
+                [62, 2],
+                [62, 98],
+              ],
+            ];
+            GLYPHS["У"] = [
+              [
+                [6, 2],
+                [35, 62],
+              ],
+              [
+                [64, 2],
+                [24, 98],
+              ],
+            ];
+            GLYPHS["Ф"] = [
+              [
+                [35, 2],
+                [35, 98],
+              ],
+              arcPts(35, 42, 31, 24, 0, 360),
+            ];
+            GLYPHS["Ц"] = [
+              [
+                [8, 2],
+                [8, 86],
+                [58, 86],
+                [58, 2],
+              ],
+              [
+                [58, 86],
+                [68, 86],
+                [68, 104],
+              ],
+            ];
+            GLYPHS["Ч"] = [
+              [
+                [8, 2],
+                [8, 38],
+                [16, 50],
+                [60, 50],
+              ],
+              [
+                [60, 2],
+                [60, 98],
+              ],
+            ];
+            GLYPHS["Ш"] = [
+              [
+                [6, 2],
+                [6, 98],
+                [64, 98],
+                [64, 2],
+              ],
+              [
+                [35, 2],
+                [35, 98],
+              ],
+            ];
+            GLYPHS["Щ"] = [
+              [
+                [6, 2],
+                [6, 86],
+                [60, 86],
+                [60, 2],
+              ],
+              [
+                [33, 2],
+                [33, 86],
+              ],
+              [
+                [60, 86],
+                [68, 86],
+                [68, 104],
+              ],
+            ];
+            GLYPHS["Ъ"] = [
+              [
+                [0, 2],
+                [16, 2],
+                [16, 98],
+              ],
+              join([[16, 50]], arcPts(42, 74, 24, 24, -90, 90), [[16, 98]]),
+            ];
+            GLYPHS["Ы"] = [
+              [
+                [6, 2],
+                [6, 98],
+              ],
+              join([[6, 50]], arcPts(26, 74, 20, 24, -90, 90), [[6, 98]]),
+              [
+                [64, 2],
+                [64, 98],
+              ],
+            ];
+            GLYPHS["Ь"] = [
+              [
+                [10, 2],
+                [10, 98],
+              ],
+              join([[10, 50]], arcPts(38, 74, 26, 24, -90, 90), [[10, 98]]),
+            ];
+            GLYPHS["Э"] = [
+              arcPts(32, 50, 30, 46, -120, 120),
+              [
+                [18, 50],
+                [62, 50],
+              ],
+            ];
+            GLYPHS["Ю"] = [
+              [
+                [6, 2],
+                [6, 98],
+              ],
+              [
+                [6, 50],
+                [24, 50],
+              ],
+              arcPts(46, 50, 20, 46, 0, 360),
+            ];
+            GLYPHS["Я"] = [
+              [
+                [62, 98],
+                [62, 2],
+              ],
+              join([[62, 2]], arcPts(36, 26, 26, 24, -90, -270), [[62, 50]]),
+              [
+                [38, 50],
+                [8, 98],
+              ],
+            ];
+            // Punctuation: the source drew none (a "!" became a silent space).
+            var DOT_LOW = arcPts(35, 92, 5, 5, 0, 360);
+            GLYPHS["."] = [DOT_LOW];
+            GLYPHS[","] = [
+              [
+                [39, 88],
+                [31, 110],
+              ],
+            ];
+            GLYPHS["!"] = [
+              [
+                [35, 2],
+                [35, 68],
+              ],
+              DOT_LOW,
+            ];
+            GLYPHS["?"] = [
+              join(arcPts(35, 26, 26, 24, 200, 405), [
+                [35, 58],
+                [35, 70],
+              ]),
+              DOT_LOW,
+            ];
+            GLYPHS[":"] = [arcPts(35, 40, 5, 5, 0, 360), DOT_LOW];
+            GLYPHS["-"] = [
+              [
+                [14, 56],
+                [56, 56],
+              ],
+            ];
+            GLYPHS["–"] = GLYPHS["-"];
+            GLYPHS["—"] = GLYPHS["-"];
             var GLYPH_W = 70;
             var SPACE_W = 40;
             var GAP = 24;
@@ -602,43 +878,95 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               return out;
             }
 
-            // ---- Layout: bake letter x-offsets into the points so every
-            // path shares ONE flat coordinate space (the global needle can
-            // then read getPointAtLength coordinates directly). -----------
-            var characters = Array.from(text);
-            var letters = [];
-            var cursor = 0;
-            for (var ci = 0; ci < characters.length; ci += 1) {
-              var ch = characters[ci];
-              var glyph = GLYPHS[ch];
-              if (!glyph) {
-                cursor += SPACE_W + GAP;
-                continue;
-              }
-              var strokes = [];
-              for (var si = 0; si < glyph.length; si += 1) {
-                var jittered = resampleJitter(glyph[si]);
-                var shifted = [];
-                for (var pi = 0; pi < jittered.length; pi += 1) {
-                  shifted.push([jittered[pi][0] + cursor, jittered[pi][1]]);
-                }
-                strokes.push({ points: shifted });
-              }
-              letters.push({ strokes: strokes });
-              cursor += GLYPH_W + GAP;
+            // ---- Layout: words wrap into lines (the line count that keeps
+            // the letters largest in the stage box wins), and letter x/y
+            // offsets are baked into the points so every path shares ONE
+            // flat coordinate space (the global needle can then read
+            // getPointAtLength coordinates directly). ---------------------
+            function advance(line) {
+              var w = 0;
+              Array.from(line).forEach(function (c) {
+                w += (GLYPHS[c] ? GLYPH_W : SPACE_W) + GAP;
+              });
+              return Math.max(GLYPH_W, w - GAP);
             }
-            var totalWidth = Math.max(GLYPH_W, cursor - GAP);
+            var words = text.split(/\s+/).filter(Boolean);
+            if (!words.length) words = ["СТЕЖОК"];
+            var LINE_H = 100;
+            var LINE_GAP = 40;
             var PAD = 14;
+            var boxW = svg.clientWidth || 920;
+            var boxH = svg.clientHeight || 560;
+            var longest = Math.max.apply(null, words.map(advance));
+            var best = null;
+            for (var k = 1; k <= words.length; k += 1) {
+              var limit = Math.max(longest, advance(words.join(" ")) / k);
+              var rows = [[]];
+              for (var wi = 0; wi < words.length; wi += 1) {
+                var row = rows[rows.length - 1];
+                if (row.length && advance(row.concat(words[wi]).join(" ")) > limit + 0.5) {
+                  rows.push([words[wi]]);
+                } else {
+                  row.push(words[wi]);
+                }
+              }
+              var lineTexts = rows.map(function (r) {
+                return r.join(" ");
+              });
+              var width = Math.max.apply(null, lineTexts.map(advance));
+              var height = lineTexts.length * LINE_H + (lineTexts.length - 1) * LINE_GAP;
+              var fit = Math.min(boxW / (width + 2 * PAD), boxH / (height + 2 * PAD));
+              if (!best || fit > best.fit + 1e-9) {
+                best = { fit: fit, lines: lineTexts, width: width, height: height };
+              }
+            }
+
+            // Thread never thinner than 4 px on screen (6 px coarse): a long
+            // line shrinks the glyph units, so the stitch register grows to
+            // match, dash and gap with it (round caps eat width from the gap).
+            var minPx = stitch === "coarse" ? 6 : 4;
+            var grow = Math.max(1, minPx / best.fit / reg.width);
+            reg = {
+              dash: reg.dash * grow,
+              gap: reg.gap * grow,
+              width: reg.width * grow,
+              jitter: reg.jitter,
+            };
+
+            var letters = [];
+            for (var ln = 0; ln < best.lines.length; ln += 1) {
+              var characters = Array.from(best.lines[ln]);
+              var cursor = (best.width - advance(best.lines[ln])) / 2;
+              var top = ln * (LINE_H + LINE_GAP);
+              for (var ci = 0; ci < characters.length; ci += 1) {
+                var glyph = GLYPHS[characters[ci]];
+                if (!glyph) {
+                  cursor += SPACE_W + GAP;
+                  continue;
+                }
+                var strokes = [];
+                for (var si = 0; si < glyph.length; si += 1) {
+                  var jittered = resampleJitter(glyph[si]);
+                  var shifted = [];
+                  for (var pi = 0; pi < jittered.length; pi += 1) {
+                    shifted.push([jittered[pi][0] + cursor, jittered[pi][1] + top]);
+                  }
+                  strokes.push({ points: shifted });
+                }
+                letters.push({ strokes: strokes });
+                cursor += GLYPH_W + GAP;
+              }
+            }
             svg.setAttribute(
               "viewBox",
-              -PAD + " " + -PAD + " " + (totalWidth + 2 * PAD) + " " + (100 + 2 * PAD),
+              -PAD + " " + -PAD + " " + (best.width + 2 * PAD) + " " + (best.height + 2 * PAD),
             );
 
             // ---- Build DOM + per-stroke dash/hole tables ----------------
             function el(name) {
               return document.createElementNS(SVG_NS, name);
             }
-            var holeFill = "color-mix(in srgb, var(--fg, #f8fafc) 34%, transparent)";
+            var holeFill = "color-mix(in srgb, var(--fg, #f2f2f2) 34%, transparent)";
             var totalLength = 0;
             for (var li = 0; li < letters.length; li += 1) {
               var letter = letters[li];
@@ -654,7 +982,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 var path = el("path");
                 path.setAttribute("d", d);
                 path.setAttribute("fill", "none");
-                path.setAttribute("stroke", "var(--std-accent)");
+                // Finished stitches are the word itself: text colour. Red stays on
+                // the work in progress, the loose thread and the needle ring.
+                path.setAttribute("stroke", "var(--fg, #f2f2f2)");
                 path.setAttribute("stroke-width", String(reg.width));
                 path.setAttribute("stroke-linecap", "round");
                 svg.appendChild(path);
@@ -723,8 +1053,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             svg.appendChild(tail);
             var needle = el("circle");
             needle.setAttribute("r", (reg.width * 1.15).toFixed(2));
-            needle.setAttribute("fill", "var(--fg, #f8fafc)");
-            needle.setAttribute("stroke", "color-mix(in srgb, var(--std-accent) 60%, transparent)");
+            needle.setAttribute("fill", "var(--fg, #f2f2f2)");
+            needle.setAttribute("stroke", "var(--std-accent)");
             needle.setAttribute("stroke-width", (reg.width * 0.45).toFixed(2));
             needle.setAttribute("opacity", "0");
             svg.appendChild(needle);
@@ -736,7 +1066,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var PAUSE_BASE = 0.05;
             var IN_BASE = LEAD + DRAW_BASE + MARGIN;
             var OUT_BASE = exit === "none" ? 0 : 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var totalBase = Math.max(0.001, IN_BASE + OUT_BASE);
             var scale = duration < totalBase ? duration / totalBase : 1;
             var lead = LEAD * scale;
@@ -849,7 +1185,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 needle.setAttribute("opacity", "0");
               }
               if (tailFrom) {
-                tail.setAttribute("opacity", "0.9");
+                tail.setAttribute("opacity", "1");
                 tail.setAttribute("x1", tailFrom[0].toFixed(2));
                 tail.setAttribute("y1", tailFrom[1].toFixed(2));
                 tail.setAttribute("x2", tailTo[0].toFixed(2));
@@ -922,9 +1258,8 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `STITCH` | string | Uppercased A-Z 0-9 and space, clamped to 12 characters. |
+| `text` | `СТЕЖОК` | string | Uppercased А-Я, Ё, A-Z, 0-9, space and . , ! ? : - –. Words wrap into lines; the thread never thins under 4 px. |
 | `stitch` | `fine` | `fine`, `coarse` | Dash/gap scale, thread width, and jitter amplitude. |
-| `accent` | `green` | `green`, `blue`, `violet` | Thread color: green rides --brand, blue rides --accent, violet rides --accent-2. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the stitched word holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -934,13 +1269,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="stitched-text-draw"
   data-composition-src="compositions/components/stitched-text-draw.html"
-  data-variable-values='{"text":"STITCH","stitch":"fine","accent":"green","exit":"none"}'
+  data-variable-values='{"text":"СТЕЖОК","stitch":"fine","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `experiment` `type` `craft` `stitch` `deterministic`.
+Tagged `motion-primitive` `experiment` `type` `craft` `stitch` `deterministic` `vertical`.
 
 ## Related topics
 

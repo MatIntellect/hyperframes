@@ -1,6 +1,6 @@
 ---
-title: "Speech Bubble"
-description: "Hand-drawn speech bubble with a positionable tail: outline draws on, paper fill fades in, handwritten text types per character; boils"
+title: "Hand-drawn Text Cloud"
+description: "Transparent overlay: a hand-drawn speech bubble with a tail from the lower left or right; the outline draws on, the paper fills in brand light, the Montserrat text types letter by letter, the bubble boils. Position, tail, text and cues are variables; holds or fades."
 mode: "frame"
 ---
 
@@ -8,18 +8,18 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Speech Bubble</h1>
-  <p>Hand-drawn speech bubble with a positionable tail: outline draws on, paper fill fades in, handwritten text types per character; boils</p>
+  <h1>Hand-drawn Text Cloud</h1>
+  <p>Transparent overlay: a hand-drawn speech bubble with a tail from the lower left or right; the outline draws on, the paper fills in brand light, the Montserrat text types letter by letter, the bubble boils. Position, tail, text and cues are variables; holds or fades.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/hw-text-cloud.json"
   compositionId="hw-text-cloud"
   compositionSrc="compositions/hw-text-cloud.html"
-  title="Speech Bubble"
-  variables={[]}
-  meta={{"duration":6,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":286}}
-  attribution={{"path":"registry/blocks/hw-text-cloud","tags":["handwritten","speech-bubble","overlay"]}}
+  title="Hand-drawn Text Cloud"
+  variables={[{"id":"x","type":"number","role":"layout","label":"Bubble left","description":"Left edge of the 640x340 bubble, px.","default":620,"min":40,"max":1240,"step":10},{"id":"y","type":"number","role":"layout","label":"Bubble top","description":"Top edge of the bubble, px (the tail reaches about 120 px below it).","default":160,"min":40,"max":600,"step":10},{"id":"text","type":"string","role":"content","label":"Text","description":"What the bubble says, typed letter by letter in Montserrat.","maxLength":32,"default":"На что ты смотришь?"},{"id":"tip","type":"enum","role":"layout","label":"Tail","description":"Which lower corner the tail points from.","default":"bottom-left","options":[{"value":"bottom-left","label":"Bottom left"},{"value":"bottom-right","label":"Bottom right"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the outline starts to draw (the paper fills at +0.55 s, the text types from +0.6 s in up to 1.8 s), 2 the bubble fades out (only when exit is fade; empty – once the text has been read: 0.5 s + 0.3 s a word, at least 2 s after typing ends). Empty keeps 0.3.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the bubble to the end of the mount; fade fades it out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":256}}
+  attribution={{"path":"registry/blocks/hw-text-cloud","tags":["hand-drawn","speech-bubble","doodle","typewriter","boil","overlay","callout"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/hw-text-cloud/hw-text-cloud.html"
 >
@@ -28,169 +28,154 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html hw-text-cloud.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "x", "type": "number", "role": "layout", "label": "Bubble left", "description": "Left edge of the 640x340 bubble, px.", "default": 620, "min": 40, "max": 1240, "step": 10 },
+    { "id": "y", "type": "number", "role": "layout", "label": "Bubble top", "description": "Top edge of the bubble, px (the tail reaches about 120 px below it).", "default": 160, "min": 40, "max": 600, "step": 10 },
+    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "What the bubble says, typed letter by letter in Montserrat.", "maxLength": 32, "default": "На что ты смотришь?" },
+    { "id": "tip", "type": "enum", "role": "layout", "label": "Tail", "description": "Which lower corner the tail points from.", "default": "bottom-left", "options": [{ "value": "bottom-left", "label": "Bottom left" }, { "value": "bottom-right", "label": "Bottom right" }] },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the outline starts to draw (the paper fills at +0.55 s, the text types from +0.6 s in up to 1.8 s), 2 the bubble fades out (only when exit is fade; empty – once the text has been read: 0.5 s + 0.3 s a word, at least 2 s after typing ends). Empty keeps 0.3.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the bubble to the end of the mount; fade fades it out.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       @font-face {
-        font-family: "Caveat";
-        src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2");
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
         font-weight: 700;
         font-display: block;
       }
-      *,
-      *::before,
-      *::after {
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
         background: transparent;
         overflow: hidden;
       }
-      #hw-tc-root {
-        /* ---- hw tokens ---- */
-        --hw-font-print: "Caveat", cursive;
-        --hw-font-script: "Caveat", cursive;
-        --hw-ink: #f4f2ec;
-        --hw-ink-dark: #26241f;
-
-        position: relative;
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: transparent; /* overlays footage */
-        font-family: var(--hw-font-print, "Caveat", cursive);
       }
-      #hw-tc-wrap {
+      #hwc-root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: transparent; /* накладка поверх видео */
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+      }
+      #hwc-wrap {
         position: absolute;
         pointer-events: none;
       }
-      #hw-tc-wrap svg {
+      #hwc-wrap svg {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         overflow: visible;
       }
-      #hw-tc-fill {
-        fill: var(--hw-ink);
+      #hwc-fill {
+        fill: var(--fg, #f2f2f2);
         opacity: 0;
       }
-      #hw-tc-stroke {
+      #hwc-stroke {
         fill: none;
-        stroke: var(--hw-ink-dark);
+        stroke: var(--bg, #0c1014);
         stroke-width: 4;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      #hw-tc-text {
+      #hwc-text {
         position: absolute;
         display: flex;
         align-items: center;
         justify-content: center;
         text-align: center;
         font-weight: 700;
-        color: var(--hw-ink-dark);
+        font-size: 58px;
+        color: var(--bg, #0c1014);
         line-height: 1.05;
+        overflow-wrap: break-word;
       }
-      #hw-tc-text .ch {
+      #hwc-text .hwc-ch {
         opacity: 0;
       }
     </style>
   </head>
   <body>
-    <div
-      id="hw-tc-root"
-      data-composition-id="hw-text-cloud"
-      data-start="0"
-      data-duration="6"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="hw-tc-wrap">
-        <svg id="hw-tc-svg">
-          <path id="hw-tc-fill"></path>
-          <path id="hw-tc-stroke"></path>
+    <div id="hwc-root" data-composition-id="hw-text-cloud" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="hwc-wrap" data-layout-allow-overflow>
+        <svg id="hwc-svg" data-layout-ignore>
+          <path id="hwc-fill"></path>
+          <path id="hwc-stroke"></path>
         </svg>
-        <div id="hw-tc-text"></div>
+        <div id="hwc-text"></div>
       </div>
-      <div
-        id="hw-tc-drv"
-        class="clip"
-        data-start="0"
-        data-duration="6"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
     </div>
     <script>
       (function () {
-        window.__timelines = window.__timelines || {};
-
-        /* ---- published parameters ----
-           Speech bubble with a movable tip (pointable at any subject): wobbled
-           cloud, draw-on outline, paper fill, per-char handwritten text. */
-        var CONFIG = {
-          text: "what are you looking at?",
-          x: 620, // wrapper left
-          y: 180, // wrapper top
-          w: 560,
-          h: 300,
-          fontSize: 58,
-          tip: { side: "bottom-left", len: 90 }, // "bottom-left"|"bottom-right"
-          seed: 6,
-          boil: { enabled: true, amp: 1.6, rot: 0.4, frameDrop: 3 },
-          typeCharDelay: 0.03,
-          animationIn: true,
-          animationOut: true,
-        };
-
-        var DUR = 6;
-        function clamp(v, lo, hi) {
-          return Math.min(hi, Math.max(lo, v));
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
         }
-        var OUT = clamp(DUR * 0.06, 0.25, 0.6);
+        function num(v, d, lo, hi) {
+          var n = Number(v);
+          return isFinite(n) && v !== "" && v !== null ? Math.max(lo, Math.min(hi, n)) : d;
+        }
+        var root = document.getElementById("hwc-root");
 
-        /* hw family runtime */
-        window.hwOnUpdate = function (tl, fn) {
-          if (!tl.__hwRenders) {
-            tl.__hwRenders = [];
-            tl.eventCallback("onUpdate", function () {
-              for (var i = 0; i < tl.__hwRenders.length; i++) tl.__hwRenders[i]();
-            });
-          }
-          tl.__hwRenders.push(fn);
-          fn();
-        };
-        window.hwHash = function (n, seed) {
+        // облачко 640x340 (родное 560x300 под Caveat; Montserrat шире – облачко больше, шрифт родной 58)
+        var C = { x: 620, y: 160, w: 640, h: 340, len: 90 };
+        
+        C.x = num(V.x, 620, 40, 1240);
+        C.y = num(V.y, 160, 40, 600);
+        
+        
+        var tipSide = oneOf(V.tip, ["bottom-left", "bottom-right"], "bottom-left");
+        var SEED = 6,
+          BOIL = { amp: 1.6, rot: 0.4, frameDrop: 3 },
+          CHAR_DELAY = 0.03,
+          OUT = 0.36;
+
+        /* hw family runtime (родной) */
+        function hash(n, seed) {
           var x = Math.sin(n * 127.1 + (seed || 1) * 311.7) * 43758.5453;
           return (x - Math.floor(x)) * 2 - 1;
-        };
-        window.hwBoil = function (tl, target, opts) {
-          opts = opts || {};
-          var amp = opts.amp !== undefined ? opts.amp : 1.6;
-          var rot = opts.rot !== undefined ? opts.rot : 0.5;
-          var fps = opts.fps || 30;
-          var drop = opts.frameDrop || 3;
-          var seed = opts.seed || 1;
-          var els = gsap.utils.toArray(target);
-          window.hwOnUpdate(tl, function () {
-            var step = Math.floor((tl.time() * fps) / drop);
-            for (var i = 0; i < els.length; i++) {
-              gsap.set(els[i], {
-                x: window.hwHash(step * 3 + i * 97, seed) * amp,
-                y: window.hwHash(step * 3 + 1 + i * 97, seed) * amp,
-                rotation: (opts.baseRot || 0) + window.hwHash(step * 3 + 2 + i * 97, seed) * rot,
-              });
-            }
-          });
-        };
-
-        /* wobbled cloud with a tail tip */
-        function cloudPath(W, H, tip, seed) {
+        }
+        /* облачко с хвостом – родная форма */
+        function cloudPath(W, H, len, side, seed) {
           var cx = W / 2,
             cy = H / 2 - 14,
             rx = W / 2 - 12,
@@ -199,7 +184,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             pts = [];
           for (var i = 0; i < N; i++) {
             var a = (i / N) * Math.PI * 2;
-            var wr = 1 + window.hwHash(i * 11 + 3, seed) * 0.06;
+            var wr = 1 + hash(i * 11 + 3, seed) * 0.06;
             pts.push([cx + Math.cos(a) * rx * wr, cy + Math.sin(a) * ry * wr]);
           }
           var mx = (pts[0][0] + pts[N - 1][0]) / 2,
@@ -208,106 +193,91 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           for (var j = 0; j < N; j++) {
             var p = pts[j],
               q = pts[(j + 1) % N];
-            d +=
-              " Q" +
-              p[0].toFixed(1) +
-              " " +
-              p[1].toFixed(1) +
-              " " +
-              ((p[0] + q[0]) / 2).toFixed(1) +
-              " " +
-              ((p[1] + q[1]) / 2).toFixed(1);
+            d += " Q" + p[0].toFixed(1) + " " + p[1].toFixed(1) + " " + ((p[0] + q[0]) / 2).toFixed(1) + " " + ((p[1] + q[1]) / 2).toFixed(1);
           }
           d += "Z";
-          /* tail */
-          var left = tip.side !== "bottom-right";
+          var left = side !== "bottom-right";
           var bx = cx + (left ? -rx * 0.45 : rx * 0.45),
             by = cy + ry * 0.92;
-          var tx = bx + (left ? -tip.len * 0.5 : tip.len * 0.5),
-            ty = by + tip.len;
-          d +=
-            " M " +
-            (bx - 26).toFixed(1) +
-            " " +
-            (by - 6).toFixed(1) +
-            " Q " +
-            (bx - 8 + window.hwHash(31, seed) * 6).toFixed(1) +
-            " " +
-            ((by + ty) / 2).toFixed(1) +
-            " " +
-            tx.toFixed(1) +
-            " " +
-            ty.toFixed(1) +
-            " Q " +
-            (bx + 18).toFixed(1) +
-            " " +
-            ((by + ty) / 2).toFixed(1) +
-            " " +
-            (bx + 30).toFixed(1) +
-            " " +
-            (by - 2).toFixed(1);
+          var tx = bx + (left ? -len * 0.5 : len * 0.5),
+            ty = by + len;
+          d += " M " + (bx - 26).toFixed(1) + " " + (by - 6).toFixed(1);
+          d += " Q " + (bx - 8 + hash(31, seed) * 6).toFixed(1) + " " + ((by + ty) / 2).toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1);
+          d += " Q " + (bx + 18).toFixed(1) + " " + ((by + ty) / 2).toFixed(1) + " " + (bx + 30).toFixed(1) + " " + (by - 2).toFixed(1);
           return d;
         }
 
-        var wrap = document.getElementById("hw-tc-wrap");
-        wrap.style.left = CONFIG.x + "px";
-        wrap.style.top = CONFIG.y + "px";
-        wrap.style.width = CONFIG.w + "px";
-        wrap.style.height = CONFIG.h + "px";
-        var svg = document.getElementById("hw-tc-svg");
-        svg.setAttribute("viewBox", "0 0 " + CONFIG.w + " " + CONFIG.h);
-        var d = cloudPath(CONFIG.w, CONFIG.h, CONFIG.tip, CONFIG.seed);
-        var fillEl = document.getElementById("hw-tc-fill");
-        var stroke = document.getElementById("hw-tc-stroke");
-        fillEl.setAttribute("d", d);
+        var wrap = document.getElementById("hwc-wrap");
+        wrap.style.left = C.x + "px";
+        wrap.style.top = C.y + "px";
+        wrap.style.width = C.w + "px";
+        wrap.style.height = C.h + "px";
+        document.getElementById("hwc-svg").setAttribute("viewBox", "0 0 " + C.w + " " + C.h);
+        var d = cloudPath(C.w, C.h, C.len, tipSide, SEED);
+        var stroke = document.getElementById("hwc-stroke");
+        document.getElementById("hwc-fill").setAttribute("d", d);
         stroke.setAttribute("d", d);
 
-        var text = document.getElementById("hw-tc-text");
-        text.style.left = CONFIG.w * 0.12 + "px";
-        text.style.top = CONFIG.h * 0.1 + "px";
-        text.style.width = CONFIG.w * 0.76 + "px";
-        text.style.height = CONFIG.h * 0.62 + "px";
-        text.style.fontSize = CONFIG.fontSize + "px";
+        var textEl = document.getElementById("hwc-text");
+        textEl.style.left = C.w * 0.12 + "px";
+        textEl.style.top = C.h * 0.1 + "px";
+        textEl.style.width = C.w * 0.76 + "px";
+        textEl.style.height = C.h * 0.62 + "px";
+        var said = typeof V.text === "string" ? V.text.trim() : "На что ты смотришь?";
         var inner = document.createElement("div");
-        Array.from(CONFIG.text).forEach(function (ch) {
-          var s = document.createElement("span");
-          s.className = "ch";
-          s.textContent = ch;
-          inner.appendChild(s);
+        // буквы по одной, слова не рвутся (перенос – между словами)
+        said.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            inner.appendChild(document.createTextNode(" "));
+            return;
+          }
+          var w = document.createElement("span");
+          w.style.whiteSpace = "nowrap";
+          Array.from(part).forEach(function (ch) {
+            var s = document.createElement("span");
+            s.className = "hwc-ch";
+            s.textContent = ch;
+            w.appendChild(s);
+          });
+          inner.appendChild(w);
         });
-        text.appendChild(inner);
+        textEl.appendChild(inner);
+
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var t0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.3;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
 
         var tl = gsap.timeline({ paused: true });
-
-        /* draw outline, fade fill, type text */
         var len = stroke.getTotalLength();
         gsap.set(stroke, { strokeDasharray: len, strokeDashoffset: len });
-        var t0 = CONFIG.animationIn ? 0.3 : 0;
-        if (CONFIG.animationIn) {
-          tl.to(stroke, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, t0);
-          tl.to("#hw-tc-fill", { opacity: 0.94, duration: 0.4, ease: "power2.out" }, t0 + 0.55);
-        } else {
-          gsap.set(stroke, { strokeDashoffset: 0 });
-          gsap.set("#hw-tc-fill", { opacity: 0.94 });
-        }
-        var chars = text.querySelectorAll(".ch");
-        var delay = Math.min(CONFIG.typeCharDelay, 1.8 / Math.max(1, chars.length));
-        tl.to(chars, { opacity: 1, duration: 0.02, stagger: delay, ease: "none" }, t0 + 0.9);
+        tl.to(stroke, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, t0);
+        tl.to("#hwc-fill", { opacity: 0.94, duration: 0.4, ease: "power2.out" }, t0 + 0.55);
+        var chars = textEl.querySelectorAll(".hwc-ch");
+        var delay = Math.min(CHAR_DELAY, 1.8 / Math.max(1, chars.length));
+        if (chars.length) tl.to(chars, { opacity: 1, duration: 0.02, stagger: delay, ease: "none" }, t0 + 0.9);
+        var typed = t0 + 0.9 + chars.length * delay;
 
-        if (CONFIG.boil.enabled) {
-          window.hwBoil(tl, "#hw-tc-wrap", {
-            amp: CONFIG.boil.amp,
-            rot: CONFIG.boil.rot,
-            frameDrop: CONFIG.boil.frameDrop,
-            seed: CONFIG.seed,
+        /* дрожь всего облачка – родная */
+        function boil() {
+          var step = Math.floor((tl.time() * 30) / BOIL.frameDrop);
+          gsap.set(wrap, {
+            x: hash(step * 3, SEED) * BOIL.amp,
+            y: hash(step * 3 + 1, SEED) * BOIL.amp,
+            rotation: hash(step * 3 + 2, SEED) * BOIL.rot,
           });
         }
+        tl.eventCallback("onUpdate", boil);
+        boil();
 
-        if (CONFIG.animationOut) {
-          tl.to(wrap, { opacity: 0, duration: OUT, ease: "power2.in" }, DUR - OUT - 0.05);
-        }
-        tl.set("#hw-tc-root", { visibility: "hidden" }, DUR - 0.02);
-
+        var words = said ? said.split(/\s+/).length : 0;
+        if (exit === "fade") tl.to(wrap, { opacity: 0, duration: OUT, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > t0 ? cues[1] : typed + Math.max(2, 0.5 + 0.3 * words));
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
         window.__timelines["hw-text-cloud"] = tl;
       })();
     </script>
@@ -321,7 +291,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add hw-text-cloud" item="hw-text-cloud" />
 
-That writes `compositions/hw-text-cloud.html`, plus 1 supporting file under `assets/fonts/`.
+That writes one file: `compositions/hw-text-cloud.html`.
 
 </CatalogSlot>
 
@@ -331,14 +301,14 @@ That writes `compositions/hw-text-cloud.html`, plus 1 supporting file under `ass
 
 ## Add it to your video
 
-It runs for 6 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="hw-text-cloud"
   data-composition-src="compositions/hw-text-cloud.html"
   data-start="0"
-  data-duration="6"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -350,7 +320,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `handwritten` `speech-bubble` `overlay`.
+Tagged `hand-drawn` `speech-bubble` `doodle` `typewriter` `boil` `overlay` `callout`.
 
 ## Related topics
 

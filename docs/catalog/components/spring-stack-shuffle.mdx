@@ -1,6 +1,6 @@
 ---
 title: "Spring Stack Shuffle"
-description: "A stack of 3 to 5 slotted cards reshuffles on cues: the back card throws over the top and lands at the front with real mass, the rest compress and resettle; cues that land mid-flight redirect the moving cards with velocity preserved."
+description: "Spring stack shuffle for vertical reels: a stack of three to five dark brand cards enters back to front, then on each cue the back card is thrown over the top and lands at the front with a spring, the active card ringed in brand red. Cards are slots; count, cues and exit are fields. Sized for the 780 px graphics field."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Spring Stack Shuffle</h1>
-  <p>A stack of 3 to 5 slotted cards reshuffles on cues: the back card throws over the top and lands at the front with real mass, the rest compress and resettle; cues that land mid-flight redirect the moving cards with velocity preserved.</p>
+  <p>Spring stack shuffle for vertical reels: a stack of three to five dark brand cards enters back to front, then on each cue the back card is thrown over the top and lands at the front with a spring, the active card ringed in brand red. Cards are slots; count, cues and exit are fields. Sized for the 780 px graphics field.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="spring-stack-shuffle"
   compositionSrc="compositions/components/spring-stack-shuffle.html"
   title="Spring Stack Shuffle"
-  variables={[{"id":"cards","type":"number","role":"content","label":"Cards","description":"Number of cards in the stack, 3 to 5.","default":4,"min":3,"max":5,"step":1},{"id":"cues","type":"string","role":"timing","label":"Shuffle cues","description":"Comma-separated seconds from mount start; each cue throws the back card to the front. Cues inside a running throw redirect it mid-flight, velocity preserved. Empty keeps the default rhythm.","default":"0.9, 1.7, 1.95"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Active-card ring color from the contract token map.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the settled stack holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":607}}
-  attribution={{"path":"registry/components/spring-stack-shuffle","tags":["motion-primitive","product-demo","physics","stack","interruptible-spring"]}}
+  variables={[{"id":"cards","type":"number","role":"content","label":"Cards","description":"Number of cards in the stack, 3 to 5.","default":4,"min":3,"max":5,"step":1},{"id":"cues","type":"string","role":"timing","label":"Shuffle cues","description":"Comma-separated seconds from mount start; each cue throws the back card to the front. Cues inside a running throw redirect it mid-flight, velocity preserved. Empty keeps the default rhythm.","default":"0.9, 1.7, 1.95"},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the settled stack holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":682}}
+  attribution={{"path":"registry/components/spring-stack-shuffle","tags":["motion-primitive","product-demo","physics","stack","interruptible-spring","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/spring-stack-shuffle/spring-stack-shuffle.html"
 >
@@ -54,11 +54,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   tween is a fromTo with both endpoints authored, so any seek in either
   direction reproduces the same frame.
 
-  Slots (see README.md for a worked example):
+  Slots:
     - [data-slot="card-1"] ... [data-slot="card-5"]: card bodies, front to
       back at mount. Replace the children of a slot in your installed copy.
       Defaults: numbered token skeleton cards. Direct img/video children
       cover the card area.
+
+    Worked example. `grep -n 'data-slot=' compositions/components/spring-stack-shuffle.html`
+    prints the line of each slot. Replace what stands between a slot's tags
+    in the installed copy and nothing else in the file:
+      <img src="../../assets/shot.png" alt="" />
 
   Variables (declared in data-composition-variables below):
     - cards (number 3..5, default 4): how many cards are in the stack.
@@ -66,10 +71,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       relative to mount start; each cue fires one shuffle. Cues closer
       together than a throw (0.85s) interrupt the flight and exercise the
       L1 redirect. Empty keeps the authored default rhythm.
-    - accent (green | blue | violet, default green): active-card ring via
-      the contract token map.
     - exit (none | fade | up, default none): frame roots own transitions;
       holds end films.
+    - ground (own | none, default own): own paints the dark ground and clips
+      to the box; none leaves the box clear, so the reel shows through.
 
   Envelope, fixed IN and OUT with elastic HOLD only (never time-scaled):
     IN    = staggered card entrances, back to front, done by ~0.8s
@@ -90,10 +95,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="spring-stack-shuffle"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "cards", "type": "number", "role": "content", "label": "Cards", "description": "Number of cards in the stack, 3 to 5.", "default": 4, "min": 3, "max": 5, "step": 1 },
-    { "id": "cues", "type": "string", "role": "timing", "label": "Shuffle cues", "description": "Comma-separated seconds from mount start; each cue throws the back card to the front. Cues inside a running throw redirect it mid-flight, velocity preserved. Empty keeps the default rhythm.", "default": "0.9, 1.7, 1.95" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Active-card ring color from the contract token map.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the settled stack holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "cards", "type": "number", "role": "content", "label": "Cards", "description": "Number of cards in the stack, 3 to 5.", "default": 4, "min": 3, "max": 5, "step": 1},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Shuffle cues", "description": "Comma-separated seconds from mount start; each cue throws the back card to the front. Cues inside a running throw redirect it mid-flight, velocity preserved. Empty keeps the default rhythm.", "default": "0.9, 1.7, 1.95"},
+    {"id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: the stack on its own dark ground, clipped to its box. none: no ground, the reel shows through and nothing is clipped.", "default": "own", "options": [{"value": "own", "label": "Own ground"}, {"value": "none", "label": "No ground"}]},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the settled stack holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -104,6 +109,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="spring-stack-shuffle" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -116,9 +153,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            background: var(--bg, #0b0c0e);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -126,6 +163,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: absolute;
             inset: 0;
             overflow: hidden;
+          }
+
+          #root.sss-no-ground,
+          #root.sss-no-ground .sss-clip {
+            overflow: visible;
+            background: transparent;
           }
 
           .sss-stage {
@@ -137,15 +180,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .sss-card {
             position: absolute;
             left: 50%;
-            top: 58%;
-            width: 46cqw;
-            height: 42cqh;
-            margin-left: -23cqw;
-            margin-top: -21cqh;
-            border: 0.16cqmin solid var(--border, #343a46);
+            /* the stack takes the box: graphics large, on all the free space */
+            top: 60%;
+            width: 72cqw;
+            height: 50cqh;
+            margin-left: -36cqw;
+            margin-top: -25cqh;
+            border: 0.16cqmin solid var(--border, #2e2e32);
             border-radius: var(--radius, 2.2cqmin);
-            background: var(--surface, #14171c);
-            box-shadow: 0 2.2cqh 6cqh color-mix(in srgb, var(--bg, #000000) 55%, transparent);
+            background: var(--surface, #18181a);
+            box-shadow: 0 2.2cqh 6cqh color-mix(in srgb, var(--bg, #0c1014) 55%, transparent);
             overflow: hidden;
             will-change: transform, opacity;
           }
@@ -155,7 +199,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .sss-ring {
             position: absolute;
             inset: 0;
-            border: 0.4cqmin solid var(--sss-accent, #71f5a7);
+            border: 0.4cqmin solid var(--sss-accent, var(--brand, #ff0000));
             border-radius: inherit;
             opacity: 0;
             pointer-events: none;
@@ -166,7 +210,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .sss-veil {
             position: absolute;
             inset: 0;
-            background: var(--bg, #0b0c0e);
+            background: var(--bg, #0c1014);
             border-radius: inherit;
             opacity: 0;
             pointer-events: none;
@@ -199,11 +243,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .sss-chip {
             align-self: flex-start;
             padding: 0.9cqmin 1.8cqmin;
-            border: 0.14cqmin solid var(--border, #343a46);
+            border: 0.14cqmin solid var(--border, #2e2e32);
             border-radius: 999cqmin;
-            color: var(--muted, #94a3b8);
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
-            font-size: min(1.7cqw, 3cqh);
+            color: var(--muted, #8a8a90);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            /* 35 px: the deepest card of five sits at scale 0.8; the 28 px floor holds after it. */
+            font-size: max(35px, min(1.7cqw, 3cqh));
             font-weight: 600;
             letter-spacing: 0.08em;
             line-height: 1;
@@ -213,14 +258,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 46%;
             height: 8%;
             border-radius: 999cqmin;
-            background: color-mix(in srgb, var(--fg, #f8fafc) 22%, var(--surface, #14171c));
+            background: color-mix(in srgb, var(--fg, #f2f2f2) 22%, var(--surface, #18181a));
           }
 
           .sss-line {
             width: 84%;
             height: 5%;
             border-radius: 999cqmin;
-            background: color-mix(in srgb, var(--muted, #94a3b8) 34%, var(--surface, #14171c));
+            background: color-mix(in srgb, var(--muted, #8a8a90) 34%, var(--surface, #18181a));
           }
 
           .sss-line + .sss-line {
@@ -236,7 +281,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           data-track-index="0"
         >
           <div class="sss-stage">
-            <section class="sss-card" aria-label="Card 1">
+            <section class="sss-card" data-layout-allow-occlusion aria-label="Card 1">
               <div class="sss-slot" data-slot="card-1">
                 <!-- SLOT "card-1": replace the children of this element with
                      your own content (img, video, or HTML). -->
@@ -250,7 +295,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               <div class="sss-veil"></div>
               <div class="sss-ring"></div>
             </section>
-            <section class="sss-card" aria-label="Card 2">
+            <section class="sss-card" data-layout-allow-occlusion aria-label="Card 2">
               <div class="sss-slot" data-slot="card-2">
                 <!-- SLOT "card-2": replace the children of this element with
                      your own content (img, video, or HTML). -->
@@ -264,7 +309,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               <div class="sss-veil"></div>
               <div class="sss-ring"></div>
             </section>
-            <section class="sss-card" aria-label="Card 3">
+            <section class="sss-card" data-layout-allow-occlusion aria-label="Card 3">
               <div class="sss-slot" data-slot="card-3">
                 <!-- SLOT "card-3": replace the children of this element with
                      your own content (img, video, or HTML). -->
@@ -278,7 +323,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               <div class="sss-veil"></div>
               <div class="sss-ring"></div>
             </section>
-            <section class="sss-card" aria-label="Card 4">
+            <section class="sss-card" data-layout-allow-occlusion aria-label="Card 4">
               <div class="sss-slot" data-slot="card-4">
                 <!-- SLOT "card-4": replace the children of this element with
                      your own content (img, video, or HTML). -->
@@ -292,7 +337,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               <div class="sss-veil"></div>
               <div class="sss-ring"></div>
             </section>
-            <section class="sss-card" aria-label="Card 5">
+            <section class="sss-card" data-layout-allow-occlusion aria-label="Card 5">
               <div class="sss-slot" data-slot="card-5">
                 <!-- SLOT "card-5": replace the children of this element with
                      your own content (img, video, or HTML). -->
@@ -309,6 +354,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("spring-stack-shuffle-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -324,16 +377,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
-            root.style.setProperty("--sss-accent", accentColors[accent]);
+            // One palette: the active-card ring rides the reel's brand red.
+            root.style.setProperty("--sss-accent", "var(--brand, #ff0000)");
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+            if (vars.ground === "none") root.classList.add("sss-no-ground");
 
             var cardCountRaw = Number(vars.cards);
             var cardCount = Number.isFinite(cardCountRaw)
@@ -350,15 +397,26 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var rect = root.getBoundingClientRect();
             var W = Math.max(1, rect.width);
             var H = Math.max(1, rect.height);
-            var STEP_Y = -0.055 * H; // deeper cards peek above the front card
             var STEP_S = 0.05;
-            var APEX_Y = STEP_Y * (cardCount - 1) - 0.09 * H; // arc above the stack
+            // deeper cards peek above the front card. The peek shows a back card's
+            // whole number chip, as in the developers' layout; the chip grew to the
+            // 28 px floor here, so the step follows its measured bottom (cards scale
+            // about their centre, which eats STEP_S * cardH / 2 of each peek).
+            var chip = root.querySelector(".sss-chip");
+            var chipBottom = chip ? chip.offsetTop + chip.offsetHeight : 0;
+            var cardH = cardEls[0].offsetHeight;
+            var STEP_Y = -Math.max(0.055 * H, chipBottom + 0.01 * H + (STEP_S * cardH) / 2);
+            // the deeper step raises the back cards and the throw over them; the whole
+            // stack sits that much lower, so the arc keeps the developers' headroom
+            // under the box top (#root clips: a higher apex is cut flat)
+            var DROP = (cardCount - 1) * (-STEP_Y - 0.055 * H);
+            var APEX_Y = DROP + STEP_Y * (cardCount - 1) - 0.09 * H; // arc above the stack
             var KICK_X = 0.12 * W; // lateral kick during the throw
             var BUMP_Y = 0.012 * H; // stack compress as the flyer lands
 
             function poseFor(depth) {
               return {
-                y: depth * STEP_Y,
+                y: DROP + depth * STEP_Y,
                 s: 1 - depth * STEP_S,
                 veil: Math.min(0.5, depth * 0.15),
               };
@@ -370,7 +428,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var LAND = THROW * 0.6;
             var SHIFT = 0.55;
             var OUT = exit === "none" ? 0 : 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var OUT_START = duration - OUT;
             var CUE_MIN = 0.85;
             var CUE_MAX = Math.max(CUE_MIN, OUT_START - THROW - 0.05);
@@ -508,15 +572,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 return b.depth > a.depth ? b : a;
               });
               cards.forEach(function (card) {
+                // A cue cuts every layer change still pending from an
+                // interrupted throw: its apex and its landing alike.
                 if (card.landing && card.landing.t > cue) card.landing.canceled = true;
                 card.landing = null;
+                if (card.apex && card.apex.t > cue) card.apex.canceled = true;
+                card.apex = null;
                 card.depth = card === back ? 0 : card.depth + 1;
-                zEvents.push({
-                  t: cue,
+                // The thrown card passes over the stack at its apex, so it
+                // takes the top layer there, not at the cue (still behind).
+                var zEvent = {
+                  t: card === back ? cue + RISE : cue,
                   el: card.el,
                   z: card === back ? 60 : 40 - card.depth,
                   canceled: false,
-                });
+                };
+                zEvents.push(zEvent);
+                if (card === back) card.apex = zEvent;
               });
 
               cards.forEach(function (card) {
@@ -602,6 +674,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   var to = toProps(seg.to);
                   to.duration = dur;
                   to.ease = easeFn(seg.ease);
+                  // A later segment must not paint its start value at build
+                  // time (the ring lit the back card during the entrance).
+                  to.immediateRender = false;
                   tl.fromTo(track.el, toProps(seg.from), to, seg.t0);
                 });
               });
@@ -666,7 +741,6 @@ want to change on the element:
 | --- | --- | --- | --- |
 | `cards` | `4` | 3 to 5, step 1 | Number of cards in the stack, 3 to 5. |
 | `cues` | `0.9, 1.7, 1.95` | string | Comma-separated seconds from mount start; each cue throws the back card to the front. Cues inside a running throw redirect it mid-flight, velocity preserved. Empty keeps the default rhythm. |
-| `accent` | `green` | `green`, `blue`, `violet` | Active-card ring color from the contract token map. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the settled stack holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -676,13 +750,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="spring-stack-shuffle"
   data-composition-src="compositions/components/spring-stack-shuffle.html"
-  data-variable-values='{"cards":4,"cues":"0.9, 1.7, 1.95","accent":"green","exit":"none"}'
+  data-variable-values='{"cards":4,"cues":"0.9, 1.7, 1.95","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `product-demo` `physics` `stack` `interruptible-spring`.
+Tagged `motion-primitive` `product-demo` `physics` `stack` `interruptible-spring` `vertical`.
 
 ## Related topics
 

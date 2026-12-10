@@ -1,6 +1,6 @@
 ---
 title: "Split-Flap Board"
-description: "Solari-style departure board: every cell walks its drum forward through the intervening characters of a fixed alphabet until it lands on its target, so the text resolves as a mechanical cascade instead of a fade."
+description: "Departure board: every cell walks its drum forward through the letters until it lands on its target, so the words resolve as a mechanical cascade. Board text (Russian and Latin) is a variable; cues set when flipping starts and when the last cell lands; holds."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Split-Flap Board</h1>
-  <p>Solari-style departure board: every cell walks its drum forward through the intervening characters of a fixed alphabet until it lands on its target, so the text resolves as a mechanical cascade instead of a fade.</p>
+  <p>Departure board: every cell walks its drum forward through the letters until it lands on its target, so the words resolve as a mechanical cascade. Board text (Russian and Latin) is a variable; cues set when flipping starts and when the last cell lands; holds.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="split-flap-board"
   compositionSrc="compositions/split-flap-board.html"
   title="Split-Flap Board"
-  variables={[{"id":"boardText","type":"string","label":"Board text","default":"NOW BOARDING","maxLength":24},{"id":"flapAlphabet","type":"string","label":"Flap alphabet (drum order)","default":" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'","maxLength":64},{"id":"flipDuration","type":"number","label":"Seconds per flap","default":0.09,"min":0.03,"max":1.2,"step":0.01,"unit":"s"},{"id":"cellStagger","type":"number","label":"Per-cell start stagger","default":0.05,"min":0,"max":0.5,"step":0.01,"unit":"s"},{"id":"cellCount","type":"number","label":"Cells on the board","default":12,"min":1,"max":24,"step":1}]}
-  meta={{"duration":3.5,"width":1920,"height":1080,"category":"Typography & Text","badge":"Stable","codeLines":346}}
-  attribution={{"path":"registry/blocks/split-flap-board","tags":["text","kinetic","mechanical","split-flap","solari","departure-board","reveal"]}}
+  variables={[{"id":"boardText","type":"string","role":"content","label":"Board text","description":"Text the board flips to, upper case, Bebas Neue. Words wrap into rows (wide: 2 rows of 14 cells; vertical: rows of 8 cells, more and narrower cells when the words need them). Russian and Latin letters, digits and . , ! ? - : are on the drum; other characters stay blank.","maxLength":28,"default":"МОНТАЖ ГОТОВ"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the board starts flipping, 2 the last cell lands (the flap speed is set so every cell walks its drum by then), 3 the board fades out (only when exit is fade). Empty keeps 0.2 and 2.6.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the landed board to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Typography & Text","badge":"Stable","codeLines":347}}
+  attribution={{"path":"registry/blocks/split-flap-board","tags":["text","kinetic","mechanical","split-flap","title"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/split-flap-board/split-flap-board.html"
 >
@@ -29,348 +29,349 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 ```html split-flap-board.html
 <!doctype html>
 <html
-  lang="en"
+  lang="ru"
   data-composition-variables='[
-    {"id":"boardText","type":"string","label":"Board text","default":"NOW BOARDING","maxLength":24},
-    {"id":"flapAlphabet","type":"string","label":"Flap alphabet (drum order)","default":" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,&#39;","maxLength":64},
-    {"id":"flipDuration","type":"number","label":"Seconds per flap","default":0.09,"min":0.03,"max":1.2,"step":0.01,"unit":"s"},
-    {"id":"cellStagger","type":"number","label":"Per-cell start stagger","default":0.05,"min":0,"max":0.5,"step":0.01,"unit":"s"},
-    {"id":"cellCount","type":"number","label":"Cells on the board","default":12,"min":1,"max":24,"step":1}
+    { "id": "boardText", "type": "string", "role": "content", "label": "Board text", "description": "Text the board flips to, upper case, Bebas Neue. Words wrap into rows (wide: 2 rows of 14 cells; vertical: rows of 8 cells, more and narrower cells when the words need them). Russian and Latin letters, digits and . , ! ? - : are on the drum; other characters stay blank.", "maxLength": 28, "default": "МОНТАЖ ГОТОВ" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the board starts flipping, 2 the last cell lands (the flap speed is set so every cell walks its drum by then), 3 the board fades out (only when exit is fade). Empty keeps 0.2 and 2.6.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the landed board to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
   ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Split-Flap Board</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      *,
-      *::before,
-      *::after {
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
       html,
       body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: transparent;
       }
+      #sfb-root {
+        /* flap faces: two greys a step above the brand card, local to the board */
+        --sfb-face: #242427;
+        --sfb-face-low: #1f1f22;
+      }
+      #sfb-root .sfb-ground {
+        position: absolute;
+        inset: 0;
+        background: var(--bg, #0c1014);
+      }
+      #sfb-field {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #sfb-board {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .sfb-rowbox {
+        display: flex;
+      }
+      .sfb-cell {
+        position: relative;
+        flex: 0 0 auto;
+        perspective: 900px;
+        border-radius: 10px;
+        background: var(--surface, #18181a);
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
+      }
+      .sfb-face {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        overflow: hidden;
+        background: var(--sfb-face);
+      }
+      .sfb-top,
+      .sfb-leaf-a {
+        top: 0;
+        border-radius: 10px 10px 0 0;
+      }
+      .sfb-bot,
+      .sfb-leaf-b {
+        top: 50%;
+        border-radius: 0 0 10px 10px;
+        background: var(--sfb-face-low);
+      }
+      .sfb-leaf-a {
+        transform-origin: 50% 100%;
+        z-index: 3;
+        backface-visibility: hidden;
+      }
+      .sfb-leaf-b {
+        transform-origin: 50% 0%;
+        z-index: 3;
+        backface-visibility: hidden;
+      }
+      .sfb-glyph {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        display: block;
+        text-align: center;
+        font-family: var(--font-display, "Bebas Neue"), sans-serif;
+        font-weight: 700;
+        color: var(--fg, #f2f2f2);
+        white-space: pre;
+      }
+      .sfb-seam {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 100%;
+        height: 3px;
+        margin-top: -1.5px;
+        background: var(--bg, #0c1014);
+        z-index: 4;
+      }
+      
+      #sfb-field {
+        inset: 0;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="sf-root"
-      data-composition-id="split-flap-board"
-      data-start="0"
-      data-duration="3.5"
-      data-fps="30"
-      data-width="1920"
-      data-height="1080"
-      style="position: relative; width: 1920px; height: 1080px; overflow: hidden"
-    >
-      <style>
-        /* The root's own box lives in an inline style, not a rule: every
-           sub-composition rule is rewritten to
-           `[data-composition-id="split-flap-board"] <selector>` at render,
-           which can never match the root element itself. */
-        #sf-bg {
-          position: absolute;
-          inset: 0;
-          background:
-            radial-gradient(120% 90% at 50% 42%, #23242a 0%, #121317 62%, #0a0a0c 100%), #0a0a0c;
+    <div id="sfb-root" data-composition-id="split-flap-board" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div class="sfb-ground"></div>
+      <div id="sfb-field"><div id="sfb-board"></div></div>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById("sfb-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
         }
-        #sf-board {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        /* drum order: blank, Russian, Latin, digits, punctuation. A cell walks forward from blank */
+        var ALPHABET = " АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?-:";
+        var N = ALPHABET.length;
+        var DEG = Math.PI / 180;
+
+        
+        var COLS = 14,
+          ROWS = 2,
+          WIDTH = 1640,
+          HMAX = Infinity,
+          CMAX = 120;
+        
+        
+
+        var text = String(typeof V.boardText === "string" && V.boardText.trim() ? V.boardText : "МОНТАЖ ГОТОВ")
+          .toUpperCase()
+          .trim();
+        /* words into rows of COLS cells; a word longer than a row is split. When the rows run out,
+           the row takes more, narrower cells, so no word is ever dropped */
+        function pack(width) {
+          var out = [""];
+          text.split(/\s+/).forEach(function (w) {
+            while (w.length > width) {
+              if (out[out.length - 1]) out.push("");
+              out[out.length - 1] = w.slice(0, width);
+              out.push("");
+              w = w.slice(width);
+            }
+            var cur = out[out.length - 1];
+            if (!cur) out[out.length - 1] = w;
+            else if (cur.length + 1 + w.length <= width) out[out.length - 1] = cur + " " + w;
+            else out.push(w);
+          });
+          return out.filter(Boolean);
         }
-        .sf-cell {
-          position: relative;
-          flex: 0 0 auto;
-          perspective: 900px;
-          border-radius: 9px;
-          background: #0c0c0e;
-          box-shadow:
-            0 18px 34px rgba(0, 0, 0, 0.55),
-            0 0 0 1px rgba(255, 255, 255, 0.05);
+        var lines = pack(COLS);
+        while (lines.length > ROWS && COLS < 28) lines = pack(++COLS);
+        var cols = Math.max.apply(
+          null,
+          lines.map(function (l) {
+            return l.length;
+          }),
+        );
+
+        var GAP = 10;
+        /* the largest cell that keeps the board inside its field, across and down (a cell is 1.45 times as tall as wide) */
+        var cw = Math.min(CMAX, Math.floor((WIDTH - (cols - 1) * GAP) / cols), Math.floor((HMAX - (lines.length - 1) * GAP * 1.6) / lines.length / 1.45));
+        var chh = Math.round(cw * 1.45);
+        var board = document.getElementById("sfb-board");
+        board.style.gap = GAP * 1.6 + "px";
+        function makeFace(cls, glyphTop) {
+          var face = document.createElement("div");
+          face.className = "sfb-face " + cls;
+          /* each half shows half a glyph and covers the other half: the mechanism, declared */
+          face.setAttribute("data-layout-allow-occlusion", "");
+          var glyph = document.createElement("span");
+          glyph.className = "sfb-glyph";
+          glyph.style.height = chh + "px";
+          glyph.style.lineHeight = chh + "px";
+          glyph.style.fontSize = Math.round(cw * 1.1) + "px";
+          glyph.style.top = glyphTop + "px";
+          face.appendChild(glyph);
+          return face;
         }
-        .sf-face {
-          position: absolute;
-          left: 0;
-          width: 100%;
-          height: 50%;
-          overflow: hidden;
-          background: linear-gradient(180deg, #26272c 0%, #1a1b1f 100%);
-        }
-        .sf-top,
-        .sf-leaf-a {
-          top: 0;
-          border-radius: 9px 9px 0 0;
-        }
-        .sf-bot,
-        .sf-leaf-b {
-          top: 50%;
-          border-radius: 0 0 9px 9px;
-          background: linear-gradient(180deg, #191a1e 0%, #232429 100%);
-        }
-        .sf-leaf-a {
-          transform-origin: 50% 100%;
-          z-index: 3;
-          backface-visibility: hidden;
-        }
-        .sf-leaf-b {
-          transform-origin: 50% 0%;
-          z-index: 3;
-          backface-visibility: hidden;
-        }
-        .sf-glyph {
-          position: absolute;
-          left: 0;
-          width: 100%;
-          display: block;
-          text-align: center;
-          font-family: ui-monospace, monospace;
-          font-weight: 700;
-          color: #f4efe2;
-          white-space: pre;
-        }
-        .sf-seam {
-          position: absolute;
-          left: 0;
-          top: 50%;
-          width: 100%;
-          height: 3px;
-          margin-top: -1.5px;
-          background: #050506;
-          z-index: 4;
-        }
-      </style>
-
-      <div id="sf-bg"></div>
-      <div id="sf-board" class="clip" data-start="0" data-duration="3.5" data-track-index="0"></div>
-
-      <script>
-        (function () {
-          window.__timelines = window.__timelines || {};
-
-          // ---------------------------------------------------------------
-          // Reference numbers (see report / research entry F#1)
-          //
-          // Alphabet: the 40-position drum from the scottbez1/splitflap
-          // project (Apache-2.0, README read) — blank, A-Z, 0-9, then `.,'`.
-          // Drum order is what makes the cascade read as a real board: a cell
-          // never jumps, it walks the drum forward through every intervening
-          // character, so letters resolve early and digits/punctuation late.
-          //
-          // Flip duration: the only published-ish figure is a DIY firmware
-          // proxy (28BYJ-48 stepper, ~83.59 steps/flap, a=500 steps/s^2 ->
-          // triangular profile -> ~1.16 s/flap). That is a hobby build, NOT a
-          // Solari spec, and real boards audibly flutter at tens of ms per
-          // flap. The default below sits in that observed band; the DIY proxy
-          // is still reachable at the top of the `flipDuration` range.
-          //
-          // Flap fall: constant angular acceleration through 180 degrees,
-          // theta(p) = 180 * p^2. The flap therefore hangs near the top and
-          // slaps down — no ease-out, because a falling leaf does not
-          // decelerate. The two CSS leaves are the two faces of that one flap
-          // (hand-off at theta = 90, i.e. p = 0.707).
-          // ---------------------------------------------------------------
-          var DEFAULT_ALPHABET = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'";
-          var DEG = Math.PI / 180;
-
-          function num(value, min, max, fallback) {
-            var n = typeof value === "number" ? value : parseFloat(value);
-            if (!isFinite(n)) return fallback;
-            return Math.min(max, Math.max(min, n));
-          }
-
-          var vars =
-            window.__hyperframes && window.__hyperframes.getVariables
-              ? window.__hyperframes.getVariables()
-              : {};
-
-          var alphabet = String(vars.flapAlphabet || DEFAULT_ALPHABET);
-          if (alphabet.length < 2) alphabet = DEFAULT_ALPHABET;
-          var N = alphabet.length;
-
-          var flipDur = num(vars.flipDuration, 0.03, 1.2, 0.09);
-          var stagger = num(vars.cellStagger, 0, 0.5, 0.05);
-          var cellCount = Math.round(num(vars.cellCount, 1, 24, 12));
-
-          var text = String(vars.boardText == null ? "NOW BOARDING" : vars.boardText)
-            .toUpperCase()
-            .slice(0, cellCount);
-          // Centre the string across the board; unused cells stay on the
-          // drum's first position (blank in the default alphabet).
-          var lead = Math.floor((cellCount - text.length) / 2);
-          var targets = [];
-          for (var i = 0; i < cellCount; i++) {
-            var ch =
-              i >= lead && i < lead + text.length ? text.charAt(i - lead) : alphabet.charAt(0);
-            var g = alphabet.indexOf(ch);
-            targets.push(g < 0 ? 0 : g);
-          }
-
-          // Geometry: fit `cellCount` cells across 1920 with a 120px margin.
-          var GAP = 10;
-          var cw = Math.min(130, Math.floor((1920 - 240 - (cellCount - 1) * GAP) / cellCount));
-          var chh = Math.round(cw * 1.45);
-
-          var board = document.getElementById("sf-board");
-          board.style.gap = GAP + "px";
-
-          function makeFace(cls, glyphTop) {
-            var face = document.createElement("div");
-            face.className = "sf-face " + cls;
-            var glyph = document.createElement("span");
-            glyph.className = "sf-glyph";
-            glyph.style.height = chh + "px";
-            glyph.style.lineHeight = chh + "px";
-            glyph.style.fontSize = Math.round(cw * 0.78) + "px";
-            glyph.style.top = glyphTop + "px";
-            face.appendChild(glyph);
-            return face;
-          }
-
-          var cells = [];
-          for (var c = 0; c < cellCount; c++) {
+        var cells = [];
+        lines.forEach(function (line, r) {
+          var rowBox = document.createElement("div");
+          rowBox.className = "sfb-rowbox";
+          rowBox.style.gap = GAP + "px";
+          var lead = Math.floor((cols - line.length) / 2);
+          for (var c = 0; c < cols; c++) {
+            var ch = c >= lead && c < lead + line.length ? line.charAt(c - lead) : " ";
+            var g = ALPHABET.indexOf(ch);
             var cell = document.createElement("div");
-            cell.className = "sf-cell";
-            cell.id = "sf-cell-" + c;
+            cell.className = "sfb-cell";
+            cell.id = "sfb-cell-" + r + "-" + c;
             cell.style.width = cw + "px";
             cell.style.height = chh + "px";
-            // The mechanism IS clipped, stacked half-glyphs: each face holds a
-            // whole character and shows half of it, and the falling leaf sits
-            // on top of the face behind it. Declared intentional so the layout
-            // auditor reports real regressions instead of the design.
             cell.setAttribute("data-layout-allow-overlap", "");
             cell.setAttribute("data-layout-allow-occlusion", "");
             cell.setAttribute("data-layout-allow-overflow", "");
-
-            var top = makeFace("sf-top", 0);
-            var bot = makeFace("sf-bot", -Math.round(chh / 2));
-            var leafA = makeFace("sf-leaf-a", 0);
-            var leafB = makeFace("sf-leaf-b", -Math.round(chh / 2));
-
+            var top = makeFace("sfb-top", 0);
+            var bot = makeFace("sfb-bot", -Math.round(chh / 2));
+            var leafA = makeFace("sfb-leaf-a", 0);
+            var leafB = makeFace("sfb-leaf-b", -Math.round(chh / 2));
             var seam = document.createElement("div");
-            seam.className = "sf-seam";
-
+            seam.className = "sfb-seam";
+            seam.setAttribute("data-layout-allow-occlusion", "");
             cell.appendChild(top);
             cell.appendChild(bot);
             cell.appendChild(leafA);
             cell.appendChild(leafB);
             cell.appendChild(seam);
-            board.appendChild(cell);
-
-            cells.push({
-              // steps is unidirectional: the drum only ever spins forward,
-              // start position is always the drum's first flap (index 0).
-              steps: targets[c],
-              top: top.firstChild,
-              bot: bot.firstChild,
-              leafA: leafA,
-              leafB: leafB,
-              glyphA: leafA.firstChild,
-              glyphB: leafB.firstChild,
-            });
+            rowBox.appendChild(cell);
+            cells.push({ steps: g < 0 ? 0 : g, top: top.firstChild, bot: bot.firstChild, leafA: leafA, leafB: leafB, glyphA: leafA.firstChild, glyphB: leafB.firstChild });
           }
+          board.appendChild(rowBox);
+        });
 
-          // A face that is not in use must be wiped, not merely hidden.
-          // Leaving a stale transform/filter/glyph on an opacity-0 leaf makes
-          // the DOM (and, via layer promotion, the rasterised pixels) depend
-          // on which frames were visited before this one — the exact failure
-          // seeking is supposed to be immune to.
-          function clearLeaf(leaf, glyph) {
-            leaf.style.opacity = "0";
-            leaf.style.transform = "";
-            leaf.style.filter = "";
-            glyph.textContent = "";
-          }
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.2;
+        var c1 = isFinite(cues[1]) && cues[1] > c0 + 0.5 ? cues[1] : c0 + 2.4;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+        /* the cell order of the cascade, and the flap speed that lands the slowest cell on cue 2 */
+        var stagger = Math.min(0.05, ((c1 - c0) * 0.3) / Math.max(1, cells.length - 1));
+        var latest = 0;
+        cells.forEach(function (cell, i) {
+          cell.delay = i * stagger;
+        });
+        var flipDur = Infinity;
+        cells.forEach(function (cell) {
+          if (cell.steps > 0) flipDur = Math.min(flipDur, (c1 - c0 - cell.delay) / cell.steps);
+        });
+        if (!isFinite(flipDur)) flipDur = 0.06;
 
-          function showLeaf(leaf, glyph, char, angle, shade) {
-            glyph.textContent = char;
-            leaf.style.opacity = "1";
-            leaf.style.transform = "rotateX(" + angle.toFixed(2) + "deg)";
-            leaf.style.filter = "brightness(" + shade + ")";
-          }
-
-          // Pure function of absolute composition time. No accumulator, no
-          // dependence on the previous frame — seeking to any t reconstructs
-          // the whole board from t alone.
-          function paint(t) {
-            for (var i = 0; i < cells.length; i++) {
-              var cell = cells[i];
-              var tLocal = t - i * stagger;
-              var raw = tLocal <= 0 ? 0 : tLocal / flipDur;
-              var count = Math.floor(raw);
-              var p = raw - count;
-              if (count >= cell.steps) {
-                count = cell.steps;
-                p = 0;
-              }
-
-              var outgoing = alphabet.charAt(count % N);
-              var incoming = alphabet.charAt((count + 1) % N);
-              var flipping = count < cell.steps && p > 0;
-
-              if (!flipping) {
-                cell.top.textContent = outgoing;
-                cell.bot.textContent = outgoing;
-                clearLeaf(cell.leafA, cell.glyphA);
-                clearLeaf(cell.leafB, cell.glyphB);
-                continue;
-              }
-
-              // The new character is already seated behind the falling flap:
-              // its top half shows, its bottom half is still hidden by the
-              // outgoing flap lying in the lower slot.
-              cell.top.textContent = incoming;
+        function clearLeaf(leaf, glyph) {
+          leaf.style.opacity = "0";
+          leaf.style.transform = "";
+          leaf.style.filter = "";
+          glyph.textContent = "";
+        }
+        function showLeaf(leaf, glyph, ch, angle, shade) {
+          glyph.textContent = ch;
+          leaf.style.opacity = "1";
+          leaf.style.transform = "rotateX(" + angle.toFixed(2) + "deg)";
+          leaf.style.filter = "brightness(" + shade + ")";
+        }
+        /* pure function of time: seeking to any t rebuilds the board from t alone */
+        function paint(t) {
+          for (var i = 0; i < cells.length; i++) {
+            var cell = cells[i];
+            var tLocal = t - c0 - cell.delay;
+            var raw = tLocal <= 0 ? 0 : tLocal / flipDur;
+            var count = Math.floor(raw);
+            var p = raw - count;
+            if (count >= cell.steps) {
+              count = cell.steps;
+              p = 0;
+            }
+            var outgoing = ALPHABET.charAt(count % N);
+            var incoming = ALPHABET.charAt((count + 1) % N);
+            if (!(count < cell.steps && p > 0)) {
+              cell.top.textContent = outgoing;
               cell.bot.textContent = outgoing;
-
-              var theta = 180 * p * p;
-              var shade = (1 - 0.5 * Math.sin(theta * DEG)).toFixed(3);
-              if (theta < 90) {
-                showLeaf(cell.leafA, cell.glyphA, outgoing, -theta, shade);
-                clearLeaf(cell.leafB, cell.glyphB);
-              } else {
-                clearLeaf(cell.leafA, cell.glyphA);
-                showLeaf(cell.leafB, cell.glyphB, incoming, 180 - theta, shade);
-              }
+              clearLeaf(cell.leafA, cell.glyphA);
+              clearLeaf(cell.leafB, cell.glyphB);
+              continue;
+            }
+            cell.top.textContent = incoming;
+            cell.bot.textContent = outgoing;
+            var theta = 180 * p * p;
+            var shade = (1 - 0.5 * Math.sin(theta * DEG)).toFixed(3);
+            if (theta < 90) {
+              showLeaf(cell.leafA, cell.glyphA, outgoing, -theta, shade);
+              clearLeaf(cell.leafB, cell.glyphB);
+            } else {
+              clearLeaf(cell.leafA, cell.glyphA);
+              showLeaf(cell.leafB, cell.glyphB, incoming, 180 - theta, shade);
             }
           }
-
-          var duration = parseFloat(document.getElementById("sf-root").dataset.duration) || 8;
-
-          // GSAP suppresses events on seek(), so onUpdate callbacks never fire
-          // during a render. A property setter on the tweened driver always
-          // runs, because GSAP writes the value itself.
-          var driverTime = 0;
-          var driver = {};
-          Object.defineProperty(driver, "t", {
-            configurable: true,
-            get: function () {
-              return driverTime;
-            },
-            set: function (value) {
-              driverTime = value;
-              paint(value);
-            },
-          });
-
-          var tl = gsap.timeline({ paused: true });
-          tl.to(driver, { t: duration, duration: duration, ease: "none" }, 0);
-
-          paint(0);
-
-          window.__timelines["split-flap-board"] = tl;
-        })();
-      </script>
-    </div>
+        }
+        var driverTime = 0;
+        var driver = {};
+        Object.defineProperty(driver, "t", {
+          get: function () {
+            return driverTime;
+          },
+          set: function (value) {
+            driverTime = value;
+            paint(value);
+          },
+        });
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(driver, { t: 0 }, { t: 30, duration: 30, ease: "none" }, 0);
+        tl.fromTo(board, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, Math.max(0, c0 - 0.2));
+        if (exit === "fade") tl.to(board, { opacity: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[2]) ? cues[2] : c1 + 3);
+        paint(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["split-flap-board"] = tl;
+      })();
+    </script>
   </body>
 </html>
 ```
@@ -391,14 +392,14 @@ That writes one file: `compositions/split-flap-board.html`.
 
 ## Add it to your video
 
-It runs for 3.5 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="split-flap-board"
   data-composition-src="compositions/split-flap-board.html"
   data-start="0"
-  data-duration="3.5"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -408,33 +409,9 @@ It runs for 3.5 seconds at 1920×1080. Paste this into your composition:
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
 
-## Variables
-
-Every one of these has a default, so the piece works untouched. Set the ones you
-want to change on the element:
-
-| Variable | Default | Accepts | What it does |
-| --- | --- | --- | --- |
-| `boardText` | `NOW BOARDING` | string |  |
-| `flapAlphabet` | ` ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'` | string |  |
-| `flipDuration` | `0.09` | 0.03s to 1.2s, step 0.01s |  |
-| `cellStagger` | `0.05` | 0s to 0.5s, step 0.01s |  |
-| `cellCount` | `12` | 1 to 24, step 1 |  |
-
-Set them with `data-variable-values` on the element that mounts it. These are the
-defaults, so this behaves exactly like the preview above until you change one:
-
-```html wrap
-<div
-  data-composition-id="split-flap-board"
-  data-composition-src="compositions/split-flap-board.html"
-  data-variable-values='{"boardText":"NOW BOARDING","flapAlphabet":" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'","flipDuration":0.09,"cellStagger":0.05,"cellCount":12}'
-></div>
-```
-
 {/* hf:generated-footer */}
 
-Tagged `text` `kinetic` `mechanical` `split-flap` `solari` `departure-board` `reveal`.
+Tagged `text` `kinetic` `mechanical` `split-flap` `title`.
 
 ## Related topics
 

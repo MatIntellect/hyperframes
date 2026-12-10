@@ -1,6 +1,6 @@
 ---
 title: "3D UI Reveal"
-description: "Perspective 3D reveal animation for UI elements"
+description: "The MatIntellect mark draws itself, then a Figma window with a MatIntellect app on the canvas rises, pushes in and tilts into 3D before flying away; the mark redraws with a tagline and an address pill. Tagline, address, cues and exit are variables; holds or fades."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>3D UI Reveal</h1>
-  <p>Perspective 3D reveal animation for UI elements</p>
+  <p>The MatIntellect mark draws itself, then a Figma window with a MatIntellect app on the canvas rises, pushes in and tilts into 3D before flying away; the mark redraws with a tagline and an address pill. Tagline, address, cues and exit are variables; holds or fades.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="ui-3d-reveal"
   compositionSrc="compositions/ui-3d-reveal.html"
   title="3D UI Reveal"
-  variables={[]}
-  meta={{"duration":13,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":2764}}
-  attribution={{"path":"registry/blocks/ui-3d-reveal","tags":["showcase","3d","reveal"]}}
+  variables={[{"id":"tagline","type":"string","role":"content","label":"Tagline","description":"Line under the mark at the end, typed in letter by letter.","maxLength":28,"default":"Ролик из записи за минуты."},{"id":"url","type":"string","role":"content","label":"Address pill","description":"Address in the pill under the tagline.","maxLength":24,"default":"matintellect.com"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the screen flies away and the closing mark starts drawing, 2 the block fades out (only when exit is fade). The motion before the first cue is sped up or slowed to land on it. Empty keeps 7.3 and 14.5.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the mark, tagline and address to the end of the mount; fade fades the block out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":2598}}
+  attribution={{"path":"registry/blocks/ui-3d-reveal","tags":["showcase","3d","reveal","figma","ui","logo"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/ui-3d-reveal/ui-3d-reveal.html"
 >
@@ -28,17 +28,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html ui-3d-reveal.html
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>ui-3d-reveal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block"
-      rel="stylesheet"
-    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       * {
@@ -52,7 +46,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background-color: #0a0a0f;
+        background-color: var(--bg, #0c1014);
       }
     </style>
   </head>
@@ -62,8 +56,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       data-width="1920"
       data-height="1080"
       data-start="0"
-      data-duration="13"
+      data-duration="30"
+      data-composition-variables='[{ "id": "tagline", "type": "string", "role": "content", "label": "Tagline", "description": "Line under the mark at the end, typed in letter by letter.", "maxLength": 28, "default": "Ролик из записи за минуты." }, { "id": "url", "type": "string", "role": "content", "label": "Address pill", "description": "Address in the pill under the tagline.", "maxLength": 24, "default": "matintellect.com" }, { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the screen flies away and the closing mark starts drawing, 2 the block fades out (only when exit is fade). The motion before the first cue is sped up or slowed to land on it. Empty keeps 7.3 and 14.5.", "default": "" }, { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the mark, tagline and address to the end of the mount; fade fades the block out.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }]'
     >
+      <!-- one wrapper for every layer: the vertical card moves it to the card centre -->
+      <div class="pl">
       <!-- Background: Figma outer canvas dark -->
       <div class="bg-base"></div>
       <div class="bg-glow" id="bgGlow"></div>
@@ -73,78 +70,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     ══════════════════════════════════════════ -->
       <div class="intro-layer" id="introLayer">
         <svg class="intro-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
-          <g class="intro-logo" transform="translate(865, 397.5)">
-            <!-- Fill layer -->
-            <path
-              class="il-fill il-fill-1"
-              d="M95 0H47.5C21.27 0 0 21.27 0 47.5S21.27 95 47.5 95H95V0Z"
-              fill="#F24E1E"
-              opacity="0"
-            />
-            <path
-              class="il-fill il-fill-2"
-              d="M95 0V95H142.5C168.73 95 190 73.73 190 47.5S168.73 0 142.5 0H95Z"
-              fill="#FF7262"
-              opacity="0"
-            />
-            <path
-              class="il-fill il-fill-3"
-              d="M95 95H47.5C21.27 95 0 116.27 0 142.5S21.27 190 47.5 190H95V95Z"
-              fill="#A259FF"
-              opacity="0"
-            />
-            <circle
-              class="il-fill il-fill-4"
-              cx="142.5"
-              cy="142.5"
-              r="47.5"
-              fill="#1ABCFE"
-              opacity="0"
-            />
-            <path
-              class="il-fill il-fill-5"
-              d="M47.5 190C21.27 190 0 211.27 0 237.5S21.27 285 47.5 285 95 263.73 95 237.5V190H47.5Z"
-              fill="#0ACF83"
-              opacity="0"
-            />
-            <!-- Stroke layer -->
-            <path
-              class="il-stroke il-stroke-1"
-              d="M95 0H47.5C21.27 0 0 21.27 0 47.5S21.27 95 47.5 95H95V0Z"
-              fill="none"
-              stroke="#F24E1E"
-              stroke-width="2"
-            />
-            <path
-              class="il-stroke il-stroke-2"
-              d="M95 0V95H142.5C168.73 95 190 73.73 190 47.5S168.73 0 142.5 0H95Z"
-              fill="none"
-              stroke="#FF7262"
-              stroke-width="2"
-            />
-            <path
-              class="il-stroke il-stroke-3"
-              d="M95 95H47.5C21.27 95 0 116.27 0 142.5S21.27 190 47.5 190H95V95Z"
-              fill="none"
-              stroke="#A259FF"
-              stroke-width="2"
-            />
-            <circle
-              class="il-stroke il-stroke-4"
-              cx="142.5"
-              cy="142.5"
-              r="47.5"
-              fill="none"
-              stroke="#1ABCFE"
-              stroke-width="2"
-            />
-            <path
-              class="il-stroke il-stroke-5"
-              d="M47.5 190C21.27 190 0 211.27 0 237.5S21.27 285 47.5 285 95 263.73 95 237.5V190H47.5Z"
-              fill="none"
-              stroke="#0ACF83"
-              stroke-width="2"
-            />
+          <g transform="translate(830 410) scale(0.6915)">
+            <g class="intro-logo">
+              <!-- Fill layer: the MatIntellect mark, light diamond with the dark M -->
+              <path class="il-fill il-fill-1" d="M188 0L376 188L188 376L0 188Z" fill="#EFEDEA" opacity="0" />
+              <path class="il-fill il-fill-2" d="M131.0063252258301 257.0V116.0H171.90156051635742L183.2952021789551 169.72222778320312L185.8366847229004 234.6449365234375H190.32819107055664L192.69342361450197 169.72222778320312L204.2633152770996 116.0H244.9936747741699V257.0H219.6594728088379V213.81311309814453L224.5432386779785 138.30956665039065H219.84135971069338L212.29099502563474 215.48461944580077L201.70472122192382 256.95450317382813H174.2839045715332L163.87388076782227 215.48461944580077L156.15864028930665 138.30956665039065H151.6330113220215L156.34052719116212 213.81311309814453V257.0Z" fill="#212121" opacity="0" />
+              <!-- Stroke layer -->
+              <path class="il-stroke il-stroke-1" d="M188 0L376 188L188 376L0 188Z" fill="none" stroke="#EFEDEA" stroke-width="3" />
+              <path class="il-stroke il-stroke-2" d="M131.0063252258301 257.0V116.0H171.90156051635742L183.2952021789551 169.72222778320312L185.8366847229004 234.6449365234375H190.32819107055664L192.69342361450197 169.72222778320312L204.2633152770996 116.0H244.9936747741699V257.0H219.6594728088379V213.81311309814453L224.5432386779785 138.30956665039065H219.84135971069338L212.29099502563474 215.48461944580077L201.70472122192382 256.95450317382813H174.2839045715332L163.87388076782227 215.48461944580077L156.15864028930665 138.30956665039065H151.6330113220215L156.34052719116212 213.81311309814453V257.0Z" fill="none" stroke="#EFEDEA" stroke-width="3" />
+            </g>
           </g>
         </svg>
       </div>
@@ -157,7 +91,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <!-- ═══════════════════════════════════════
              FRONT FACE — Figma Interface
         ═══════════════════════════════════════ -->
-          <div class="ui-card" id="uiCard">
+          <div class="ui-card" id="uiCard" data-layout-ignore>
             <!-- ── TOOLBAR ── -->
             <div class="fig-toolbar" id="figToolbar">
               <!-- Left: logo + tools -->
@@ -370,7 +304,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                         stroke-linecap="round"
                       />
                     </svg>
-                    <span>HeyGen — Home</span>
+                    <span>MatIntellect – Главная</span>
                   </div>
 
                   <div class="layer-item group-item indent-1">
@@ -544,20 +478,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
               <!-- CANVAS -->
               <div class="fig-canvas" id="figCanvas">
-                <div class="canvas-frame-label">HeyGen — Home</div>
+                <div class="canvas-frame-label">MatIntellect – Главная</div>
 
                 <!-- The artboard / HeyGen app.heygen.com — light mode -->
                 <div class="artboard" id="artboard">
                   <!-- ══ LEFT ICON NAV (56px) ══ -->
                   <div class="hg-icnav">
                     <div class="hg-iclogo">
-                      <img
-                        src="data:image/png;base64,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"
-                        width="30"
-                        height="30"
-                        style="display: block"
-                        alt="HeyGen"
-                      />
+                      <img src="assets/img/matintellect-avatar.svg" width="30" height="30" style="display: block" alt="MatIntellect" />
                     </div>
                     <div class="hg-icitem">
                       <svg viewBox="0 0 16 16" fill="none" width="16" height="16">
@@ -583,7 +511,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                           />
                         </svg>
                       </div>
-                      <span>Video Agent</span>
+                      <span>Монтажёр</span>
                     </div>
                     <div class="hg-icitem">
                       <svg viewBox="0 0 16 16" fill="none" width="16" height="16">
@@ -665,7 +593,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   <!-- ══ HISTORY PANEL (105px) ══ -->
                   <div class="hg-histpanel">
                     <div class="hg-histhead">
-                      <span>Video Agent</span>
+                      <span>Монтажёр</span>
                       <svg viewBox="0 0 14 14" fill="none" width="12" height="12">
                         <rect
                           x="1"
@@ -755,7 +683,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                     </div>
 
                     <!-- Hero heading -->
-                    <div class="hg-herotitle">Turn your ideas into<br />production-ready video</div>
+                    <div class="hg-herotitle">Ролик из записи<br />за минуты</div>
 
                     <!-- ─ Create card ─ -->
                     <div class="hg-createcard" id="hgCreateCard">
@@ -821,7 +749,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                         </div>
                       </div>
                       <!-- Input -->
-                      <div class="hg-cinput">Describe your video idea ...</div>
+                      <div class="hg-cinput">Опишите идею ролика…</div>
                       <!-- Bottom bar -->
                       <div class="hg-cbottom">
                         <div class="hg-cbleft">
@@ -1077,147 +1005,58 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     ══════════════════════════════════════════ -->
       <div class="outro-layer" id="outroLayer">
         <svg class="outro-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
-          <g class="outro-logo" transform="translate(880, 310)">
-            <!-- Fill layer -->
-            <path
-              class="ol-fill ol-fill-1"
-              d="M80 0H40C17.9 0 0 17.9 0 40S17.9 80 40 80H80V0Z"
-              fill="#F24E1E"
-              opacity="0"
-            />
-            <path
-              class="ol-fill ol-fill-2"
-              d="M80 0V80H120C142.1 80 160 62.1 160 40S142.1 0 120 0H80Z"
-              fill="#FF7262"
-              opacity="0"
-            />
-            <path
-              class="ol-fill ol-fill-3"
-              d="M80 80H40C17.9 80 0 97.9 0 120S17.9 160 40 160H80V80Z"
-              fill="#A259FF"
-              opacity="0"
-            />
-            <circle class="ol-fill ol-fill-4" cx="120" cy="120" r="40" fill="#1ABCFE" opacity="0" />
-            <path
-              class="ol-fill ol-fill-5"
-              d="M40 160C17.9 160 0 177.9 0 200S17.9 240 40 240 80 222.1 80 200V160H40Z"
-              fill="#0ACF83"
-              opacity="0"
-            />
-            <!-- Stroke layer -->
-            <path
-              class="ol-stroke ol-stroke-1"
-              d="M80 0H40C17.9 0 0 17.9 0 40S17.9 80 40 80H80V0Z"
-              fill="none"
-              stroke="#F24E1E"
-              stroke-width="2"
-            />
-            <path
-              class="ol-stroke ol-stroke-2"
-              d="M80 0V80H120C142.1 80 160 62.1 160 40S142.1 0 120 0H80Z"
-              fill="none"
-              stroke="#FF7262"
-              stroke-width="2"
-            />
-            <path
-              class="ol-stroke ol-stroke-3"
-              d="M80 80H40C17.9 80 0 97.9 0 120S17.9 160 40 160H80V80Z"
-              fill="none"
-              stroke="#A259FF"
-              stroke-width="2"
-            />
-            <circle
-              class="ol-stroke ol-stroke-4"
-              cx="120"
-              cy="120"
-              r="40"
-              fill="none"
-              stroke="#1ABCFE"
-              stroke-width="2"
-            />
-            <path
-              class="ol-stroke ol-stroke-5"
-              d="M40 160C17.9 160 0 177.9 0 200S17.9 240 40 240 80 222.1 80 200V160H40Z"
-              fill="none"
-              stroke="#0ACF83"
-              stroke-width="2"
-            />
+          <g transform="translate(840 310) scale(0.6383)">
+            <g class="outro-logo">
+              <!-- Fill layer: the MatIntellect mark, light diamond with the dark M -->
+              <path class="ol-fill ol-fill-1" d="M188 0L376 188L188 376L0 188Z" fill="#EFEDEA" opacity="0" />
+              <path class="ol-fill ol-fill-2" d="M131.0063252258301 257.0V116.0H171.90156051635742L183.2952021789551 169.72222778320312L185.8366847229004 234.6449365234375H190.32819107055664L192.69342361450197 169.72222778320312L204.2633152770996 116.0H244.9936747741699V257.0H219.6594728088379V213.81311309814453L224.5432386779785 138.30956665039065H219.84135971069338L212.29099502563474 215.48461944580077L201.70472122192382 256.95450317382813H174.2839045715332L163.87388076782227 215.48461944580077L156.15864028930665 138.30956665039065H151.6330113220215L156.34052719116212 213.81311309814453V257.0Z" fill="#212121" opacity="0" />
+              <!-- Stroke layer -->
+              <path class="ol-stroke ol-stroke-1" d="M188 0L376 188L188 376L0 188Z" fill="none" stroke="#EFEDEA" stroke-width="3" />
+              <path class="ol-stroke ol-stroke-2" d="M131.0063252258301 257.0V116.0H171.90156051635742L183.2952021789551 169.72222778320312L185.8366847229004 234.6449365234375H190.32819107055664L192.69342361450197 169.72222778320312L204.2633152770996 116.0H244.9936747741699V257.0H219.6594728088379V213.81311309814453L224.5432386779785 138.30956665039065H219.84135971069338L212.29099502563474 215.48461944580077L201.70472122192382 256.95450317382813H174.2839045715332L163.87388076782227 215.48461944580077L156.15864028930665 138.30956665039065H151.6330113220215L156.34052719116212 213.81311309814453V257.0Z" fill="none" stroke="#EFEDEA" stroke-width="3" />
+            </g>
           </g>
 
           <!-- Tagline — individual tspan letters for stagger -->
-          <text class="outro-tagline" x="960" y="648" text-anchor="middle">
-            <tspan class="otl">N</tspan>
-            <tspan class="otl">o</tspan>
-            <tspan class="otl">t</tspan>
-            <tspan class="otl">h</tspan>
-            <tspan class="otl">i</tspan>
-            <tspan class="otl">n</tspan>
-            <tspan class="otl">g</tspan>
-            <tspan class="otl"></tspan>
-            <tspan class="otl">g</tspan>
-            <tspan class="otl">r</tspan>
-            <tspan class="otl">e</tspan>
-            <tspan class="otl">a</tspan>
-            <tspan class="otl">t</tspan>
-            <tspan class="otl"></tspan>
-            <tspan class="otl">i</tspan>
-            <tspan class="otl">s</tspan>
-            <tspan class="otl"></tspan>
-            <tspan class="otl">m</tspan>
-            <tspan class="otl">a</tspan>
-            <tspan class="otl">d</tspan>
-            <tspan class="otl">e</tspan>
-            <tspan class="otl"></tspan>
-            <tspan class="otl">a</tspan>
-            <tspan class="otl">l</tspan>
-            <tspan class="otl">o</tspan>
-            <tspan class="otl">n</tspan>
-            <tspan class="otl">e</tspan>
-            <tspan class="otl">.</tspan>
-          </text>
+          <text class="outro-tagline" x="960" y="648" text-anchor="middle"></text>
 
           <!-- URL pill -->
-          <rect
-            class="url-border"
-            x="885"
-            y="688"
-            width="150"
-            height="40"
-            rx="20"
-            fill="none"
-            stroke="#3C3C3C"
-            stroke-width="1.5"
-          />
-          <rect
-            class="url-bg"
-            x="885"
-            y="688"
-            width="150"
-            height="40"
-            rx="20"
-            fill="#2C2C2C"
-            opacity="0"
-          />
-          <text
-            class="url-text"
-            x="960"
-            y="713"
-            text-anchor="middle"
-            fill="#868686"
-            font-size="16"
-            font-weight="400"
-            opacity="0"
-          >
-            figma.com
-          </text>
+          <rect class="url-border" pathLength="100" x="0" y="688" width="0" height="56" rx="28" fill="none" stroke="#3C3C3C" stroke-width="1.5" />
+          <rect class="url-bg" x="0" y="688" width="0" height="56" rx="28" fill="#2C2C2C" opacity="0" />
+          <text class="url-text" x="960" y="726" text-anchor="middle" fill="#a0a0a6" font-size="28" font-weight="500" opacity="0"></text>
         </svg>
       </div>
+      </div>
+      
 
-      <!-- Fade to black -->
-      <div class="outro-fade" id="outroFade"></div>
 
       <style>
-        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+        @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
 
         /*
         Figma palette:
@@ -1242,15 +1081,21 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           width: 1920px;
           height: 1080px;
           overflow: hidden;
-          font-family: "Inter", sans-serif;
-          background: #111111;
+          font-family: "Montserrat", sans-serif;
+          background: var(--bg, #0c1014);
         }
 
         /* ── Background ── */
+        [data-composition-id="ui-3d-reveal"] .pl {
+          position: absolute;
+          inset: 0;
+        }
+        
+
         [data-composition-id="ui-3d-reveal"] .bg-base {
           position: absolute;
           inset: 0;
-          background: #111111;
+          background: var(--bg, #0c1014);
         }
 
         [data-composition-id="ui-3d-reveal"] .bg-glow {
@@ -1259,12 +1104,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           background:
             radial-gradient(
               ellipse 900px 600px at 50% 52%,
-              rgba(24, 160, 251, 0.06) 0%,
+              color-mix(in srgb, var(--accent, #ff0000) 6%, transparent) 0%,
               transparent 65%
             ),
             radial-gradient(
               ellipse 500px 300px at 20% 75%,
-              rgba(162, 89, 255, 0.04) 0%,
+              color-mix(in srgb, var(--accent, #ff0000) 3%, transparent) 0%,
               transparent 60%
             );
           pointer-events: none;
@@ -1288,7 +1133,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           border-radius: 24px;
           background: radial-gradient(
             ellipse at 50% 50%,
-            rgba(24, 160, 251, 0.18) 0%,
+            color-mix(in srgb, var(--accent, #ff0000) 16%, transparent) 0%,
             transparent 65%
           );
           filter: blur(50px);
@@ -1312,7 +1157,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           border: 1px solid rgba(255, 255, 255, 0.1);
           position: relative;
           box-shadow:
-            inset -1px 0 0 rgba(24, 160, 251, 0.2),
+            inset -1px 0 0 color-mix(in srgb, var(--accent, #ff0000) 20%, transparent),
             0 40px 120px rgba(0, 0, 0, 0.7);
         }
 
@@ -1327,9 +1172,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           transform: rotateY(90deg);
           background: linear-gradient(
             to right,
-            rgba(80, 160, 255, 0.4) 0%,
-            rgba(40, 100, 200, 0.2) 40%,
-            rgba(10, 20, 50, 0.9) 100%
+            rgba(255, 70, 70, 0.4) 0%,
+            rgba(160, 30, 30, 0.2) 40%,
+            rgba(24, 12, 14, 0.9) 100%
           );
           border-radius: 3px 2px 2px 3px;
         }
@@ -1738,7 +1583,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-size: 9px;
           color: #18a0fb;
           white-space: nowrap;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           font-weight: 500;
         }
 
@@ -1833,13 +1678,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-size: 10px;
           color: #555;
           flex-shrink: 0;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
 
         [data-composition-id="ui-3d-reveal"] .prop-val {
           font-size: 11px;
           color: #e8e8e8;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
 
         [data-composition-id="ui-3d-reveal"] .fill-row {
@@ -1859,14 +1704,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         [data-composition-id="ui-3d-reveal"] .fill-hex {
           font-size: 11px;
           color: #e8e8e8;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           flex: 1;
         }
 
         [data-composition-id="ui-3d-reveal"] .fill-pct {
           font-size: 11px;
           color: #868686;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
 
         [data-composition-id="ui-3d-reveal"] .prop-empty {
@@ -1935,7 +1780,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         [data-composition-id="ui-3d-reveal"] .hg-icitem span {
           font-size: 7px;
           color: inherit;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           text-align: center;
           line-height: 1;
         }
@@ -1967,7 +1812,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           display: flex;
           align-items: center;
           justify-content: center;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
 
         /* ── History panel (120px) ── */
@@ -1992,7 +1837,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-weight: 600;
           color: #111;
           border-bottom: 1px solid #efefef;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
         [data-composition-id="ui-3d-reveal"] .hg-newitem {
           display: flex;
@@ -2006,7 +1851,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-weight: 500;
           color: #1a1a1a;
           flex-shrink: 0;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
         [data-composition-id="ui-3d-reveal"] .hg-histcat {
           font-size: 7px;
@@ -2015,7 +1860,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           letter-spacing: 0.06em;
           padding: 9px 10px 3px;
           flex-shrink: 0;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
         [data-composition-id="ui-3d-reveal"] .hg-histrow {
           padding: 3.5px 10px;
@@ -2025,7 +1870,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           overflow: hidden;
           text-overflow: ellipsis;
           flex-shrink: 0;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
 
         /* ── Main content (359px) ── */
@@ -2072,7 +1917,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-weight: 700;
           padding: 1.5px 3px;
           border-radius: 8px;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           border: 1.5px solid white;
         }
         [data-composition-id="ui-3d-reveal"] .hg-herotitle {
@@ -2082,7 +1927,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           line-height: 1.22;
           letter-spacing: -0.04em;
           margin-bottom: 12px;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           padding-right: 84px;
           margin-top: 2px;
         }
@@ -2126,7 +1971,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-size: 8px;
           color: #9ca3af;
           font-weight: 500;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
         [data-composition-id="ui-3d-reveal"] .hg-selbox {
           display: flex;
@@ -2147,7 +1992,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-size: 9px;
           font-weight: 500;
           color: #1a1a1a;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
         [data-composition-id="ui-3d-reveal"] .hg-voicebars {
           display: flex;
@@ -2176,7 +2021,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           padding: 10px 12px 8px;
           font-size: 10px;
           color: #c4c4c4;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
         [data-composition-id="ui-3d-reveal"] .hg-cbottom {
           display: flex;
@@ -2217,7 +2062,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-size: 9px;
           font-weight: 500;
           color: #374151;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           cursor: default;
         }
         [data-composition-id="ui-3d-reveal"] .hg-submitbtn {
@@ -2245,7 +2090,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           color: #111;
           margin-bottom: 7px;
           flex-shrink: 0;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
         }
         [data-composition-id="ui-3d-reveal"] .hg-spills {
           display: flex;
@@ -2262,7 +2107,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           border: 1.5px solid #e0e0e3;
           border-radius: 20px;
           color: #555;
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           cursor: default;
         }
         [data-composition-id="ui-3d-reveal"] .hg-spactive {
@@ -2288,7 +2133,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           font-size: 6px;
           font-weight: 700;
           color: rgba(255, 255, 255, 0.85);
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           letter-spacing: 0.04em;
           line-height: 1.3;
           text-transform: uppercase;
@@ -2333,7 +2178,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           stroke-linejoin: round;
         }
         [data-composition-id="ui-3d-reveal"] .outro-tagline {
-          font-family: "Inter", sans-serif;
+          font-family: "Montserrat", sans-serif;
           font-size: 42px;
           font-weight: 500;
           fill: #fff;
@@ -2343,28 +2188,60 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           opacity: 0;
         }
         [data-composition-id="ui-3d-reveal"] .url-border {
-          stroke-dasharray: 500;
-          stroke-dashoffset: 500;
+          stroke-dasharray: 100;
+          stroke-dashoffset: 100;
         }
 
         /* ══ OUTRO FADE OVERLAY ══ */
-        [data-composition-id="ui-3d-reveal"] .outro-fade {
-          position: absolute;
-          inset: 0;
-          background: #000;
-          opacity: 0;
-          z-index: 20;
-          pointer-events: none;
-        }
       </style>
 
       <script>
         (function () {
           var S = '[data-composition-id="ui-3d-reveal"]';
           var tl = gsap.timeline({ paused: true });
+          var V =
+            window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+              ? window.__hyperframes.getVariables()
+              : {};
+          function text(v, fb) {
+            return typeof v === "string" && v.trim() ? v.trim() : fb;
+          }
+
+          // tagline: one tspan per letter for the stagger; a space is a no-break space, so the
+          // words keep their gaps (plain spaces in separate tspans collapse away)
+          var tagEl = document.querySelector(S + " .outro-tagline");
+          text(V.tagline, "Ролик из записи за минуты.")
+            .split("")
+            .forEach(function (ch) {
+              var t = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+              t.setAttribute("class", "otl");
+              t.textContent = ch === " " ? "\u00a0" : ch;
+              tagEl.appendChild(t);
+            });
+          // address pill: as wide as its text plus 28 px a side, centred under the tagline
+          var urlEl = document.querySelector(S + " .url-text");
+          urlEl.textContent = text(V.url, "matintellect.com");
+          // measured on a canvas from the computed font, not with getComputedTextLength: the runtime
+          // keeps a host that starts later display:none, where SVG text measures 0 and the pill
+          // collapses to a 56 px circle when fonts.ready re-runs this after the host is hidden again
+          var pillCtx = document.createElement("canvas").getContext("2d");
+          function layoutPill() {
+            var cs = getComputedStyle(urlEl);
+            pillCtx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+            pillCtx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+            var w = pillCtx.measureText(urlEl.textContent).width + 56;
+            var x = parseFloat(urlEl.getAttribute("x")) - w / 2;
+            document.querySelectorAll(S + " .url-border, " + S + " .url-bg").forEach(function (r) {
+              r.setAttribute("x", x);
+              r.setAttribute("width", w);
+            });
+          }
+          layoutPill();
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPill);
 
           var wrapper = document.querySelector(S + " .card-wrapper");
           var scene = document.querySelector(S + " .scene");
+          
           var cardGlow = document.querySelector(S + " .card-glow");
 
           // ── Calculate intro stroke lengths ──
@@ -2413,37 +2290,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           // Stroke draw cascade → color fill flash → scale to 0
           // ═════════════════════════════════════════════════════
 
-          tl.to(
-            S + " .il-stroke-1",
-            { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" },
-            0.0,
-          );
-          tl.to(
-            S + " .il-stroke-2",
-            { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" },
-            0.06,
-          );
-          tl.to(
-            S + " .il-stroke-3",
-            { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" },
-            0.12,
-          );
-          tl.to(
-            S + " .il-stroke-4",
-            { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" },
-            0.18,
-          );
-          tl.to(
-            S + " .il-stroke-5",
-            { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" },
-            0.24,
-          );
-
-          tl.to(S + " .il-fill-1", { opacity: 1, duration: 0.08 }, 0.5);
-          tl.to(S + " .il-fill-2", { opacity: 1, duration: 0.08 }, 0.54);
-          tl.to(S + " .il-fill-3", { opacity: 1, duration: 0.08 }, 0.58);
-          tl.to(S + " .il-fill-4", { opacity: 1, duration: 0.08 }, 0.62);
-          tl.to(S + " .il-fill-5", { opacity: 1, duration: 0.08 }, 0.66);
+          document.querySelectorAll(S + " .il-stroke").forEach(function (el, i) {
+            tl.to(el, { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" }, i * 0.12);
+          });
+          document.querySelectorAll(S + " .il-fill").forEach(function (el, i) {
+            tl.to(el, { opacity: 1, duration: 0.08 }, 0.5 + i * 0.08);
+          });
           tl.to(S + " .il-stroke", { opacity: 0.3, duration: 0.15 }, 0.6);
 
           // Scale the logo down to nothing
@@ -2452,7 +2304,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             S + " .intro-logo",
             {
               scale: 0,
-              transformOrigin: "95px 142.5px",
+              transformOrigin: "188px 188px",
               duration: 0.35,
               ease: "power2.in",
             },
@@ -2697,44 +2549,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           tl.set(S + " .outro-layer", { opacity: 1 }, O);
 
           // Stroke draw cascade
-          tl.to(
-            S + " .ol-stroke-1",
-            { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" },
-            O + 0.0,
-          );
-          tl.to(
-            S + " .ol-stroke-2",
-            { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" },
-            O + 0.15,
-          );
-          tl.to(
-            S + " .ol-stroke-3",
-            { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" },
-            O + 0.3,
-          );
-          tl.to(
-            S + " .ol-stroke-4",
-            { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" },
-            O + 0.45,
-          );
-          tl.to(
-            S + " .ol-stroke-5",
-            { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" },
-            O + 0.6,
-          );
-
-          // Color fill cascade
-          tl.to(S + " .ol-fill-1", { opacity: 1, duration: 0.15, ease: "power1.out" }, O + 1.4);
-          tl.to(S + " .ol-fill-2", { opacity: 1, duration: 0.15, ease: "power1.out" }, O + 1.55);
-          tl.to(S + " .ol-fill-3", { opacity: 1, duration: 0.15, ease: "power1.out" }, O + 1.7);
-          tl.to(S + " .ol-fill-4", { opacity: 1, duration: 0.15, ease: "power1.out" }, O + 1.85);
-          tl.to(S + " .ol-fill-5", { opacity: 1, duration: 0.15, ease: "power1.out" }, O + 2.0);
+          document.querySelectorAll(S + " .ol-stroke").forEach(function (el, i) {
+            tl.to(el, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, O + i * 0.3);
+          });
+          document.querySelectorAll(S + " .ol-fill").forEach(function (el, i) {
+            tl.to(el, { opacity: 1, duration: 0.15, ease: "power1.out" }, O + 1.4 + i * 0.3);
+          });
           tl.to(S + " .ol-stroke", { opacity: 0.3, duration: 0.4, ease: "none" }, O + 1.8);
 
           // Subtle scale settle
           tl.fromTo(
             S + " .outro-logo",
-            { scale: 1, transformOrigin: "80px 120px" },
+            { scale: 1, transformOrigin: "188px 188px" },
             { scale: 1.04, duration: 0.2, ease: "power2.out" },
             O + 2.3,
           );
@@ -2742,7 +2568,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             S + " .outro-logo",
             {
               scale: 1,
-              transformOrigin: "80px 120px",
+              transformOrigin: "188px 188px",
               duration: 0.2,
               ease: "power2.inOut",
             },
@@ -2773,19 +2599,27 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           tl.to(S + " .url-bg", { opacity: 1, duration: 0.15 }, O + 4.15);
           tl.to(S + " .url-text", { opacity: 1, duration: 0.2 }, O + 4.2);
 
-          // Fade to black
-          tl.to(
-            S + " .outro-fade",
-            {
-              opacity: 1,
-              duration: 0.6,
-              ease: "none",
-            },
-            O + 4.8,
-          );
+          /* cues: the stretch before the screen flies away runs at the speed that lands it on cue 1;
+             the closing mark, tagline and address then play as authored and hold to the end */
+          var exit = V.exit === "fade" ? "fade" : "none";
+          var cues = String(V.cues || "")
+            .split(",")
+            .map(function (v) {
+              return parseFloat(v);
+            });
+          var FLY = 7.3;
+          var c0 = isFinite(cues[0]) && cues[0] >= 1.5 ? cues[0] : FLY;
+          var master = gsap.timeline({ paused: true });
+          master.to(tl, { time: FLY, duration: c0, ease: "none" }, 0);
+          master.to(tl, { time: tl.duration(), duration: tl.duration() - FLY, ease: "none" }, c0);
+          if (exit === "fade") {
+            var out = isFinite(cues[1]) && cues[1] > c0 + 5 ? cues[1] : c0 + 7.2;
+            master.to(S, { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, out);
+          }
+          master.set({}, {}, 30);
 
           window.__timelines = window.__timelines || {};
-          window.__timelines["ui-3d-reveal"] = tl;
+          window.__timelines["ui-3d-reveal"] = master;
         })();
       </script>
     </div>
@@ -2799,7 +2633,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add ui-3d-reveal" item="ui-3d-reveal" />
 
-That writes one file: `compositions/ui-3d-reveal.html`.
+That writes `compositions/ui-3d-reveal.html`, plus 1 supporting file under `assets/img/`.
 
 </CatalogSlot>
 
@@ -2809,14 +2643,14 @@ That writes one file: `compositions/ui-3d-reveal.html`.
 
 ## Add it to your video
 
-It runs for 13 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="ui-3d-reveal"
   data-composition-src="compositions/ui-3d-reveal.html"
   data-start="0"
-  data-duration="13"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -2828,7 +2662,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `showcase` `3d` `reveal`.
+Tagged `showcase` `3d` `reveal` `figma` `ui` `logo`.
 
 ## Related topics
 

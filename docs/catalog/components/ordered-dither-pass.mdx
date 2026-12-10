@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="ordered-dither-pass"
   compositionSrc="compositions/components/ordered-dither-pass.html"
   title="Ordered Dither Pass"
-  variables={[{"id":"matrix","type":"enum","role":"style","label":"Matrix","description":"Bayer matrix size: 2 is the coarsest crosshatch, 8 the smoothest ordered grain.","default":"4","options":[{"value":"2","label":"2 x 2"},{"value":"4","label":"4 x 4"},{"value":"8","label":"8 x 8"}]},{"id":"direction","type":"enum","role":"timing","label":"Direction","description":"in resolves noise to clean; out dissolves clean to noise and holds it.","default":"in","options":[{"value":"in","label":"Noise to clean"},{"value":"out","label":"Clean to noise"}]},{"id":"levels","type":"number","role":"style","label":"Levels","description":"Quantization levels per color channel during the dithered phase.","default":2,"min":2,"max":6,"step":1},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Light tone of the 2-tone noise phase: green rides --brand, blue rides --accent, violet rides --accent-2.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the final state holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":511}}
-  attribution={{"path":"registry/components/ordered-dither-pass","tags":["motion-primitive","experiment","texture","dither","transition","quantize"]}}
+  variables={[{"id":"matrix","type":"enum","role":"style","label":"Matrix","description":"Bayer matrix size: 2 is the coarsest crosshatch, 8 the smoothest ordered grain.","default":"4","options":[{"value":"2","label":"2 x 2"},{"value":"4","label":"4 x 4"},{"value":"8","label":"8 x 8"}]},{"id":"direction","type":"enum","role":"timing","label":"Direction","description":"in resolves noise to clean; out dissolves clean to noise and holds it.","default":"in","options":[{"value":"in","label":"Noise to clean"},{"value":"out","label":"Clean to noise"}]},{"id":"levels","type":"number","role":"style","label":"Levels","description":"Quantization levels per color channel during the dithered phase.","default":2,"min":2,"max":6,"step":1},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the final state holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":533}}
+  attribution={{"path":"registry/components/ordered-dither-pass","tags":["motion-primitive","experiment","texture","dither","transition","quantize","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/ordered-dither-pass/ordered-dither-pass.html"
 >
@@ -37,7 +37,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   frame re-derives each output pixel from (source pixel, Bayer threshold,
   the animated dither amount), so the pass is stateless per frame. With
   direction "in" the image emerges from pure 2-tone noise (theme bg vs
-  accent) into posterized color and finally clean; "out" runs the same
+  fg) into posterized color and finally clean; "out" runs the same
   ramp in reverse and holds the noise. Explicitly ordered (parallel,
   frame-independent) dithering, never error diffusion.
 
@@ -60,9 +60,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       out dissolves clean to noise and holds it.
     - levels (2-6, default 2): quantization levels per color channel
       during the dithered phase.
-    - accent ("green" | "blue" | "violet", default "green"): the light
-      tone of the 2-tone noise phase; green rides --brand, blue rides
-      --accent, violet rides --accent-2.
+    The light tone of the 2-tone noise phase is --fg: red noise is red
+    dithered into the dark ground (reads maroon) and crosses pink on its
+    way to the clean image, so the noise stays neutral.
     - exit ("none" | "fade" | "up", default "none"): frame roots own
       transitions; the default holds the final state to the cut.
 
@@ -89,11 +89,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="ordered-dither-pass"
   data-composition-duration="3.5"
   data-composition-variables='[
-    { "id": "matrix", "type": "enum", "role": "style", "label": "Matrix", "description": "Bayer matrix size: 2 is the coarsest crosshatch, 8 the smoothest ordered grain.", "default": "4", "options": [{ "value": "2", "label": "2 x 2" }, { "value": "4", "label": "4 x 4" }, { "value": "8", "label": "8 x 8" }] },
-    { "id": "direction", "type": "enum", "role": "timing", "label": "Direction", "description": "in resolves noise to clean; out dissolves clean to noise and holds it.", "default": "in", "options": [{ "value": "in", "label": "Noise to clean" }, { "value": "out", "label": "Clean to noise" }] },
-    { "id": "levels", "type": "number", "role": "style", "label": "Levels", "description": "Quantization levels per color channel during the dithered phase.", "default": 2, "min": 2, "max": 6, "step": 1 },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Light tone of the 2-tone noise phase: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the final state holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "matrix", "type": "enum", "role": "style", "label": "Matrix", "description": "Bayer matrix size: 2 is the coarsest crosshatch, 8 the smoothest ordered grain.", "default": "4", "options": [{"value": "2", "label": "2 x 2"}, {"value": "4", "label": "4 x 4"}, {"value": "8", "label": "8 x 8"}]},
+    {"id": "direction", "type": "enum", "role": "timing", "label": "Direction", "description": "in resolves noise to clean; out dissolves clean to noise and holds it.", "default": "in", "options": [{"value": "in", "label": "Noise to clean"}, {"value": "out", "label": "Clean to noise"}]},
+    {"id": "levels", "type": "number", "role": "style", "label": "Levels", "description": "Quantization levels per color channel during the dithered phase.", "default": 2, "min": 2, "max": 6, "step": 1},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the final state holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -104,6 +103,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="ordered-dither-pass" data-duration="3.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -116,8 +147,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, "Inter", system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
           }
 
@@ -154,6 +185,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("ordered-dither-pass-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -177,30 +216,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var direction = vars.direction === "out" ? "out" : "in";
             var levels = Math.round(num(vars.levels, 2, 2, 6));
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
-            // Each enum choice routes to a DIFFERENT contract token so the
-            // variable stays meaningful under a theme.
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
-            // Bundler mirrors composition variables as scoped CSS custom
-            // props; when this unit's accent variable shadows the --accent
-            // token ("blue" is a valid CSS color), fall back to the literal.
-            var computedAccent = getComputedStyle(root).getPropertyValue("--accent").trim();
-            if (
-              computedAccent === "green" ||
-              computedAccent === "blue" ||
-              computedAccent === "violet"
-            ) {
-              accentColors.blue = "#61a8ff";
-            }
 
             // Envelope.
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3.5",
+              ),
+            );
             var OUT = exit === "none" ? 0 : 0.45;
             var RAMP_AT = 0.4;
             var RAMP = Math.min(1.6, Math.max(0.6, duration - OUT - RAMP_AT - 0.4));
@@ -237,21 +261,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(color);
               return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : fallback;
             }
-            var bgColor = resolveColor("var(--bg, #0b0c0e)", "#0b0c0e");
-            var bgRgb = parseRgb(bgColor, [11, 12, 14]);
+            var bgColor = resolveColor("var(--bg, #0c1014)", "#0c1014");
+            var bgRgb = parseRgb(bgColor, [12, 16, 20]);
             var accentRgb = parseRgb(
-              resolveColor(accentColors[accent], "#71f5a7"),
-              [113, 245, 167],
+              resolveColor("var(--fg, #f2f2f2)", "#f2f2f2"),
+              [242, 242, 242],
             );
-            var monoFamily = (function () {
-              var probe = hostDoc.createElement("span");
-              probe.style.fontFamily =
-                'var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace)';
-              root.appendChild(probe);
-              var out = getComputedStyle(probe).fontFamily || "monospace";
-              probe.remove();
-              return out;
-            })();
 
             // Bayer matrix, generated recursively; thresholds normalized to
             // (i + 0.5) / n^2 in [0, 1).
@@ -291,6 +306,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             var srcData = null; // Uint8ClampedArray, fixed after raster
             var rasterReady = false;
+            // The first seek waits for the raster (path-tracing.md:27): the slot snapshot and the
+            // monogram font load asynchronously, and frames captured before them were empty.
+            var rasterResolve;
+            var rasterDone = new Promise(function (resolve) {
+              rasterResolve = resolve;
+            });
 
             function paintMonogram(target, w, h) {
               var m = Math.min(w, h);
@@ -299,28 +320,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               var tile = m * 0.62;
               var x = (w - tile) / 2;
               var y = (h - tile) / 2;
-              target.fillStyle = resolveColor(
-                "color-mix(in srgb, var(--surface, #14171c) 72%, " + accentColors[accent] + ")",
-                "#1a2a22",
-              );
+              target.fillStyle = resolveColor("var(--surface, #18181a)", "#18181a");
               target.beginPath();
               if (target.roundRect) target.roundRect(x, y, tile, tile, m * 0.06);
               else target.rect(x, y, tile, tile);
               target.fill();
-              target.fillStyle = resolveColor(
-                "color-mix(in srgb, var(--fg, #f8fafc) 30%, " + accentColors[accent] + ")",
-                "#a8f5c8",
-              );
-              target.font = "600 " + Math.round(m * 0.36) + "px " + monoFamily;
+              target.fillStyle = resolveColor("var(--fg, #f2f2f2)", "#f2f2f2");
+              target.font = "600 " + Math.round(m * 0.36) + "px Montserrat, sans-serif";
               target.textAlign = "center";
               target.textBaseline = "middle";
-              target.fillText("H", w / 2, h / 2 + m * 0.014);
+              target.fillText("М", w / 2, h / 2 + m * 0.014);
             }
 
             function finishRaster() {
               srcData = rctx.getImageData(0, 0, bufW, bufH).data;
               rasterReady = true;
               root.setAttribute("data-odp-raster", "ready");
+              rasterResolve();
               paint(tl ? tl.time() : 0);
             }
 
@@ -423,10 +439,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               };
               snapshot.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
             } else {
-              paintMonogram(rctx, bufW, bufH);
-              srcData = rctx.getImageData(0, 0, bufW, bufH).data;
-              rasterReady = true;
-              root.setAttribute("data-odp-raster", "ready");
+              // The monogram letter is Montserrat: draw it once the face is loaded.
+              document.fonts
+                .load("600 " + Math.round(Math.min(bufW, bufH) * 0.36) + "px Montserrat", "М")
+                .then(function () {
+                  paintMonogram(rctx, bufW, bufH);
+                  finishRaster();
+                });
             }
 
             var outImage = rctx.createImageData(bufW, bufH);
@@ -532,6 +551,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             paint(0);
             window.__timelines = window.__timelines || {};
             window.__timelines["ordered-dither-pass"] = tl;
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["ordered-dither-pass"] = rasterDone;
           })();
         </script>
       </div>
@@ -571,7 +593,6 @@ want to change on the element:
 | `matrix` | `4` | `2`, `4`, `8` | Bayer matrix size: 2 is the coarsest crosshatch, 8 the smoothest ordered grain. |
 | `direction` | `in` | `in`, `out` | in resolves noise to clean; out dissolves clean to noise and holds it. |
 | `levels` | `2` | 2 to 6, step 1 | Quantization levels per color channel during the dithered phase. |
-| `accent` | `green` | `green`, `blue`, `violet` | Light tone of the 2-tone noise phase: green rides --brand, blue rides --accent, violet rides --accent-2. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the final state holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -581,13 +602,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="ordered-dither-pass"
   data-composition-src="compositions/components/ordered-dither-pass.html"
-  data-variable-values='{"matrix":"4","direction":"in","levels":2,"accent":"green","exit":"none"}'
+  data-variable-values='{"matrix":"4","direction":"in","levels":2,"exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `experiment` `texture` `dither` `transition` `quantize`.
+Tagged `motion-primitive` `experiment` `texture` `dither` `transition` `quantize` `vertical`.
 
 ## Related topics
 

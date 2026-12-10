@@ -1,6 +1,6 @@
 ---
 title: "Halftone Field"
-description: "A full-bleed halftone light field: a grid of dots whose size and colour track a slow flowing simplex-noise field, so broad bands of light sweep across a mostly-black frame like a giant LED wall showing a plasma. Built to run under type."
+description: "A full-bleed halftone light field on the brand ground: a grid of dots whose size and colour track a slow flowing simplex-noise field, so broad bands of grey, red and white light sweep across a mostly dark frame like an LED wall. Built to run under type. Palette, cell size, flow and cues are variables; holds 30 s or fades."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Halftone Field</h1>
-  <p>A full-bleed halftone light field: a grid of dots whose size and colour track a slow flowing simplex-noise field, so broad bands of light sweep across a mostly-black frame like a giant LED wall showing a plasma. Built to run under type.</p>
+  <p>A full-bleed halftone light field on the brand ground: a grid of dots whose size and colour track a slow flowing simplex-noise field, so broad bands of grey, red and white light sweep across a mostly dark frame like an LED wall. Built to run under type. Palette, cell size, flow and cues are variables; holds 30 s or fades.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="halftone-field"
   compositionSrc="compositions/halftone-field.html"
   title="Halftone Field"
-  variables={[{"id":"frequency","type":"number","label":"Field frequency","default":2,"min":1,"max":10,"step":0.1},{"id":"speed","type":"number","label":"Flow speed","default":5,"min":0,"max":10,"step":0.1},{"id":"cellSize","type":"number","label":"Cell size","default":54,"min":1,"max":100,"step":1},{"id":"gamma","type":"number","label":"Gamma (midtone crush)","default":12,"min":1,"max":20,"step":0.1},{"id":"paletteBias","type":"number","label":"Palette bias","default":2,"min":0,"max":20,"step":0.5},{"id":"palette1","type":"color","label":"Palette stop 1 (lows)","default":"#00AAFF"},{"id":"palette2","type":"color","label":"Palette stop 2","default":"#C2FF67"},{"id":"palette3","type":"color","label":"Palette stop 3","default":"#6600FF"},{"id":"palette4","type":"color","label":"Palette stop 4 (crests)","default":"#000000"},{"id":"background","type":"color","label":"Background","default":"#000000"},{"id":"quantize","type":"boolean","label":"Quantise to 30fps (stepped)","default":false}]}
-  meta={{"duration":10,"width":1920,"height":1080,"category":"Texture","badge":"Experimental","codeLines":378}}
-  attribution={{"path":"registry/blocks/halftone-field","tags":["webgl","shader","background","texture","halftone"]}}
+  variables={[{"id":"frequency","type":"number","label":"Field frequency","default":2,"min":1,"max":10,"step":0.1},{"id":"speed","type":"number","label":"Flow speed","default":5,"min":0,"max":10,"step":0.1},{"id":"cellSize","type":"number","label":"Cell size","default":54,"min":1,"max":100,"step":1},{"id":"gamma","type":"number","label":"Gamma (midtone crush)","default":12,"min":1,"max":20,"step":0.1},{"id":"paletteBias","type":"number","label":"Palette bias","default":2,"min":0,"max":20,"step":0.5},{"id":"palette1","type":"string","role":"style","label":"Palette stop 1 (lows)","description":"Any CSS colour; by default the theme token --border.","default":"var(--border, #2e2e32)"},{"id":"palette2","type":"string","role":"style","label":"Palette stop 2","description":"Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"},{"id":"palette3","type":"string","role":"style","label":"Palette stop 3","description":"Any CSS colour; by default the theme token --fg.","default":"var(--fg, #f2f2f2)"},{"id":"palette4","type":"string","role":"style","label":"Palette stop 4 (crests)","description":"Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"background","type":"string","role":"style","label":"Background","description":"Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"quantize","type":"boolean","label":"Quantise to 30fps (stepped)","default":false},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the field fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the field flowing to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Texture","badge":"Stable","codeLines":397}}
+  attribution={{"path":"registry/blocks/halftone-field","tags":["webgl","shader","background","texture","halftone","loopable"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/halftone-field/halftone-field.html"
 >
@@ -28,7 +28,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html halftone-field.html
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, height=1080" />
@@ -42,9 +42,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #000;
+        width: 1920px;
+        height: 1080px;
         overflow: hidden;
+        background: transparent;
       }
       #hlf-root {
         position: relative;
@@ -55,14 +58,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       #hlf-backdrop {
         position: absolute;
         inset: 0;
-        background: #000000;
+        overflow: hidden;
+        background: var(--bg, #0c1014);
       }
+      
       #hlf-canvas {
         position: absolute;
         top: 0;
         left: 0;
-        width: 1920px;
-        height: 1080px;
+        width: 100%;
+        height: 100%;
       }
     </style>
   </head>
@@ -74,30 +79,33 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       data-width="1920"
       data-height="1080"
       data-start="0"
-      data-duration="10"
+      data-duration="30"
       data-composition-variables='[
         {"id":"frequency","type":"number","label":"Field frequency","default":2,"min":1,"max":10,"step":0.1},
         {"id":"speed","type":"number","label":"Flow speed","default":5,"min":0,"max":10,"step":0.1},
         {"id":"cellSize","type":"number","label":"Cell size","default":54,"min":1,"max":100,"step":1},
         {"id":"gamma","type":"number","label":"Gamma (midtone crush)","default":12,"min":1,"max":20,"step":0.1},
         {"id":"paletteBias","type":"number","label":"Palette bias","default":2,"min":0,"max":20,"step":0.5},
-        {"id":"palette1","type":"color","label":"Palette stop 1 (lows)","default":"#00AAFF"},
-        {"id":"palette2","type":"color","label":"Palette stop 2","default":"#C2FF67"},
-        {"id":"palette3","type":"color","label":"Palette stop 3","default":"#6600FF"},
-        {"id":"palette4","type":"color","label":"Palette stop 4 (crests)","default":"#000000"},
-        {"id":"background","type":"color","label":"Background","default":"#000000"},
-        {"id":"quantize","type":"boolean","label":"Quantise to 30fps (stepped)","default":false}
+        {"id":"palette1","type":"string","role":"style","label":"Palette stop 1 (lows)","description":"Any CSS colour; by default the theme token --border.","default":"var(--border, #2e2e32)"},
+        {"id":"palette2","type":"string","role":"style","label":"Palette stop 2","description":"Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"},
+        {"id":"palette3","type":"string","role":"style","label":"Palette stop 3","description":"Any CSS colour; by default the theme token --fg.","default":"var(--fg, #f2f2f2)"},
+        {"id":"palette4","type":"string","role":"style","label":"Palette stop 4 (crests)","description":"Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},
+        {"id":"background","type":"string","role":"style","label":"Background","description":"Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},
+        {"id":"quantize","type":"boolean","label":"Quantise to 30fps (stepped)","default":false},
+        {"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the field fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.","default":""},
+        {"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the field flowing to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}
       ]'
     >
-      <div id="hlf-backdrop"></div>
-      <canvas id="hlf-canvas" width="1920" height="1080"></canvas>
+      <div id="hlf-backdrop">
+        <canvas id="hlf-canvas" width="1920" height="1080"></canvas>
+      </div>
 
       <!-- Driver clip: gives HyperFrames a timed element to own on track 0. -->
       <div
         id="hlf-drv"
         class="clip"
         data-start="0"
-        data-duration="10"
+        data-duration="30"
         data-track-index="0"
         style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
       ></div>
@@ -105,7 +113,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
     <script>
       (function () {
-        var DUR = 10;
+        var DUR = 30;
         var W = 1920;
         var H = 1080;
 
@@ -127,18 +135,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var v = raw(id);
           return v === true || /^(true|1|on|yes)$/i.test(String(v));
         }
-        // #RGB / #RRGGBB -> [r, g, b] in 0..1. Anything else falls back.
+        // Any CSS colour (by default a theme token) -> [r, g, b] in 0..1: a probe inside the root resolves it against
+        // the reel's palette, the developers' way (halftone-dissolve.html:258-262).
+        var probe = document.createElement("span");
+        document.getElementById("hlf-root").appendChild(probe);
         function rgb(id, fallback) {
-          var s = String(raw(id) || "").trim();
-          var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s);
-          if (!m) s = fallback;
-          else s = "#" + m[1];
-          var hex = s.slice(1);
-          if (hex.length === 3) {
-            hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
-          }
-          var n = parseInt(hex, 16);
-          return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+          probe.style.color = fallback;
+          probe.style.color = String(raw(id) || "").trim() || fallback;
+          var c = (getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3);
+          return c.map(function (v) {
+            return +v / 255;
+          });
         }
         // The reference exposes 1-10 / 1-100 / 1-20 dials and maps them onto
         // the ranges the shader actually wants.
@@ -152,12 +159,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var GAMMA = mapLinear(num("gamma", 12), 1, 20, 0.5, 8);
         var BIAS = num("paletteBias", 2) * 0.05;
         var PAL = [
-          rgb("palette1", "#00AAFF"),
-          rgb("palette2", "#C2FF67"),
-          rgb("palette3", "#6600FF"),
-          rgb("palette4", "#000000"),
+          rgb("palette1", "var(--border, #2e2e32)"),
+          rgb("palette2", "var(--accent, #ff0000)"),
+          rgb("palette3", "var(--fg, #f2f2f2)"),
+          rgb("palette4", "var(--bg, #0c1014)"),
         ];
-        var BG = rgb("background", "#000000");
+        var BG = rgb("background", "var(--bg, #0c1014)");
+        probe.remove();
+        
         var QUANTIZE = bool("quantize");
 
         document.getElementById("hlf-backdrop").style.background =
@@ -168,6 +177,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           ")";
 
         var canvas = document.getElementById("hlf-canvas");
+        canvas.width = W;
+        canvas.height = H;
         var gl =
           canvas.getContext("webgl", {
             alpha: false,
@@ -398,6 +409,14 @@ void main() {
           },
         });
         tl.to(driver, { t: DUR, duration: DUR, ease: "none" }, 0);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(parseFloat);
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var end = isFinite(cues[1]) && cues[1] > c0 + 0.6 ? cues[1] : DUR;
+        var root = document.getElementById("hlf-root");
+        if (c0 > 0) tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (V.exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         window.__timelines["halftone-field"] = tl;
 
         draw(0);
@@ -423,14 +442,14 @@ That writes one file: `compositions/halftone-field.html`.
 
 ## Add it to your video
 
-It runs for 10 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="halftone-field"
   data-composition-src="compositions/halftone-field.html"
   data-start="0"
-  data-duration="10"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -440,55 +459,9 @@ It runs for 10 seconds at 1920×1080. Paste this into your composition:
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
 
-## Change how it looks
-
-Set these CSS variables on the block:
-
-- `--frequency` — Field frequency (1 = broad swells, 10 = fine mottle). Defaults to `2`.
-- `--speed` — Flow speed (0 freezes the field). Defaults to `5`.
-- `--cellsize` — Cell size (dot pitch, 1 = 6px, 100 = 60px). Defaults to `54`.
-- `--gamma` — Gamma: midtone crush, the whole look. Low values flatten it to an even grey dot field. Defaults to `12`.
-- `--palettebias` — Palette bias: floor under every dot's size and palette position. 0 lets the darks go fully black. Defaults to `2`.
-- `--palette1` — Palette stop 1 (lows). Defaults to `#00AAFF`.
-- `--palette2` — Palette stop 2. Defaults to `#C2FF67`.
-- `--palette3` — Palette stop 3. Defaults to `#6600FF`.
-- `--palette4` — Palette stop 4 (crests). Defaults to `#000000`.
-- `--background` — Background. Defaults to `#000000`.
-- `--quantize` — Quantise to 30fps for a stepped LED-wall look. Defaults to `false`. Options: `false`, `true`.
-
-## Variables
-
-Every one of these has a default, so the piece works untouched. Set the ones you
-want to change on the element:
-
-| Variable | Default | Accepts | What it does |
-| --- | --- | --- | --- |
-| `frequency` | `2` | 1 to 10, step 0.1 |  |
-| `speed` | `5` | 0 to 10, step 0.1 |  |
-| `cellSize` | `54` | 1 to 100, step 1 |  |
-| `gamma` | `12` | 1 to 20, step 0.1 |  |
-| `paletteBias` | `2` | 0 to 20, step 0.5 |  |
-| `palette1` | `#00AAFF` | color |  |
-| `palette2` | `#C2FF67` | color |  |
-| `palette3` | `#6600FF` | color |  |
-| `palette4` | `#000000` | color |  |
-| `background` | `#000000` | color |  |
-| `quantize` | `false` | boolean |  |
-
-Set them with `data-variable-values` on the element that mounts it. These are the
-defaults, so this behaves exactly like the preview above until you change one:
-
-```html wrap
-<div
-  data-composition-id="halftone-field"
-  data-composition-src="compositions/halftone-field.html"
-  data-variable-values='{"frequency":2,"speed":5,"cellSize":54,"gamma":12,"paletteBias":2,"palette1":"#00AAFF","palette2":"#C2FF67","palette3":"#6600FF","palette4":"#000000","background":"#000000","quantize":false}'
-></div>
-```
-
 {/* hf:generated-footer */}
 
-Tagged `webgl` `shader` `background` `texture` `halftone`.
+Tagged `webgl` `shader` `background` `texture` `halftone` `loopable`.
 
 ## Related topics
 

@@ -1,6 +1,6 @@
 ---
 title: "Variable Font Flex"
-description: "A word lands while its variable-font weight and width axes flex from hairline-condensed to black-wide with per-character stagger; font-size eases inversely so the letterforms gain mass while the box holds."
+description: "A word lands while its weight flexes from hairline to black with a per-character stagger; font-size eases inversely so the letterforms gain mass while the box holds. Brand Montserrat (local variable font, Cyrillic), word in --fg."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Variable Font Flex</h1>
-  <p>A word lands while its variable-font weight and width axes flex from hairline-condensed to black-wide with per-character stagger; font-size eases inversely so the letterforms gain mass while the box holds.</p>
+  <p>A word lands while its weight flexes from hairline to black with a per-character stagger; font-size eases inversely so the letterforms gain mass while the box holds. Brand Montserrat (local variable font, Cyrillic), word in --fg.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="variable-font-flex"
   compositionSrc="compositions/components/variable-font-flex.html"
   title="Variable Font Flex"
-  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The word whose variable-font axes flex.","default":"FLEX"},{"id":"axis","type":"enum","role":"style","label":"Axis","description":"Which variable-font axes animate: weight, width, or both.","default":"both","options":[{"value":"weight","label":"Weight"},{"value":"width","label":"Width"},{"value":"both","label":"Both"}]},{"id":"stagger","type":"number","role":"timing","label":"Stagger","description":"Seconds between per-character flex starts, clamped 0 to 0.25.","default":0.06},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Word color: green rides --brand, blue rides --accent, violet rides --accent-2.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the carved word holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":304}}
-  attribution={{"path":"registry/components/variable-font-flex","tags":["motion-primitive","experiment","type","variable-font","deterministic"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The word whose weight flexes.","default":"Сила","maxLength":12},{"id":"stagger","type":"number","role":"timing","label":"Stagger","description":"Seconds between per-character flex starts, clamped 0 to 0.25.","default":0.06,"min":0,"max":0.25,"step":0.01,"unit":"s"},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the carved word holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":347}}
+  attribution={{"path":"registry/components/variable-font-flex","tags":["motion-primitive","experiment","type","variable-font","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/variable-font-flex/variable-font-flex.html"
 >
@@ -31,31 +31,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   variable-font-flex: HyperFrames video primitive (type / Wave M experiment M5)
 
-  A word lands while its variable-font axes flex: each character rises from
-  hairline-condensed to black-wide (weight 120 to 840, width 40 to 128) with
+  A word lands while its variable-font weight flexes: each character rises
+  from hairline to black (weight 120 to 840) with
   a per-character stagger and a small carve-in overshoot, then settles. The
   word's font-size eases INVERSELY to the mean axis progress (optical
   compensation), so the letterforms gain mass while the word's box barely
   grows: ink swells, layout holds.
 
-  Font: Roboto Flex Variable, pinned via the Fontsource CDN build
-  (@fontsource-variable/roboto-flex@5.2.8, latin "standard" subset:
-  wght 100..1000 and wdth 25%..151% in one woff2). Inter var was considered
-  per the spec but Inter carries NO wdth axis, and this unit's width mode
-  needs a real one; Roboto Flex has both. The @font-face below pins the
-  exact file. The pinned font IS the mechanic, so this unit deliberately
-  does not ride --font-display: a theme font without matching axes would
-  kill the effect. The landing weight (840) is the animated mechanic, not
+  Font: the brand's Montserrat (local variable woff2, wght 100..900, Latin
+  and Cyrillic). The source pinned Roboto Flex from a CDN for a width axis:
+  a render-time network fetch with a Latin-only subset, so a Russian word
+  fell back to a system face. Montserrat has no width axis, so the unit
+  flexes weight only. The landing weight (840) is the animated mechanic, not
   static register styling.
 
   Variables (declared in data-composition-variables below):
-    - text (string, default "FLEX"): the word.
-    - axis ("weight" | "width" | "both", default "both"): which axes flex.
-      weight holds wdth at 100; width holds wght at 620.
+    - text (string, default "Сила"): the word or short line. The size
+      fits the box, never under 28 px; a longer line wraps between words.
     - stagger (number seconds, default 0.06, clamped 0 to 0.25): per-char
       offset between axis flex starts.
-    - accent ("green" | "blue" | "violet", default "green"): green rides
-      --brand, blue rides --accent, violet rides --accent-2.
     - exit ("none" | "fade" | "up", default "none").
 
   Envelope, fixed IN and OUT with elastic HOLD only (never timeScale):
@@ -82,10 +76,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="variable-font-flex"
   data-composition-duration="3.5"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The word whose variable-font axes flex.", "default": "FLEX" },
-    { "id": "axis", "type": "enum", "role": "style", "label": "Axis", "description": "Which variable-font axes animate: weight, width, or both.", "default": "both", "options": [{ "value": "weight", "label": "Weight" }, { "value": "width", "label": "Width" }, { "value": "both", "label": "Both" }] },
-    { "id": "stagger", "type": "number", "role": "timing", "label": "Stagger", "description": "Seconds between per-character flex starts, clamped 0 to 0.25.", "default": 0.06 },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Word color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The word whose weight flexes.", "default": "Сила", "maxLength": 12 },
+    { "id": "stagger", "type": "number", "role": "timing", "label": "Stagger", "description": "Seconds between per-character flex starts, clamped 0 to 0.25.", "default": 0.06, "min": 0, "max": 0.25, "step": 0.01, "unit": "s" },
     { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the carved word holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
   ]'
 >
@@ -97,17 +89,37 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="variable-font-flex" data-duration="3.5" data-fps="30">
         <style>
-          /* Pinned variable font: Fontsource build of Roboto Flex, latin
-             standard subset, wght 100..1000 + wdth 25%..151% in one file.
-             @fontsource-variable/roboto-flex@5.2.8 on jsdelivr. */
           @font-face {
-            font-family: "Roboto Flex Variable";
-            font-style: normal;
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
             font-display: block;
-            font-weight: 100 1000;
-            font-stretch: 25% 151%;
-            src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto-flex@5.2.8/files/roboto-flex-latin-standard-normal.woff2)
-              format("woff2-variations");
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
           }
 
           *,
@@ -122,8 +134,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: "Roboto Flex Variable", system-ui, sans-serif;
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -145,9 +157,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .vff-word {
             display: flex;
             align-items: baseline;
+            flex-wrap: wrap;
             justify-content: center;
-            color: var(--vff-accent);
-            line-height: 1;
+            max-width: 100%;
+            color: var(--fg, #f2f2f2);
+            line-height: 1.1;
+            white-space: pre;
+          }
+
+          .vff-group {
+            display: inline-flex;
+            align-items: baseline;
             white-space: pre;
           }
 
@@ -174,6 +194,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("variable-font-flex-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -187,23 +215,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
-            var text = vars.text == null || vars.text === "" ? "FLEX" : String(vars.text);
-            var axis = vars.axis === "weight" || vars.axis === "width" ? vars.axis : "both";
+            var text = vars.text == null || vars.text === "" ? "Сила" : String(vars.text);
+            var axis = "weight"; // Montserrat carries a weight axis only
             var staggerRaw = parseFloat(vars.stagger);
             var stagger = isFinite(staggerRaw) ? Math.min(0.25, Math.max(0, staggerRaw)) : 0.06;
-            // Each enum choice routes to a DIFFERENT contract token so the
-            // variable stays meaningful under a theme.
-            var accentColors = {
-              green: "var(--brand, #52525b)",
-              blue: "var(--accent, #52525b)",
-              violet: "var(--accent-2, #52525b)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
-            root.style.setProperty("--vff-accent", accentColors[accent]);
             stage.setAttribute("aria-label", text);
 
             // Axis endpoints. Non-animated axes hold a fixed value so the
@@ -222,12 +239,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var hostDoc = root.ownerDocument;
             var chars = [];
             var fragment = hostDoc.createDocumentFragment();
+            // Letters of one word sit in one unbreakable group, so a line too
+            // long for the box wraps between words, never inside one.
+            var group = null;
             for (var i = 0; i < characters.length; i += 1) {
               var span = hostDoc.createElement("span");
               span.className = "vff-char";
               span.textContent = characters[i];
-              fragment.appendChild(span);
-              if (!/\s/.test(characters[i])) chars.push({ el: span, index: i });
+              if (/\s/.test(characters[i])) {
+                group = null;
+                fragment.appendChild(span);
+                continue;
+              }
+              if (!group) {
+                group = hostDoc.createElement("span");
+                group.className = "vff-group";
+                fragment.appendChild(group);
+              }
+              group.appendChild(span);
+              chars.push({ el: span, index: i });
             }
             word.appendChild(fragment);
 
@@ -235,7 +265,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // shrinks below this. cqw base capped by cqh so short words on
             // wide hosts stay inside the frame.
             var fitted = Math.min(21, 118 / Math.max(3, characters.length));
-            var BASE_SIZE = "min(" + fitted.toFixed(3) + "cqw, 30cqh)";
+            // Never under 28 px (the reel floor) even after the optical
+            // compensation shrinks it by COMP; a long line wraps instead.
+            var BASE_SIZE =
+              "max(" +
+              (28 / (1 - COMP)).toFixed(1) +
+              "px, min(" +
+              fitted.toFixed(3) +
+              "cqw, 30cqh))";
             root.style.setProperty("--vff-size", BASE_SIZE);
             word.style.fontSize = "var(--vff-size)";
 
@@ -245,7 +282,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var MARGIN = 0.15;
             var IN_BASE = LEAD + Math.max(0, chars.length - 1) * stagger + FLEX + MARGIN;
             var OUT_BASE = exit === "none" ? 0 : 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3.5",
+              ),
+            );
             var totalBase = Math.max(0.001, IN_BASE + OUT_BASE);
             var scale = duration < totalBase ? duration / totalBase : 1;
             var lead = LEAD * scale;
@@ -361,10 +404,8 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `FLEX` | string | The word whose variable-font axes flex. |
-| `axis` | `both` | `weight`, `width`, `both` | Which variable-font axes animate: weight, width, or both. |
-| `stagger` | `0.06` | number | Seconds between per-character flex starts, clamped 0 to 0.25. |
-| `accent` | `green` | `green`, `blue`, `violet` | Word color: green rides --brand, blue rides --accent, violet rides --accent-2. |
+| `text` | `Сила` | string | The word whose weight flexes. |
+| `stagger` | `0.06` | 0s to 0.25s, step 0.01s | Seconds between per-character flex starts, clamped 0 to 0.25. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the carved word holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -374,13 +415,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="variable-font-flex"
   data-composition-src="compositions/components/variable-font-flex.html"
-  data-variable-values='{"text":"FLEX","axis":"both","stagger":0.06,"accent":"green","exit":"none"}'
+  data-variable-values='{"text":"Сила","stagger":0.06,"exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `experiment` `type` `variable-font` `deterministic`.
+Tagged `motion-primitive` `experiment` `type` `variable-font` `deterministic` `vertical`.
 
 ## Related topics
 

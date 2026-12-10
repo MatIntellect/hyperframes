@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="logo-sting"
   compositionSrc="compositions/components/logo-sting.html"
   title="Logo Sting"
-  variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"Brand name displayed in the final lockup.","default":"HYPERFRAMES"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Color of the single impact ring.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":180}}
-  attribution={{"path":"registry/components/logo-sting","tags":["motion-primitive","brand","logo","sting","impact","reveal"]}}
+  variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"Brand name displayed in the final lockup.","default":"MATINTELLECT","maxLength":12}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":223}}
+  attribution={{"path":"registry/components/logo-sting","tags":["motion-primitive","brand","logo","sting","impact","reveal","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/logo-sting/logo-sting.html"
 >
@@ -36,8 +36,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lockup holds completely still.
 
   Variables:
-    - wordmark (string, default "HYPERFRAMES"): the brand name.
-    - accent (green | blue | violet, default green): the ring color.
+    - wordmark (string, default "MATINTELLECT"): the brand name.
 
   Envelope (fixed IN, elastic HOLD, no OUT, never timeScale):
     IN_BASE = 0.95s. The wordmark lands at 0.55s, then the ring resolves.
@@ -54,8 +53,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="logo-sting"
   data-composition-duration="2.2"
   data-composition-variables='[
-    { "id": "wordmark", "type": "string", "role": "content", "label": "Wordmark", "description": "Brand name displayed in the final lockup.", "default": "HYPERFRAMES" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Color of the single impact ring.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] }
+    {"id": "wordmark", "type": "string", "role": "content", "label": "Wordmark", "description": "Brand name displayed in the final lockup.", "default": "MATINTELLECT", "maxLength": 12},
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -66,6 +65,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="logo-sting" data-duration="2.2" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -77,10 +108,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             inset: 0;
             overflow: hidden;
             container-type: size;
-            background: var(--bg, #0b0c0e);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
+          }
+
+
+          #root.hf-no-ground {
+
+            background: transparent;
+
           }
 
           .ls-clip {
@@ -106,8 +144,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: relative;
             z-index: 2;
             max-width: 90cqw;
-            color: var(--fg, #f8fafc);
-            font-size: min(10.5cqw, 18cqh);
+            color: var(--fg, #f2f2f2);
+            font-size: max(28px, min(10.5cqw, 18cqh));
             font-weight: 850;
             line-height: 0.9;
             letter-spacing: -0.055em;
@@ -121,7 +159,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: absolute;
             inset: 0;
             z-index: 3;
-            background: #ffffff;
+            background: var(--fg, #f2f2f2);
             opacity: 0;
           }
         </style>
@@ -138,6 +176,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <div class="ls-flash" aria-hidden="true"></div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("logo-sting-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -151,23 +197,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
-            var accentColors = {
-              green: "var(--brand, #5df28b)",
-              blue: "var(--accent, #4da3ff)",
-              violet: "var(--accent-2, #a978ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
-            var wordmarkText = vars.wordmark == null ? "HYPERFRAMES" : String(vars.wordmark);
+            var wordmarkText = vars.wordmark == null ? "MATINTELLECT" : String(vars.wordmark);
 
             wordmark.textContent = wordmarkText;
-            root.style.setProperty("--ls-accent", accentColors[accent]);
+            // One palette: the ring rides the reel's brand red.
+            root.style.setProperty("--ls-accent", "var(--brand, #ff0000)");
 
             var IN_BASE = 0.95;
             var IMPACT_BASE = 0.55;
-            var parsedDuration = parseFloat(root.dataset.duration);
+            var parsedDuration = parseFloat(
+              ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                .dataset.duration,
+            );
             var duration = Number.isFinite(parsedDuration) ? Math.max(0.001, parsedDuration) : 2.2;
             var IN = Math.min(IN_BASE, duration);
             var retime = IN / IN_BASE;
@@ -237,8 +280,7 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `wordmark` | `HYPERFRAMES` | string | Brand name displayed in the final lockup. |
-| `accent` | `green` | `green`, `blue`, `violet` | Color of the single impact ring. |
+| `wordmark` | `MATINTELLECT` | string | Brand name displayed in the final lockup. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -247,13 +289,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="logo-sting"
   data-composition-src="compositions/components/logo-sting.html"
-  data-variable-values='{"wordmark":"HYPERFRAMES","accent":"green"}'
+  data-variable-values='{"wordmark":"MATINTELLECT"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `brand` `logo` `sting` `impact` `reveal`.
+Tagged `motion-primitive` `brand` `logo` `sting` `impact` `reveal` `vertical`.
 
 ## Related topics
 

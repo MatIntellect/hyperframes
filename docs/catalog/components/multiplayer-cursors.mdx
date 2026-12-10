@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="multiplayer-cursors"
   compositionSrc="compositions/components/multiplayer-cursors.html"
   title="Multiplayer Cursors"
-  variables={[{"id":"cursorCount","type":"number","role":"content","label":"Cursor count","description":"Number of labeled collaborator cursors.","default":4,"min":2,"max":6,"step":1},{"id":"labels","type":"string","role":"content","label":"Labels","description":"Comma-separated cursor names, in order.","default":"Ana,Ken,Wen,Mia"}]}
-  meta={{"category":"Cursors","badge":"Stable","codeLines":429}}
-  attribution={{"path":"registry/components/multiplayer-cursors","tags":["cursor","pointer","multiplayer","collaboration","presence","loop","prove"]}}
+  variables={[{"id":"cursorCount","type":"number","role":"content","label":"Cursor count","description":"Number of labeled collaborator cursors.","default":4,"min":2,"max":6,"step":1},{"id":"labels","type":"string","role":"content","label":"Labels","description":"Comma-separated cursor names, in order.","default":"Аня,Олег,Вика,Миша"}]}
+  meta={{"category":"Cursors","badge":"Stable","codeLines":496}}
+  attribution={{"path":"registry/components/multiplayer-cursors","tags":["cursor","pointer","multiplayer","collaboration","presence","loop","prove","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/multiplayer-cursors/multiplayer-cursors.html"
 >
@@ -47,7 +47,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
   Variables (declared in data-composition-variables below):
     - cursorCount (number, default 4, range 2 to 6): visible collaborators.
-    - labels (string, default "Ana,Ken,Wen,Mia"): comma-separated names in
+    - labels (string, default "Аня,Олег,Вика,Миша"): comma-separated names in
       cursor order. Missing or blank entries become deterministic Guest names.
 
   Envelope (fixed IN/OUT, elastic HOLD only, never gsap.timeScale()):
@@ -78,7 +78,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="en"
   data-composition-variables='[
     { "id": "cursorCount", "type": "number", "role": "content", "label": "Cursor count", "description": "Number of labeled collaborator cursors.", "default": 4, "min": 2, "max": 6, "step": 1 },
-    { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "Comma-separated cursor names, in order.", "default": "Ana,Ken,Wen,Mia" }
+    { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "Comma-separated cursor names, in order.", "default": "Аня,Олег,Вика,Миша" }
   ]'
 >
   <head>
@@ -90,6 +90,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="multiplayer-cursors" data-duration="6" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -104,8 +136,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
           .mc-clip,
@@ -129,17 +161,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             top: 50%;
             width: 15cqw;
             aspect-ratio: 1;
-            border: 0.18cqw solid color-mix(in srgb, var(--border, #334155) 72%, transparent);
+            border: 0.18cqw solid color-mix(in srgb, var(--border, #2e2e32) 72%, transparent);
             border-radius: var(--radius, 999cqw);
             background: radial-gradient(
               circle,
-              color-mix(in srgb, var(--surface, #1e293b) 78%, transparent) 0 28%,
-              color-mix(in srgb, var(--brand, #22c55e) 18%, transparent) 30% 48%,
+              color-mix(in srgb, var(--surface, #18181a) 78%, transparent) 0 28%,
+              color-mix(in srgb, var(--brand, #ff0000) 18%, transparent) 30% 48%,
               transparent 70%
             );
             box-shadow:
-              0 0 8cqw color-mix(in srgb, var(--accent, #38bdf8) 16%, transparent),
-              inset 0 0 2.4cqw color-mix(in srgb, var(--brand, #22c55e) 16%, transparent);
+              0 0 8cqw color-mix(in srgb, var(--brand, #ff0000) 16%, transparent),
+              inset 0 0 2.4cqw color-mix(in srgb, var(--brand, #ff0000) 16%, transparent);
             transform: translate(-50%, -50%);
             opacity: 0.78;
           }
@@ -152,8 +184,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 1.35cqw;
             aspect-ratio: 1;
             border-radius: var(--radius, 999cqw);
-            background: var(--brand, #22c55e);
-            box-shadow: 0 0 2.4cqw color-mix(in srgb, var(--brand, #22c55e) 55%, transparent);
+            background: var(--brand, #ff0000);
+            box-shadow: 0 0 2.4cqw color-mix(in srgb, var(--brand, #ff0000) 55%, transparent);
             transform: translate(-50%, -50%);
           }
 
@@ -170,41 +202,55 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: block;
             width: 20cqw;
             height: 10cqh;
-            color: var(--mc-color, var(--brand, #22c55e));
+            color: var(--mc-color, var(--brand, #ff0000));
             transform-origin: 0 0;
             will-change: transform, opacity;
           }
 
           .mc-cursor[data-tone="0"] {
-            --mc-color: var(--brand, #22c55e);
+            --mc-color: var(--brand, #ff0000);
           }
 
           .mc-cursor[data-tone="1"] {
-            --mc-color: var(--accent, #38bdf8);
+            --mc-color: #38bdf8
+              /* presence colours: people must differ (interface-native, like real collaborative editors) */;
           }
 
           .mc-cursor[data-tone="2"] {
             --mc-color: color-mix(
               in oklch longer hue,
-              var(--brand, #22c55e) 72%,
-              var(--accent, #38bdf8)
+              var(--brand, #ff0000) 72%,
+              #38bdf8
+                /* presence colours: people must differ (interface-native, like real collaborative editors) */
             );
           }
 
           .mc-cursor[data-tone="3"] {
             --mc-color: color-mix(
               in oklch longer hue,
-              var(--brand, #22c55e) 44%,
-              var(--accent, #38bdf8)
+              var(--brand, #ff0000) 44%,
+              #38bdf8
+                /* presence colours: people must differ (interface-native, like real collaborative editors) */
             );
           }
 
           .mc-cursor[data-tone="4"] {
-            --mc-color: color-mix(in oklch, var(--brand, #22c55e) 38%, var(--accent, #38bdf8));
+            --mc-color: color-mix(
+              in oklch,
+              var(--brand, #ff0000) 38%,
+              #38bdf8
+                /* presence colours: people must differ (interface-native, like real collaborative editors) */
+            );
           }
 
           .mc-cursor[data-tone="5"] {
-            --mc-color: color-mix(in srgb, var(--accent, #38bdf8) 68%, var(--fg, #f8fafc));
+            --mc-color: color-mix(
+              in srgb,
+              #38bdf8
+                /* presence colours: people must differ (interface-native, like real collaborative editors) */
+                68%,
+              var(--fg, #f2f2f2)
+            );
           }
 
           .mc-glow {
@@ -217,7 +263,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border-radius: var(--radius, 999cqw);
             background: radial-gradient(
               circle,
-              color-mix(in srgb, var(--mc-color, var(--brand, #22c55e)) 44%, transparent),
+              color-mix(in srgb, var(--mc-color, var(--brand, #ff0000)) 44%, transparent),
               transparent 72%
             );
             filter: blur(1.4cqw);
@@ -232,13 +278,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 4.8cqw;
             height: 4.8cqw;
             filter: drop-shadow(
-              0 0.45cqw 0.7cqw color-mix(in srgb, var(--bg, #0b1120) 58%, transparent)
+              0 0.45cqw 0.7cqw color-mix(in srgb, var(--bg, #0c1014) 58%, transparent)
             );
           }
 
           .mc-pointer path {
             fill: currentColor;
-            stroke: var(--fg, #f8fafc);
+            stroke: var(--fg, #f2f2f2);
             stroke-width: 1.35;
             stroke-linejoin: round;
           }
@@ -248,28 +294,26 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             left: 3.45cqw;
             top: 3.55cqw;
             display: block;
-            max-width: 15cqw;
-            overflow: hidden;
+            max-width: 44cqw;
             padding: var(--space-1, 0.7cqw) var(--space-2, 1.25cqw);
-            border: 0.12cqw solid color-mix(in srgb, var(--fg, #f8fafc) 30%, transparent);
+            border: 0.12cqw solid color-mix(in srgb, var(--fg, #f2f2f2) 30%, transparent);
             border-radius: var(--radius, 1.2cqw);
             border-top-left-radius: 0.32cqw;
             background: color-mix(
               in srgb,
-              var(--mc-color, var(--brand, #22c55e)) 84%,
-              var(--surface, #1e293b)
+              var(--mc-color, var(--brand, #ff0000)) 58%,
+              /* deep enough for white text on light presence colours */ var(--surface, #18181a)
             );
-            color: var(--fg, #0b1120);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: 2.15cqw;
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, 2.15cqw);
             font-weight: 720;
             line-height: 1;
             letter-spacing: 0.01em;
-            text-overflow: ellipsis;
             white-space: nowrap;
             box-shadow:
-              0 0.65cqw 1.5cqw color-mix(in srgb, var(--bg, #0b1120) 32%, transparent),
-              inset 0 0.12cqw 0 color-mix(in srgb, var(--fg, #f8fafc) 22%, transparent);
+              0 0.65cqw 1.5cqw color-mix(in srgb, var(--bg, #0c1014) 32%, transparent),
+              inset 0 0.12cqw 0 color-mix(in srgb, var(--fg, #f2f2f2) 22%, transparent);
           }
         </style>
 
@@ -286,6 +330,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("multiplayer-cursors-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -311,7 +363,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               2,
               Math.min(6, Number.isFinite(rawCount) ? Math.round(rawCount) : 4),
             );
-            var rawLabels = vars.labels == null ? "Ana,Ken,Wen,Mia" : String(vars.labels);
+            var rawLabels = vars.labels == null ? "Аня,Олег,Вика,Миша" : String(vars.labels);
             var parsedLabels = rawLabels.split(",").map(function (label) {
               return label.trim();
             });
@@ -326,6 +378,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               { start: [20, 76], gather: [43, 60], drift: [38, 55], rotation: [9, -4, 5] },
               { start: [7, 46], gather: [38, 50], drift: [42, 45], rotation: [-12, 3, -5] },
             ];
+            // A portrait box (the reel graphics field): the centre zone authored for 16:9 spreads out from the
+            // centre, the name tags keep their size and would stack on each other otherwise.
+            if (root.clientHeight > root.clientWidth) {
+              WAYPOINTS.forEach(function (w) {
+                ["gather", "drift"].forEach(function (k) {
+                  w[k] = [50 + (w[k][0] - 50) * 1.8, 50 + (w[k][1] - 50) * 2.6];
+                });
+              });
+            }
             var POINTER_SVG =
               '<svg class="mc-pointer" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.48 0 .72-.58.38-.92L5.94 2.47a.5.5 0 0 0-.44.74Z" /></svg>';
             var cursors = [];
@@ -338,7 +399,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
               var label = document.createElement("span");
               label.className = "mc-label";
-              label.textContent = parsedLabels[index] || "Guest " + (index + 1);
+              label.textContent = parsedLabels[index] || "Гость " + (index + 1);
               cursor.appendChild(label);
               layer.appendChild(cursor);
               cursors.push({ element: cursor, path: WAYPOINTS[index] });
@@ -357,7 +418,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var beat = parseFloat(getComputedStyle(root).getPropertyValue("--dur-beat")) || 0.55;
             var DRIFT_LEG_BASE = Math.max(0.55, beat * 1.45);
 
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "6"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "6",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var envelopeScale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * envelopeScale;
@@ -487,7 +554,7 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `cursorCount` | `4` | 2 to 6, step 1 | Number of labeled collaborator cursors. |
-| `labels` | `Ana,Ken,Wen,Mia` | string | Comma-separated cursor names, in order. |
+| `labels` | `Аня,Олег,Вика,Миша` | string | Comma-separated cursor names, in order. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -496,13 +563,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="multiplayer-cursors"
   data-composition-src="compositions/components/multiplayer-cursors.html"
-  data-variable-values='{"cursorCount":4,"labels":"Ana,Ken,Wen,Mia"}'
+  data-variable-values='{"cursorCount":4,"labels":"Аня,Олег,Вика,Миша"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `cursor` `pointer` `multiplayer` `collaboration` `presence` `loop` `prove`.
+Tagged `cursor` `pointer` `multiplayer` `collaboration` `presence` `loop` `prove` `vertical`.
 
 ## Related topics
 

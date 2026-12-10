@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="marker-highlight"
   compositionSrc="compositions/components/marker-highlight.html"
   title="Marker Highlight"
-  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Full line of display text.","default":"Ship it with confidence"},{"id":"emphasis_word","type":"string","role":"content","label":"Emphasis word","description":"First case-insensitive substring match in text receives the marker. Empty or unmatched draws no marker.","default":"confidence"},{"id":"style","type":"enum","role":"style","label":"Marker style","description":"Shape of the hand-drawn marker stroke.","default":"highlight","options":[{"value":"highlight","label":"Highlight"},{"value":"circle","label":"Circle"},{"value":"underline","label":"Underline"},{"value":"scribble","label":"Scribble"}]},{"id":"draw_at","type":"number","role":"timing","label":"Draw at","description":"Second (from mount start) the marker starts drawing. Clamped so the stroke completes before any exit.","default":0.9,"min":0,"step":0.1,"unit":"s"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Marker ink color from the contract token map.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the lockup holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":365}}
-  attribution={{"path":"registry/components/marker-highlight","tags":["motion-primitive","typography","emphasis","marker","deterministic"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"Full line of display text.","default":"Монтаж с ИИ дешевле","maxLength":48},{"id":"emphasis_word","type":"string","role":"content","label":"Emphasis word","description":"First case-insensitive substring match in text receives the marker. Empty or unmatched draws no marker.","default":"дешевле","maxLength":16},{"id":"style","type":"enum","role":"style","label":"Marker style","description":"Shape of the hand-drawn marker stroke.","default":"highlight","options":[{"value":"highlight","label":"Highlight"},{"value":"circle","label":"Circle"},{"value":"underline","label":"Underline"},{"value":"scribble","label":"Scribble"}]},{"id":"draw_at","type":"number","role":"timing","label":"Draw at","description":"Second (from mount start) the marker starts drawing. Clamped so the stroke completes before any exit.","default":0.9,"min":0,"step":0.1,"unit":"s"},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the lockup holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":428}}
+  attribution={{"path":"registry/components/marker-highlight","tags":["motion-primitive","typography","emphasis","marker","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/marker-highlight/marker-highlight.html"
 >
@@ -68,12 +68,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="marker-highlight"
   data-composition-duration="3.5"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "Full line of display text.", "default": "Ship it with confidence" },
-    { "id": "emphasis_word", "type": "string", "role": "content", "label": "Emphasis word", "description": "First case-insensitive substring match in text receives the marker. Empty or unmatched draws no marker.", "default": "confidence" },
-    { "id": "style", "type": "enum", "role": "style", "label": "Marker style", "description": "Shape of the hand-drawn marker stroke.", "default": "highlight", "options": [{ "value": "highlight", "label": "Highlight" }, { "value": "circle", "label": "Circle" }, { "value": "underline", "label": "Underline" }, { "value": "scribble", "label": "Scribble" }] },
-    { "id": "draw_at", "type": "number", "role": "timing", "label": "Draw at", "description": "Second (from mount start) the marker starts drawing. Clamped so the stroke completes before any exit.", "default": 0.9, "min": 0, "step": 0.1, "unit": "s" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Marker ink color from the contract token map.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the lockup holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "text", "type": "string", "role": "content", "label": "Text", "description": "Full line of display text.", "default": "Монтаж с ИИ дешевле", "maxLength": 48},
+    {"id": "emphasis_word", "type": "string", "role": "content", "label": "Emphasis word", "description": "First case-insensitive substring match in text receives the marker. Empty or unmatched draws no marker.", "default": "дешевле", "maxLength": 16},
+    {"id": "style", "type": "enum", "role": "style", "label": "Marker style", "description": "Shape of the hand-drawn marker stroke.", "default": "highlight", "options": [{"value": "highlight", "label": "Highlight"}, {"value": "circle", "label": "Circle"}, {"value": "underline", "label": "Underline"}, {"value": "scribble", "label": "Scribble"}]},
+    {"id": "draw_at", "type": "number", "role": "timing", "label": "Draw at", "description": "Second (from mount start) the marker starts drawing. Clamped so the stroke completes before any exit.", "default": 0.9, "min": 0, "step": 0.1, "unit": "s"},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the lockup holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]},
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -84,6 +84,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="marker-highlight" data-duration="3.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -96,10 +128,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            background: var(--bg, #0b0c0e);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
+          }
+
+
+          #root.hf-no-ground {
+
+            background: transparent;
+
           }
 
           .mh-clip {
@@ -121,11 +160,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             font-size: var(--mh-font-size, min(8cqw, 15cqh));
             font-weight: 600;
             line-height: 1.14;
-            letter-spacing: -0.03em;
+            letter-spacing: 0;
           }
 
           .mh-em {
+            --mh-out: 0.1em;
             position: relative;
+            margin-inline: var(--mh-out);
             display: inline-block;
             white-space: nowrap;
             will-change: transform;
@@ -147,34 +188,39 @@ import { InstallCommand } from "/snippets/install-command.jsx";
              fall back to its intrinsic viewBox ratio); then
              preserveAspectRatio="none" stretches the authored path (and its
              stroke) into the box, which is exactly the marker-nib distortion
-             we want on a dashed path. */
+             we want on a dashed path. The box reaches --mh-out past the word
+             on each side and the word keeps the same margin, so a marker never
+             lands on the neighbouring words (Bebas spaces are narrow). */
+          .mh-em[data-marker-style="circle"] {
+            --mh-out: 0.4em;
+          }
           .mh-em[data-marker-style="highlight"] .mh-mark {
-            left: -3%;
+            left: calc(-1 * var(--mh-out));
             top: 14%;
-            width: 106%;
+            width: calc(100% + 2 * var(--mh-out));
             height: 76%;
           }
 
           .mh-em[data-marker-style="underline"] .mh-mark {
-            left: -2%;
+            left: calc(-1 * var(--mh-out));
             bottom: -14%;
-            width: 105%;
+            width: calc(100% + 2 * var(--mh-out));
             height: 22%;
             z-index: 2;
           }
 
           .mh-em[data-marker-style="circle"] .mh-mark {
-            left: -13%;
+            left: calc(-1 * var(--mh-out));
             top: -26%;
-            width: 126%;
+            width: calc(100% + 2 * var(--mh-out));
             height: 152%;
             z-index: 2;
           }
 
           .mh-em[data-marker-style="scribble"] .mh-mark {
-            left: -2%;
+            left: calc(-1 * var(--mh-out));
             top: 12%;
-            width: 104%;
+            width: calc(100% + 2 * var(--mh-out));
             height: 76%;
             z-index: 2;
           }
@@ -192,6 +238,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("marker-highlight-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -207,19 +261,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
             var text =
               vars.text == null
-                ? "Ship it with confidence"
+                ? "Монтаж с ИИ дешевле"
                 : String(vars.text).trim().replace(/\s+/g, " ");
             var emphasis =
               vars.emphasis_word == null
-                ? "confidence"
+                ? "дешевле"
                 : String(vars.emphasis_word).trim().replace(/\s+/g, " ");
             var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
+              green: "var(--brand, #ff0000)",
+              blue: "var(--brand, #ff0000)",
+              violet: "var(--accent-2, #ff0000)",
             };
             var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
               ? vars.accent
@@ -232,7 +287,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var markerStyles = {
               highlight: {
                 viewBox: "0 0 100 40",
-                d: "M 3 24 C 22 20.5, 47 25.5, 68 22.5 C 79 21, 90 23, 97 21.5",
+                // ends inset by half the stroke: the round caps of a 26-wide stroke reach 13 units
+                // past each end, so the ink fills the box (word + --mh-out) and stops at its edges
+                d: "M 13 24 C 28 20.5, 47.6 25.5, 64.2 22.5 C 72.8 21, 81.5 23, 87 21.5",
                 strokeWidth: 26,
                 opacity: 0.5,
               },
@@ -317,7 +374,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var DRAW_BASE = 0.6;
             var POP_BASE = 0.32;
             var OUT_BASE = exit === "none" ? 0 : 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3.5",
+              ),
+            );
             var totalBase = IN_BASE + DRAW_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -422,11 +485,10 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `Ship it with confidence` | string | Full line of display text. |
-| `emphasis_word` | `confidence` | string | First case-insensitive substring match in text receives the marker. Empty or unmatched draws no marker. |
+| `text` | `Монтаж с ИИ дешевле` | string | Full line of display text. |
+| `emphasis_word` | `дешевле` | string | First case-insensitive substring match in text receives the marker. Empty or unmatched draws no marker. |
 | `style` | `highlight` | `highlight`, `circle`, `underline`, `scribble` | Shape of the hand-drawn marker stroke. |
 | `draw_at` | `0.9` | number | Second (from mount start) the marker starts drawing. Clamped so the stroke completes before any exit. |
-| `accent` | `green` | `green`, `blue`, `violet` | Marker ink color from the contract token map. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the lockup holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -436,13 +498,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="marker-highlight"
   data-composition-src="compositions/components/marker-highlight.html"
-  data-variable-values='{"text":"Ship it with confidence","emphasis_word":"confidence","style":"highlight","draw_at":0.9,"accent":"green","exit":"none"}'
+  data-variable-values='{"text":"Монтаж с ИИ дешевле","emphasis_word":"дешевле","style":"highlight","draw_at":0.9,"exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `typography` `emphasis` `marker` `deterministic`.
+Tagged `motion-primitive` `typography` `emphasis` `marker` `deterministic` `vertical`.
 
 ## Related topics
 

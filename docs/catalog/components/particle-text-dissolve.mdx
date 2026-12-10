@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="particle-text-dissolve"
   compositionSrc="compositions/components/particle-text-dissolve.html"
   title="Particle Text Dissolve"
-  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The line that assembles from (or dissolves into) the particle cloud.","default":"Dissolve"},{"id":"direction","type":"enum","role":"timing","label":"Direction","description":"in assembles the text from the cloud and holds it crisp; out erases the text into the cloud and holds empty.","default":"in","options":[{"value":"in","label":"Assemble in"},{"value":"out","label":"Dissolve out"}]},{"id":"density","type":"enum","role":"style","label":"Density","description":"Particle count cap for the field.","default":"med","options":[{"value":"low","label":"Low"},{"value":"med","label":"Medium"},{"value":"high","label":"High"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Text and particle color: green rides --brand, blue rides --accent, violet rides --accent-2.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the end state holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":414}}
-  attribution={{"path":"registry/components/particle-text-dissolve","tags":["motion-primitive","text-effects","particles","canvas","deterministic","experiment"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The line that assembles from (or dissolves into) the particle cloud.","default":"Монтаж с ИИ","maxLength":28},{"id":"direction","type":"enum","role":"timing","label":"Direction","description":"in assembles the text from the cloud and holds it crisp; out erases the text into the cloud and holds empty.","default":"in","options":[{"value":"in","label":"Assemble in"},{"value":"out","label":"Dissolve out"}]},{"id":"density","type":"enum","role":"style","label":"Density","description":"Particle count cap for the field.","default":"med","options":[{"value":"low","label":"Low"},{"value":"med","label":"Medium"},{"value":"high","label":"High"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the end state holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":471}}
+  attribution={{"path":"registry/components/particle-text-dissolve","tags":["motion-primitive","text-effects","particles","canvas","deterministic","experiment","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/particle-text-dissolve/particle-text-dissolve.html"
 >
@@ -49,7 +49,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   fading in flight; the HOLD is empty.
 
   Variables (declared in data-composition-variables below):
-    - text (string, default "Dissolve"): the line that assembles/dissolves.
+    - text (string, default "Монтаж с ИИ"): the line that assembles/dissolves.
     - direction ("in" | "out", default "in").
     - density ("low" | "med" | "high", default "med"): particle count cap.
     - accent ("green" | "blue" | "violet", default "green"): text and
@@ -87,11 +87,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="particle-text-dissolve"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The line that assembles from (or dissolves into) the particle cloud.", "default": "Dissolve" },
-    { "id": "direction", "type": "enum", "role": "timing", "label": "Direction", "description": "in assembles the text from the cloud and holds it crisp; out erases the text into the cloud and holds empty.", "default": "in", "options": [{ "value": "in", "label": "Assemble in" }, { "value": "out", "label": "Dissolve out" }] },
-    { "id": "density", "type": "enum", "role": "style", "label": "Density", "description": "Particle count cap for the field.", "default": "med", "options": [{ "value": "low", "label": "Low" }, { "value": "med", "label": "Medium" }, { "value": "high", "label": "High" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Text and particle color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the end state holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "text", "type": "string", "role": "content", "label": "Text", "description": "The line that assembles from (or dissolves into) the particle cloud.", "default": "Монтаж с ИИ", "maxLength": 28},
+    {"id": "direction", "type": "enum", "role": "timing", "label": "Direction", "description": "in assembles the text from the cloud and holds it crisp; out erases the text into the cloud and holds empty.", "default": "in", "options": [{"value": "in", "label": "Assemble in"}, {"value": "out", "label": "Dissolve out"}]},
+    {"id": "density", "type": "enum", "role": "style", "label": "Density", "description": "Particle count cap for the field.", "default": "med", "options": [{"value": "low", "label": "Low"}, {"value": "med", "label": "Medium"}, {"value": "high", "label": "High"}]},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the end state holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -102,6 +101,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="particle-text-dissolve" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -114,8 +145,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, "Inter", system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
           }
 
@@ -171,6 +202,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("particle-text-dissolve-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -187,7 +226,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 : {};
 
             var text =
-              typeof vars.text === "string" && vars.text.length > 0 ? vars.text : "Dissolve";
+              typeof vars.text === "string" && vars.text.length > 0 ? vars.text : "Монтаж с ИИ";
             var direction = vars.direction === "out" ? "out" : "in";
             var densityCaps = { low: 900, med: 1700, high: 2800 };
             var density = Object.prototype.hasOwnProperty.call(densityCaps, vars.density)
@@ -196,9 +235,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // Each enum choice routes to a DIFFERENT contract token so the
             // variable stays meaningful under a theme.
             var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
+              green: "var(--brand, #ff0000)",
+              blue: "var(--brand, #ff0000)",
+              violet: "var(--accent-2, #ff0000)",
             };
             var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
               ? vars.accent
@@ -211,7 +250,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // Envelope: fixed IN/OUT, elastic HOLD, never time-scaled.
             var IN_BASE = 2.8;
             var OUT_BASE = exit === "none" ? 0 : 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var totalBase = Math.max(0.001, IN_BASE + OUT_BASE);
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -219,222 +264,234 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var HOLD = Math.max(0, duration - (IN + OUT));
             var OUT_START = IN + HOLD;
 
-            // Canvas raster basis is fixed once at mount. Elastic root: the
-            // host box decides the resolution; the same host always yields
-            // the same raster, so painted frames stay byte-stable.
-            var dpr = Math.min(2, Math.max(1, Number(window.devicePixelRatio) || 1));
-            var box = root.getBoundingClientRect();
-            var cssW = Math.max(1, Math.round(box.width) || 640);
-            var cssH = Math.max(1, Math.round(box.height) || 360);
-            canvas.width = Math.round(cssW * dpr);
-            canvas.height = Math.round(cssH * dpr);
-            var ctx = canvas.getContext("2d");
-            var minDim = Math.min(canvas.width, canvas.height);
+            // Fonts first (format.md:151): the raster is sampled once, so the face must be loaded, or the particles
+            // land on a fallback face and the crisp line draws the real one beside them.
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["particle-text-dissolve"] = document.fonts
+              .load("600 100px " + getComputedStyle(line).fontFamily, text)
+              .then(function () {
+                // Canvas raster basis is fixed once at mount. Elastic root: the
+                // host box decides the resolution; the same host always yields
+                // the same raster, so painted frames stay byte-stable.
+                var dpr = Math.min(2, Math.max(1, Number(window.devicePixelRatio) || 1));
+                var box = root.getBoundingClientRect();
+                var cssW = Math.max(1, Math.round(box.width) || 640);
+                var cssH = Math.max(1, Math.round(box.height) || 360);
+                canvas.width = Math.round(cssW * dpr);
+                canvas.height = Math.round(cssH * dpr);
+                var ctx = canvas.getContext("2d");
+                var minDim = Math.min(canvas.width, canvas.height);
 
-            // Resolve the accent token to a concrete color once at mount so
-            // canvas fills never depend on style recalc during seeks.
-            var hostDoc = root.ownerDocument;
-            var probe = hostDoc.createElement("span");
-            probe.style.color = accentColors[accent];
-            root.appendChild(probe);
-            var particleColor = getComputedStyle(probe).color || "#71f5a7";
-            probe.remove();
+                // Resolve the accent token to a concrete color once at mount so
+                // canvas fills never depend on style recalc during seeks.
+                var hostDoc = root.ownerDocument;
+                var probe = hostDoc.createElement("span");
+                probe.style.color = accentColors[accent];
+                root.appendChild(probe);
+                var particleColor = getComputedStyle(probe).color || "#ff0000";
+                probe.remove();
 
-            // Rendered-text raster, sampled ONCE at mount. The DOM line and
-            // the offscreen raster share the same computed font stack and the
-            // same fitted pixel size, so particle targets sit on the glyphs
-            // the crisp line will draw.
-            var fontFamily = getComputedStyle(line).fontFamily || "system-ui, sans-serif";
-            var off = hostDoc.createElement("canvas");
-            off.width = canvas.width;
-            off.height = canvas.height;
-            var offCtx = off.getContext("2d", { willReadFrequently: true });
-            var fontPx = Math.round(canvas.height * 0.3);
-            offCtx.font = "600 " + fontPx + "px " + fontFamily;
-            var measured = offCtx.measureText(text).width || 1;
-            var maxWidth = canvas.width * 0.86;
-            if (measured > maxWidth) {
-              fontPx = Math.max(8, Math.floor((fontPx * maxWidth) / measured));
-              offCtx.font = "600 " + fontPx + "px " + fontFamily;
-            }
-            offCtx.textAlign = "center";
-            offCtx.textBaseline = "middle";
-            offCtx.fillStyle = "#ffffff";
-            offCtx.fillText(text, off.width / 2, off.height / 2);
-            // Lock the crisp DOM line to the exact raster the targets came
-            // from: same family string, same device-pixel size.
-            line.style.fontFamily = fontFamily;
-            line.style.fontSize = fontPx / dpr + "px";
+                // Rendered-text raster, sampled ONCE at mount. The DOM line and
+                // the offscreen raster share the same computed font stack and the
+                // same fitted pixel size, so particle targets sit on the glyphs
+                // the crisp line will draw.
+                var fontFamily = getComputedStyle(line).fontFamily || "system-ui, sans-serif";
+                var off = hostDoc.createElement("canvas");
+                off.width = canvas.width;
+                off.height = canvas.height;
+                var offCtx = off.getContext("2d", { willReadFrequently: true });
+                var fontPx = Math.round(canvas.height * 0.3);
+                offCtx.font = "600 " + fontPx + "px " + fontFamily;
+                var measured = offCtx.measureText(text).width || 1;
+                var maxWidth = canvas.width * 0.86;
+                if (measured > maxWidth) {
+                  // 28 px floor (vertical.md:18), in raster px
+                  fontPx = Math.max(
+                    Math.round(28 * dpr),
+                    Math.floor((fontPx * maxWidth) / measured),
+                  );
+                  offCtx.font = "600 " + fontPx + "px " + fontFamily;
+                }
+                offCtx.textAlign = "center";
+                offCtx.textBaseline = "middle";
+                offCtx.fillStyle = "#ffffff";
+                offCtx.fillText(text, off.width / 2, off.height / 2);
+                // Lock the crisp DOM line to the exact raster the targets came
+                // from: same family string, same device-pixel size.
+                line.style.fontFamily = fontFamily;
+                line.style.fontSize = fontPx / dpr + "px";
 
-            // The LCG and every per-particle decision live here. This IIFE
-            // runs once before timeline construction, then only the table is
-            // read. Particle state at any time is a pure function of
-            // (table row, timeline time). Zero per-particle tweens.
-            var particles = (function () {
-              var state = 0x9d1550f7;
-              function next() {
-                state = (Math.imul(1664525, state) + 1013904223) >>> 0;
-                return state / 4294967296;
-              }
-              // Grid-sample lit cells from the readback (alpha over half).
-              var data = offCtx.getImageData(0, 0, off.width, off.height).data;
-              var step = Math.max(2, Math.round(minDim / 260));
-              var cells = [];
-              var minX = Infinity;
-              var maxX = -Infinity;
-              for (var y = 0; y < off.height; y += step) {
-                for (var x = 0; x < off.width; x += step) {
-                  if (data[(y * off.width + x) * 4 + 3] > 127) {
-                    cells.push({ x: x, y: y });
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
+                // The LCG and every per-particle decision live here. This IIFE
+                // runs once before timeline construction, then only the table is
+                // read. Particle state at any time is a pure function of
+                // (table row, timeline time). Zero per-particle tweens.
+                var particles = (function () {
+                  var state = 0x9d1550f7;
+                  function next() {
+                    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+                    return state / 4294967296;
                   }
+                  // Grid-sample lit cells from the readback (alpha over half).
+                  var data = offCtx.getImageData(0, 0, off.width, off.height).data;
+                  var step = Math.max(2, Math.round(minDim / 260));
+                  var cells = [];
+                  var minX = Infinity;
+                  var maxX = -Infinity;
+                  for (var y = 0; y < off.height; y += step) {
+                    for (var x = 0; x < off.width; x += step) {
+                      if (data[(y * off.width + x) * 4 + 3] > 127) {
+                        cells.push({ x: x, y: y });
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                      }
+                    }
+                  }
+                  if (cells.length === 0) {
+                    // Degenerate raster (empty text box): no particles, the DOM
+                    // line still plays its wipe.
+                    minX = 0;
+                    maxX = 1;
+                  }
+                  var span = Math.max(1, maxX - minX);
+                  // Thin deterministically to the density cap. The keep decision
+                  // consumes exactly one LCG draw per cell in grid order, so the
+                  // surviving set is a pure function of (raster, seed).
+                  var cap = densityCaps[density];
+                  var keep = cells.length > cap ? cap / cells.length : 1;
+                  var rows = [];
+                  for (var i = 0; i < cells.length; i += 1) {
+                    var take = next() < keep;
+                    if (!take) continue;
+                    var tx = cells[i].x;
+                    var ty = cells[i].y;
+                    var key = (tx - minX) / span;
+                    // The front sweeps left to right for both directions; the
+                    // per-particle schedule completes strictly inside [0, 0.97].
+                    var at = 0.2 + 0.62 * key + 0.05 * next();
+                    var travel = 0.18 + 0.1 * next();
+                    var fade = 0.05 + 0.04 * next();
+                    var angle = next() * Math.PI * 2;
+                    rows.push({
+                      tx: tx,
+                      ty: ty,
+                      at: Math.min(0.9, at),
+                      travel: travel,
+                      fade: fade,
+                      offset: (0.1 + 0.22 * next()) * minDim,
+                      ox: Math.cos(angle),
+                      oy: Math.sin(angle),
+                      radius: (0.26 + 0.5 * next()) * (minDim / 200) * step * 0.5,
+                      dim: 0.5 + 0.5 * next(),
+                    });
+                  }
+                  return rows;
+                })();
+
+                function clamp01(v) {
+                  return v < 0 ? 0 : v > 1 ? 1 : v;
                 }
-              }
-              if (cells.length === 0) {
-                // Degenerate raster (empty text box): no particles, the DOM
-                // line still plays its wipe.
-                minX = 0;
-                maxX = 1;
-              }
-              var span = Math.max(1, maxX - minX);
-              // Thin deterministically to the density cap. The keep decision
-              // consumes exactly one LCG draw per cell in grid order, so the
-              // surviving set is a pure function of (raster, seed).
-              var cap = densityCaps[density];
-              var keep = cells.length > cap ? cap / cells.length : 1;
-              var rows = [];
-              for (var i = 0; i < cells.length; i += 1) {
-                var take = next() < keep;
-                if (!take) continue;
-                var tx = cells[i].x;
-                var ty = cells[i].y;
-                var key = (tx - minX) / span;
-                // The front sweeps left to right for both directions; the
-                // per-particle schedule completes strictly inside [0, 0.97].
-                var at = 0.2 + 0.62 * key + 0.05 * next();
-                var travel = 0.18 + 0.1 * next();
-                var fade = 0.05 + 0.04 * next();
-                var angle = next() * Math.PI * 2;
-                rows.push({
-                  tx: tx,
-                  ty: ty,
-                  at: Math.min(0.9, at),
-                  travel: travel,
-                  fade: fade,
-                  offset: (0.1 + 0.22 * next()) * minDim,
-                  ox: Math.cos(angle),
-                  oy: Math.sin(angle),
-                  radius: (0.26 + 0.5 * next()) * (minDim / 200) * step * 0.5,
-                  dim: 0.5 + 0.5 * next(),
+
+                // Pure repaint: clear, then draw every particle from (row, p).
+                // direction in: fly cloud -> glyph, fade once settled (donor
+                // law). direction out: born on the glyph as the front passes,
+                // fly outward, fade in flight. Both end all-zero by p = 1.
+                function paint(timeSeconds) {
+                  ctx.clearRect(0, 0, canvas.width, canvas.height);
+                  var p = IN > 0 ? clamp01(timeSeconds / IN) : 1;
+                  var endClamp = clamp01((1 - p) / 0.04);
+                  if (endClamp === 0) return;
+                  ctx.fillStyle = particleColor;
+                  for (var i = 0; i < particles.length; i += 1) {
+                    var row = particles[i];
+                    var alpha;
+                    var dist;
+                    if (direction === "in") {
+                      var birth = Math.max(0, row.at - row.travel);
+                      var u = clamp01((p - birth) / (row.at - birth));
+                      if (u <= 0) continue;
+                      var settled = clamp01((p - row.at) / row.fade);
+                      alpha = clamp01(u / 0.16) * (1 - settled) * row.dim * endClamp;
+                      var e = 1 - Math.pow(1 - u, 3);
+                      dist = row.offset * (1 - e);
+                    } else {
+                      var v = clamp01((p - row.at) / row.travel);
+                      if (v <= 0) continue;
+                      alpha = clamp01(v / 0.14) * (1 - v) * row.dim * endClamp;
+                      dist = row.offset * (v * v);
+                    }
+                    if (alpha <= 0.002) continue;
+                    var x = row.tx + row.ox * dist;
+                    var y = row.ty + row.oy * dist;
+                    ctx.globalAlpha = alpha * 0.92;
+                    ctx.beginPath();
+                    ctx.arc(x, y, row.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                  }
+                  ctx.globalAlpha = 1;
+                }
+
+                // The crisp line wipes along the same front the particles sweep.
+                var clipShown = "inset(0% 0% 0% 0%)";
+                var clipInStart = "inset(0% 100% 0% 0%)";
+                var clipOutEnd = "inset(0% 0% 0% 100%)";
+
+                gsap.set(stage, { opacity: 1, y: "0cqh" });
+
+                var tl = gsap.timeline({
+                  paused: true,
+                  onUpdate: function () {
+                    paint(tl.time());
+                  },
                 });
-              }
-              return rows;
-            })();
 
-            function clamp01(v) {
-              return v < 0 ? 0 : v > 1 ? 1 : v;
-            }
+                // Anchor tween: an inert plain-object tween spanning the full
+                // authored duration so tl.time() covers [0, D] and the painter
+                // fires on every eventful seek, including seeks into the hold.
+                tl.to({ p: 0 }, { p: 1, duration: duration, ease: "none" }, 0);
 
-            // Pure repaint: clear, then draw every particle from (row, p).
-            // direction in: fly cloud -> glyph, fade once settled (donor
-            // law). direction out: born on the glyph as the front passes,
-            // fly outward, fade in flight. Both end all-zero by p = 1.
-            function paint(timeSeconds) {
-              ctx.clearRect(0, 0, canvas.width, canvas.height);
-              var p = IN > 0 ? clamp01(timeSeconds / IN) : 1;
-              var endClamp = clamp01((1 - p) / 0.04);
-              if (endClamp === 0) return;
-              ctx.fillStyle = particleColor;
-              for (var i = 0; i < particles.length; i += 1) {
-                var row = particles[i];
-                var alpha;
-                var dist;
                 if (direction === "in") {
-                  var birth = Math.max(0, row.at - row.travel);
-                  var u = clamp01((p - birth) / (row.at - birth));
-                  if (u <= 0) continue;
-                  var settled = clamp01((p - row.at) / row.fade);
-                  alpha = clamp01(u / 0.16) * (1 - settled) * row.dim * endClamp;
-                  var e = 1 - Math.pow(1 - u, 3);
-                  dist = row.offset * (1 - e);
+                  // The line reveals behind the arriving particles.
+                  tl.fromTo(
+                    textLayer,
+                    { opacity: 0 },
+                    { opacity: 1, duration: IN * 0.3, ease: "power2.out" },
+                    IN * 0.16,
+                  );
+                  tl.fromTo(
+                    textLayer,
+                    { clipPath: clipInStart },
+                    { clipPath: clipShown, duration: IN * 0.76, ease: "power1.inOut" },
+                    IN * 0.18,
+                  );
                 } else {
-                  var v = clamp01((p - row.at) / row.travel);
-                  if (v <= 0) continue;
-                  alpha = clamp01(v / 0.14) * (1 - v) * row.dim * endClamp;
-                  dist = row.offset * (v * v);
+                  // The line erases as the front passes; particles carry it off.
+                  gsap.set(textLayer, { opacity: 1 });
+                  tl.fromTo(
+                    textLayer,
+                    { clipPath: clipShown },
+                    { clipPath: clipOutEnd, duration: IN * 0.76, ease: "power1.inOut" },
+                    IN * 0.18,
+                  );
                 }
-                if (alpha <= 0.002) continue;
-                var x = row.tx + row.ox * dist;
-                var y = row.ty + row.oy * dist;
-                ctx.globalAlpha = alpha * 0.92;
-                ctx.beginPath();
-                ctx.arc(x, y, row.radius, 0, Math.PI * 2);
-                ctx.fill();
-              }
-              ctx.globalAlpha = 1;
-            }
 
-            // The crisp line wipes along the same front the particles sweep.
-            var clipShown = "inset(0% 0% 0% 0%)";
-            var clipInStart = "inset(0% 100% 0% 0%)";
-            var clipOutEnd = "inset(0% 0% 0% 100%)";
+                // HOLD: truly still. The canvas is one clear rect (every alpha
+                // is exactly zero by the end of IN) and the line is either fully
+                // shown or fully clipped; nothing drifts.
 
-            gsap.set(stage, { opacity: 1, y: "0cqh" });
+                // OUT: optional departure; exit none holds until the frame cuts.
+                if (exit === "up") {
+                  tl.to(stage, { y: "-4cqh", duration: OUT, ease: "power2.in" }, OUT_START);
+                  tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+                } else if (exit === "fade") {
+                  tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+                }
 
-            var tl = gsap.timeline({
-              paused: true,
-              onUpdate: function () {
-                paint(tl.time());
-              },
-            });
-
-            // Anchor tween: an inert plain-object tween spanning the full
-            // authored duration so tl.time() covers [0, D] and the painter
-            // fires on every eventful seek, including seeks into the hold.
-            tl.to({ p: 0 }, { p: 1, duration: duration, ease: "none" }, 0);
-
-            if (direction === "in") {
-              // The line reveals behind the arriving particles.
-              tl.fromTo(
-                textLayer,
-                { opacity: 0 },
-                { opacity: 1, duration: IN * 0.3, ease: "power2.out" },
-                IN * 0.16,
-              );
-              tl.fromTo(
-                textLayer,
-                { clipPath: clipInStart },
-                { clipPath: clipShown, duration: IN * 0.76, ease: "power1.inOut" },
-                IN * 0.18,
-              );
-            } else {
-              // The line erases as the front passes; particles carry it off.
-              gsap.set(textLayer, { opacity: 1 });
-              tl.fromTo(
-                textLayer,
-                { clipPath: clipShown },
-                { clipPath: clipOutEnd, duration: IN * 0.76, ease: "power1.inOut" },
-                IN * 0.18,
-              );
-            }
-
-            // HOLD: truly still. The canvas is one clear rect (every alpha
-            // is exactly zero by the end of IN) and the line is either fully
-            // shown or fully clipped; nothing drifts.
-
-            // OUT: optional departure; exit none holds until the frame cuts.
-            if (exit === "up") {
-              tl.to(stage, { y: "-4cqh", duration: OUT, ease: "power2.in" }, OUT_START);
-              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
-            } else if (exit === "fade") {
-              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
-            }
-
-            tl.seek(0);
-            paint(0);
-            window.__timelines = window.__timelines || {};
-            window.__timelines["particle-text-dissolve"] = tl;
+                tl.seek(0);
+                paint(0);
+                window.__timelines = window.__timelines || {};
+                window.__timelines["particle-text-dissolve"] = tl;
+              });
           })();
         </script>
       </div>
@@ -471,10 +528,9 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `Dissolve` | string | The line that assembles from (or dissolves into) the particle cloud. |
+| `text` | `Монтаж с ИИ` | string | The line that assembles from (or dissolves into) the particle cloud. |
 | `direction` | `in` | `in`, `out` | in assembles the text from the cloud and holds it crisp; out erases the text into the cloud and holds empty. |
 | `density` | `med` | `low`, `med`, `high` | Particle count cap for the field. |
-| `accent` | `green` | `green`, `blue`, `violet` | Text and particle color: green rides --brand, blue rides --accent, violet rides --accent-2. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the end state holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -484,13 +540,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="particle-text-dissolve"
   data-composition-src="compositions/components/particle-text-dissolve.html"
-  data-variable-values='{"text":"Dissolve","direction":"in","density":"med","accent":"green","exit":"none"}'
+  data-variable-values='{"text":"Монтаж с ИИ","direction":"in","density":"med","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `text-effects` `particles` `canvas` `deterministic` `experiment`.
+Tagged `motion-primitive` `text-effects` `particles` `canvas` `deterministic` `experiment` `vertical`.
 
 ## Related topics
 

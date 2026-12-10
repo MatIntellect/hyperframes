@@ -1,6 +1,6 @@
 ---
 title: "Feathered Spotlight"
-description: "Dims the frame except a feathered ellipse; the hole's position and size are CSS variables, so helpers glide the spotlight between targets"
+description: "Spotlights part of the host's frame: a dim layer in the reel's ground colour with a feathered elliptical hole fades in, glides to the next target and releases. Helpers ytHighlightIn/To/Out wire it onto any frame."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Feathered Spotlight</h1>
-  <p>Dims the frame except a feathered ellipse; the hole's position and size are CSS variables, so helpers glide the spotlight between targets</p>
+  <p>Spotlights part of the host's frame: a dim layer in the reel's ground colour with a feathered elliptical hole fades in, glides to the next target and releases. Helpers ytHighlightIn/To/Out wire it onto any frame.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="yt-feather-highlight"
   compositionSrc="compositions/components/yt-feather-highlight.html"
   title="Feathered Spotlight"
-  variables={[]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":145}}
-  attribution={{"path":"registry/components/yt-feather-highlight","tags":["highlight","spotlight","effect","overlay"]}}
+  variables={[{"id":"x","type":"number","role":"layout","label":"Across","description":"Horizontal centre of the spotlight, percent of the frame width.","default":50,"min":10,"max":90,"step":1,"unit":"%"},{"id":"first_y","type":"number","role":"layout","label":"First target","description":"Vertical centre of the first spotlit area, percent of the frame height.","default":30,"min":10,"max":90,"step":1,"unit":"%"},{"id":"second_y","type":"number","role":"layout","label":"Second target","description":"Vertical centre the spotlight glides to, percent of the frame height.","default":70,"min":10,"max":90,"step":1,"unit":"%"}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":199}}
+  attribution={{"path":"registry/components/yt-feather-highlight","tags":["highlight","spotlight","effect","overlay","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/yt-feather-highlight/yt-feather-highlight.html"
 >
@@ -33,6 +33,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <meta charset="utf-8" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
       *,
       *::before,
       *::after {
@@ -59,7 +91,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         inset: 0;
         pointer-events: none;
         opacity: 0;
-        background: rgba(6, 8, 12, var(--yt-hl-dim));
+        background: color-mix(
+          in srgb,
+          var(--bg, #0c1014) calc(var(--yt-hl-dim) * 100%),
+          transparent
+        );
         -webkit-mask-image: radial-gradient(
           ellipse var(--yt-hl-rx) var(--yt-hl-ry) at var(--yt-hl-x) var(--yt-hl-y),
           transparent 0%,
@@ -73,34 +109,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           black 88%
         );
       }
-      /* self-preview stand-in scene (not part of the snippet) */
-      #yt-hl-scene {
+      /* The scene fills the host box; what it spotlights is the host's
+         frame underneath (the source baked a blue-violet stand-in scene). */
+      #yt-hl-root {
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, #2a7fff 0%, #7d5cff 100%);
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-        font-family: "Inter", ui-sans-serif, sans-serif;
-        font-weight: 700;
-        font-size: 64px;
-        color: rgba(255, 255, 255, 0.92);
-      }
-      #yt-hl-scene .box {
-        width: 420px;
-        height: 300px;
-        border-radius: 24px;
-        background: rgba(255, 255, 255, 0.16);
-        display: flex;
-        align-items: center;
-        justify-content: center;
       }
     </style>
   </head>
   <body>
     <!-- Self-preview wrapper. WIRING: copy the .yt-hl CSS and drop
          <div class="yt-hl" id="yt-my-hl"></div> ABOVE the content to spotlight
-         (same region). Then:
+         (same region). x / y / rx / ry are percent of the .yt-hl box: it is
+         position:absolute; inset:0, so it covers its positioned parent (the
+         host box when mounted whole; the whole frame when the host fills it).
+         ytHighlightIn / ytHighlightTo / ytHighlightOut are globals (window.*)
+         defined in the last <script> of this file; copy those three
+         functions. Then:
 
            ytHighlightIn(tl, "#yt-my-hl", 3.0, { x: "28%", y: "50%", rx: "20%", ry: "30%" });
            ytHighlightTo(tl, "#yt-my-hl", 5.0, { x: "72%" }, 0.8);   // glide to the next target
@@ -109,16 +134,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <div
       id="yt-hl-root"
       data-composition-id="yt-feather-highlight"
+      data-composition-variables='[{"id": "x", "type": "number", "role": "layout", "label": "Across", "description": "Horizontal centre of the spotlight, percent of the host box width (of the frame when the host fills the frame).", "default": 50, "min": 10, "max": 90, "step": 1, "unit": "%"}, {"id": "first_y", "type": "number", "role": "layout", "label": "First target", "description": "Vertical centre of the first spotlit area, percent of the host box height (of the frame when the host fills the frame).", "default": 30, "min": 10, "max": 90, "step": 1, "unit": "%"}, {"id": "second_y", "type": "number", "role": "layout", "label": "Second target", "description": "Vertical centre the spotlight glides to, percent of the host box height (of the frame when the host fills the frame).", "default": 70, "min": 10, "max": 90, "step": 1, "unit": "%"}]'
       data-start="0"
       data-duration="5"
-      data-width="1920"
-      data-height="1080"
     >
-      <div id="yt-hl-scene">
-        <div class="box">A</div>
-        <div class="box">B</div>
-      </div>
-      <div class="yt-hl" id="yt-hl-demo"></div>
+      <div class="yt-hl" id="yt-hl-demo" data-layout-allow-occlusion></div>
       <div
         id="yt-hl-drv"
         class="clip"
@@ -128,6 +148,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
       ></div>
     </div>
+    <script>
+      /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+      (function () {
+        var c = document.getElementById("yt-hl-drv");
+        var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+        if (h) c.dataset.duration = h.dataset.duration;
+      })();
+    </script>
     <script>
       (function () {
         window.__timelines = window.__timelines || {};
@@ -161,12 +189,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           tl.to(target, { opacity: 0, duration: 0.4, ease: "power2.in" }, at);
         };
 
-        // Self-preview timeline: spotlight box A, glide to box B, release.
+        // Self-preview timeline (vertical reel): spotlight the upper part of
+        // the frame, glide down to the lower part, release.
         var tl = gsap.timeline({ paused: true });
-        window.ytHighlightIn(tl, "#yt-hl-demo", 0.5, { x: "26%", y: "50%", rx: "17%", ry: "24%" });
-        window.ytHighlightTo(tl, "#yt-hl-demo", 2.2, { x: "74%" }, 0.9);
-        window.ytHighlightOut(tl, "#yt-hl-demo", 4.2);
-        tl.set("#yt-hl-root", { visibility: "hidden" }, 4.98);
+        // Targets are fields (the reel is assembled from fields, not host
+        // scripts); the glide sits mid-clip and the release rides the host
+        // clip length (the source pinned 2.2 s and 4.2 s, so a longer clip
+        // lost the spotlight mid-shot).
+        var hlVars =
+          window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+        function hlPercent(raw, fallback) {
+          var value = Number(raw);
+          return (Number.isFinite(value) ? Math.max(10, Math.min(90, value)) : fallback) + "%";
+        }
+        var hlX = hlPercent(hlVars.x, 50);
+        var hlEnd = parseFloat(document.getElementById("yt-hl-drv").dataset.duration) || 5;
+        window.ytHighlightIn(tl, "#yt-hl-demo", 0.5, {
+          x: hlX,
+          y: hlPercent(hlVars.first_y, 30),
+          rx: "42%",
+          ry: "16%",
+        });
+        window.ytHighlightTo(
+          tl,
+          "#yt-hl-demo",
+          Math.max(1.1, hlEnd * 0.44),
+          { y: hlPercent(hlVars.second_y, 70) },
+          0.9,
+        );
+        window.ytHighlightOut(tl, "#yt-hl-demo", Math.max(2.1, hlEnd - 0.8));
+        tl.set("#yt-hl-root", { visibility: "hidden" }, Math.max(2.6, hlEnd - 0.02));
         window.__timelines["yt-feather-highlight"] = tl;
       })();
     </script>
@@ -195,9 +249,31 @@ Open `compositions/components/yt-feather-highlight.html` and copy what is inside
 A component has no size or duration of its own. It takes both from the composition
 you paste it into.
 
+## Variables
+
+Every one of these has a default, so the piece works untouched. Set the ones you
+want to change on the element:
+
+| Variable | Default | Accepts | What it does |
+| --- | --- | --- | --- |
+| `x` | `50` | 10% to 90%, step 1% | Horizontal centre of the spotlight, percent of the frame width. |
+| `first_y` | `30` | 10% to 90%, step 1% | Vertical centre of the first spotlit area, percent of the frame height. |
+| `second_y` | `70` | 10% to 90%, step 1% | Vertical centre the spotlight glides to, percent of the frame height. |
+
+Set them with `data-variable-values` on the element that mounts it. These are the
+defaults, so this behaves exactly like the preview above until you change one:
+
+```html wrap
+<div
+  data-composition-id="yt-feather-highlight"
+  data-composition-src="compositions/components/yt-feather-highlight.html"
+  data-variable-values='{"x":50,"first_y":30,"second_y":70}'
+></div>
+```
+
 {/* hf:generated-footer */}
 
-Tagged `highlight` `spotlight` `effect` `overlay`.
+Tagged `highlight` `spotlight` `effect` `overlay` `vertical`.
 
 ## Related topics
 

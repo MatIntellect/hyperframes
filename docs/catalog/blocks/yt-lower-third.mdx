@@ -1,6 +1,6 @@
 ---
-title: "YouTube Lower Third"
-description: "Animated YouTube subscribe lower third with avatar and channel info"
+title: "YouTube Subscribe"
+description: "YouTube subscribe card in native colors: avatar, channel and subscriber count slide in on a white pill, the black Подписаться button is pressed and turns grey Вы подписаны. Channel, count and avatar are variables; cues set slide-in and press; holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -8,18 +8,18 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>YouTube Lower Third</h1>
-  <p>Animated YouTube subscribe lower third with avatar and channel info</p>
+  <h1>YouTube Subscribe</h1>
+  <p>YouTube subscribe card in native colors: avatar, channel and subscriber count slide in on a white pill, the black Подписаться button is pressed and turns grey Вы подписаны. Channel, count and avatar are variables; cues set slide-in and press; holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/yt-lower-third.json"
   compositionId="yt-lower-third"
   compositionSrc="compositions/yt-lower-third.html"
-  title="YouTube Lower Third"
-  variables={[]}
-  meta={{"duration":4.5,"width":1920,"height":1080,"category":"Social Overlays","badge":"Stable","codeLines":242}}
-  attribution={{"path":"registry/blocks/yt-lower-third","tags":["social","overlay","youtube"]}}
+  title="YouTube Subscribe"
+  variables={[{"id":"channel","type":"string","role":"content","label":"Channel","description":"Channel name, bold.","maxLength":20,"default":"MatIntellect"},{"id":"subscribers","type":"string","role":"content","label":"Subscribers","description":"Line under the name, as YouTube writes it.","maxLength":26,"default":"82,2 тыс. подписчиков"},{"id":"avatar","type":"image","role":"content","label":"Avatar","description":"Round channel picture.","default":"assets/img/matintellect-avatar.svg"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the card slides in, 2 the button is pressed and turns into Вы подписаны, 3 the card leaves (only when exit is out). Empty keeps 0.1, 1.0, 3.8.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the subscribed card to the end of the mount; out slides it away at cue 3.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"out","label":"Slide out"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Lower Thirds","badge":"Stable","codeLines":225}}
+  attribution={{"path":"registry/blocks/yt-lower-third","tags":["social","overlay","youtube","subscribe","lower-third"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/yt-lower-third/yt-lower-third.html"
 >
@@ -28,20 +28,52 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html yt-lower-third.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "channel", "type": "string", "role": "content", "label": "Channel", "description": "Channel name, bold.", "maxLength": 20, "default": "MatIntellect" },
+    { "id": "subscribers", "type": "string", "role": "content", "label": "Subscribers", "description": "Line under the name, as YouTube writes it.", "maxLength": 26, "default": "82,2 тыс. подписчиков" },
+    { "id": "avatar", "type": "image", "role": "content", "label": "Avatar", "description": "Round channel picture.", "default": "assets/img/matintellect-avatar.svg" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the card slides in, 2 the button is pressed and turns into Вы подписаны, 3 the card leaves (only when exit is out). Empty keeps 0.1, 1.0, 3.8.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the subscribed card to the end of the mount; out slides it away at cue 3.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "out", "label": "Slide out" }] }
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=block"
-      rel="stylesheet"
-    />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
       * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
       }
       html,
       body {
@@ -51,221 +83,172 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       body {
         width: 1920px;
         height: 1080px;
-        font-family: "DM Sans", sans-serif;
       }
-
-      [data-composition-id="yt-lower-third"] .lower-third {
+      #ylt-root {
+        font-family: "Montserrat", sans-serif;
+      }
+      #ylt-wrap {
         position: absolute;
-        bottom: 80px;
-        left: 50%;
-        transform: translateX(-50%);
         display: flex;
-        align-items: center;
-        gap: 28px;
-        background: #ffffff;
-        border-radius: 60px;
-        padding: 20px 32px 20px 20px;
-        box-shadow: 0 6px 32px rgba(0, 0, 0, 0.14);
+        justify-content: center;
       }
-
-      [data-composition-id="yt-lower-third"] .avatar {
-        width: 96px;
-        height: 96px;
+      #ylt-card {
+        display: flex;
+        background: #ffffff;
+        box-shadow: 0 6px 32px rgba(0, 0, 0, 0.18);
+      }
+      #ylt-avatar {
         border-radius: 50%;
         object-fit: cover;
         flex-shrink: 0;
+        background: #e5e5e5;
       }
-
-      [data-composition-id="yt-lower-third"] .channel-info {
+      #ylt-info {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        margin-right: 20px;
+        min-width: 0;
       }
-
-      [data-composition-id="yt-lower-third"] .channel-name {
-        font-size: 34px;
+      #ylt-name {
         font-weight: 700;
         color: #0f0f0f;
-        line-height: 1.3;
-        letter-spacing: -0.01em;
+        line-height: 1.25;
       }
-
-      [data-composition-id="yt-lower-third"] .subscriber-count {
-        font-size: 22px;
-        font-weight: 400;
+      #ylt-subs {
         color: #606060;
         line-height: 1.3;
       }
-
-      [data-composition-id="yt-lower-third"] .subscribe-btn {
+      /* обе надписи – в одной клетке сетки: кнопка шире самой длинной (Montserrat шире Inter) */
+      #ylt-btn {
         position: relative;
-        width: 220px;
-        height: 68px;
-        border-radius: 34px;
-        background: #0f0f0f;
         flex-shrink: 0;
-        display: flex;
+        background: #0f0f0f;
+        display: grid;
         align-items: center;
-        justify-content: center;
+        justify-items: center;
         overflow: hidden;
       }
-
-      [data-composition-id="yt-lower-third"] .btn-text {
-        position: absolute;
-        font-family: "DM Sans", sans-serif;
-        font-size: 24px;
-        font-weight: 700;
-        color: #ffffff;
-        letter-spacing: 0.02em;
+      .ylt-btn-text {
+        grid-area: 1 / 1;
+        font-weight: 500;
         white-space: nowrap;
-      }
-
-      [data-composition-id="yt-lower-third"] .btn-text-subscribe {
-        opacity: 1;
-      }
-
-      [data-composition-id="yt-lower-third"] .btn-text-subscribed {
-        opacity: 0;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
       }
-
-      [data-composition-id="yt-lower-third"] .check-icon {
-        display: inline-block;
-        width: 24px;
-        height: 24px;
+      #ylt-sub {
+        color: #ffffff;
       }
-
-      [data-composition-id="yt-lower-third"] .check-icon svg {
-        width: 24px;
-        height: 24px;
-        display: block;
+      #ylt-subd {
+        color: #0f0f0f;
+        opacity: 0;
       }
+      
+      #ylt-wrap {
+        left: 0;
+        width: 1920px;
+        bottom: 80px;
+      }
+      #ylt-card {
+        align-items: center;
+        gap: 28px;
+        border-radius: 60px;
+        padding: 20px 24px 20px 20px;
+      }
+      #ylt-avatar {
+        width: 96px;
+        height: 96px;
+      }
+      #ylt-info {
+        margin-right: 20px;
+      }
+      #ylt-name {
+        font-size: 36px;
+        white-space: nowrap;
+      }
+      #ylt-subs {
+        font-size: 28px;
+        white-space: nowrap;
+      }
+      #ylt-btn {
+        min-width: 260px;
+        height: 72px;
+        padding: 0 32px;
+        border-radius: 36px;
+      }
+      .ylt-btn-text {
+        font-size: 30px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="yt-lower-third"
-      data-width="1920"
-      data-height="1080"
-      data-start="0"
-      data-duration="4.5"
-    >
-      <div
-        id="card"
-        class="clip lower-third"
-        data-start="0"
-        data-duration="4.5"
-        data-track-index="0"
-      >
-        <img class="avatar" src="assets/avatar.jpg" alt="HeyGen" crossorigin="anonymous" />
-        <div class="channel-info">
-          <div class="channel-name">HeyGen</div>
-          <div class="subscriber-count">82.2K subscribers</div>
-        </div>
-        <div id="subscribe-btn" class="subscribe-btn">
-          <span id="btn-subscribe" class="btn-text btn-text-subscribe">Subscribe</span>
-          <span id="btn-subscribed" class="btn-text btn-text-subscribed">
-            <span class="check-icon"
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#fff"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <polyline points="20 6 9 17 4 12"></polyline></svg
-            ></span>
-            Subscribed
-          </span>
+    <div id="ylt-root" data-composition-id="yt-lower-third" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="ylt-wrap">
+        <div id="ylt-card">
+          <div id="ylt-row" style="display: contents"></div>
+          <img id="ylt-avatar" src="assets/img/matintellect-avatar.svg" alt="" />
+          <div id="ylt-info">
+            <div id="ylt-name">MatIntellect</div>
+            <div id="ylt-subs">82,2 тыс. подписчиков</div>
+          </div>
+          <div id="ylt-btn">
+            <span id="ylt-sub" class="ylt-btn-text">Подписаться</span>
+            <span id="ylt-subd" class="ylt-btn-text"
+              ><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg
+              >Вы подписаны</span
+            >
+          </div>
         </div>
       </div>
     </div>
-
     <script>
-      window.__timelines = window.__timelines || {};
+      (function () {
+        var root = document.getElementById("ylt-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function str(v, d) {
+          return typeof v === "string" && v.trim() ? v : d;
+        }
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        
+        document.getElementById("ylt-name").textContent = str(V.channel, "MatIntellect");
+        document.getElementById("ylt-subs").textContent = str(V.subscribers, "82,2 тыс. подписчиков");
+        document.getElementById("ylt-avatar").src = str(V.avatar, "assets/img/matintellect-avatar.svg");
 
-      var tl = gsap.timeline({ paused: true });
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.1;
+        var c1 = isFinite(cues[1]) && cues[1] > c0 + 0.5 ? cues[1] : c0 + 0.9;
+        var exit = oneOf(V.exit, ["none", "out"], "none");
 
-      var card = document.getElementById("card");
-      var btn = document.getElementById("subscribe-btn");
-      var textSub = document.getElementById("btn-subscribe");
-      var textSubd = document.getElementById("btn-subscribed");
-
-      // Slide in from bottom
-      gsap.set(card, { y: 300, opacity: 0 });
-
-      tl.to(
-        card,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: "power3.out",
-        },
-        0.1,
-      );
-
-      // Hold, then button press-in
-      tl.to(
-        btn,
-        {
-          scale: 0.92,
-          duration: 0.15,
-          ease: "power2.out",
-        },
-        1.0,
-      );
-
-      // Button release with spring bounce + text swap
-      tl.to(
-        btn,
-        {
-          scale: 1,
-          duration: 0.4,
-          ease: "elastic.out(1, 0.4)",
-        },
-        1.15,
-      );
-
-      // Fade out "Subscribe", fade in "Subscribed"
-      tl.to(
-        textSub,
-        {
-          opacity: 0,
-          duration: 0.08,
-          ease: "none",
-        },
-        1.15,
-      );
-
-      tl.to(
-        textSubd,
-        {
-          opacity: 1,
-          duration: 0.08,
-          ease: "none",
-        },
-        1.18,
-      );
-
-      // Slide out to bottom (inverse of entrance)
-      tl.to(
-        card,
-        {
-          y: 300,
-          opacity: 0,
-          duration: 0.25,
-          ease: "power3.in",
-        },
-        3.8,
-      );
-
-      window.__timelines["yt-lower-third"] = tl;
+        var card = document.getElementById("ylt-card");
+        var btn = document.getElementById("ylt-btn");
+        /* how far the card travels in and out: from under the frame edge in the wide version, a short lift in the vertical one so it never crosses the caption band */
+        var RISE = 300;
+        
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(card, { y: RISE, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, c0);
+        tl.to(btn, { scale: 0.94, duration: 0.15, ease: "power2.out" }, c1);
+        tl.to(btn, { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.4)" }, c1 + 0.15);
+        tl.to(btn, { backgroundColor: "#f2f2f2", duration: 0.1, ease: "none" }, c1 + 0.15);
+        tl.to("#ylt-sub", { opacity: 0, duration: 0.08, ease: "none" }, c1 + 0.15);
+        tl.to("#ylt-subd", { opacity: 1, duration: 0.08, ease: "none" }, c1 + 0.18);
+        if (exit === "out") tl.to(card, { y: RISE, opacity: 0, duration: 0.25, ease: "power3.in" }, isFinite(cues[2]) ? cues[2] : c1 + 2.8);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["yt-lower-third"] = tl;
+      })();
     </script>
   </body>
 </html>
@@ -277,7 +260,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add yt-lower-third" item="yt-lower-third" />
 
-That writes `compositions/yt-lower-third.html`, plus 1 supporting file under `assets/`.
+That writes `compositions/yt-lower-third.html`, plus 1 supporting file under `assets/img/`.
 
 </CatalogSlot>
 
@@ -287,14 +270,14 @@ That writes `compositions/yt-lower-third.html`, plus 1 supporting file under `as
 
 ## Add it to your video
 
-It runs for 4.5 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="yt-lower-third"
   data-composition-src="compositions/yt-lower-third.html"
   data-start="0"
-  data-duration="4.5"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -306,7 +289,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `social` `overlay` `youtube`.
+Tagged `social` `overlay` `youtube` `subscribe` `lower-third`.
 
 ## Related topics
 

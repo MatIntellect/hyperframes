@@ -1,6 +1,6 @@
 ---
 title: "Focus Rack"
-description: "Focus shifts once between two cards at different apparent depths through synchronized blur, dimming, scale, and parallax."
+description: "Focus rack for vertical reels: two dark brand cards at different depths; the first starts sharp, then focus racks once to the second with blur, scale and parallax together. Card labels are fields and wrap by words. Brand palette, Montserrat, sized for the 780 px graphics field."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Focus Rack</h1>
-  <p>Focus shifts once between two cards at different apparent depths through synchronized blur, dimming, scale, and parallax.</p>
+  <p>Focus rack for vertical reels: two dark brand cards at different depths; the first starts sharp, then focus racks once to the second with blur, scale and parallax together. Card labels are fields and wrap by words. Brand palette, Montserrat, sized for the 780 px graphics field.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="focus-rack"
   compositionSrc="compositions/components/focus-rack.html"
   title="Focus Rack"
-  variables={[{"id":"label_a","type":"string","role":"content","label":"Card A label","description":"Label on the card that begins in focus.","default":"Draft"},{"id":"label_b","type":"string","role":"content","label":"Card B label","description":"Label on the card that receives focus.","default":"Published"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Highlight color shared by both cards.","default":"blue","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]}]}
-  meta={{"category":"Camera","badge":"Stable","codeLines":330}}
-  attribution={{"path":"registry/components/focus-rack","tags":["motion-primitive","camera","focus","focus-rack","depth","parallax","emphasize"]}}
+  variables={[{"id":"label_a","type":"string","role":"content","label":"Card A label","description":"Label on the card that begins in focus.","default":"Черновик","maxLength":16},{"id":"label_b","type":"string","role":"content","label":"Card B label","description":"Label on the card that receives focus.","default":"Опубликовано","maxLength":16}]}
+  meta={{"category":"Camera","badge":"Stable","codeLines":451}}
+  attribution={{"path":"registry/components/focus-rack","tags":["motion-primitive","camera","focus","focus-rack","depth","parallax","emphasize","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/focus-rack/focus-rack.html"
 >
@@ -36,9 +36,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   once, with blur, scale, and parallax changing together over 0.7 seconds.
 
   Variables:
-    - label_a (string, default "Draft"): foreground card label.
-    - label_b (string, default "Published"): background card label.
-    - accent (green | blue | violet, default "blue"): focus highlight.
+    - label_a (string, default "Черновик"): foreground card label.
+    - label_b (string, default "Опубликовано"): background card label.
 
   Envelope (fixed IN/OUT, elastic HOLD only, never gsap.timeScale()):
     IN_BASE  = 1.32s  stage reveal, initial focus beat, then one 0.7s rack
@@ -56,9 +55,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="focus-rack"
   data-composition-duration="3.5"
   data-composition-variables='[
-    { "id": "label_a", "type": "string", "role": "content", "label": "Card A label", "description": "Label on the card that begins in focus.", "default": "Draft" },
-    { "id": "label_b", "type": "string", "role": "content", "label": "Card B label", "description": "Label on the card that receives focus.", "default": "Published" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Highlight color shared by both cards.", "default": "blue", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] }
+    {"id": "label_a", "type": "string", "role": "content", "label": "Card A label", "description": "Label on the card that begins in focus.", "default": "Черновик", "maxLength": 16},
+    {"id": "label_b", "type": "string", "role": "content", "label": "Card B label", "description": "Label on the card that receives focus.", "default": "Опубликовано", "maxLength": 16},
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -69,6 +68,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="focus-rack" data-duration="3.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -81,10 +112,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            background: var(--bg, #0b0c0e);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
+          }
+
+          #root.hf-no-ground,
+          #root.hf-no-ground .fr-clip {
+            background: transparent;
           }
 
           .fr-clip {
@@ -93,8 +129,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             background: radial-gradient(
               ellipse at 52% 48%,
-              color-mix(in srgb, var(--fr-accent) 12%, var(--surface, #18202d)) 0%,
-              var(--bg, #0b0c0e) 72%
+              color-mix(in srgb, var(--fr-accent) 12%, var(--surface, #18181a)) 0%,
+              var(--bg, #0c1014) 72%
             );
           }
 
@@ -113,13 +149,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 58cqh;
             padding: 4.2cqh 3.4cqw;
             overflow: hidden;
-            border: 0.1cqw solid color-mix(in srgb, var(--fr-accent) 28%, #cbd5e1);
+            border: 0.1cqw solid color-mix(in srgb, var(--fr-accent) 28%, var(--border, #2e2e32));
             border-radius: 2.4cqmin;
-            background: linear-gradient(145deg, #ffffff, #e9edf4);
+            background: linear-gradient(
+              145deg,
+              color-mix(in srgb, var(--fg, #f2f2f2) 6%, var(--surface, #18181a)),
+              var(--surface, #18181a)
+            );
             box-shadow:
               0 4.4cqh 10cqh rgba(0, 0, 0, 0.42),
-              inset 0 0.12cqh 0 rgba(255, 255, 255, 0.86);
-            color: #101827;
+              inset 0 0.12cqh 0 rgba(255, 255, 255, 0.08);
+            color: var(--fg, #f2f2f2);
             filter: blur(calc(var(--fr-blur) * 1cqw));
             transform-origin: 50% 50%;
             will-change: transform, opacity, filter;
@@ -133,6 +173,32 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             right: 8cqw;
           }
 
+          /* Portrait field (a vertical reel's graphics field is 780 x 1180):
+             side by side each card was ~300 px wide and a long label broke
+             mid-word. The pair stacks, card A above card B, full width. */
+          @container (aspect-ratio < 1) {
+            .fr-card {
+              width: 84cqw;
+              height: 40cqh;
+              padding: 4.2cqh 5cqw;
+            }
+
+            .fr-card-a {
+              top: 7cqh;
+              left: 8cqw;
+            }
+
+            .fr-card-b {
+              top: 53cqh;
+              right: auto;
+              left: 8cqw;
+            }
+
+            .fr-card .fr-label {
+              font-size: max(28px, calc(4.8cqw * var(--fr-fit-tall, 1)));
+            }
+          }
+
           .fr-card-top {
             display: flex;
             align-items: center;
@@ -143,8 +209,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: flex;
             align-items: center;
             gap: 0.8cqw;
-            color: #667085;
-            font-size: 1.15cqw;
+            color: var(--muted, #8a8a90);
+            /* 31 px: the card out of focus sits at scale 0.92-0.93; the 28 px floor holds after it. */
+            font-size: max(31px, 1.15cqw);
             font-weight: 760;
             letter-spacing: 0.13em;
             line-height: 1;
@@ -160,24 +227,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .fr-index {
-            color: #98a2b3;
-            font-family: var(--font-mono, ui-monospace, monospace);
-            font-size: 1.05cqw;
+            color: var(--muted, #8a8a90);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(31px, 1.05cqw);
             font-weight: 700;
           }
 
           .fr-label {
             margin-top: 7.4cqh;
             max-width: 100%;
-            overflow: hidden;
-            color: #101827;
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: 4.8cqw;
-            font-weight: 790;
-            letter-spacing: -0.055em;
-            line-height: 0.94;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            color: var(--fg, #f2f2f2);
+            /* A card title, not a reel heading: Montserrat; long labels wrap by words. The size
+               comes down until the longest word fits the card (--fr-fit-*, set by the script). */
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, calc(4.8cqw * var(--fr-fit-wide, 1)));
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            text-wrap: balance;
+            overflow-wrap: anywhere;
           }
 
           .fr-rule {
@@ -185,7 +253,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 0.35cqh;
             margin-top: 5cqh;
             border-radius: 99cqh;
-            background: color-mix(in srgb, var(--fr-accent) 76%, #d0d5dd);
+            background: color-mix(in srgb, var(--fr-accent) 76%, var(--border, #2e2e32));
           }
 
           .fr-copy {
@@ -198,7 +266,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: block;
             height: 1.15cqh;
             border-radius: 99cqh;
-            background: #c9d0dc;
+            background: color-mix(in srgb, var(--fg, #f2f2f2) 18%, transparent);
           }
 
           .fr-line:last-child {
@@ -216,8 +284,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <div class="fr-stage">
             <article class="fr-card fr-card-a">
               <div class="fr-card-top">
-                <span class="fr-kicker"><span class="fr-dot"></span>Workspace</span>
-                <span class="fr-index">A</span>
+                <span class="fr-kicker"><span class="fr-dot"></span>Проект</span>
+                <span class="fr-index">А</span>
               </div>
               <div class="fr-label fr-label-a"></div>
               <div class="fr-rule"></div>
@@ -229,8 +297,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             <article class="fr-card fr-card-b">
               <div class="fr-card-top">
-                <span class="fr-kicker"><span class="fr-dot"></span>Workspace</span>
-                <span class="fr-index">B</span>
+                <span class="fr-kicker"><span class="fr-dot"></span>Проект</span>
+                <span class="fr-index">Б</span>
               </div>
               <div class="fr-label fr-label-b"></div>
               <div class="fr-rule"></div>
@@ -242,6 +310,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("focus-rack-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -257,20 +333,65 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
-            var accent = vars.accent === "green" || vars.accent === "violet" ? vars.accent : "blue";
-            var accents = { green: "#34d399", blue: "#60a5fa", violet: "#a78bfa" };
+            // One palette: the focus highlight rides the reel's brand red.
+            labelA.textContent = vars.label_a == null ? "Черновик" : String(vars.label_a);
+            labelB.textContent = vars.label_b == null ? "Опубликовано" : String(vars.label_b);
+            root.style.setProperty("--fr-accent", "var(--brand, #ff0000)");
 
-            labelA.textContent = vars.label_a == null ? "Draft" : String(vars.label_a);
-            labelB.textContent = vars.label_b == null ? "Published" : String(vars.label_b);
-            root.style.setProperty("--fr-accent", accents[accent]);
+            // A label breaks between words, never inside one: at 4.8cqw a card's text column is
+            // 6.7 label sizes wide side by side (32.2cqw) and 15.4 stacked (74cqw), and in a wide
+            // frame «Опубликовано» broke as «Опубликова / но». The longest word of either label
+            // is fitted once per layout as a share of 4.8cqw (fitTextFontSize, runtimes.md:14),
+            // after the fonts load (format.md:151). Only font metrics are read, no layout, so a
+            // host hidden until its start sizes the same.
+            (function () {
+              var family = getComputedStyle(labelA).fontFamily;
+              var words = (labelA.textContent + " " + labelB.textContent)
+                .split(/\s+/)
+                .filter(Boolean);
+              function share(ems) {
+                return words.reduce(function (s, w) {
+                  var fit = window.__hyperframes.fitTextFontSize(w, {
+                    fontFamily: family,
+                    fontWeight: 800,
+                    maxWidth: ems * 100,
+                    baseFontSize: 100,
+                    minFontSize: 10,
+                    step: 1,
+                  });
+                  return Math.min(s, fit.fontSize / 100);
+                }, 1);
+              }
+              window.__hf = window.__hf || {};
+              window.__hf.buildReady = window.__hf.buildReady || {};
+              window.__hf.buildReady["focus-rack"] = document.fonts
+                .load("800 100px " + family, words.join(" "))
+                .then(function () {
+                  if (
+                    !words.length ||
+                    !window.__hyperframes ||
+                    !window.__hyperframes.fitTextFontSize
+                  )
+                    return;
+                  root.style.setProperty("--fr-fit-wide", String(share(32.2 / 4.8)));
+                  root.style.setProperty("--fr-fit-tall", String(share(74 / 4.8)));
+                });
+            })();
 
             var IN_BASE = 1.32;
             var OUT_BASE = 0.42;
             var STAGE_IN_BASE = 0.38;
             var RACK_AT_BASE = 0.62;
             var RACK_DURATION_BASE = 0.7;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3.5",
+              ),
+            );
             var fixedDuration = IN_BASE + OUT_BASE;
             var phaseScale = duration < fixedDuration ? duration / fixedDuration : 1;
             var IN = IN_BASE * phaseScale;
@@ -387,9 +508,8 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `label_a` | `Draft` | string | Label on the card that begins in focus. |
-| `label_b` | `Published` | string | Label on the card that receives focus. |
-| `accent` | `blue` | `green`, `blue`, `violet` | Highlight color shared by both cards. |
+| `label_a` | `Черновик` | string | Label on the card that begins in focus. |
+| `label_b` | `Опубликовано` | string | Label on the card that receives focus. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -398,13 +518,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="focus-rack"
   data-composition-src="compositions/components/focus-rack.html"
-  data-variable-values='{"label_a":"Draft","label_b":"Published","accent":"blue"}'
+  data-variable-values='{"label_a":"Черновик","label_b":"Опубликовано"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `camera` `focus` `focus-rack` `depth` `parallax` `emphasize`.
+Tagged `motion-primitive` `camera` `focus` `focus-rack` `depth` `parallax` `emphasize` `vertical`.
 
 ## Related topics
 

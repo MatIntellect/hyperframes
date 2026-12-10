@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="before-after-wipe"
   compositionSrc="compositions/components/before-after-wipe.html"
   title="Before After Wipe"
-  variables={[{"id":"label_a","type":"string","role":"content","label":"Before label","description":"Chip shown on the base before panel. Blank hides the chip.","default":"Before"},{"id":"label_b","type":"string","role":"content","label":"After label","description":"Chip shown on the revealed after panel. Blank hides the chip.","default":"After"},{"id":"rest_split","type":"number","role":"layout","label":"Resting split","description":"Divider resting position after the wipe lands.","default":50,"min":0,"max":100,"step":1,"unit":"%"},{"id":"wipe_at","type":"number","role":"timing","label":"Wipe start","description":"Seconds after mount start when the wipe begins.","default":0.25,"min":0,"max":8,"step":0.05,"unit":"s"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Divider handle and after chip color.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Outgoing transition. None holds the final comparison frame.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":478}}
-  attribution={{"path":"registry/components/before-after-wipe","tags":["prop","ui-props","compare","comparison","split-screen","holdable","before-after","wipe","slots"]}}
+  variables={[{"id":"label_a","type":"string","role":"content","label":"Before label","description":"Chip shown on the base before panel. Blank hides the chip.","default":"До","maxLength":16},{"id":"label_b","type":"string","role":"content","label":"After label","description":"Chip shown on the revealed after panel. Blank hides the chip.","default":"После","maxLength":16},{"id":"rest_split","type":"number","role":"layout","label":"Resting split","description":"Divider resting position after the wipe lands.","default":50,"min":0,"max":100,"step":1,"unit":"%"},{"id":"wipe_at","type":"number","role":"timing","label":"Wipe start","description":"Seconds after mount start when the wipe begins.","default":0.25,"min":0,"max":8,"step":0.05,"unit":"s"},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Outgoing transition. None holds the final comparison frame.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":558}}
+  attribution={{"path":"registry/components/before-after-wipe","tags":["prop","ui-props","compare","comparison","split-screen","holdable","before-after","wipe","slots","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/before-after-wipe/before-after-wipe.html"
 >
@@ -41,16 +41,30 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Ports the divider-wipe mechanic from comparison-split, with real content
   slots instead of baked demo art (Wave J, U-B).
 
-  Slots (see README.md for a worked example):
+  Slots:
     - [data-slot="before"]: base layer content. Replace the children of this
       element in your installed copy. Default: a muted token wireframe.
     - [data-slot="after"]:  revealed layer content. Same mechanism. Default:
       a brand-tinted version of the wireframe.
     Direct img/video children of a slot are sized to cover the panel.
 
+    Worked example. `grep -n 'data-slot=' compositions/components/before-after-wipe.html`
+    prints the line of each slot. Replace what stands between a slot's tags
+    in the installed copy and nothing else in the file.
+      A picture or a clip:
+        <img src="../../assets/shot.png" alt="" />
+      A registry block, installed with `add`, on its own ground:
+        <div style="position: absolute; inset: 0; background: var(--bg, #0c1014)"></div>
+        <div data-composition-id="NAME" data-composition-src="compositions/NAME.html"
+             data-variable-values='{"placement":"center"}' data-start="0" data-duration="2.5"
+             data-track-index="1" data-width="1080" data-height="1920"
+             style="position: absolute; inset: 0; width: 1080px; height: 1920px"></div>
+      NAME is the block's name. Its data-start counts from this component's
+      start, and it shows only while this component shows.
+
   Variables (declared in data-composition-variables below):
-    - label_a (string, default "Before"): chip on the base panel. Empty hides it.
-    - label_b (string, default "After"): chip on the revealed panel. Empty hides it.
+    - label_a (string, default "До"): chip on the base panel. Empty hides it.
+    - label_b (string, default "После"): chip on the revealed panel. Empty hides it.
     - rest_split (number, default 50, 0 to 100%): divider resting position.
     - wipe_at (number, seconds, default 0.25): when the wipe starts, relative
       to mount start. Clamped so the wipe always completes inside IN.
@@ -86,16 +100,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   window.__hyperframes.getVariables().
 -->
 <html
-  lang="en"
+  lang="ru"
   data-composition-id="before-after-wipe"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "label_a", "type": "string", "role": "content", "label": "Before label", "description": "Chip shown on the base before panel. Blank hides the chip.", "default": "Before" },
-    { "id": "label_b", "type": "string", "role": "content", "label": "After label", "description": "Chip shown on the revealed after panel. Blank hides the chip.", "default": "After" },
-    { "id": "rest_split", "type": "number", "role": "layout", "label": "Resting split", "description": "Divider resting position after the wipe lands.", "default": 50, "min": 0, "max": 100, "step": 1, "unit": "%" },
-    { "id": "wipe_at", "type": "number", "role": "timing", "label": "Wipe start", "description": "Seconds after mount start when the wipe begins.", "default": 0.25, "min": 0, "max": 8, "step": 0.05, "unit": "s" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Divider handle and after chip color.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Outgoing transition. None holds the final comparison frame.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "label_a", "type": "string", "role": "content", "label": "Before label", "description": "Chip shown on the base before panel. Blank hides the chip.", "default": "До", "maxLength": 16},
+    {"id": "label_b", "type": "string", "role": "content", "label": "After label", "description": "Chip shown on the revealed after panel. Blank hides the chip.", "default": "После", "maxLength": 16},
+    {"id": "rest_split", "type": "number", "role": "layout", "label": "Resting split", "description": "Divider resting position after the wipe lands.", "default": 50, "min": 0, "max": 100, "step": 1, "unit": "%"},
+    {"id": "wipe_at", "type": "number", "role": "timing", "label": "Wipe start", "description": "Seconds after mount start when the wipe begins.", "default": 0.25, "min": 0, "max": 8, "step": 0.05, "unit": "s"},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Outgoing transition. None holds the final comparison frame.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]},
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -106,6 +120,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="before-after-wipe" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -120,9 +166,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            background: var(--bg, #07111f);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+          }
+
+          #root.hf-no-ground {
+            background: transparent;
           }
 
           .baw-clip,
@@ -178,25 +228,30 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .baw-before .baw-default {
             background:
               linear-gradient(
-                  color-mix(in srgb, var(--border, #334155) 34%, transparent) 0.12cqw,
+                  color-mix(in srgb, var(--border, #2e2e32) 34%, transparent) 0.12cqw,
                   transparent 0.12cqw
                 )
                 0 0 / 5cqw 5cqw,
               linear-gradient(
                   90deg,
-                  color-mix(in srgb, var(--border, #334155) 34%, transparent) 0.12cqw,
+                  color-mix(in srgb, var(--border, #2e2e32) 34%, transparent) 0.12cqw,
                   transparent 0.12cqw
                 )
                 0 0 / 5cqw 5cqw,
-              var(--surface, #172033);
+              var(--surface, #18181a);
           }
 
           .baw-after .baw-default {
             background: linear-gradient(
               135deg,
-              color-mix(in srgb, var(--brand, #22c55e) 32%, var(--surface, #172033)) 0%,
-              var(--surface, #172033) 58%,
-              color-mix(in srgb, var(--baw-accent, #22c55e) 22%, var(--surface, #172033)) 100%
+              color-mix(in srgb, var(--brand, #ff0000) 32%, var(--surface, #18181a)) 0%,
+              var(--surface, #18181a) 58%,
+              color-mix(
+                  in srgb,
+                  var(--baw-accent, var(--brand, #ff0000)) 22%,
+                  var(--surface, #18181a)
+                )
+                100%
             );
           }
 
@@ -204,19 +259,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 56cqw;
             height: 56cqh;
             padding: var(--space-3, 4cqh) var(--space-3, 4cqw);
-            border: 0.16cqw solid var(--border, #334155);
+            border: 0.16cqw solid var(--border, #2e2e32);
             border-radius: var(--radius, 2.4cqmin);
-            background: color-mix(in srgb, var(--surface, #172033) 88%, var(--bg, #07111f));
-            box-shadow: 0 2cqh 5cqw color-mix(in srgb, var(--bg, #07111f) 45%, transparent);
+            background: color-mix(in srgb, var(--surface, #18181a) 88%, var(--bg, #0c1014));
+            box-shadow: 0 2cqh 5cqw color-mix(in srgb, var(--bg, #0c1014) 45%, transparent);
           }
 
           .baw-after .baw-card {
             border-color: color-mix(
               in srgb,
-              var(--baw-accent, #22c55e) 52%,
-              var(--border, #334155)
+              var(--baw-accent, var(--brand, #ff0000)) 52%,
+              var(--border, #2e2e32)
             );
-            background: color-mix(in srgb, var(--surface, #172033) 86%, var(--brand, #22c55e));
+            background: color-mix(in srgb, var(--surface, #18181a) 86%, var(--brand, #ff0000));
           }
 
           .baw-bar {
@@ -224,12 +279,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 4.4cqh;
             margin-bottom: var(--space-3, 4cqh);
             border-radius: 1.2cqh;
-            background: var(--muted, #94a3b8);
+            background: var(--muted, #8a8a90);
             opacity: 0.5;
           }
 
           .baw-after .baw-bar {
-            background: var(--baw-accent, #22c55e);
+            background: var(--baw-accent, var(--brand, #ff0000));
             opacity: 0.92;
           }
 
@@ -237,7 +292,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 2.4cqh;
             margin-bottom: var(--space-2, 2.6cqh);
             border-radius: 1.2cqh;
-            background: var(--muted, #94a3b8);
+            background: var(--muted, #8a8a90);
             opacity: 0.4;
           }
 
@@ -254,7 +309,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .baw-after .baw-line {
-            background: color-mix(in srgb, var(--brand, #22c55e) 70%, var(--fg, #f8fafc));
+            background: color-mix(in srgb, var(--brand, #ff0000) 70%, var(--fg, #f2f2f2));
             opacity: 0.75;
           }
 
@@ -266,17 +321,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             z-index: 4;
             top: var(--space-3, 4cqh);
             padding: var(--space-1, 1.2cqh) var(--space-2, 2.2cqw);
-            border: 0.14cqw solid var(--border, #334155);
+            border: 0.14cqw solid var(--border, #2e2e32);
             border-radius: 999cqw;
-            background: color-mix(in srgb, var(--surface, #172033) 88%, var(--bg, #07111f));
-            color: var(--muted, #94a3b8);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: min(3cqw, 4.2cqh);
+            background: color-mix(in srgb, var(--surface, #18181a) 88%, var(--bg, #0c1014));
+            /* a label is text: never below L1, ink at 72% (placeholder-material.md); the after chip keeps full ink */
+            color: color-mix(in srgb, var(--fg, #f2f2f2) 72%, transparent);
+            font-family: var(
+              --font-body,
+              "Montserrat",
+              sans-serif
+            ); /* chips are labels: Montserrat (Mat 11.11) */
+            font-size: max(28px, min(3cqw, 4.2cqh));
             font-weight: 600;
             letter-spacing: 0.08em;
-            line-height: 1;
+            line-height: 1.1;
             text-transform: uppercase;
-            white-space: nowrap;
+            /* a chip stays in its own half at rest: width up to the resting divider, words wrap (second head 027: the
+               divider ran through «СЫРАЯ ЗАПИСЬ» at rest_split 62) */
+            text-wrap: balance;
           }
 
           .baw-chip:empty {
@@ -285,16 +347,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .baw-before .baw-chip {
             right: var(--space-3, 4cqw);
+            max-width: calc((100 - var(--baw-rest, 50)) * 1% - 2 * var(--space-3, 4cqw));
           }
 
           .baw-after .baw-chip {
             left: var(--space-3, 4cqw);
+            max-width: calc(var(--baw-rest, 50) * 1% - 2 * var(--space-3, 4cqw));
             border-color: color-mix(
               in srgb,
-              var(--baw-accent, #22c55e) 62%,
-              var(--border, #334155)
+              var(--baw-accent, var(--brand, #ff0000)) 62%,
+              var(--border, #2e2e32)
             );
-            color: var(--fg, #f8fafc);
+            color: var(--fg, #f2f2f2);
           }
 
           .baw-divider {
@@ -305,7 +369,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             left: calc(var(--baw-split) * 1%);
             width: 0.4cqw;
             transform: translateX(-50%);
-            background: var(--fg, #f8fafc);
+            background: var(--fg, #f2f2f2);
             pointer-events: none;
           }
 
@@ -317,9 +381,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: min(5cqw, 7cqh);
             aspect-ratio: 1;
             transform: translate(-50%, -50%);
-            border: 0.3cqw solid var(--baw-accent, #22c55e);
+            border: 0.3cqw solid var(--baw-accent, var(--brand, #ff0000));
             border-radius: 50%;
-            background: var(--fg, #f8fafc);
+            background: var(--fg, #f2f2f2);
           }
         </style>
 
@@ -367,6 +431,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("before-after-wipe-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -385,9 +457,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
-            var labelA = vars.label_a == null ? "Before" : String(vars.label_a);
-            var labelB = vars.label_b == null ? "After" : String(vars.label_b);
+            var labelA = vars.label_a == null ? "До" : String(vars.label_a);
+            var labelB = vars.label_b == null ? "После" : String(vars.label_b);
             var rawSplit = vars.rest_split == null ? 50 : Number(vars.rest_split);
             // INVARIANT: rest_split always clamps into the declared 0-100 range.
             var restSplit = Number.isFinite(rawSplit) ? Math.max(0, Math.min(100, rawSplit)) : 50;
@@ -396,9 +469,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // Each enum choice routes to a DIFFERENT contract token so the
             // variable stays meaningful under a theme.
             var accentColors = {
-              green: "var(--brand, #22c55e)",
-              blue: "var(--accent, #38bdf8)",
-              violet: "var(--accent-2, #c5a3ff)",
+              green: "var(--brand, #ff0000)",
+              blue: "var(--brand, #ff0000)",
+              violet: "var(--accent-2, #ff0000)",
             };
             var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
               ? vars.accent
@@ -414,13 +487,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               computedAccent === "blue" ||
               computedAccent === "violet"
             ) {
-              accentColors.blue = "#38bdf8";
+              accentColors.blue = "#ff0000"; // brand accent literal (frame.md)
             }
             // INVARIANT: only none | fade | up reaches the timeline.
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
             chipA.textContent = labelA;
             chipB.textContent = labelB;
+            stage.style.setProperty("--baw-rest", String(restSplit)); // the chips size to the resting halves, not the live wipe
             root.style.setProperty("--baw-accent", accentColors[accent]);
 
             // RETIME RANGE: fixed IN and OUT scale together only when D is too
@@ -430,7 +504,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var IN_BASE = wipeAt + WIPE_DURATION_BASE;
             var OUT_BASE = exit === "none" ? 0 : 0.5;
 
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -535,11 +615,10 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `label_a` | `Before` | string | Chip shown on the base before panel. Blank hides the chip. |
-| `label_b` | `After` | string | Chip shown on the revealed after panel. Blank hides the chip. |
+| `label_a` | `До` | string | Chip shown on the base before panel. Blank hides the chip. |
+| `label_b` | `После` | string | Chip shown on the revealed after panel. Blank hides the chip. |
 | `rest_split` | `50` | 0% to 100%, step 1% | Divider resting position after the wipe lands. |
 | `wipe_at` | `0.25` | 0s to 8s, step 0.05s | Seconds after mount start when the wipe begins. |
-| `accent` | `green` | `green`, `blue`, `violet` | Divider handle and after chip color. |
 | `exit` | `none` | `none`, `fade`, `up` | Outgoing transition. None holds the final comparison frame. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -549,13 +628,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="before-after-wipe"
   data-composition-src="compositions/components/before-after-wipe.html"
-  data-variable-values='{"label_a":"Before","label_b":"After","rest_split":50,"wipe_at":0.25,"accent":"green","exit":"none"}'
+  data-variable-values='{"label_a":"До","label_b":"После","rest_split":50,"wipe_at":0.25,"exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `prop` `ui-props` `compare` `comparison` `split-screen` `holdable` `before-after` `wipe` `slots`.
+Tagged `prop` `ui-props` `compare` `comparison` `split-screen` `holdable` `before-after` `wipe` `slots` `vertical`.
 
 ## Related topics
 

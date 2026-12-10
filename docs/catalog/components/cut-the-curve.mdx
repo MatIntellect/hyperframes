@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/cut-the-curve.html"
   title="Cut the Curve"
   variables={[{"id":"subject","type":"enum","role":"content","label":"Subject","description":"Visual payload used on both sides of the cut.","default":"cursor","options":[{"value":"cursor","label":"Cursor"},{"value":"card","label":"Card"},{"value":"scene","label":"Scene"}]},{"id":"direction","type":"enum","role":"motion","label":"Direction","description":"Shared screen direction for outgoing and incoming travel.","default":"left","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"},{"value":"up","label":"Up"},{"value":"down","label":"Down"}]},{"id":"cutFraction","type":"number","role":"timing","label":"Cut fraction","description":"Normalized point where the hard cut swaps subjects.","default":0.33,"min":0,"max":1,"step":0.01},{"id":"blurPx","type":"number","role":"style","label":"Cut blur","description":"Blur in pixels shared by both subjects at the cut seam.","default":12,"min":0,"max":40,"step":1,"unit":"px"},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure of the incoming subject. Default none: it rests until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":500}}
-  attribution={{"path":"registry/components/cut-the-curve","tags":["transition","directional-cut","velocity-match","whip","bridge","demonstrate"]}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":546}}
+  attribution={{"path":"registry/components/cut-the-curve","tags":["transition","directional-cut","velocity-match","whip","bridge","demonstrate","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/cut-the-curve/cut-the-curve.html"
 >
@@ -106,6 +106,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="cut-the-curve" data-duration="1" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -118,8 +150,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
           .ctc-clip,
@@ -136,15 +168,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .ctc-backdrop {
             background:
               radial-gradient(
-                circle at var(--ctc-glow-x, 24%) var(--ctc-glow-y, 28%),
+                circle at var(--ctc-glow-x, 50%) var(--ctc-glow-y, 42%),
                 color-mix(
                   in srgb,
-                  var(--fg, #f8fafc) var(--ctc-glow-strength, 18%),
+                  var(--fg, #f2f2f2) var(--ctc-glow-strength, 18%),
                   var(--transparent, transparent)
                 ),
                 var(--transparent, transparent) var(--ctc-glow-radius, 42%)
               ),
-              var(--bg, #0b1120);
+              var(--bg, #0c1014);
           }
 
           .ctc-subject {
@@ -156,13 +188,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .ctc-subject.is-outgoing {
             opacity: 1;
-            --ctc-primary: color-mix(in srgb, var(--fg, #f8fafc) 45%, transparent);
-            --ctc-secondary: color-mix(in srgb, var(--fg, #f8fafc) 18%, transparent);
+            --ctc-primary: color-mix(in srgb, var(--fg, #f2f2f2) 45%, transparent);
+            --ctc-secondary: color-mix(in srgb, var(--fg, #f2f2f2) 18%, transparent);
           }
 
           .ctc-subject.is-incoming {
-            --ctc-primary: color-mix(in srgb, var(--fg, #f8fafc) 72%, transparent);
-            --ctc-secondary: color-mix(in srgb, var(--fg, #f8fafc) 45%, transparent);
+            --ctc-primary: color-mix(in srgb, var(--fg, #f2f2f2) 72%, transparent);
+            --ctc-secondary: color-mix(in srgb, var(--fg, #f2f2f2) 45%, transparent);
           }
 
           .ctc-art {
@@ -189,15 +221,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               var(--ctc-shadow-x, 0cqw) var(--ctc-shadow-y, 1cqh) var(--ctc-shadow-blur, 1.6cqw)
                 color-mix(
                   in srgb,
-                  var(--bg, #0b1120) var(--ctc-shadow-strength, 65%),
+                  var(--bg, #0c1014) var(--ctc-shadow-strength, 65%),
                   var(--transparent, transparent)
                 )
             );
           }
 
           .ctc-cursor-shape {
-            fill: var(--ctc-primary, var(--fg, #f8fafc));
-            stroke: var(--fg, #f8fafc);
+            fill: var(--ctc-primary, var(--fg, #f2f2f2));
+            stroke: var(--fg, #f2f2f2);
             stroke-width: var(--ctc-cursor-stroke, 1.8);
             stroke-linejoin: round;
           }
@@ -211,7 +243,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border: var(--ctc-pulse-border, 0.25cqw) solid
               color-mix(
                 in srgb,
-                var(--ctc-secondary, var(--fg, #f8fafc)) var(--ctc-pulse-strength, 58%),
+                var(--ctc-secondary, var(--fg, #f2f2f2)) var(--ctc-pulse-strength, 58%),
                 var(--transparent, transparent)
               );
             border-radius: var(--ctc-round, 50%);
@@ -222,14 +254,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             min-height: var(--ctc-card-height, 34cqh);
             padding: var(--ctc-card-padding-y, var(--space-3, 4.5cqh))
               var(--ctc-card-padding-x, var(--space-3, 4cqw));
-            border: var(--ctc-border-width, 0.22cqw) solid var(--border, #334155);
+            border: var(--ctc-border-width, 0.22cqw) solid var(--border, #2e2e32);
             border-radius: var(--radius, 2cqw);
-            background: var(--surface, #1e293b);
+            background: var(--surface, #18181a);
             box-shadow: var(--ctc-shadow-x, 0cqw) var(--ctc-card-shadow-y, 2.4cqh)
               var(--ctc-card-shadow-blur, 5cqw)
               color-mix(
                 in srgb,
-                var(--bg, #0b1120) var(--ctc-card-shadow-strength, 55%),
+                var(--bg, #0c1014) var(--ctc-card-shadow-strength, 55%),
                 var(--transparent, transparent)
               );
           }
@@ -238,7 +270,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: var(--ctc-chip-width, 9cqw);
             height: var(--ctc-chip-height, 2.2cqh);
             border-radius: var(--ctc-pill-radius, 99cqw);
-            background: var(--ctc-primary, var(--fg, #f8fafc));
+            background: var(--ctc-primary, var(--fg, #f2f2f2));
             margin-bottom: var(--ctc-card-gap, var(--space-3, 3.2cqh));
           }
 
@@ -246,7 +278,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .ctc-scene-line {
             height: var(--ctc-line-height, 1.8cqh);
             border-radius: var(--ctc-pill-radius, 99cqw);
-            background: var(--fg, #f8fafc);
+            background: var(--fg, #f2f2f2);
           }
 
           .ctc-card-line + .ctc-card-line {
@@ -266,14 +298,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: var(--ctc-scene-width, 68cqw);
             height: var(--ctc-scene-height, 58cqh);
             overflow: hidden;
-            border: var(--ctc-border-width, 0.22cqw) solid var(--border, #334155);
+            border: var(--ctc-border-width, 0.22cqw) solid var(--border, #2e2e32);
             border-radius: var(--radius, 2cqw);
-            background: var(--surface, #1e293b);
+            background: var(--surface, #18181a);
             box-shadow: var(--ctc-shadow-x, 0cqw) var(--ctc-card-shadow-y, 2.4cqh)
               var(--ctc-card-shadow-blur, 5cqw)
               color-mix(
                 in srgb,
-                var(--bg, #0b1120) var(--ctc-card-shadow-strength, 55%),
+                var(--bg, #0c1014) var(--ctc-card-shadow-strength, 55%),
                 var(--transparent, transparent)
               );
           }
@@ -284,14 +316,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             gap: var(--ctc-dot-gap, var(--space-1, 1cqw));
             height: var(--ctc-scene-bar-height, 8cqh);
             padding-inline: var(--ctc-scene-pad, var(--space-2, 2cqw));
-            border-bottom: var(--ctc-border-width, 0.22cqw) solid var(--border, #334155);
+            border-bottom: var(--ctc-border-width, 0.22cqw) solid var(--border, #2e2e32);
           }
 
           .ctc-scene-dot {
             width: var(--ctc-dot-size, 1.4cqw);
             aspect-ratio: var(--ctc-pulse-ratio, 1);
             border-radius: var(--ctc-round, 50%);
-            background: var(--ctc-primary, var(--fg, #f8fafc));
+            background: var(--ctc-primary, var(--fg, #f2f2f2));
           }
 
           .ctc-scene-body {
@@ -307,8 +339,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border-radius: var(--ctc-panel-radius, var(--radius, 1.2cqw));
             background: color-mix(
               in srgb,
-              var(--ctc-primary, var(--fg, #f8fafc)) var(--ctc-panel-strength, 24%),
-              var(--surface, #1e293b)
+              var(--ctc-primary, var(--fg, #f2f2f2)) var(--ctc-panel-strength, 24%),
+              var(--surface, #18181a)
             );
           }
 
@@ -331,7 +363,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .ctc-scene-line:nth-child(3) {
             width: var(--ctc-scene-line-three, 78%);
-            background: var(--ctc-secondary, var(--fg, #f8fafc));
+            background: var(--ctc-secondary, var(--fg, #f2f2f2));
           }
         </style>
 
@@ -407,6 +439,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("cut-the-curve-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -442,7 +482,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               down: { axis: "y", sign: 1, unit: "cqh", distance: 26 },
             };
             var vector = vectors[direction];
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "1"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "1",
+              ),
+            );
             // Exit none keeps the whole duration for the cut profile. An
             // enabled exit reserves a short tail after the incoming lands.
             var EXIT = exit === "none" ? 0 : Math.min(0.35, duration * 0.25);
@@ -576,7 +622,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `transition` `directional-cut` `velocity-match` `whip` `bridge` `demonstrate`.
+Tagged `transition` `directional-cut` `velocity-match` `whip` `bridge` `demonstrate` `vertical`.
 
 ## Related topics
 

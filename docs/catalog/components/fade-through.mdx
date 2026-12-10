@@ -1,6 +1,6 @@
 ---
 title: "Fade Through"
-description: "A calm transition primitive that fades one layer out, passes through a wash, and reveals the next layer"
+description: "A calm transition primitive that fades one layer out, passes through a wash, and reveals the next layer. Mount it inside a clip with data-composition-id=\"fade-through\": its own timeline nests there."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Fade Through</h1>
-  <p>A calm transition primitive that fades one layer out, passes through a wash, and reveals the next layer</p>
+  <p>A calm transition primitive that fades one layer out, passes through a wash, and reveals the next layer. Mount it inside a clip with data-composition-id="fade-through": its own timeline nests there.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="fade-through"
   compositionSrc="compositions/components/fade-through.html"
   title="Fade Through"
-  variables={[{"id":"wash","type":"enum","role":"style","label":"Wash","description":"Colour of the mid-transition frame. Paper resolves through --hf-fade-through-wash, accent rides --accent.","default":"paper","options":[{"value":"paper","label":"Paper"},{"value":"white","label":"White"},{"value":"ink","label":"Ink"},{"value":"accent","label":"Accent"}]},{"id":"strength","type":"number","role":"style","label":"Strength","description":"How far the wash covers at its peak. 1 is a full flash, 0.3 a light veil.","default":1,"min":0.1,"max":1,"step":0.05},{"id":"shape","type":"enum","role":"style","label":"Shape","description":"Flat fills the frame evenly, bloom concentrates the wash in the centre.","default":"flat","options":[{"value":"flat","label":"Flat"},{"value":"bloom","label":"Bloom"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":96}}
-  attribution={{"path":"registry/components/fade-through","tags":["motion-primitive","transition","fade","crossfade","scene"]}}
+  variables={[{"id":"wash","type":"enum","role":"style","label":"Wash","description":"Colour of the mid-transition frame: paper is the light --fg (through --hf-fade-through-wash), ink the reel ground --bg.","default":"paper","options":[{"value":"paper","label":"Paper"},{"value":"ink","label":"Ink"}]},{"id":"strength","type":"number","role":"style","label":"Strength","description":"How far the wash covers at its peak. 1 is a full flash, 0.3 a light veil.","default":1,"min":0.1,"max":1,"step":0.05},{"id":"shape","type":"enum","role":"style","label":"Shape","description":"Flat fills the frame evenly, bloom concentrates the wash in the centre.","default":"flat","options":[{"value":"flat","label":"Flat"},{"value":"bloom","label":"Bloom"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":125}}
+  attribution={{"path":"registry/components/fade-through","tags":["motion-primitive","transition","fade","crossfade","scene","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/fade-through/fade-through.html"
 >
@@ -39,24 +39,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   anything missing or unrecognised, and writes the result as a custom property
   the CSS above consumes. The timeline recipe below is untouched by them.
 
-    - wash (paper | white | ink | accent, default paper): the colour of the
-      mid-transition frame. paper still resolves through
-      --hf-fade-through-wash, so an existing override keeps working; accent
-      rides --accent.
+    - wash (paper | ink, default paper): the colour of the mid-transition
+      frame, from the reel palette. paper is the light --fg and still resolves
+      through --hf-fade-through-wash, so an existing override keeps working;
+      ink is the reel ground --bg. No red wash: a fading red is translucent
+      red over the scene at every frame of the fade.
     - strength (number 0.1 to 1, default 1): how far the wash is allowed to
       cover at its peak. 1 is a full flash, 0.3 a light veil over the cut.
     - shape (flat | bloom, default flat): flat fills the frame evenly, bloom
       concentrates the wash in the centre and falls off to the edges.
 
-  On every default the result is identical to the original: a flat, fully
-  opaque #f8f5ec wash.
+  On every default: a flat, fully opaque light wash (--fg).
 -->
 
 <div
   class="hf-fade-through-wash"
   aria-hidden="true"
   data-composition-variables='[
-    { "id": "wash", "type": "enum", "role": "style", "label": "Wash", "description": "Colour of the mid-transition frame. Paper resolves through --hf-fade-through-wash, accent rides --accent.", "default": "paper", "options": [{ "value": "paper", "label": "Paper" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Ink" }, { "value": "accent", "label": "Accent" }] },
+    { "id": "wash", "type": "enum", "role": "style", "label": "Wash", "description": "Colour of the mid-transition frame: paper is the light --fg (through --hf-fade-through-wash), ink the reel ground --bg.", "default": "paper", "options": [{ "value": "paper", "label": "Paper" }, { "value": "ink", "label": "Ink" }] },
     { "id": "strength", "type": "number", "role": "style", "label": "Strength", "description": "How far the wash covers at its peak. 1 is a full flash, 0.3 a light veil.", "default": 1, "min": 0.1, "max": 1, "step": 0.05 },
     { "id": "shape", "type": "enum", "role": "style", "label": "Shape", "description": "Flat fills the frame evenly, bloom concentrates the wash in the centre.", "default": "flat", "options": [{ "value": "flat", "label": "Flat" }, { "value": "bloom", "label": "Bloom" }] }
   ]'
@@ -71,7 +71,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     inset: 0;
     opacity: 0;
     pointer-events: none;
-    background: var(--hf-fade-through-paint, var(--hf-fade-through-wash, #f8f5ec));
+    background: var(--hf-fade-through-paint, var(--hf-fade-through-wash, var(--fg, #f2f2f2)));
     filter: opacity(var(--hf-fade-through-strength, 1));
     z-index: 900;
   }
@@ -88,10 +88,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
     // Unrecognised overrides return to their declared defaults.
     var washes = {
-      paper: "var(--hf-fade-through-wash, #f8f5ec)",
-      white: "#ffffff",
-      ink: "#0b0b0f",
-      accent: "var(--accent, #38bdf8)",
+      paper: "var(--hf-fade-through-wash, var(--fg, #f2f2f2))",
+      ink: "var(--bg, #0c1014)",
     };
 
     var wash = Object.prototype.hasOwnProperty.call(washes, vars.wash) ? vars.wash : "paper";
@@ -116,13 +114,44 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 </script>
 
 <!--
-  Timeline integration:
-
-  tl.to(".hf-fade-through-out", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, startTime);
-  tl.to(".hf-fade-through-wash", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, startTime);
-  tl.to(".hf-fade-through-wash", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, startTime + 0.35);
-  tl.to(".hf-fade-through-in", { opacity: 1, duration: 0.55, ease: "power2.out" }, startTime + 0.35);
+  Timeline integration: built in, see the script below. It registers its own paused timeline as
+  window.__timelines["fade-through"]; mount the snippet inside a clip with data-composition-id="fade-through"
+  and the runtime nests it at that clip's start.
 -->
+
+<script>
+  /* own timeline (component-quality-bar.md X1): the host clip carries data-composition-id="fade-through" */
+  (function () {
+    var startTime = 0;
+    var tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      ".hf-fade-through-out",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.45, ease: "power2.inOut" },
+      startTime,
+    );
+    tl.fromTo(
+      ".hf-fade-through-wash",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.35, ease: "power2.inOut" },
+      startTime,
+    );
+    tl.fromTo(
+      ".hf-fade-through-wash",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.45, ease: "power2.inOut", immediateRender: false },
+      startTime + 0.35,
+    );
+    tl.fromTo(
+      ".hf-fade-through-in",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.55, ease: "power2.out" },
+      startTime + 0.35,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["fade-through"] = tl;
+  })();
+</script>
 ```
 
 </CatalogSlot>
@@ -154,7 +183,7 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `wash` | `paper` | `paper`, `white`, `ink`, `accent` | Colour of the mid-transition frame. Paper resolves through --hf-fade-through-wash, accent rides --accent. |
+| `wash` | `paper` | `paper`, `ink` | Colour of the mid-transition frame: paper is the light --fg (through --hf-fade-through-wash), ink the reel ground --bg. |
 | `strength` | `1` | 0.1 to 1, step 0.05 | How far the wash covers at its peak. 1 is a full flash, 0.3 a light veil. |
 | `shape` | `flat` | `flat`, `bloom` | Flat fills the frame evenly, bloom concentrates the wash in the centre. |
 
@@ -171,7 +200,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `transition` `fade` `crossfade` `scene`.
+Tagged `motion-primitive` `transition` `fade` `crossfade` `scene` `vertical`.
 
 ## Related topics
 

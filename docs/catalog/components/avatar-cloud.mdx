@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="avatar-cloud"
   compositionSrc="compositions/components/avatar-cloud.html"
   title="Avatar Cloud"
-  variables={[{"id":"avatarCount","type":"number","role":"layout","label":"Avatar count","description":"Number of lettermark avatars in the network cloud.","default":10,"min":6,"max":16,"step":1},{"id":"showLinks","type":"enum","role":"content","label":"Show links","description":"Show or hide the connecting network lines.","default":"yes","options":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}]},{"id":"label","type":"string","role":"content","label":"Proof label","description":"Community proof copy shown in the center hub.","default":"50k builders"}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":470}}
-  attribution={{"path":"registry/components/avatar-cloud","tags":["effects","avatars","community","network","social-proof","prove"]}}
+  variables={[{"id":"avatarCount","type":"number","role":"layout","label":"Avatar count","description":"Number of lettermark avatars in the network cloud.","default":10,"min":6,"max":16,"step":1},{"id":"showLinks","type":"enum","role":"content","label":"Show links","description":"Show or hide the connecting network lines.","default":"yes","options":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}]},{"id":"label","type":"string","role":"content","label":"Proof label","description":"Community proof copy shown in the center hub.","default":"50 000+ авторов","maxLength":16}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":535}}
+  attribution={{"path":"registry/components/avatar-cloud","tags":["effects","avatars","community","network","social-proof","prove","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/avatar-cloud/avatar-cloud.html"
 >
@@ -47,7 +47,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Variables (declared in data-composition-variables below):
     - avatarCount (number, default 10, range 6 to 16): visible lettermarks.
     - showLinks ("yes" | "no", default "yes"): include network links.
-    - label (string, default "50k builders"): proof copy in the center hub.
+    - label (string, default "50 000+ авторов"): proof copy in the center hub.
 
   Envelope (fixed IN/OUT, elastic HOLD only, never gsap.timeScale()):
     IN_BASE  = 2.20s  hub settles, avatars cascade in, then links draw.
@@ -73,11 +73,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-variable-values overrides.
 -->
 <html
-  lang="en"
+  lang="ru"
   data-composition-variables='[
     { "id": "avatarCount", "type": "number", "role": "layout", "label": "Avatar count", "description": "Number of lettermark avatars in the network cloud.", "default": 10, "min": 6, "max": 16, "step": 1 },
     { "id": "showLinks", "type": "enum", "role": "content", "label": "Show links", "description": "Show or hide the connecting network lines.", "default": "yes", "options": [{ "value": "yes", "label": "Yes" }, { "value": "no", "label": "No" }] },
-    { "id": "label", "type": "string", "role": "content", "label": "Proof label", "description": "Community proof copy shown in the center hub.", "default": "50k builders" }
+    { "id": "label", "type": "string", "role": "content", "label": "Proof label", "description": "Community proof copy shown in the center hub.", "default": "50 000+ авторов", "maxLength": 16 }
   ]'
 >
   <head>
@@ -95,6 +95,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         data-fps="30"
       >
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -109,8 +141,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
           .ac-clip,
@@ -128,10 +160,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             background:
               radial-gradient(
                 ellipse at 50% 47.5%,
-                color-mix(in srgb, var(--fg, #f8fafc) 8%, transparent),
+                color-mix(in srgb, var(--fg, #f2f2f2) 8%, transparent),
                 transparent 48%
               ),
-              var(--bg, #0b0c10);
+              var(--bg, #0c1014);
           }
 
           .ac-stage {
@@ -150,13 +182,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .ac-link {
             fill: none;
-            stroke: color-mix(in srgb, var(--fg, #f8fafc) 22%, transparent);
+            stroke: color-mix(in srgb, var(--fg, #f2f2f2) 22%, transparent);
             stroke-width: 1.8;
             vector-effect: non-scaling-stroke;
           }
 
           .ac-link-secondary {
-            stroke: color-mix(in srgb, var(--fg, #f8fafc) 14%, transparent);
+            stroke: color-mix(in srgb, var(--fg, #f2f2f2) 14%, transparent);
             stroke-width: 1.2;
           }
 
@@ -174,41 +206,50 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             place-items: center;
             width: min(calc(var(--ac-size) * 1cqw), calc(var(--ac-size) * 1.65cqh));
             aspect-ratio: 1;
-            border: 0.16cqw solid color-mix(in srgb, var(--fg, #f8fafc) 32%, transparent);
+            border: 0.16cqw solid color-mix(in srgb, var(--fg, #f2f2f2) 32%, transparent);
             border-radius: 999cqw;
-            background: var(--ac-color, color-mix(in srgb, var(--fg, #f8fafc) 45%, transparent));
-            color: var(--bg, #0b0c10);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: min(calc(var(--ac-size) * 0.35cqw), calc(var(--ac-size) * 0.58cqh));
+            background: var(--ac-color, color-mix(in srgb, var(--fg, #f2f2f2) 45%, transparent));
+            color: var(--bg, #0c1014);
+            font-family: var(
+              --font-body,
+              "Montserrat",
+              sans-serif
+            ); /* initials, kicker and the figure are Montserrat (Mat 11.11) */
+            font-size: max(
+              28px,
+              min(calc(var(--ac-size) * 0.35cqw), calc(var(--ac-size) * 0.58cqh))
+            );
             font-weight: 780;
             letter-spacing: -0.04em;
             line-height: 1;
             box-shadow:
-              0 1.2cqh 2.8cqh color-mix(in srgb, var(--bg, #0b0c10) 48%, transparent),
-              inset 0 0.12cqw 0 color-mix(in srgb, var(--fg, #f8fafc) 26%, transparent);
+              0 1.2cqh 2.8cqh color-mix(in srgb, var(--bg, #0c1014) 48%, transparent),
+              inset 0 0.12cqw 0 color-mix(in srgb, var(--fg, #f2f2f2) 26%, transparent);
             will-change: transform, opacity;
           }
 
           /* Tones are depth steps of the ink, not hues: near faces sit at L1,
              mid at L2, far at L3. Value alone separates the cloud. */
           .ac-avatar[data-tone="0"] {
-            --ac-color: color-mix(in srgb, var(--fg, #f8fafc) 72%, transparent);
+            --ac-color: color-mix(in srgb, var(--fg, #f2f2f2) 80%, transparent);
           }
 
           .ac-avatar[data-tone="1"] {
-            --ac-color: color-mix(in srgb, var(--fg, #f8fafc) 45%, transparent);
+            --ac-color: color-mix(in srgb, var(--fg, #f2f2f2) 62%, transparent);
           }
 
           .ac-avatar[data-tone="2"] {
-            --ac-color: color-mix(in srgb, var(--fg, #f8fafc) 72%, transparent);
+            --ac-color: color-mix(in srgb, var(--fg, #f2f2f2) 80%, transparent);
           }
 
           .ac-avatar[data-tone="3"] {
-            --ac-color: color-mix(in srgb, var(--fg, #f8fafc) 30%, transparent);
+            /* depth steps 80 / 62 / 50 %, not 72 / 45 / 30: dark initials need 4.5:1 (component-quality-bar X3), on a
+               30 % disc they read 2.35:1 (stand 027, second head 027); 50 % is still the dimmest step */
+            --ac-color: color-mix(in srgb, var(--fg, #f2f2f2) 50%, transparent);
           }
 
           .ac-avatar[data-tone="4"] {
-            --ac-color: color-mix(in srgb, var(--fg, #f8fafc) 45%, transparent);
+            --ac-color: color-mix(in srgb, var(--fg, #f2f2f2) 62%, transparent);
           }
 
           .ac-hub {
@@ -221,24 +262,28 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             align-items: center;
             justify-content: center;
             min-width: 24cqw;
-            max-width: 48cqw;
+            max-width: 60cqw; /* a vertical field: the hub may grow, the avatar ellipse stays clear at 0.356 W */
             min-height: 16cqh;
             padding: var(--space-2, 2cqh) var(--space-3, 3cqw);
             overflow: hidden;
-            border: 0.16cqw solid color-mix(in srgb, var(--border, #334155) 82%, transparent);
+            border: 0.16cqw solid color-mix(in srgb, var(--border, #2e2e32) 82%, transparent);
             border-radius: var(--radius, 2.4cqw);
-            background: var(--surface, #1e293b);
+            background: var(--surface, #18181a);
             box-shadow:
-              0 2cqh 5cqh color-mix(in srgb, var(--bg, #0b0c10) 56%, transparent),
-              inset 0 0.14cqw 0 color-mix(in srgb, var(--fg, #f8fafc) 18%, transparent);
+              0 2cqh 5cqh color-mix(in srgb, var(--bg, #0c1014) 56%, transparent),
+              inset 0 0.14cqw 0 color-mix(in srgb, var(--fg, #f2f2f2) 18%, transparent);
             transform: translate(-50%, -50%);
             transform-origin: center;
           }
 
           .ac-kicker {
-            color: var(--muted, #8b93a3);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: min(1.6cqw, 2.8cqh);
+            color: var(--muted, #8a8a90);
+            font-family: var(
+              --font-body,
+              "Montserrat",
+              sans-serif
+            ); /* initials, kicker and the figure are Montserrat (Mat 11.11) */
+            font-size: max(28px, min(1.6cqw, 2.8cqh));
             font-weight: 720;
             letter-spacing: 0.16em;
             line-height: 1;
@@ -246,17 +291,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .ac-label {
-            max-width: 40cqw;
-            overflow: hidden;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: min(5.2cqw, 9cqh);
+            max-width: 54cqw;
+            /* wraps instead of an ellipsis: the floor-sized figure must read whole (clipped_text in a 780 px field) */
+            color: var(--fg, #f2f2f2);
+            font-family: var(
+              --font-body,
+              "Montserrat",
+              sans-serif
+            ); /* initials, kicker and the figure are Montserrat (Mat 11.11) */
+            font-size: max(28px, min(5.2cqw, 9cqh));
             font-weight: 820;
             letter-spacing: -0.045em;
             line-height: 1.05;
             text-align: center;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            text-wrap: balance;
           }
         </style>
 
@@ -267,7 +315,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           data-duration="5"
           data-track-index="0"
         >
-          <section class="ac-stage" aria-label="Community network proof">
+          <section class="ac-stage" aria-label="Сообщество">
             <svg
               class="ac-links"
               viewBox="0 0 1000 600"
@@ -277,12 +325,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             ></svg>
             <div class="ac-avatar-layer" aria-hidden="true"></div>
             <div class="ac-hub">
-              <span class="ac-kicker">Community</span>
+              <span class="ac-kicker">Сообщество</span>
               <span class="ac-label"></span>
             </div>
           </section>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("avatar-cloud-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -307,7 +363,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var avatarCount = Number.isFinite(rawCount) ? Math.round(rawCount) : 10;
             avatarCount = Math.max(6, Math.min(16, avatarCount));
             var showLinks = vars.showLinks === "no" ? "no" : "yes";
-            var label = vars.label == null ? "50k builders" : String(vars.label);
+            var label = vars.label == null ? "50 000+ авторов" : String(vars.label);
             labelElement.textContent = label;
 
             // One normalized coordinate table owns both DOM placement and SVG
@@ -317,22 +373,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var positions = [];
             var avatars = [];
             var lettermarks = [
-              "AK",
-              "BM",
-              "CR",
-              "DL",
-              "ES",
-              "FT",
-              "GN",
-              "HP",
-              "IV",
-              "JO",
-              "KQ",
-              "LU",
-              "MW",
-              "NX",
-              "OY",
-              "PZ",
+              "АК",
+              "ДС",
+              "ЕП",
+              "ИВ",
+              "МЛ",
+              "НМ",
+              "ОБ",
+              "СН",
+              "ТГ",
+              "ЮФ",
+              "ВЗ",
+              "ГР",
+              "КЕ",
+              "ЛТ",
+              "РА",
+              "ПО",
             ];
             var avatarFragment = document.createDocumentFragment();
 
@@ -367,7 +423,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             function appendLine(from, to, secondary) {
               var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-              var length = Math.hypot(to.x - from.x, to.y - from.y);
+              // length in screen px: with preserveAspectRatio=none and non-scaling-stroke Chromium applies the dash in
+              // screen space (the same trap decline-chart documents), and a tall field stretches y about 2x – a viewBox-unit
+              // length drew vertical links only half way (second head 027)
+              var box = linksLayer.ownerSVGElement || linksLayer;
+              var sx = (box.clientWidth || 1000) / 1000;
+              var sy = (box.clientHeight || 600) / 600;
+              var length = Math.hypot((to.x - from.x) * sx, (to.y - from.y) * sy) + 2;
               line.setAttribute("x1", String(from.x));
               line.setAttribute("y1", String(from.y));
               line.setAttribute("x2", String(to.x));
@@ -404,7 +466,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var LINES_DURATION_BASE = 0.55;
             var LINE_STAGGER_BASE = 0.025;
 
-            var durationValue = Number(root.dataset.duration);
+            var durationValue = Number(
+              ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                .dataset.duration,
+            );
             var duration = Number.isFinite(durationValue) && durationValue > 0 ? durationValue : 5;
             var envelopeScale = duration < IN_BASE + OUT_BASE ? duration / (IN_BASE + OUT_BASE) : 1;
             var IN = IN_BASE * envelopeScale;
@@ -529,7 +594,7 @@ want to change on the element:
 | --- | --- | --- | --- |
 | `avatarCount` | `10` | 6 to 16, step 1 | Number of lettermark avatars in the network cloud. |
 | `showLinks` | `yes` | `yes`, `no` | Show or hide the connecting network lines. |
-| `label` | `50k builders` | string | Community proof copy shown in the center hub. |
+| `label` | `50 000+ авторов` | string | Community proof copy shown in the center hub. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -538,13 +603,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="avatar-cloud"
   data-composition-src="compositions/components/avatar-cloud.html"
-  data-variable-values='{"avatarCount":10,"showLinks":"yes","label":"50k builders"}'
+  data-variable-values='{"avatarCount":10,"showLinks":"yes","label":"50 000+ авторов"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `effects` `avatars` `community` `network` `social-proof` `prove`.
+Tagged `effects` `avatars` `community` `network` `social-proof` `prove` `vertical`.
 
 ## Related topics
 

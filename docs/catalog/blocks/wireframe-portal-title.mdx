@@ -1,6 +1,6 @@
 ---
 title: "Wireframe Portal Title"
-description: "A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase."
+description: "A light title card bursts open into a dark wireframe world: the Bebas title comes through extruded, then its letters swap into a second phrase, and the camera pushes through to the light ground. Title, kicker, subtitle, phrase and cues are variables."
 mode: "frame"
 ---
 
@@ -9,16 +9,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Wireframe Portal Title</h1>
-  <p>A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase.</p>
+  <p>A light title card bursts open into a dark wireframe world: the Bebas title comes through extruded, then its letters swap into a second phrase, and the camera pushes through to the light ground. Title, kicker, subtitle, phrase and cues are variables.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/wireframe-portal-title.json"
   compositionId="wireframe-portal-title"
-  compositionSrc="compositions/wireframe-portal-title/wireframe-portal-title.html"
+  compositionSrc="compositions/wireframe-portal-title.html"
   title="Wireframe Portal Title"
-  variables={[{"id":"title","type":"string","label":"Title","default":"BREAKTHROUGH","maxLength":18},{"id":"replacementPhrase","type":"string","label":"3D replacement phrase (auto layout)","default":"Lets do this sir!","description":"Every word is preserved. Whole-word line wrapping and type size adapt to the 3D frame."},{"id":"phraseDuration","type":"number","label":"Phrase transition duration (s)","default":1.85,"min":0.65,"max":2.9,"step":0.05,"unit":"s","description":"Total time for the letter transition, including the stagger. Lower is faster. The opening and white return keep their original timing."},{"id":"phraseEasing","type":"number","label":"Transition easing (1 gentle – 8 snap)","default":8,"min":1,"max":8,"step":0.25,"description":"Higher values keep the beginning slow and concentrate acceleration at the letter swap, then settle gently. 4 is the default."},{"id":"settleGlitch","type":"number","label":"Letter settle glitch strength","default":0.2,"min":0,"max":4,"step":0.05,"description":"Scales the deterministic block glitch and letter jitter around swap and settling. 0 disables it; 4 makes it strongest."},{"id":"depthFog","type":"boolean","label":"Depth fog (early fade always on)","default":true,"description":"Dims receding outlines into the dark scene. Early opacity fades remain active when fog is off."},{"id":"subtitle","type":"string","label":"Subtitle","default":"HYPERFRAMES PORTAL TITLE","maxLength":48},{"id":"accent","type":"color","label":"Accent","default":"#F5C518"},{"id":"burstChaos","type":"number","label":"Burst chaos (0-2)","default":1,"min":0,"max":2,"step":0.01}]}
-  meta={{"duration":8,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":1604}}
+  variables={[{"id":"title","type":"string","label":"Title","default":"Прорыв","maxLength":18,"role":"content","description":"Bebas Neue, one line on the light card, then extruded in 3D. A long title scales down to fit the field."},{"id":"kicker","type":"string","role":"content","label":"Kicker","default":"MATINTELLECT представляет","maxLength":28,"description":"Montserrat, one line above the title."},{"id":"replacementPhrase","type":"string","label":"3D replacement phrase (auto layout)","default":"Монтаж без спешки","description":"Every word is preserved. Whole-word line wrapping and type size adapt to the 3D frame.","role":"content","maxLength":40},{"id":"phraseDuration","type":"number","label":"Phrase transition duration (s)","default":1.85,"min":0.65,"max":2.9,"step":0.05,"unit":"s","description":"Total time for the letter transition, including the stagger. Lower is faster. The opening and white return keep their original timing.","role":"motion"},{"id":"phraseEasing","type":"number","label":"Transition easing (1 gentle – 8 snap)","default":8,"min":1,"max":8,"step":0.25,"description":"Higher values keep the beginning slow and concentrate acceleration at the letter swap, then settle gently. 4 is the default.","role":"motion"},{"id":"settleGlitch","type":"number","label":"Letter settle glitch strength","default":0.2,"min":0,"max":4,"step":0.05,"description":"Scales the deterministic block glitch and letter jitter around swap and settling. 0 disables it; 4 makes it strongest.","role":"style"},{"id":"depthFog","type":"boolean","label":"Depth fog (early fade always on)","default":true,"description":"Dims receding outlines into the dark scene. Early opacity fades remain active when fog is off.","role":"style"},{"id":"subtitle","type":"string","label":"Subtitle","default":"Ролики для экспертов","maxLength":28,"role":"content","description":"Montserrat, one line under the title."},{"id":"accent","type":"string","label":"Accent","default":"","role":"style","description":"Hex colour of the floating triangles; empty takes the theme accent."},{"id":"burstChaos","type":"number","label":"Burst chaos (0-2)","default":1,"min":0,"max":2,"step":0.01,"role":"style"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the card copy rises and the portal opens 0.45 s later, 2 the exit starts (default 6 s after cue 1). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"fly pushes the camera through the letters, lifts the frame to the light ground (native) and the light clears 0.4 s later, a flash into the next shot; fade dissolves the block; none holds the phrase to the end of the mount.","default":"fly","options":[{"value":"fade","label":"Fade"},{"value":"fly","label":"Push through"},{"value":"none","label":"Hold"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":1685}}
   attribution={{"path":"registry/blocks/wireframe-portal-title","tags":["3d-motion","title-card","wireframe","portal","burst","typography","post-processing","phrase-swap"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/wireframe-portal-title/wireframe-portal-title.html"
@@ -29,13 +29,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 ```html wireframe-portal-title.html
 <!doctype html>
 <html
-  lang="en"
-  data-composition-variables='[{"id":"title","type":"string","label":"Title","default":"BREAKTHROUGH","maxLength":18},{"id":"replacementPhrase","type":"string","label":"3D replacement phrase (auto layout)","default":"Lets do this sir!","description":"Every word is preserved. Whole-word line wrapping and type size adapt to the 3D frame."},{"id":"phraseDuration","type":"number","label":"Phrase transition duration (s)","default":1.85,"min":0.65,"max":2.9,"step":0.05,"unit":"s","description":"Total time for the letter transition, including the stagger. Lower is faster. The opening and white return keep their original timing."},{"id":"phraseEasing","type":"number","label":"Transition easing (1 gentle – 8 snap)","default":8,"min":1,"max":8,"step":0.25,"description":"Higher values keep the beginning slow and concentrate acceleration at the letter swap, then settle gently. 4 is the default."},{"id":"settleGlitch","type":"number","label":"Letter settle glitch strength","default":0.2,"min":0,"max":4,"step":0.05,"description":"Scales the deterministic block glitch and letter jitter around swap and settling. 0 disables it; 4 makes it strongest."},{"id":"depthFog","type":"boolean","label":"Depth fog (early fade always on)","default":true,"description":"Dims receding outlines into the dark scene. Early opacity fades remain active when fog is off."},{"id":"subtitle","type":"string","label":"Subtitle","default":"HYPERFRAMES PORTAL TITLE","maxLength":48},{"id":"accent","type":"color","label":"Accent","default":"#F5C518"},{"id":"burstChaos","type":"number","label":"Burst chaos (0-2)","default":1,"min":0,"max":2,"step":0.01}]'
+  lang="ru"
+  data-composition-variables='[
+    {"id": "title", "type": "string", "label": "Title", "default": "Прорыв", "maxLength": 18, "role": "content", "description": "Bebas Neue, one line on the light card, then extruded in 3D. A long title scales down to fit the field."},
+    {"id": "kicker", "type": "string", "role": "content", "label": "Kicker", "default": "MATINTELLECT представляет", "maxLength": 28, "description": "Montserrat, one line above the title."},
+    {"id": "replacementPhrase", "type": "string", "label": "3D replacement phrase (auto layout)", "default": "Монтаж без спешки", "description": "Every word is preserved. Whole-word line wrapping and type size adapt to the 3D frame.", "role": "content", "maxLength": 40},
+    {"id": "phraseDuration", "type": "number", "label": "Phrase transition duration (s)", "default": 1.85, "min": 0.65, "max": 2.9, "step": 0.05, "unit": "s", "description": "Total time for the letter transition, including the stagger. Lower is faster. The opening and white return keep their original timing.", "role": "motion"},
+    {"id": "phraseEasing", "type": "number", "label": "Transition easing (1 gentle – 8 snap)", "default": 8, "min": 1, "max": 8, "step": 0.25, "description": "Higher values keep the beginning slow and concentrate acceleration at the letter swap, then settle gently. 4 is the default.", "role": "motion"},
+    {"id": "settleGlitch", "type": "number", "label": "Letter settle glitch strength", "default": 0.2, "min": 0, "max": 4, "step": 0.05, "description": "Scales the deterministic block glitch and letter jitter around swap and settling. 0 disables it; 4 makes it strongest.", "role": "style"},
+    {"id": "depthFog", "type": "boolean", "label": "Depth fog (early fade always on)", "default": true, "description": "Dims receding outlines into the dark scene. Early opacity fades remain active when fog is off.", "role": "style"},
+    {"id": "subtitle", "type": "string", "label": "Subtitle", "default": "Ролики для экспертов", "maxLength": 28, "role": "content", "description": "Montserrat, one line under the title."},
+    {"id": "accent", "type": "string", "label": "Accent", "default": "", "role": "style", "description": "Hex colour of the floating triangles; empty takes the theme accent."},
+    {"id": "burstChaos", "type": "number", "label": "Burst chaos (0-2)", "default": 1, "min": 0, "max": 2, "step": 0.01, "role": "style"},
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the card copy rises and the portal opens 0.45 s later, 2 the exit starts (default 6 s after cue 1). Empty keeps 0.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "fly pushes the camera through the letters, lifts the frame to the light ground (native) and the light clears 0.4 s later, a flash into the next shot; fade dissolves the block; none holds the phrase to the end of the mount.", "default": "fly", "options": [{ "value": "fade", "label": "Fade" }, { "value": "fly", "label": "Push through" }, { "value": "none", "label": "Hold" }] }
+  ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Wireframe Portal Title</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
     <script type="importmap">
@@ -48,19 +60,31 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     </script>
     <style>
       @font-face {
-        font-family: "Geist";
-        src: url("assets/fonts/Geist-Regular.ttf") format("truetype");
-        font-weight: 400;
-      }
-      @font-face {
-        font-family: "Geist";
-        src: url("assets/fonts/Geist-SemiBold.ttf") format("truetype");
-        font-weight: 600;
-      }
-      @font-face {
-        font-family: "Geist";
-        src: url("assets/fonts/Geist-Bold.ttf") format("truetype");
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
         font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -73,16 +97,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #000;
+        background: transparent;
       }
-      body {
-        font-family: "Geist", "Inter", system-ui, sans-serif;
-      }
-      #root {
+      #wpt-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
+        font-family: var(--font-body, "Montserrat"), sans-serif;
       }
       .clip {
         position: absolute;
@@ -92,14 +114,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       #wpt-under {
         position: absolute;
         inset: 0;
-        background: #0b0b0b;
+        background: var(--bg, #0c1014);
       }
       /* ---- flat 2D title card ---- */
       #wpt-card {
         position: absolute;
         inset: 0;
-        background: #e8e8e8;
-        color: #0a0a0a;
+        background: var(--fg, #f2f2f2);
+        color: var(--bg, #0c1014);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -107,60 +129,62 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
       #wpt-kicker {
         font-weight: 600;
-        font-size: 22px;
+        font-size: 28px;
+        white-space: nowrap;
         letter-spacing: 0;
         text-indent: 0;
-        color: #1f1f1f;
+        color: var(--surface, #18181a);
         margin-bottom: 34px;
         display: flex;
         align-items: center;
         gap: 18px;
       }
       #wpt-headline {
+        font-family: var(--font-display, "Bebas Neue"), sans-serif;
         font-weight: 700;
         font-size: 176px;
         line-height: 1;
         letter-spacing: 0.03em;
         white-space: nowrap;
-        color: #0a0a0a;
+        color: var(--bg, #0c1014);
       }
       #wpt-headline span {
         display: inline-block;
       }
       #wpt-subtitle {
         margin-top: 40px;
-        font-weight: 400;
+        font-weight: 600;
         font-size: 34px;
         letter-spacing: 0.02em;
-        color: #3d3d3d;
+        white-space: nowrap;
+        color: var(--surface, #18181a);
       }
       /* ---- canvas layers (intentionally cover the 2D card once the portal opens) ---- */
       #wpt-three,
       #wpt-warp {
         position: absolute;
         inset: 0;
-        width: 1920px;
-        height: 1080px;
         display: block;
       }
       #wpt-white {
         position: absolute;
         inset: 0;
-        background: #ffffff;
+        background: var(--fg, #f2f2f2);
         opacity: 0;
         display: flex;
         align-items: center;
         justify-content: center;
       }
+      
     </style>
   </head>
   <body>
     <div
       data-hf-id="hf-ek69"
-      id="root"
+      id="wpt-root"
       data-composition-id="wireframe-portal-title"
       data-start="0"
-      data-duration="8"
+      data-duration="30"
       data-width="1920"
       data-height="1080"
     >
@@ -169,14 +193,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         id="wpt-scene"
         class="clip"
         data-start="0"
-        data-duration="8"
+        data-duration="30"
         data-track-index="1"
       >
         <div data-hf-id="hf-6av1" id="wpt-under"></div>
 
         <div data-hf-id="hf-r32l" id="wpt-card" data-layout-allow-occlusion="">
           <div data-hf-id="hf-0bgu" id="wpt-kicker">
-            <span data-hf-id="hf-m027" id="wpt-kicker-text">HYPERFRAMES PRESENTS</span>
+            <span data-hf-id="hf-m027" id="wpt-kicker-text"></span>
           </div>
           <h1 data-hf-id="hf-pwyf" id="wpt-headline"></h1>
           <div data-hf-id="hf-jivp" id="wpt-subtitle"></div>
@@ -196,16 +220,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
         } catch (e) {}
         var title =
-          String(vars.title || "BREAKTHROUGH")
+          String(vars.title || "Прорыв")
             .trim()
-            .toUpperCase() || "BREAKTHROUGH";
-        var subtitle = String(vars.subtitle || "HYPERFRAMES PORTAL TITLE");
+            .toUpperCase() || "ПРОРЫВ";
+        var subtitle = String(typeof vars.subtitle === "string" ? vars.subtitle : "Ролики для экспертов");
+        var kicker = String(typeof vars.kicker === "string" ? vars.kicker : "MATINTELLECT представляет");
         // Preserve every word. The 3D layout wraps whole words and scales to fit.
         window.__wptPhrase =
-          String(vars.replacementPhrase || "BEYOND LIMITS")
+          String(vars.replacementPhrase || "Монтаж без спешки")
             .trim()
             .toUpperCase()
-            .replace(/\s+/g, " ") || "BEYOND LIMITS";
+            .replace(/\s+/g, " ") || "МОНТАЖ БЕЗ СПЕШКИ";
         function numberVar(id, fallback, min, max) {
           var value = vars[id] === undefined ? fallback : Number(vars[id]);
           return isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
@@ -217,9 +242,30 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           glitch: numberVar("settleGlitch", 1, 0, 4),
           fog: vars.depthFog !== false,
         };
-        var accent = String(vars.accent || "#F5C518");
-        document.documentElement.style.setProperty("--wpt-accent", accent);
+        // Layout: W x H canvas; VHV / VY the full view the camera is built for and the
+        // canvas offset in it (vertical full: the centre on the field, y 770); FW the
+        // width a line may take; BW x BH the phrase box (native 1520 x 620 of 1920 x 1080).
+        var root = document.getElementById("wpt-root");
+        var L = { W: 1920, H: 1080, VHV: 1080, VY: 0, FW: 1760, BW: 1520, BH: 620 };
+        
+        window.__wptLayout = L;
+        var cs = getComputedStyle(root);
+        var probe = function (name, d) {
+          var p = document.createElement("i");
+          p.style.color = cs.getPropertyValue(name).trim() || d;
+          root.appendChild(p);
+          var c = getComputedStyle(p).color;
+          p.remove();
+          return c;
+        };
+        var accent = /^#[0-9a-f]{3,8}$/i.test(String(vars.accent || "")) ? String(vars.accent) : probe("--accent", "#ff0000");
         window.__wptAccent = accent;
+        window.__wptTheme = {
+          fg: probe("--fg", "#f2f2f2"),
+          bg: probe("--bg", "#0c1014"),
+          surface: probe("--surface", "#18181a"),
+          muted: probe("--muted", "#8a8a90"),
+        };
         var bc = Number(vars.burstChaos);
         window.__wptBurstChaos = isFinite(bc) ? Math.max(0, Math.min(2, bc)) : 1;
 
@@ -239,12 +285,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
         fillHeadline("wpt-headline", title, "t-");
         document.getElementById("wpt-subtitle").textContent = subtitle;
+        document.getElementById("wpt-kicker-text").textContent = kicker;
         // Runtime canvases keep the Studio variables parser intact.
         ["wpt-three", "wpt-warp"].forEach(function (id) {
           var canvas = document.createElement("canvas");
           canvas.id = id;
-          canvas.width = 1920;
-          canvas.height = 1080;
+          canvas.width = L.W;
+          canvas.height = L.H;
+          // The canvases intentionally cover the 2D card once the portal opens (see the CSS note).
+          canvas.setAttribute("data-layout-allow-occlusion", "");
+          canvas.style.width = L.W + "px";
+          canvas.style.height = L.H + "px";
           document
             .getElementById("wpt-scene")
             .insertBefore(canvas, document.getElementById("wpt-white"));
@@ -266,60 +317,78 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       window.__wptState = S;
 
       const tl = gsap.timeline({ paused: true });
+      const V0 =
+        (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const cues = String(V0.cues || "")
+        .split(",")
+        .map(parseFloat);
+      const C0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+      // E: exit start in native time (native 6.0); without an exit the hold runs to the mount end
+      const EXIT = V0.exit === "fade" || V0.exit === "none" ? V0.exit : "fly";
+      const E = isFinite(cues[1]) && cues[1] > C0 ? cues[1] - C0 : 6.0;
+      const HOLD_END = EXIT === "none" ? 30 - C0 : E;
+      window.__wptC0 = C0;
 
       // IN — the flat 2D card settles first (the 3D module measures letter
       // positions via offset* geometry, so these transforms don't skew it)
-      tl.from("#wpt-kicker", { y: -24, opacity: 0, duration: 0.45, ease: "power3.out" }, 0);
+      tl.from("#wpt-kicker", { y: -24, opacity: 0, duration: 0.45, ease: "power3.out" }, C0);
       tl.from(
         "#wpt-headline span",
         { y: 44, opacity: 0, duration: 0.5, stagger: 0.025, ease: "power3.out" },
-        0.03,
+        C0 + 0.03,
       );
-      tl.from("#wpt-subtitle", { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.22);
+      tl.from("#wpt-subtitle", { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" }, C0 + 0.22);
 
       // IN — portal irises open (p = 0.5 around t ~= 1.47s)
-      tl.to(S, { portal: 1, duration: 2.05, ease: "power2.inOut" }, 0.45);
+      tl.to(S, { portal: 1, duration: 2.05, ease: "power2.inOut" }, C0 + 0.45);
       // The 3D layer owns the copy by now. Keep the original card background
       // under the portal feather, while retiring its covered DOM text.
-      tl.set(["#wpt-headline", "#wpt-kicker", "#wpt-subtitle"], { autoAlpha: 0 }, 2.5);
+      tl.set(["#wpt-headline", "#wpt-kicker", "#wpt-subtitle"], { autoAlpha: 0 }, C0 + 2.5);
 
       // warp dots: burst through the transition, settle to a slow stream in the hold
-      tl.to(S, { warp: 1, duration: 1.0, ease: "sine.in" }, 0.45);
-      tl.to(S, { warp: 0.28, duration: 1.2, ease: "sine.out" }, 1.5);
-      tl.to(S, { warp: 0.85, duration: 0.8, ease: "power1.in" }, 6.0);
-      tl.to(S, { travel: 16, duration: 2.05, ease: "sine.inOut" }, 0.45);
-      tl.to(S, { travel: 22, duration: 3.5, ease: "none" }, 2.5);
-      tl.to(S, { travel: 38, duration: 2.0, ease: "power2.in" }, 6.0);
+      tl.to(S, { warp: 1, duration: 1.0, ease: "sine.in" }, C0 + 0.45);
+      tl.to(S, { warp: 0.28, duration: 1.2, ease: "sine.out" }, C0 + 1.5);
+      tl.to(S, { travel: 16, duration: 2.05, ease: "sine.inOut" }, C0 + 0.45);
+      // hold stream: the native 6 units over 3.5 s, kept at that pace for any hold length
+      const HOLD_TRAVEL = 16 + (6 / 3.5) * (HOLD_END - 2.5);
+      tl.to(S, { travel: HOLD_TRAVEL, duration: HOLD_END - 2.5, ease: "none" }, C0 + 2.5);
+      if (EXIT === "fly") {
+        tl.to(S, { warp: 0.85, duration: 0.8, ease: "power1.in" }, C0 + E);
+        tl.to(S, { travel: HOLD_TRAVEL + 16, duration: 2.0, ease: "power2.in" }, C0 + E);
+      }
 
       // faint glitch ticks on two beats
-      tl.to(S, { glitch: 0.55, duration: 0.09, ease: "power1.in" }, 3.8);
-      tl.to(S, { glitch: 0, duration: 0.24, ease: "power2.out" }, 3.89);
-      tl.to(S, { glitch: 0.55, duration: 0.09, ease: "power1.in" }, 5.2);
-      tl.to(S, { glitch: 0, duration: 0.24, ease: "power2.out" }, 5.29);
+      tl.to(S, { glitch: 0.55, duration: 0.09, ease: "power1.in" }, C0 + 3.8);
+      tl.to(S, { glitch: 0, duration: 0.24, ease: "power2.out" }, C0 + 3.89);
+      tl.to(S, { glitch: 0.55, duration: 0.09, ease: "power1.in" }, C0 + 5.2);
+      tl.to(S, { glitch: 0, duration: 0.24, ease: "power2.out" }, C0 + 5.29);
 
       // OUT — camera pushes through and past the letterforms, frame lifts to white
-      tl.to(S, { push: 1, duration: 1.6, ease: "power2.in" }, 6.0);
-      tl.to(S, { exitFx: 1, duration: 1.6, ease: "power2.in" }, 6.4);
-      tl.to("#wpt-white", { opacity: 1, duration: 0.95, ease: "sine.inOut" }, 6.9);
-      // The white plate is intentionally empty and fully opaque for the last hold.
-      tl.addLabel("light-card", 0.8);
-      tl.addLabel("portal-alignment", 1.47);
+      if (EXIT === "fly") {
+        tl.to(S, { push: 1, duration: 1.6, ease: "power2.in" }, C0 + E);
+        tl.to(S, { exitFx: 1, duration: 1.6, ease: "power2.in" }, C0 + E + 0.4);
+        tl.to("#wpt-white", { opacity: 1, duration: 0.95, ease: "sine.inOut" }, C0 + E + 0.9);
+        // in a reel the light plate is a flash into the next shot, not a hold: it clears once it has landed
+        tl.to("#wpt-root", { opacity: 0, duration: 0.4, ease: "power2.out" }, C0 + E + 2.0);
+      } else if (EXIT === "fade") {
+        tl.to("#wpt-root", { opacity: 0, duration: 0.5, ease: "power2.in" }, C0 + E);
+      }
+      // The light plate lands fully opaque, then clears (fly) – the reel's next shot comes up under it.
+      tl.addLabel("light-card", C0 + 0.8);
+      tl.addLabel("portal-alignment", C0 + 1.47);
       tl.addLabel(
         "phrase-handoff",
-        window.__wptTransition.start + window.__wptTransition.duration * 0.6,
+        C0 + window.__wptTransition.start + window.__wptTransition.duration * 0.6,
       );
-      tl.addLabel("phrase-hold", window.__wptTransition.start + window.__wptTransition.duration);
-      tl.addLabel("white-empty", 7.9);
+      tl.addLabel("phrase-hold", C0 + window.__wptTransition.start + window.__wptTransition.duration);
 
       tl.eventCallback("onUpdate", function () {
-        if (window.__wptRender) window.__wptRender(tl.time());
+        if (window.__wptRender) window.__wptRender(tl.time() - C0);
       });
       /* Studio's player seeks with GSAP events suppressed and dispatches an
          hf-seek CustomEvent instead — re-sync and repaint so the stage follows. */
-      window.addEventListener("hf-seek", function (event) {
-        var d = event && event.detail;
-        if (d && typeof d.time === "number")
-          tl.totalTime(Math.min(d.time, tl.totalDuration()), true);
+      /* the runtime has already put tl at the block's own time; event.detail.time is the reel's */
+      window.addEventListener("hf-seek", function () {
         var fn = tl.eventCallback("onUpdate");
         if (fn) fn();
       });
@@ -354,7 +423,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
       // ---------- params (preset 31 defaults from the experiment config) ----------
       const P = {
-        gridLineColor: "#ffffff",
+        gridLineColor: window.__wptTheme.fg,
         gridSpacing: 29,
         gridSize: 500,
         gridOpacity: 0.15,
@@ -366,19 +435,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         textDepthMin: 0.28,
         textDepthMax: 2,
         letterZSpread: 4, // experiment: 9 — tightened so perspective shifts don't split the word or crop the frame
-        outlineColor: "#ffffff",
+        outlineColor: window.__wptTheme.fg,
         outlineWidth: 1.5,
         starburstPoints: 24,
         portalChromatic: 0,
         portalEdgeBlur: 0.15,
         portalIrregularity: window.__wptBurstChaos !== undefined ? window.__wptBurstChaos : 1,
-        portalStartColor: "#e8e8e8",
+        portalStartColor: window.__wptTheme.fg, // the light card
         portalScale: 0.8,
         portalColorSpeed: 1.7,
         warpDotCount: 1000,
         warpDotSize: 2,
         warpDotOpacity: 0.7,
-        warpDotColor: "#888888",
+        warpDotColor: window.__wptTheme.muted,
         transChromatic: 0.01,
         transZoomBlur: 3.2,
         transDistortion: 0.05,
@@ -404,18 +473,26 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         keyLightX: 2,
         keyLightY: -2.5,
         keyLightZ: 4.5,
-        bgColor: "#000000",
+        bgColor: window.__wptTheme.bg,
       };
-      const W = 1920;
-      const H = 1080;
-      const ACCENT = window.__wptAccent || "#F5C518";
+      const LAY = window.__wptLayout;
+      const W = LAY.W;
+      const H = LAY.H;
+      const ACCENT = window.__wptAccent;
+      // Native angles are over 1080 px; the same px per world unit over the full view height.
+      const vfov = (deg) =>
+        (2 * Math.atan(Math.tan((deg * Math.PI) / 360) * (LAY.VHV / 1080)) * 180) / Math.PI;
+      // Portal centre on the view centre; its reach scaled so the farthest corner is covered
+      // as in the native centred frame.
+      const PCY = 1 - (LAY.VHV / 2 - LAY.VY) / H;
+      const PORTAL_REACH = Math.hypot(0.5, Math.max(PCY, 1 - PCY)) / Math.hypot(0.5, 0.5);
 
       // ---------- shaders (ported verbatim from the experiment) ----------
       const PortalCompositeShader = {
         uniforms: {
           tDiffuse: { value: null },
           uPortalRadius: { value: 0.0 },
-          uPortalCenter: { value: new THREE.Vector2(0.5, 0.5) },
+          uPortalCenter: { value: new THREE.Vector2(0.5, PCY) },
           uStarburstPoints: { value: P.starburstPoints },
           uChromaticStrength: { value: P.portalChromatic },
           uEdgeBlur: { value: P.portalEdgeBlur },
@@ -828,16 +905,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         `,
       };
 
-      // ---------- font: local Geist Bold TTF -> three Font (blocks the load event) ----------
-      // Beside this file when mounted; a runtime without assetUrl keeps the plain path.
-      const assetUrl = (path) =>
-        typeof __hyperframes !== "undefined" && __hyperframes.assetUrl
-          ? __hyperframes.assetUrl(path)
-          : path;
-      const ttfBuffer = await fetch(assetUrl("assets/fonts/Geist-Bold.ttf")).then((r) =>
-        r.arrayBuffer(),
-      );
-      const font = new FontLoader().parse(new TTFLoader().parse(ttfBuffer));
+      // ---------- fonts: local TTF -> three Font (blocks the load event) ----------
+      // Bebas Neue Bold for the title letters, Montserrat 600 for the kicker and subtitle lines.
+      const loadFont = async (path) =>
+        new FontLoader().parse(new TTFLoader().parse(await fetch(path).then((r) => r.arrayBuffer())));
+      const font = await loadFont("assets/fonts/BebasNeue-Bold.ttf");
+      const bodyFont = await loadFont("assets/fonts/Montserrat-SemiBold.ttf");
       try {
         await document.fonts.ready; // DOM letter rects must be measured with the real font
       } catch (e) {}
@@ -845,8 +918,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       // Shrink the DOM headline if a long title overflows, BEFORE measuring spans
       for (const id of ["wpt-headline"]) {
         const el = document.getElementById(id);
-        if (el.scrollWidth > 1760) {
-          el.style.fontSize = Math.floor(176 * (1760 / el.scrollWidth)) + "px";
+        if (el.scrollWidth > LAY.FW) {
+          el.style.fontSize = Math.floor(176 * (LAY.FW / el.scrollWidth)) + "px";
         }
       }
 
@@ -866,7 +939,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
       const scene = new THREE.Scene();
       const gridScene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(P.initialFOV, W / H, 0.1, 500);
+      const camera = new THREE.PerspectiveCamera(vfov(P.initialFOV), W / LAY.VHV, 0.1, 500);
+      if (LAY.VHV !== H) camera.setViewOffset(W, LAY.VHV, 0, LAY.VY, W, H);
       camera.position.set(0, 0, P.cameraDistance);
       camera.lookAt(0, 0, 0);
 
@@ -928,7 +1002,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       const shapeConfigs = [
         { size: 1.8, basePos: [-8, 5, 2], color: ACCENT },
         { size: 1.4, basePos: [7, -3, 1], color: ACCENT },
-        { size: 1.0, basePos: [-6, -6, 3], color: "#1a1a1a" },
+        { size: 1.0, basePos: [-6, -6, 3], color: window.__wptTheme.surface },
         { size: 1.2, basePos: [9, 6, 2], color: ACCENT },
       ];
       for (const cfg of shapeConfigs) {
@@ -957,15 +1031,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       const textMeshes = [];
 
       // Screen px -> world units at the 2D camera (FOV 100, z 22)
-      const fovRad = (P.initialFOV * Math.PI) / 180;
+      const fovRad = (vfov(P.initialFOV) * Math.PI) / 180;
       const visH = 2 * P.cameraDistance * Math.tan(fovRad / 2);
-      const visW = visH * (W / H);
+      const visW = visH * (W / LAY.VHV);
       function rectToWorld(r) {
         return {
           x: ((r.left + r.width / 2) / W - 0.5) * visW,
-          y: (0.5 - (r.top + r.height / 2) / H) * visH,
+          y: (0.5 - (r.top + LAY.VY + r.height / 2) / LAY.VHV) * visH,
           w: (r.width / W) * visW,
-          h: (r.height / H) * visH,
+          h: (r.height / LAY.VHV) * visH,
         };
       }
       // Transform-immune element rect (GSAP intro tweens offset elements at t=0)
@@ -1027,8 +1101,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         return cleaned;
       }
 
-      function cleanTextGeometry(text, size, depth) {
-        const shapes = cleanShapes(font.generateShapes(text, size));
+      function cleanTextGeometry(text, size, depth, face = font) {
+        const shapes = cleanShapes(face.generateShapes(text, size));
         return new THREE.ExtrudeGeometry(shapes, { depth, bevelEnabled: false });
       }
 
@@ -1049,7 +1123,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           new THREE.Mesh(
             geo,
             new THREE.MeshBasicMaterial({
-              color: "#050505",
+              color: window.__wptTheme.bg,
               side: THREE.DoubleSide,
               transparent: true,
             }),
@@ -1084,7 +1158,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
 
       function createFlatLine(text, wr, widthMult, opacity) {
-        const geo = cleanTextGeometry(text, 1, 0.02);
+        const geo = cleanTextGeometry(text, 1, 0.02, bodyFont);
         geo.computeBoundingBox();
         const bb = geo.boundingBox;
         const geoW = bb.max.x - bb.min.x;
@@ -1097,7 +1171,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           new THREE.Mesh(
             geo,
             new THREE.MeshBasicMaterial({
-              color: "#050505",
+              color: window.__wptTheme.bg,
               side: THREE.DoubleSide,
               transparent: true,
             }),
@@ -1154,11 +1228,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       };
 
       // Typeset from font metrics, independent of any final DOM card. Search
-      // whole-word wraps, maximizing readable type size in a safe 1520 x 620 box.
+      // whole-word wraps, maximizing readable type size in a safe BW x BH box (native 1520 x 620).
       // A long unbroken word shrinks intact; no words or glyphs are discarded.
       function layoutPhrase(text) {
         const measure = document.createElement("canvas").getContext("2d");
-        measure.font = "700 176px Geist";
+        measure.font = `700 176px ${getComputedStyle(document.getElementById("wpt-headline")).fontFamily}`;
         const tracking = 176 * 0.03;
         const advance = (char) => measure.measureText(char).width + tracking;
         const width = (line) =>
@@ -1190,7 +1264,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           if (line) lines.push(line);
           const widths = lines.map(width);
-          const scale = Math.min(1, 1520 / Math.max(...widths), 620 / (lines.length * 176 * 1.18));
+          const scale = Math.min(1, LAY.BW / Math.max(...widths), LAY.BH / (lines.length * 176 * 1.18));
           const balance = Math.min(...widths) / Math.max(...widths);
           const score = scale * (0.94 + 0.06 * balance);
           if (!best || score > best.score) best = { lines, widths, scale, score };
@@ -1207,7 +1281,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 row,
                 rect: {
                   left,
-                  top: H / 2 + (row - (best.lines.length - 1) / 2) * lineHeight - 88 * best.scale,
+                  top:
+                    LAY.VHV / 2 -
+                    LAY.VY +
+                    (row - (best.lines.length - 1) / 2) * lineHeight -
+                    88 * best.scale,
                   width: (advance(char) - tracking) * best.scale,
                   height: 176 * best.scale,
                 },
@@ -1470,7 +1548,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         const vis = S.warp;
         if (vis < 0.01) return;
         const cx = W / 2;
-        const cy = H / 2;
+        const cy = LAY.VHV / 2 - LAY.VY;
         for (let i = 0; i < warpDots.length; i++) {
           const d = warpDots[i];
           let z = (((d.z - S.travel) % WARP_MAX_Z) + WARP_MAX_Z) % WARP_MAX_Z;
@@ -1521,12 +1599,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         const effTrans = Math.min(1, Math.max(transAmount, S.exitFx * 0.85));
 
         // Camera: FOV/distance lerp (2D -> 3D) plus exit push through the letters
-        camera.fov = THREE.MathUtils.lerp(P.initialFOV, P.finalFOV, portal) + push * 10;
+        camera.fov = vfov(THREE.MathUtils.lerp(P.initialFOV, P.finalFOV, portal) + push * 10);
         camera.position.z =
           THREE.MathUtils.lerp(P.cameraDistance, P.cameraDistance3D, portal) -
           push * 52 +
           Math.sin(t * 0.34) * 1.6 * portal * (1 - push);
-        const driftAmp = portal * (1 - 0.7 * push);
+        // покачивание – доля ширины кадра, как у разработчиков на 1920: в узком кадре те же единицы сцены
+        // дают те же ~68 px, и края фразы уходили под размытие краёв
+        const driftAmp = portal * (1 - 0.7 * push) * (LAY.W / 1920);
         camera.rotation.x = Math.cos(t * 0.47) * 0.04 * driftAmp;
         camera.rotation.y = Math.sin(t * 0.62 + 1.2) * 0.06 * driftAmp;
         camera.position.x = Math.sin(t * 0.41) * 1.4 * driftAmp;
@@ -1535,7 +1615,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         camera.updateMatrixWorld();
 
         // Portal composite
-        portalPass.uniforms.uPortalRadius.value = portal * P.portalScale;
+        portalPass.uniforms.uPortalRadius.value = portal * P.portalScale * PORTAL_REACH;
         portalPass.uniforms.uPortalProgress.value = portal;
         portalPass.uniforms.uTime.value = t;
 
@@ -1613,7 +1693,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
       window.__wptRender = renderScene;
       const tl = window.__timelines["wireframe-portal-title"];
-      renderScene(tl ? tl.time() : 0);
+      const C0 = window.__wptC0 || 0;
+      renderScene(tl ? tl.time() - C0 : 0);
       /* The portal is closed at t=0 and draws nothing, so the first real draw would
          link every shader mid-playback. Draw across the timeline and flush the GPU
          before ready instead. */
@@ -1625,7 +1706,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           await new Promise((resolve) => setTimeout(resolve, 0));
           renderScene(warmDur * f);
         }
-        renderScene(tl ? tl.time() : 0);
+        renderScene(tl ? tl.time() - C0 : 0);
         renderer.getContext().finish();
       })();
     </script>
@@ -1639,7 +1720,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add wireframe-portal-title" item="wireframe-portal-title" />
 
-That writes `compositions/wireframe-portal-title/wireframe-portal-title.html`, plus 5 supporting files under `compositions/wireframe-portal-title/assets/fonts/` and `compositions/wireframe-portal-title/`.
+That writes `compositions/wireframe-portal-title.html`, plus 4 supporting files under `assets/fonts/`.
 
 </CatalogSlot>
 
@@ -1649,14 +1730,14 @@ That writes `compositions/wireframe-portal-title/wireframe-portal-title.html`, p
 
 ## Add it to your video
 
-It runs for 8 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="wireframe-portal-title"
-  data-composition-src="compositions/wireframe-portal-title/wireframe-portal-title.html"
+  data-composition-src="compositions/wireframe-portal-title.html"
   data-start="0"
-  data-duration="8"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

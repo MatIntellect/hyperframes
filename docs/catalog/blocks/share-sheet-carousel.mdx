@@ -1,6 +1,6 @@
 ---
 title: "Share-Sheet Carousel"
-description: "A share sheet springs up from the bottom of the phone and cycles previews inside its card on a fast cut rhythm while the blurred ground swaps behind it, ending on an accept tap"
+description: "An iOS share sheet springs up and cuts through four previews on a fast rhythm, then the accept tap. Words, images and beat times are variables; placement full (blurred ground) or top / bottom (the sheet alone); holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Share-Sheet Carousel</h1>
-  <p>A share sheet springs up from the bottom of the phone and cycles previews inside its card on a fast cut rhythm while the blurred ground swaps behind it, ending on an accept tap</p>
+  <p>An iOS share sheet springs up and cuts through four previews on a fast rhythm, then the accept tap. Words, images and beat times are variables; placement full (blurred ground) or top / bottom (the sheet alone); holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="share-sheet-carousel"
   compositionSrc="compositions/share-sheet-carousel.html"
   title="Share-Sheet Carousel"
-  variables={[{"id":"shareTitle","type":"string","role":"content","label":"Sheet title","description":"Heading at the top of the share sheet.","default":"Share"},{"id":"senderName","type":"string","role":"content","label":"Sender","description":"Name of the brand this video promotes, shown as the sender offering the item. Use the real name of that brand.","portrays":["subject_name"],"default":"HyperFrames"},{"id":"itemLabel","type":"string","role":"content","label":"Item","description":"What the sender is offering, completing the sentence \"… would like to share …\".","default":"a video"},{"id":"stripText","type":"string","role":"content","label":"Brand strip","description":"Positioning line of the brand this video promotes, in small caps beside its logo.","portrays":["subject_tagline"],"default":"OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML"},{"id":"acceptLabel","type":"string","role":"content","label":"Accept label","description":"Right-hand action button.","default":"Accept"},{"id":"declineLabel","type":"string","role":"content","label":"Decline label","description":"Left-hand action button.","default":"Decline"},{"id":"slideImage1","type":"image","role":"content","label":"Slide image 1","description":"First carousel image; also fills the blurred background.","default":"assets/slide-01.jpg"},{"id":"slideImage2","type":"image","role":"content","label":"Slide image 2","description":"Second carousel image; also fills the blurred background.","default":"assets/slide-02.jpg"},{"id":"slideImage3","type":"image","role":"content","label":"Slide image 3","description":"Third carousel image; also fills the blurred background.","default":"assets/slide-03.jpg"},{"id":"slideImage4","type":"image","role":"content","label":"Slide image 4","description":"Fourth carousel image; also fills the blurred background.","default":"assets/slide-04.jpg"},{"id":"brandLogo","type":"image","role":"content","label":"Brand logo","description":"Transparent horizontal wordmark of the brand this video promotes, in the preview strip.","portrays":["subject_logo"],"default":"assets/hyperframes-logo-black.svg"}]}
-  meta={{"duration":7.2333,"width":1080,"height":1920,"category":"Showcases","badge":"Stable","codeLines":392}}
-  attribution={{"author":"Miao Yang","path":"registry/blocks/share-sheet-carousel","tags":["showcase","mock-ui","share-sheet","vertical","ad-template"]}}
+  variables={[{"id":"shareTitle","type":"string","role":"content","label":"Sheet title","description":"Heading at the top of the share sheet.","default":"Share"},{"id":"senderName","type":"string","role":"content","label":"Sender","description":"Name of the brand this video promotes, shown as the sender offering the item. Use the real name of that brand.","portrays":["subject_name"],"default":"HyperFrames"},{"id":"itemLabel","type":"string","role":"content","label":"Item","description":"What the sender is offering, completing the sentence \"… would like to share …\".","default":"a video"},{"id":"stripText","type":"string","role":"content","label":"Brand strip","description":"Positioning line of the brand this video promotes, in small caps beside its logo.","portrays":["subject_tagline"],"default":"OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML","maxLength":24},{"id":"acceptLabel","type":"string","role":"content","label":"Accept label","description":"Right-hand action button.","default":"Accept"},{"id":"declineLabel","type":"string","role":"content","label":"Decline label","description":"Left-hand action button.","default":"Decline"},{"id":"slideImage1","type":"image","role":"content","label":"Slide image 1","description":"First carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.","default":""},{"id":"slideImage2","type":"image","role":"content","label":"Slide image 2","description":"Second carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.","default":""},{"id":"slideImage3","type":"image","role":"content","label":"Slide image 3","description":"Third carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.","default":""},{"id":"slideImage4","type":"image","role":"content","label":"Slide image 4","description":"Fourth carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.","default":""},{"id":"brandLogo","type":"image","role":"content","label":"Brand logo","description":"Transparent horizontal wordmark of the brand this video promotes, in the preview strip.","portrays":["subject_logo"],"default":"assets/img/matintellect-mark.svg"}]}
+  meta={{"duration":30,"width":1080,"height":1920,"category":"Showcases","badge":"Stable","codeLines":522}}
+  attribution={{"author":"Miao Yang","path":"registry/blocks/share-sheet-carousel","tags":["showcase","mock-ui","share-sheet","ad-template","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/share-sheet-carousel/share-sheet-carousel.html"
 >
@@ -29,19 +29,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 ```html share-sheet-carousel.html
 <!doctype html>
 <html
-  lang="en"
+  lang="ru"
   data-composition-variables='[
-    { "id": "shareTitle", "type": "string", "role": "content", "label": "Sheet title", "description": "Heading at the top of the share sheet.", "default": "Share" },
-    { "id": "senderName", "type": "string", "role": "content", "label": "Sender", "description": "Name of the brand this video promotes, shown as the sender offering the item. Use the real name of that brand.", "portrays": ["subject_name"], "default": "HyperFrames" },
-    { "id": "itemLabel", "type": "string", "role": "content", "label": "Item", "description": "What the sender is offering, completing the sentence \"… would like to share …\".", "default": "a video" },
-    { "id": "stripText", "type": "string", "role": "content", "label": "Brand strip", "description": "Positioning line of the brand this video promotes, in small caps beside its logo.", "portrays": ["subject_tagline"], "default": "OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML" },
-    { "id": "acceptLabel", "type": "string", "role": "content", "label": "Accept label", "description": "Right-hand action button.", "default": "Accept" },
-    { "id": "declineLabel", "type": "string", "role": "content", "label": "Decline label", "description": "Left-hand action button.", "default": "Decline" },
-    { "id": "slideImage1", "type": "image", "role": "content", "label": "Slide image 1", "description": "First carousel image; also fills the blurred background.", "default": "assets/slide-01.jpg" },
-    { "id": "slideImage2", "type": "image", "role": "content", "label": "Slide image 2", "description": "Second carousel image; also fills the blurred background.", "default": "assets/slide-02.jpg" },
-    { "id": "slideImage3", "type": "image", "role": "content", "label": "Slide image 3", "description": "Third carousel image; also fills the blurred background.", "default": "assets/slide-03.jpg" },
-    { "id": "slideImage4", "type": "image", "role": "content", "label": "Slide image 4", "description": "Fourth carousel image; also fills the blurred background.", "default": "assets/slide-04.jpg" },
-    { "id": "brandLogo", "type": "image", "role": "content", "label": "Brand logo", "description": "Transparent horizontal wordmark of the brand this video promotes, in the preview strip.", "portrays": ["subject_logo"], "default": "assets/hyperframes-logo-black.svg" }
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "full: the blurred slide ground to the frame edge, the sheet centred in the 780x1072 field (y 288-1360). top / bottom: the sheet alone, preview shortened so it fills 760 px at y 288-1048 / 600-1360, rest of the frame transparent; taller than the 652 field beside the speaker, so place it full, the face is never under a card.", "default": "full", "options": [{ "value": "full", "label": "Full screen" }, { "value": "top", "label": "Top" }, { "value": "bottom", "label": "Bottom" }] },
+    { "id": "shareTitle", "type": "string", "role": "content", "label": "Sheet title", "description": "Heading at the top of the share sheet.", "maxLength": 20, "default": "Поделиться" },
+    { "id": "senderName", "type": "string", "role": "content", "label": "Sender", "description": "Who offers the item, bold, before \"хочет поделиться\".", "maxLength": 16, "default": "MatIntellect" },
+    { "id": "itemLabel", "type": "string", "role": "content", "label": "Item", "description": "What is offered, after \"хочет поделиться\".", "maxLength": 14, "default": "видео" },
+    { "id": "stripText", "type": "string", "role": "content", "label": "Brand strip", "description": "Small caps line beside the logo under the preview.", "maxLength": 24, "default": "MATINTELLECT.COM" },
+    { "id": "acceptLabel", "type": "string", "role": "content", "label": "Accept label", "description": "Right-hand action button.", "maxLength": 12, "default": "Принять" },
+    { "id": "declineLabel", "type": "string", "role": "content", "label": "Decline label", "description": "Left-hand action button.", "maxLength": 12, "default": "Отклонить" },
+    { "id": "slideImage1", "type": "image", "role": "content", "label": "Slide image 1", "description": "First carousel image; also fills the blurred ground in full placement. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.", "default": "" },
+    { "id": "slideImage2", "type": "image", "role": "content", "label": "Slide image 2", "description": "Second carousel image. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.", "default": "" },
+    { "id": "slideImage3", "type": "image", "role": "content", "label": "Slide image 3", "description": "Third carousel image. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.", "default": "" },
+    { "id": "slideImage4", "type": "image", "role": "content", "label": "Slide image 4", "description": "Fourth carousel image. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate.", "default": "" },
+    { "id": "brandLogo", "type": "image", "role": "content", "label": "Brand logo", "description": "Transparent brand mark in the preview strip, 56 px tall (square or horizontal).", "default": "assets/img/matintellect-mark.svg" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the sheet springs up, 2 the previews start cutting, 3 the accept tap, 4 the sheet leaves (only when exit is not none). Each stretch of the authored motion is sped up or slowed to land on its cue. Empty keeps 0.06, 0.99, 6.32.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the accepted sheet to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
   ]'
 >
   <head>
@@ -50,21 +53,55 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <title>Share-Sheet Carousel</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #000;
+        background: transparent;
+        overflow: hidden;
       }
       #ssc-root {
         position: relative;
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: #000;
-        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+        background: transparent;
+        font-family: "Montserrat", sans-serif;
       }
       #ssc-scene {
         position: absolute;
@@ -161,13 +198,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         gap: 14px;
       }
       #ssc-strip img {
-        height: 38px;
+        height: 56px;
         display: block;
       }
       #ssc-strip-text {
-        font-size: 17px;
+        font-size: 28px;
         font-weight: 600;
-        letter-spacing: 2.4px;
+        letter-spacing: 2px;
+        white-space: nowrap;
         color: #4a4438;
         text-transform: uppercase;
       }
@@ -211,6 +249,46 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         color: #6f6f73;
         font-weight: 400;
       }
+      /* full: the 974 sheet centred on y 824, the middle of the 1072 field (y 288-1360) */
+      #ssc-root.ssc-full #ssc-card {
+        top: 337px;
+      }
+      /* the author's 760 sheet keeps its size: title, preview, strip and the button row fill it; it is taller
+         than the 652 field beside the speaker, so it hangs from y 288 (top) or stands on y 1360 (bottom) and is
+         placed full: the face is never under a card (vertical.md:19) */
+      #ssc-root.ssc-top #ssc-card,
+      #ssc-root.ssc-bottom #ssc-card {
+        top: 288px;
+        height: 760px;
+      }
+      #ssc-root.ssc-bottom #ssc-card {
+        top: 600px;
+      }
+      #ssc-root.ssc-top #ssc-imagebox,
+      #ssc-root.ssc-bottom #ssc-imagebox {
+        height: 418px;
+      }
+      #ssc-root.ssc-top .ssc-slide,
+      #ssc-root.ssc-bottom .ssc-slide {
+        height: 300px;
+      }
+      #ssc-root.ssc-top #ssc-strip,
+      #ssc-root.ssc-bottom #ssc-strip {
+        top: 300px;
+        height: 118px;
+      }
+      #ssc-root.ssc-top #ssc-hdivider,
+      #ssc-root.ssc-bottom #ssc-hdivider {
+        top: 645px;
+      }
+      #ssc-root.ssc-top #ssc-vdivider,
+      #ssc-root.ssc-bottom #ssc-vdivider,
+      #ssc-root.ssc-top #ssc-presscell,
+      #ssc-root.ssc-bottom #ssc-presscell,
+      #ssc-root.ssc-top .ssc-btn,
+      #ssc-root.ssc-bottom .ssc-btn {
+        top: 647px;
+      }
       #ssc-accept {
         left: 335px;
         right: 0;
@@ -226,21 +304,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       data-start="0"
       data-width="1080"
       data-height="1920"
-      data-duration="7.2333"
+      data-duration="30"
       data-fps="30"
     >
-      <section
-        id="ssc-scene"
-        class="clip"
-        data-start="0"
-        data-duration="7.2333"
-        data-track-index="1"
-      >
+      <section id="ssc-scene" class="clip" data-start="0" data-duration="30" data-track-index="1">
         <img
           class="ssc-bg"
           id="ssc-bg-1"
           data-var-src="slideImage1"
-          src="assets/slide-01.jpg"
+          src="assets/slide-placeholder.svg"
           alt=""
           style="opacity: 1"
         />
@@ -248,7 +320,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           class="ssc-bg"
           id="ssc-bg-2"
           data-var-src="slideImage2"
-          src="assets/slide-02.jpg"
+          src="assets/slide-placeholder.svg"
           alt=""
           style="opacity: 0"
         />
@@ -256,7 +328,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           class="ssc-bg"
           id="ssc-bg-3"
           data-var-src="slideImage3"
-          src="assets/slide-03.jpg"
+          src="assets/slide-placeholder.svg"
           alt=""
           style="opacity: 0"
         />
@@ -264,20 +336,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           class="ssc-bg"
           id="ssc-bg-4"
           data-var-src="slideImage4"
-          src="assets/slide-04.jpg"
+          src="assets/slide-placeholder.svg"
           alt=""
           style="opacity: 0"
         />
         <div id="ssc-card">
           <div id="ssc-cardclipper">
-            <div id="ssc-title">Share</div>
-            <div id="ssc-subtitle"><b>HyperFrames</b>&nbsp;would like to share a video</div>
+            <div id="ssc-title">Поделиться</div>
+            <div id="ssc-subtitle"><b>MatIntellect</b> хочет поделиться видео</div>
             <div id="ssc-imagebox">
               <img
                 class="ssc-slide"
                 id="ssc-slide-1"
                 data-var-src="slideImage1"
-                src="assets/slide-01.jpg"
+                src="assets/slide-placeholder.svg"
                 alt=""
                 style="opacity: 1"
               />
@@ -285,7 +357,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 class="ssc-slide"
                 id="ssc-slide-2"
                 data-var-src="slideImage2"
-                src="assets/slide-02.jpg"
+                src="assets/slide-placeholder.svg"
                 alt=""
                 style="opacity: 0"
               />
@@ -293,7 +365,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 class="ssc-slide"
                 id="ssc-slide-3"
                 data-var-src="slideImage3"
-                src="assets/slide-03.jpg"
+                src="assets/slide-placeholder.svg"
                 alt=""
                 style="opacity: 0"
               />
@@ -301,24 +373,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 class="ssc-slide"
                 id="ssc-slide-4"
                 data-var-src="slideImage4"
-                src="assets/slide-04.jpg"
+                src="assets/slide-placeholder.svg"
                 alt=""
                 style="opacity: 0"
               />
               <div id="ssc-strip">
                 <img
                   data-var-src="brandLogo"
-                  src="assets/hyperframes-logo-black.svg"
+                  src="assets/img/matintellect-mark.svg"
                   alt="Brand logo"
                 />
-                <div id="ssc-strip-text">OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML</div>
+                <div id="ssc-strip-text">MATINTELLECT.COM</div>
               </div>
             </div>
             <div id="ssc-hdivider"></div>
             <div id="ssc-presscell"></div>
             <div id="ssc-vdivider"></div>
-            <div id="ssc-decline" class="ssc-btn">Decline</div>
-            <div id="ssc-accept" class="ssc-btn">Accept</div>
+            <div id="ssc-decline" class="ssc-btn">Отклонить</div>
+            <div id="ssc-accept" class="ssc-btn">Принять</div>
           </div>
         </div>
       </section>
@@ -333,31 +405,52 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             ? window.__hyperframes.getVariables()
             : {};
 
+        /* an empty slide repeats the filled ones in order; with none filled the placeholder plate stays */
+        var given = [1, 2, 3, 4].map(function (k) {
+          var v = vars["slideImage" + k];
+          return typeof v === "string" ? v : v && typeof v === "object" ? v.url || "" : "";
+        });
+        var filled = given.filter(Boolean);
+        given.forEach(function (src, i) {
+          if (src || !filled.length) return;
+          ["#ssc-bg-", "#ssc-slide-"].forEach(function (id) {
+            document.querySelector(id + (i + 1)).setAttribute("src", filled[i % filled.length]);
+          });
+        });
+
+        // an empty field stays empty: the stand-in is only for a field the host never set (Mat, 19.11)
         function text(value, fallback) {
-          if (typeof value !== "string") return fallback;
-          var t = value.trim();
-          if (!t) return fallback;
-          return t.length > 60 ? t.slice(0, 60) : t;
+          return typeof value !== "string" ? fallback : value.trim() ? value : "";
+        }
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        var root = document.getElementById("ssc-root");
+        var placement = oneOf(vars.placement, ["full", "top", "bottom"], "full");
+        root.classList.add("ssc-" + placement);
+        if (placement !== "full") {
+          document.querySelectorAll(".ssc-bg").forEach(function (el) {
+            el.remove();
+          });
         }
 
-        document.getElementById("ssc-title").textContent = text(vars.shareTitle, "Share");
+        document.getElementById("ssc-title").textContent = text(vars.shareTitle, "Поделиться");
         var subtitle = document.getElementById("ssc-subtitle");
         subtitle.innerHTML = "";
         var sender = document.createElement("b");
-        sender.textContent = text(vars.senderName, "HyperFrames");
+        sender.textContent = text(vars.senderName, "MatIntellect");
         subtitle.appendChild(sender);
         subtitle.appendChild(
-          document.createTextNode(" would like to share " + text(vars.itemLabel, "a video")),
+          document.createTextNode(" хочет поделиться " + text(vars.itemLabel, "видео")),
         );
         document.getElementById("ssc-strip-text").textContent = text(
           vars.stripText,
-          "OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML",
+          "MATINTELLECT.COM",
         );
-        document.getElementById("ssc-decline").textContent = text(vars.declineLabel, "Decline");
-        document.getElementById("ssc-accept").textContent = text(vars.acceptLabel, "Accept");
+        document.getElementById("ssc-decline").textContent = text(vars.declineLabel, "Отклонить");
+        document.getElementById("ssc-accept").textContent = text(vars.acceptLabel, "Принять");
 
         /* -------- timeline: spring entry and cut rhythm measured from the reference -------- */
-        window.__timelines = window.__timelines || {};
         var tl = gsap.timeline({ paused: true });
 
         tl.set("#ssc-card", { y: 1450, autoAlpha: 0 }, 0.001);
@@ -387,8 +480,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           [0.69, -5, null],
           [0.723333, 0, null],
         ];
+        /* the overshoot above its place is cut to the room over the sheet: the reference spring's 192 px rise lifted
+           the sheet past y 288 (to 145 full, 96 top) for 0.3-0.7 s; the curve keeps its shape, its part above the
+           rest place is scaled to the room between the sheet top and y 288 */
+        var LIFT = Math.min(1, { full: 337 - 288, top: 0, bottom: 600 - 288 }[placement] / 192);
         SPRING.forEach(function (step) {
-          var props = { y: step[1] };
+          var props = { y: step[1] < 0 ? step[1] * LIFT : step[1] };
           if (step[2] !== null) props.autoAlpha = step[2];
           tl.set("#ssc-card", props, step[0]);
         });
@@ -414,7 +511,40 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         tl.set("#ssc-presscell", { autoAlpha: 0 }, 6.656667);
         tl.set({}, {}, 7.2333);
 
-        window.__timelines["share-sheet-carousel"] = tl;
+        /* cues: each stretch of the authored timeline runs at the speed that lands its beat on its cue */
+        var exit = oneOf(vars.exit, ["none", "fade"], "none");
+        var BEATS = [0.056667, 0.99, 6.323333];
+        var cues = String(vars.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var at = BEATS.map(function (b, i) {
+          return isFinite(cues[i]) ? cues[i] : b;
+        });
+        var ordered = at.every(function (t, i) {
+          return t >= 0 && (i === 0 || t > at[i - 1]);
+        });
+        if (!ordered) at = BEATS.slice();
+        var master = gsap.timeline({ paused: true });
+        var from = 0;
+        BEATS.forEach(function (b, i) {
+          master.to(tl, { time: b, duration: Math.max(at[i] - from, 0.001), ease: "none" }, from);
+          from = at[i];
+        });
+        master.to(
+          tl,
+          { time: tl.duration(), duration: tl.duration() - BEATS[BEATS.length - 1], ease: "none" },
+          from,
+        );
+        if (exit === "fade") {
+          var out = isFinite(cues[3]) ? cues[3] : from + 1;
+          master.to("#ssc-card", { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, out);
+        }
+        master.set({}, {}, 30);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["share-sheet-carousel"] = master;
       })();
     </script>
   </body>
@@ -427,7 +557,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add share-sheet-carousel" item="share-sheet-carousel" />
 
-That writes `compositions/share-sheet-carousel.html`, plus 6 supporting files under `assets/`.
+That writes `compositions/share-sheet-carousel.html`, plus 2 supporting files under `assets/` and `assets/img/`.
 
 </CatalogSlot>
 
@@ -437,14 +567,14 @@ That writes `compositions/share-sheet-carousel.html`, plus 6 supporting files un
 
 ## Add it to your video
 
-It runs for 7.2333 seconds at 1080×1920. Paste this into your composition:
+It runs for 30 seconds at 1080×1920. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="share-sheet-carousel"
   data-composition-src="compositions/share-sheet-carousel.html"
   data-start="0"
-  data-duration="7.2333"
+  data-duration="30"
   data-track-index="1"
   data-width="1080"
   data-height="1920"
@@ -467,11 +597,11 @@ want to change on the element:
 | `stripText` | `OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML` | string | Positioning line of the brand this video promotes, in small caps beside its logo. |
 | `acceptLabel` | `Accept` | string | Right-hand action button. |
 | `declineLabel` | `Decline` | string | Left-hand action button. |
-| `slideImage1` | `assets/slide-01.jpg` | image | First carousel image; also fills the blurred background. |
-| `slideImage2` | `assets/slide-02.jpg` | image | Second carousel image; also fills the blurred background. |
-| `slideImage3` | `assets/slide-03.jpg` | image | Third carousel image; also fills the blurred background. |
-| `slideImage4` | `assets/slide-04.jpg` | image | Fourth carousel image; also fills the blurred background. |
-| `brandLogo` | `assets/hyperframes-logo-black.svg` | image | Transparent horizontal wordmark of the brand this video promotes, in the preview strip. |
+| `slideImage1` | `` | image | First carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate. |
+| `slideImage2` | `` | image | Second carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate. |
+| `slideImage3` | `` | image | Third carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate. |
+| `slideImage4` | `` | image | Fourth carousel image; also fills the blurred background. Empty repeats the filled slides in order; with all four empty the slides are a plain monochrome placeholder plate. |
+| `brandLogo` | `assets/img/matintellect-mark.svg` | image | Transparent horizontal wordmark of the brand this video promotes, in the preview strip. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -480,13 +610,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="share-sheet-carousel"
   data-composition-src="compositions/share-sheet-carousel.html"
-  data-variable-values='{"shareTitle":"Share","senderName":"HyperFrames","itemLabel":"a video","stripText":"OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML","acceptLabel":"Accept","declineLabel":"Decline","slideImage1":"assets/slide-01.jpg","slideImage2":"assets/slide-02.jpg","slideImage3":"assets/slide-03.jpg","slideImage4":"assets/slide-04.jpg","brandLogo":"assets/hyperframes-logo-black.svg"}'
+  data-variable-values='{"shareTitle":"Share","senderName":"HyperFrames","itemLabel":"a video","stripText":"OPEN-SOURCE VIDEO ENGINE · SHIP FROM HTML","acceptLabel":"Accept","declineLabel":"Decline","slideImage1":"","slideImage2":"","slideImage3":"","slideImage4":"","brandLogo":"assets/img/matintellect-mark.svg"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `showcase` `mock-ui` `share-sheet` `vertical` `ad-template`.
+Tagged `showcase` `mock-ui` `share-sheet` `ad-template` `vertical`.
 
 Created by Miao Yang.
 

@@ -1,6 +1,6 @@
 ---
-title: "HeyGen Avatar Promo Card"
-description: "A portrait HeyGen offer card pairs a moving avatar mosaic with bold promotional typography and a branded callout"
+title: "Avatar Promo Card"
+description: "MatIntellect promo card for reels: brand mark and name, a Bebas headline, a moving belt of talking-head videos with brand tiles, feature pills, on the brand dark ground. Words, belt videos, colours and an optional offer (value, promo code – empty by default, tiles stay plain) are variables; placement full or top / bottom (headline over the belt); holds to the end of the mount; no music."
 mode: "frame"
 ---
 
@@ -8,17 +8,17 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>HeyGen Avatar Promo Card</h1>
-  <p>A portrait HeyGen offer card pairs a moving avatar mosaic with bold promotional typography and a branded callout</p>
+  <h1>Avatar Promo Card</h1>
+  <p>MatIntellect promo card for reels: brand mark and name, a Bebas headline, a moving belt of talking-head videos with brand tiles, feature pills, on the brand dark ground. Words, belt videos, colours and an optional offer (value, promo code – empty by default, tiles stay plain) are variables; placement full or top / bottom (headline over the belt); holds to the end of the mount; no music.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/heygen-avatar-promo-card.json"
   compositionId="heygen-avatar-promo-card"
   compositionSrc="compositions/heygen-avatar-promo-card.html"
-  title="HeyGen Avatar Promo Card"
-  variables={[{"id":"brandLogo","type":"image","role":"content","label":"Brand logo","description":"Horizontal transparent wordmark used in the header and belt.","default":"assets/heygen-logo.svg"},{"id":"titleLine1","type":"string","role":"content","label":"Headline line 1","description":"First headline line.","default":"Your avatar,"},{"id":"titleLine2","type":"string","role":"content","label":"Headline line 2","description":"Second headline line.","default":"by HeyGen."},{"id":"subhead","type":"string","role":"content","label":"Subhead","description":"Supporting line under the headline.","default":"AI video, camera-free."},{"id":"pill1","type":"string","role":"content","label":"Pill 1","description":"First feature pill.","default":"4K AVATARS"},{"id":"pill2","type":"string","role":"content","label":"Pill 2","description":"Second feature pill.","default":"NO CAMERA NEEDED"},{"id":"offerValue","type":"string","role":"content","label":"Offer value","description":"Large offer value in the light tile.","default":"25%"},{"id":"offerSuffix","type":"string","role":"content","label":"Offer suffix","description":"Large offer suffix in the adjacent light tile.","default":"OFF"},{"id":"codeLabel","type":"string","role":"content","label":"Promo code label","description":"Small label above the promo code.","default":"CODE"},{"id":"promoPrefix","type":"string","role":"content","label":"Promo code prefix","description":"Accent-colored promo-code prefix.","default":"GEN"},{"id":"promoSuffix","type":"string","role":"content","label":"Promo code suffix","description":"Light promo-code suffix.","default":"25"},{"id":"canvasColor","type":"color","role":"style","label":"Canvas color","description":"Main card background.","default":"#eaf6fa"},{"id":"inkColor","type":"color","role":"style","label":"Ink color","description":"Primary headline, pill, and offer ink.","default":"#0a1418"},{"id":"mutedInkColor","type":"color","role":"style","label":"Muted ink color","description":"Subhead ink.","default":"#47545b"},{"id":"accentColor","type":"color","role":"style","label":"Accent color","description":"Brand accent used by tiles and promo-code prefix.","default":"#00c3ff"},{"id":"lightTileColor","type":"color","role":"style","label":"Light tile color","description":"Light belt-tile surface.","default":"#f7fcfe"},{"id":"darkTileColor","type":"color","role":"style","label":"Dark tile color","description":"Dark belt-tile surface.","default":"#0b1215"}]}
-  meta={{"duration":10,"width":1080,"height":1920,"category":"Showcases","badge":"Stable","codeLines":426}}
+  title="Avatar Promo Card"
+  variables={[{"id":"placement","type":"enum","role":"layout","label":"Placement","description":"full: the card colour to the frame edge, logo, headline, subhead, moving avatar belt and pills in the 780x1072 field (y 288-1360). top / bottom: a 780x760 card with the headline over the belt at y 288-1048 / 600-1360, rest of the frame transparent; subhead and pills are not shown there; taller than the 652 field beside the speaker, so place it full, the face is never under a card.","default":"full","options":[{"value":"full","label":"Full screen"},{"value":"top","label":"Top"},{"value":"bottom","label":"Bottom"}]},{"id":"brandLogo","type":"image","role":"content","label":"Brand logo","description":"Square brand mark: in the header next to the name and on two belt tiles.","default":"assets/img/matintellect-mark.svg"},{"id":"brandName","type":"string","role":"content","label":"Brand name","description":"Name next to the mark in the header (full placement only).","maxLength":14,"default":"MatIntellect"},{"id":"video1","type":"string","role":"content","label":"Belt video 1","description":"Video file (path or URL) on belt tile 1, at least 10 s; the default is a sample clip of a person talking to camera.","default":"https://static.heygen.ai/hyperframes-oss/registry-assets/833c8e5e6e9ddd7f.mp4"},{"id":"video2","type":"string","role":"content","label":"Belt video 2","description":"Video file (path or URL) on belt tile 2, at least 10 s; the default is a sample clip of a person talking to camera.","default":"https://static.heygen.ai/hyperframes-oss/registry-assets/1602b62222b3812c.mp4"},{"id":"video3","type":"string","role":"content","label":"Belt video 3","description":"Video file (path or URL) on belt tile 3, at least 10 s; the default is a sample clip of a person talking to camera.","default":"https://static.heygen.ai/hyperframes-oss/registry-assets/3b524891a8beee03.mp4"},{"id":"video4","type":"string","role":"content","label":"Belt video 4","description":"Video file (path or URL) on belt tile 4, at least 10 s; the default is a sample clip of a person talking to camera.","default":"https://static.heygen.ai/hyperframes-oss/registry-assets/70e17234ad8c5b70.mp4"},{"id":"video5","type":"string","role":"content","label":"Belt video 5","description":"Video file (path or URL) on belt tile 5, at least 10 s; the default is a sample clip of a person talking to camera.","default":"https://static.heygen.ai/hyperframes-oss/registry-assets/a49b79d1a6e960ed.mp4"},{"id":"titleLine1","type":"string","role":"content","label":"Headline line 1","description":"First headline line.","maxLength":13,"default":"Монтаж рилсов"},{"id":"titleLine2","type":"string","role":"content","label":"Headline line 2","description":"Second headline line.","maxLength":13,"default":"из записи."},{"id":"subhead","type":"string","role":"content","label":"Subhead","description":"Supporting line under the headline (full placement only).","maxLength":36,"default":"Субтитры, графика и звук за минуты."},{"id":"pill1","type":"string","role":"content","label":"Pill 1","description":"First feature pill (full placement only).","maxLength":14,"default":"БЕЗ МОНТАЖЁРА"},{"id":"pill2","type":"string","role":"content","label":"Pill 2","description":"Second feature pill (full placement only).","maxLength":14,"default":"ЗА МИНУТЫ"},{"id":"offerValue","type":"string","role":"content","label":"Offer value","description":"Large offer value in the light tile. Empty by default: the tile stays a plain plate until an offer is written.","maxLength":6,"default":""},{"id":"offerSuffix","type":"string","role":"content","label":"Offer suffix","description":"Large word in the light tile under the offer value; with any offer field written the belt stops with the offer and the promo code whole in the field. Empty by default: the tile stays a plain plate until an offer is written.","maxLength":7,"default":""},{"id":"codeLabel","type":"string","role":"content","label":"Promo code label","description":"Small label above the promo code. Empty by default: the tile stays a plain plate until an offer is written.","maxLength":10,"default":""},{"id":"promoPrefix","type":"string","role":"content","label":"Promo code prefix","description":"Accent-colored promo-code prefix. Empty by default: the tile stays a plain plate until an offer is written.","maxLength":5,"default":""},{"id":"promoSuffix","type":"string","role":"content","label":"Promo code suffix","description":"Light promo-code suffix. Empty by default: the tile stays a plain plate until an offer is written.","maxLength":3,"default":""},{"id":"canvasColor","type":"string","role":"style","label":"Canvas color","description":"Main card background. Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"inkColor","type":"string","role":"style","label":"Ink color","description":"Primary headline, pill, and offer ink. Any CSS colour; by default the theme token --fg.","default":"var(--fg, #f2f2f2)"},{"id":"mutedInkColor","type":"string","role":"style","label":"Muted ink color","description":"Subhead ink. Any CSS colour; by default the theme token --muted.","default":"var(--muted, #8a8a90)"},{"id":"accentColor","type":"string","role":"style","label":"Accent color","description":"Brand accent used by tiles and promo-code prefix. Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"},{"id":"lightTileColor","type":"string","role":"style","label":"Light tile color","description":"Light belt-tile surface. Any CSS colour; by default the theme token --surface.","default":"var(--surface, #18181a)"},{"id":"darkTileColor","type":"string","role":"style","label":"Dark tile color","description":"Dark belt-tile surface. Any CSS colour; by default the theme token --border.","default":"var(--border, #2e2e32)"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the header starts its fade-in (the belt moves for 10 s from the mount start, 7 s when an offer is written, then holds), 2 the card leaves (only when exit is not none). Empty keeps 0, 9.5.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the card to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1080,"height":1920,"category":"Showcases","badge":"Stable","codeLines":636}}
   attribution={{"author":"HeyGen","path":"registry/blocks/heygen-avatar-promo-card","tags":["showcase","avatar","promotion","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/heygen-avatar-promo-card/heygen-avatar-promo-card.html"
@@ -29,26 +29,35 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 ```html heygen-avatar-promo-card.html
 <!doctype html>
 <html
-  lang="en"
+  lang="ru"
   data-resolution="portrait"
   data-composition-variables='[
-    { "id": "brandLogo", "type": "image", "role": "content", "label": "Brand logo", "description": "Horizontal transparent wordmark used in the header and belt.", "default": "assets/heygen-logo.svg" },
-    { "id": "titleLine1", "type": "string", "role": "content", "label": "Headline line 1", "description": "First headline line.", "default": "Your avatar," },
-    { "id": "titleLine2", "type": "string", "role": "content", "label": "Headline line 2", "description": "Second headline line.", "default": "by HeyGen." },
-    { "id": "subhead", "type": "string", "role": "content", "label": "Subhead", "description": "Supporting line under the headline.", "default": "AI video, camera-free." },
-    { "id": "pill1", "type": "string", "role": "content", "label": "Pill 1", "description": "First feature pill.", "default": "4K AVATARS" },
-    { "id": "pill2", "type": "string", "role": "content", "label": "Pill 2", "description": "Second feature pill.", "default": "NO CAMERA NEEDED" },
-    { "id": "offerValue", "type": "string", "role": "content", "label": "Offer value", "description": "Large offer value in the light tile.", "default": "25%" },
-    { "id": "offerSuffix", "type": "string", "role": "content", "label": "Offer suffix", "description": "Large offer suffix in the adjacent light tile.", "default": "OFF" },
-    { "id": "codeLabel", "type": "string", "role": "content", "label": "Promo code label", "description": "Small label above the promo code.", "default": "CODE" },
-    { "id": "promoPrefix", "type": "string", "role": "content", "label": "Promo code prefix", "description": "Accent-colored promo-code prefix.", "default": "GEN" },
-    { "id": "promoSuffix", "type": "string", "role": "content", "label": "Promo code suffix", "description": "Light promo-code suffix.", "default": "25" },
-    { "id": "canvasColor", "type": "color", "role": "style", "label": "Canvas color", "description": "Main card background.", "default": "#eaf6fa" },
-    { "id": "inkColor", "type": "color", "role": "style", "label": "Ink color", "description": "Primary headline, pill, and offer ink.", "default": "#0a1418" },
-    { "id": "mutedInkColor", "type": "color", "role": "style", "label": "Muted ink color", "description": "Subhead ink.", "default": "#47545b" },
-    { "id": "accentColor", "type": "color", "role": "style", "label": "Accent color", "description": "Brand accent used by tiles and promo-code prefix.", "default": "#00c3ff" },
-    { "id": "lightTileColor", "type": "color", "role": "style", "label": "Light tile color", "description": "Light belt-tile surface.", "default": "#f7fcfe" },
-    { "id": "darkTileColor", "type": "color", "role": "style", "label": "Dark tile color", "description": "Dark belt-tile surface.", "default": "#0b1215" }
+    {"id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "full: the card colour to the frame edge, logo, headline, subhead, moving avatar belt and pills in the 780x1072 field (y 288-1360). top / bottom: a 780x760 card with the headline over the belt at y 288-1048 / 600-1360, rest of the frame transparent; subhead and pills are not shown there; taller than the 652 field beside the speaker, so place it full, the face is never under a card.", "default": "full", "options": [{"value": "full", "label": "Full screen"}, {"value": "top", "label": "Top"}, {"value": "bottom", "label": "Bottom"}]},
+    {"id": "brandLogo", "type": "image", "role": "content", "label": "Brand logo", "description": "Square brand mark: in the header next to the name and on two belt tiles.", "default": "assets/img/matintellect-mark.svg"},
+    {"id": "brandName", "type": "string", "role": "content", "label": "Brand name", "description": "Name next to the mark in the header (full placement only).", "maxLength": 14, "default": "MatIntellect"},
+    {"id": "video1", "type": "string", "role": "content", "label": "Belt video 1", "description": "Video file (path or URL) on belt tile 1, at least 10 s; the default is a sample clip of a person talking to camera.", "default": "assets/av_r1k1.mp4"},
+    {"id": "video2", "type": "string", "role": "content", "label": "Belt video 2", "description": "Video file (path or URL) on belt tile 2, at least 10 s; the default is a sample clip of a person talking to camera.", "default": "assets/av_r1k3.mp4"},
+    {"id": "video3", "type": "string", "role": "content", "label": "Belt video 3", "description": "Video file (path or URL) on belt tile 3, at least 10 s; the default is a sample clip of a person talking to camera.", "default": "assets/av_r1k4.mp4"},
+    {"id": "video4", "type": "string", "role": "content", "label": "Belt video 4", "description": "Video file (path or URL) on belt tile 4, at least 10 s; the default is a sample clip of a person talking to camera.", "default": "assets/av_r2k0.mp4"},
+    {"id": "video5", "type": "string", "role": "content", "label": "Belt video 5", "description": "Video file (path or URL) on belt tile 5, at least 10 s; the default is a sample clip of a person talking to camera.", "default": "assets/av_r2k2.mp4"},
+    {"id": "titleLine1", "type": "string", "role": "content", "label": "Headline line 1", "description": "First headline line.", "maxLength": 13, "default": "Монтаж рилсов"},
+    {"id": "titleLine2", "type": "string", "role": "content", "label": "Headline line 2", "description": "Second headline line.", "maxLength": 13, "default": "из записи."},
+    {"id": "subhead", "type": "string", "role": "content", "label": "Subhead", "description": "Supporting line under the headline (full placement only).", "maxLength": 36, "default": "Субтитры, графика и звук за минуты."},
+    {"id": "pill1", "type": "string", "role": "content", "label": "Pill 1", "description": "First feature pill (full placement only).", "maxLength": 14, "default": "БЕЗ МОНТАЖЁРА"},
+    {"id": "pill2", "type": "string", "role": "content", "label": "Pill 2", "description": "Second feature pill (full placement only).", "maxLength": 14, "default": "ЗА МИНУТЫ"},
+    {"id": "offerValue", "type": "string", "role": "content", "label": "Offer value", "description": "Large offer value in the light tile. Empty by default: the tile stays a plain plate until an offer is written.", "maxLength": 6, "default": ""},
+    {"id": "offerSuffix", "type": "string", "role": "content", "label": "Offer suffix", "description": "Large word in the light tile under the offer value; with any offer field written the belt stops with the offer and the promo code whole in the field. Empty by default: the tile stays a plain plate until an offer is written.", "maxLength": 7, "default": ""},
+    {"id": "codeLabel", "type": "string", "role": "content", "label": "Promo code label", "description": "Small label above the promo code. Empty by default: the tile stays a plain plate until an offer is written.", "maxLength": 10, "default": ""},
+    {"id": "promoPrefix", "type": "string", "role": "content", "label": "Promo code prefix", "description": "Accent-colored promo-code prefix. Empty by default: the tile stays a plain plate until an offer is written.", "maxLength": 5, "default": ""},
+    {"id": "promoSuffix", "type": "string", "role": "content", "label": "Promo code suffix", "description": "Light promo-code suffix. Empty by default: the tile stays a plain plate until an offer is written.", "maxLength": 3, "default": ""},
+    {"id": "canvasColor", "type": "string", "role": "style", "label": "Canvas color", "description": "Main card background. Any CSS colour; by default the theme token --bg.", "default": "var(--bg, #0c1014)"},
+    {"id": "inkColor", "type": "string", "role": "style", "label": "Ink color", "description": "Primary headline, pill, and offer ink. Any CSS colour; by default the theme token --fg.", "default": "var(--fg, #f2f2f2)"},
+    {"id": "mutedInkColor", "type": "string", "role": "style", "label": "Muted ink color", "description": "Subhead ink. Any CSS colour; by default the theme token --muted.", "default": "var(--muted, #8a8a90)"},
+    {"id": "accentColor", "type": "string", "role": "style", "label": "Accent color", "description": "Brand accent used by tiles and promo-code prefix. Any CSS colour; by default the theme token --accent.", "default": "var(--accent, #ff0000)"},
+    {"id": "lightTileColor", "type": "string", "role": "style", "label": "Light tile color", "description": "Light belt-tile surface. Any CSS colour; by default the theme token --surface.", "default": "var(--surface, #18181a)"},
+    {"id": "darkTileColor", "type": "string", "role": "style", "label": "Dark tile color", "description": "Dark belt-tile surface. Any CSS colour; by default the theme token --border.", "default": "var(--border, #2e2e32)"},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the header starts its fade-in (the belt moves for 10 s from the mount start, 7 s when an offer is written, then holds), 2 the card leaves (only when exit is not none). Empty keeps 0, 9.5.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the card to the end of the mount.", "default": "none", "options": [{"value": "none", "label": "Hold"}, {"value": "fade", "label": "Fade"}]}
   ]'
 >
   <head>
@@ -56,64 +65,117 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      /* The source project used proprietary HeyGen brand fonts. These OFL faces
-     keep the public catalog block self-contained and redistributable. */
       @font-face {
-        font-family: "AvatarDisplay";
-        src: url("assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
-        font-weight: 400 600;
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
         font-display: block;
       }
       @font-face {
-        font-family: "AvatarDisplay";
-        src: url("assets/fonts/eb-garamond-latin-700-normal.woff2") format("woff2");
-        font-weight: 700 900;
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
         font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
       }
       @font-face {
-        font-family: "AvatarSans";
-        src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");
-        font-weight: 400;
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
         font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
-        font-family: "AvatarSans";
-        src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2");
-        font-weight: 500;
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
         font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
-      @font-face {
-        font-family: "AvatarSans";
-        src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2");
-        font-weight: 600 900;
-        font-display: block;
-      }
-
       html,
       body {
         margin: 0;
         padding: 0;
-        background: #000;
-        font-family: "AvatarSans", sans-serif;
+        background: transparent;
+        overflow: hidden;
+        font-family: "Montserrat", sans-serif;
       }
-      /* palette: canvas #EAF6FA · ink #0A1418 · light tile #F7FCFE · dark tile #0B1215 ·
-     cyan #00C3FF (fills / dark-bg display only) · subhead #47545B */
       #heygen-avatar-promo-card {
         position: relative;
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        --apc-canvas: #eaf6fa;
-        --apc-ink: #0a1418;
-        --apc-muted: #47545b;
-        --apc-accent: #00c3ff;
-        --apc-light-tile: #f7fcfe;
-        --apc-dark-tile: #0b1215;
+        --apc-canvas: var(--bg, #0c1014);
+        --apc-ink: var(--fg, #f2f2f2);
+        --apc-muted: var(--muted, #8a8a90);
+        --apc-accent: var(--accent, #ff0000);
+        --apc-light-tile: var(--surface, #18181a);
+        --apc-dark-tile: var(--border, #2e2e32);
       }
       .bgfill {
         position: absolute;
         inset: 0;
         background: var(--apc-canvas);
+      }
+      /* the authored 1080-wide layout, from the logo (y 118) to the pills (y 1602), as one stage */
+      #apc-stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1484px;
+        transform-origin: 0 0;
+      }
+      /* the stage is the 780 field: 1080 x 0.7222 = 780 at x 150; the belt is clipped to it */
+      .apc-full #apc-stage {
+        transform: translate(150px, 288px) scale(0.7222);
+        overflow: hidden;
+      }
+      #apc-card {
+        position: absolute;
+        left: 150px;
+        width: 780px;
+        top: 288px;
+        height: 760px;
+        overflow: hidden;
+      }
+      .apc-full #apc-card {
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: visible;
+      }
+      .apc-bottom #apc-card {
+        top: 600px;
+      }
+      .apc-top #apc-card,
+      .apc-bottom #apc-card {
+        border-radius: 40px;
+        background: var(--apc-canvas);
+      }
+      .apc-top #apc-stage,
+      .apc-bottom #apc-stage {
+        transform: translate(23px, -128px) scale(0.68);
+      }
+      .apc-top #apc-hdr-logo,
+      .apc-bottom #apc-hdr-logo,
+      .apc-top #apc-hdr-subhead,
+      .apc-bottom #apc-hdr-subhead,
+      .apc-top #apc-hdr-pills,
+      .apc-bottom #apc-hdr-pills {
+        display: none;
+      }
+      .apc-top #apc-hdr-title,
+      .apc-bottom #apc-hdr-title {
+        top: 240px;
+        font-size: 128px;
+        line-height: 128px;
       }
 
       .hdr {
@@ -124,30 +186,35 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         color: var(--apc-ink);
       }
       #apc-hdr-logo {
-        top: 118px;
-        height: 44px;
+        top: 0;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        font-weight: 700;
+        font-size: 40px;
       }
       #apc-hdr-logo img {
-        height: 44px;
+        height: 56px;
       }
       #apc-hdr-title {
-        top: 205px;
-        font-family: "AvatarDisplay", serif;
-        font-weight: 700;
+        top: 87px;
+        font-family: "Bebas Neue", sans-serif;
+        font-weight: 400;
         font-size: 148px;
         line-height: 150px;
-        letter-spacing: -0.02em;
+        letter-spacing: 0.01em;
       }
       #apc-hdr-subhead {
-        top: 524px;
-        font-family: "AvatarSans", sans-serif;
+        top: 406px;
         font-weight: 500;
-        font-size: 37px;
+        font-size: 40px;
         color: var(--apc-muted);
         letter-spacing: -0.01em;
       }
       #apc-hdr-pills {
-        top: 1590px;
+        top: 1392px;
         display: flex;
         justify-content: center;
         gap: 28px;
@@ -158,16 +225,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         padding: 0 42px;
         height: 92px;
         line-height: 88px;
-        font-family: "AvatarSans", sans-serif;
         font-weight: 600;
-        font-size: 27px;
-        letter-spacing: 0.12em;
+        font-size: 40px;
+        letter-spacing: 0.06em;
         color: var(--apc-ink);
+        white-space: nowrap;
       }
 
       #apc-belt-linear {
         position: absolute;
-        top: 640px;
+        top: 522px;
         left: 0;
         width: 2600px;
         height: 784px;
@@ -190,11 +257,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       .row2 {
         top: 404px;
       }
-      .tile video {
-        width: 362px;
-        height: 380px;
+      video.tile {
         object-fit: cover;
-        display: block;
       }
       .light {
         background: var(--apc-light-tile);
@@ -209,10 +273,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: "AvatarDisplay", serif;
-        font-weight: 500;
+        font-family: "Bebas Neue", sans-serif;
+        font-weight: 400;
         font-size: 165px;
         color: var(--apc-ink);
+        white-space: nowrap;
       }
       .brand-tile {
         display: flex;
@@ -220,25 +285,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         justify-content: center;
       }
       .brand-tile img {
-        width: 240px;
+        width: 200px;
       }
       .code-tile {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 26px;
+        gap: 22px;
       }
       .code-tile .code {
-        font-family: "AvatarSans", sans-serif;
         font-weight: 600;
-        font-size: 26px;
-        letter-spacing: 0.42em;
-        color: #8fa3ad;
-        text-indent: 0.42em;
+        font-size: 42px;
+        letter-spacing: 0.12em;
+        color: var(--apc-muted);
       }
       .code-tile .promo {
-        font-family: "AvatarSans", sans-serif;
         font-weight: 800;
         font-size: 92px;
         letter-spacing: -0.01em;
@@ -247,7 +309,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         color: var(--apc-accent);
       }
       .code-tile .promo .n25 {
-        color: #fbfcfc;
+        color: var(--apc-ink);
       }
     </style>
   </head>
@@ -258,119 +320,218 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       data-start="0"
       data-width="1080"
       data-height="1920"
-      data-duration="10"
+      data-duration="30"
       data-fps="25"
     >
-      <div class="bgfill"></div>
-
-      <!-- belt: geometry + motion law measured from the reference (see reversal spec) -->
-      <div id="apc-belt-linear">
-        <div id="apc-belt-entry">
-          <!-- row 1 -->
-          <div class="tile row1 cyan brand-tile" style="left: 139.1px">
-            <img src="assets/heygen-logo.svg?t=1" alt="" />
-          </div>
-          <video
-            class="tile row1 clip"
-            id="apc-v-r1k1"
-            src="assets/av_r1k1.mp4"
-            style="left: 523.4px"
-            data-start="0"
-            data-duration="8.60"
-            data-track-index="1"
-            muted
-            playsinline
-          ></video>
-          <div id="apc-offer-value" class="tile row1 light serif-tile" style="left: 907.7px">
-            25%
-          </div>
-          <video
-            class="tile row1 clip"
-            id="apc-v-r1k3"
-            src="assets/av_r1k3.mp4"
-            style="left: 1292px"
-            data-start="1.44"
-            data-duration="8.56"
-            data-track-index="2"
-            muted
-            playsinline
-          ></video>
-          <video
-            class="tile row1 clip"
-            id="apc-v-r1k4"
-            src="assets/av_r1k4.mp4"
-            style="left: 1676.3px"
-            data-start="5.56"
-            data-duration="4.44"
-            data-track-index="3"
-            muted
-            playsinline
-          ></video>
-          <div class="tile row1 cyan" style="left: 2060.6px"></div>
-          <!-- row 2 -->
-          <video
-            class="tile row2 clip"
-            id="apc-v-r2k0"
-            src="assets/av_r2k0.mp4"
-            style="left: 139.1px"
-            data-start="0"
-            data-duration="4.48"
-            data-track-index="4"
-            muted
-            playsinline
-          ></video>
-          <div
-            id="apc-offer-suffix"
-            class="tile row2 light serif-tile"
-            style="left: 523.4px; font-size: 146px"
-          >
-            OFF
-          </div>
-          <video
-            class="tile row2 clip"
-            id="apc-v-r2k2"
-            src="assets/av_r2k2.mp4"
-            style="left: 907.7px"
-            data-start="0"
-            data-duration="10"
-            data-track-index="5"
-            muted
-            playsinline
-          ></video>
-          <div class="tile row2 dark code-tile" style="left: 1292px">
-            <div id="apc-code-label" class="code">CODE</div>
-            <div class="promo">
-              <span id="apc-promo-prefix" class="gen">GEN</span
-              ><span id="apc-promo-suffix" class="n25">25</span>
+      <div class="bgfill" data-layout-allow-occlusion></div>
+      <div id="apc-card">
+        <div id="apc-stage">
+          <!-- belt: geometry + motion law measured from the reference -->
+          <div id="apc-belt-linear">
+            <div id="apc-belt-entry">
+              <!-- row 1 -->
+              <div class="tile row1 cyan brand-tile" style="left: 139.1px">
+                <img src="assets/img/matintellect-mark.svg" alt="" />
+              </div>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k1"
+                src="assets/av_r1k1.mp4"
+                data-var-src="video1"
+                style="left: 523.4px"
+                data-start="0"
+                data-duration="8.60"
+                data-track-index="1"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k1-b"
+                src="assets/av_r1k1.mp4"
+                data-var-src="video1"
+                style="left: 523.4px"
+                data-start="8.60"
+                data-duration="10.70"
+                data-track-index="1"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k1-c"
+                src="assets/av_r1k1.mp4"
+                data-var-src="video1"
+                style="left: 523.4px"
+                data-start="19.30"
+                data-duration="10.70"
+                data-track-index="1"
+                muted
+                playsinline
+              ></video>
+              <div
+                id="apc-offer-value"
+                class="tile row1 light serif-tile"
+                style="left: 907.7px"
+              ></div>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k3"
+                src="assets/av_r1k3.mp4"
+                data-var-src="video2"
+                style="left: 1292px"
+                data-start="1.44"
+                data-duration="8.56"
+                data-track-index="2"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k3-b"
+                src="assets/av_r1k3.mp4"
+                data-var-src="video2"
+                style="left: 1292px"
+                data-start="10"
+                data-duration="10"
+                data-track-index="2"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k3-c"
+                src="assets/av_r1k3.mp4"
+                data-var-src="video2"
+                style="left: 1292px"
+                data-start="20"
+                data-duration="10"
+                data-track-index="2"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k4"
+                src="assets/av_r1k4.mp4"
+                data-var-src="video3"
+                style="left: 1676.3px"
+                data-start="5.56"
+                data-duration="4.44"
+                data-track-index="3"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k4-b"
+                src="assets/av_r1k4.mp4"
+                data-var-src="video3"
+                style="left: 1676.3px"
+                data-start="10"
+                data-duration="10"
+                data-track-index="3"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row1 clip"
+                id="apc-v-r1k4-c"
+                src="assets/av_r1k4.mp4"
+                data-var-src="video3"
+                style="left: 1676.3px"
+                data-start="20"
+                data-duration="10"
+                data-track-index="3"
+                muted
+                playsinline
+              ></video>
+              <div class="tile row1 cyan" style="left: 2060.6px"></div>
+              <!-- row 2 -->
+              <video
+                class="tile row2 clip"
+                id="apc-v-r2k0"
+                src="assets/av_r2k0.mp4"
+                data-var-src="video4"
+                style="left: 139.1px"
+                data-start="0"
+                data-duration="4.48"
+                data-track-index="4"
+                muted
+                playsinline
+              ></video>
+              <div
+                id="apc-offer-suffix"
+                class="tile row2 light serif-tile"
+                style="left: 907.7px"
+              ></div>
+              <video
+                class="tile row2 clip"
+                id="apc-v-r2k2"
+                src="assets/av_r2k2.mp4"
+                data-var-src="video5"
+                style="left: 523.4px"
+                data-start="0"
+                data-duration="10"
+                data-track-index="5"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row2 clip"
+                id="apc-v-r2k2-b"
+                src="assets/av_r2k2.mp4"
+                data-var-src="video5"
+                style="left: 523.4px"
+                data-start="10"
+                data-duration="10"
+                data-track-index="5"
+                muted
+                playsinline
+              ></video>
+              <video
+                class="tile row2 clip"
+                id="apc-v-r2k2-c"
+                src="assets/av_r2k2.mp4"
+                data-var-src="video5"
+                style="left: 523.4px"
+                data-start="20"
+                data-duration="10"
+                data-track-index="5"
+                muted
+                playsinline
+              ></video>
+              <div class="tile row2 dark code-tile" style="left: 1292px">
+                <div id="apc-code-label" class="code"></div>
+                <div class="promo">
+                  <span id="apc-promo-prefix" class="gen"></span
+                  ><span id="apc-promo-suffix" class="n25"></span>
+                </div>
+              </div>
+              <div class="tile row2 light brand-tile" style="left: 1676.3px">
+                <img src="assets/img/matintellect-mark.svg" alt="" />
+              </div>
+              <div class="tile row2 dark" style="left: 2060.6px"></div>
             </div>
           </div>
-          <div class="tile row2 light brand-tile" style="left: 1676.3px">
-            <img src="assets/heygen-logo.svg?t=2" alt="" />
+
+          <!-- header block -->
+          <div class="hdr" id="apc-hdr-logo">
+            <img src="assets/img/matintellect-mark.svg" alt="" /><span id="apc-brand-name"
+              >MatIntellect</span
+            >
           </div>
-          <div class="tile row2 dark" style="left: 2060.6px"></div>
+          <div class="hdr" id="apc-hdr-title">
+            Монтаж рилсов
+            <div id="apc-title-line-2">из записи.</div>
+          </div>
+          <div class="hdr" id="apc-hdr-subhead">Субтитры, графика и звук за минуты.</div>
+          <div class="hdr" id="apc-hdr-pills">
+            <div id="apc-pill-1" class="pill">БЕЗ МОНТАЖЁРА</div>
+            <div id="apc-pill-2" class="pill">ЗА МИНУТЫ</div>
+          </div>
         </div>
       </div>
-
-      <!-- header block -->
-      <div class="hdr" id="apc-hdr-logo"><img src="assets/heygen-logo.svg" alt="HeyGen" /></div>
-      <div class="hdr" id="apc-hdr-title">
-        Your avatar,
-        <div id="apc-title-line-2">by HeyGen.</div>
-      </div>
-      <div class="hdr" id="apc-hdr-subhead">AI video, camera-free.</div>
-      <div class="hdr" id="apc-hdr-pills">
-        <div id="apc-pill-1" class="pill">4K AVATARS</div>
-        <div id="apc-pill-2" class="pill">NO CAMERA NEEDED</div>
-      </div>
-
-      <audio
-        id="apc-bgm"
-        class="clip"
-        src="assets/bgm.m4a"
-        data-start="0"
-        data-duration="10"
-        data-track-index="0"
-      ></audio>
     </div>
 
     <script>
@@ -379,40 +540,82 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           ? window.__hyperframes.getVariables()
           : {};
       const root = document.getElementById("heygen-avatar-promo-card");
+      // an empty field stays empty: the stand-in is only for a field the host never set (Mat, 19.11)
       const text = (id, fallback) =>
-        typeof variables[id] === "string" && variables[id].trim() ? variables[id] : fallback;
-      const color = (id, fallback) => text(id, fallback);
+        typeof variables[id] !== "string" ? fallback : variables[id].trim() ? variables[id] : "";
+      const oneOf = (v, list, d) => (list.indexOf(v) >= 0 ? v : d);
 
-      root.style.setProperty("--apc-canvas", color("canvasColor", "#eaf6fa"));
-      root.style.setProperty("--apc-ink", color("inkColor", "#0a1418"));
-      root.style.setProperty("--apc-muted", color("mutedInkColor", "#47545b"));
-      root.style.setProperty("--apc-accent", color("accentColor", "#00c3ff"));
-      root.style.setProperty("--apc-light-tile", color("lightTileColor", "#f7fcfe"));
-      root.style.setProperty("--apc-dark-tile", color("darkTileColor", "#0b1215"));
+      const placement = oneOf(variables.placement, ["full", "top", "bottom"], "full");
+      root.classList.add("apc-" + placement);
+      if (placement !== "full") root.querySelector(".bgfill").remove();
+
+      root.style.setProperty("--apc-canvas", text("canvasColor", "") || "var(--bg, #0c1014)");
+      root.style.setProperty("--apc-ink", text("inkColor", "") || "var(--fg, #f2f2f2)");
+      root.style.setProperty("--apc-muted", text("mutedInkColor", "") || "var(--muted, #8a8a90)");
+      root.style.setProperty("--apc-accent", text("accentColor", "") || "var(--accent, #ff0000)");
+      root.style.setProperty(
+        "--apc-light-tile",
+        text("lightTileColor", "") || "var(--surface, #18181a)",
+      );
+      root.style.setProperty(
+        "--apc-dark-tile",
+        text("darkTileColor", "") || "var(--border, #2e2e32)",
+      );
       document.querySelectorAll(".brand-tile img, #apc-hdr-logo img").forEach((image) => {
-        image.src = text("brandLogo", "assets/heygen-logo.svg");
+        image.src = text("brandLogo", "") || "assets/img/matintellect-mark.svg";
       });
+      document.getElementById("apc-brand-name").textContent = text("brandName", "MatIntellect");
       document.getElementById("apc-hdr-title").firstChild.nodeValue = text(
         "titleLine1",
-        "Your avatar,",
+        "Монтаж рилсов",
       );
-      document.getElementById("apc-title-line-2").textContent = text("titleLine2", "by HeyGen.");
+      document.getElementById("apc-title-line-2").textContent = text("titleLine2", "из записи.");
       document.getElementById("apc-hdr-subhead").textContent = text(
         "subhead",
-        "AI video, camera-free.",
+        "Субтитры, графика и звук за минуты.",
       );
-      document.getElementById("apc-pill-1").textContent = text("pill1", "4K AVATARS");
-      document.getElementById("apc-pill-2").textContent = text("pill2", "NO CAMERA NEEDED");
-      document.getElementById("apc-offer-value").textContent = text("offerValue", "25%");
-      document.getElementById("apc-offer-suffix").textContent = text("offerSuffix", "OFF");
-      document.getElementById("apc-code-label").textContent = text("codeLabel", "CODE");
-      document.getElementById("apc-promo-prefix").textContent = text("promoPrefix", "GEN");
-      document.getElementById("apc-promo-suffix").textContent = text("promoSuffix", "25");
+      document.getElementById("apc-pill-1").textContent = text("pill1", "БЕЗ МОНТАЖЁРА");
+      document.getElementById("apc-pill-2").textContent = text("pill2", "ЗА МИНУТЫ");
+      document.getElementById("apc-code-label").textContent = text("codeLabel", "");
+      document.getElementById("apc-promo-prefix").textContent = text("promoPrefix", "");
+      document.getElementById("apc-promo-suffix").textContent = text("promoSuffix", "");
+      // the promo code fills the same 362 px tile: like the offer words, the size follows the letter count (about 0.75 em a letter)
+      const promoLength = (text("promoPrefix", "") + text("promoSuffix", "")).length;
+      root.querySelector(".code-tile .promo").style.fontSize =
+        Math.min(92, Math.floor(322 / (Math.max(promoLength, 1) * 0.75))) + "px";
+      // the offer words fill a 362 px tile: the size follows the letter count, never the width at runtime
+      [
+        ["apc-offer-value", "offerValue", "", 165],
+        ["apc-offer-suffix", "offerSuffix", "", 146],
+      ].forEach(([id, key, fallback, max]) => {
+        const el = document.getElementById(id);
+        const value = text(key, fallback);
+        el.textContent = value;
+        el.style.fontSize = Math.min(max, Math.floor(420 / Math.max(value.length, 1))) + "px";
+      });
+
+      const cues = String(variables.cues || "")
+        .split(",")
+        .map((v) => parseFloat(v));
+      const at = (i, d) => (isFinite(cues[i]) ? cues[i] : d);
+      const h = at(0, 0);
+      const exit = oneOf(variables.exit, ["none", "fade"], "none");
 
       const tl = gsap.timeline({ paused: true });
 
-      // Belt conveyor — measured from reference: 93.601 px/s constant, leftward
-      tl.fromTo("#apc-belt-linear", { x: 0 }, { x: -936.01, duration: 10, ease: "none" }, 0);
+      // Belt conveyor — measured from reference: 93.601 px/s constant, leftward; holds after 10 s.
+      // With an offer written it holds earlier, where the offer column (value over word, x 907.7) and the code
+      // column (x 1292) stand whole and centred in the field: belt + entry = 540 - (907.7 + 1654) / 2 = -740.85
+      const offer = ["offerValue", "offerSuffix", "codeLabel", "promoPrefix", "promoSuffix"].some(
+        (k) => text(k, ""),
+      );
+      const beltTo = offer ? -660.85 : -936.01;
+      tl.fromTo(
+        "#apc-belt-linear",
+        { x: 0 },
+        { x: beltTo, duration: -beltTo / 93.601, ease: "none" },
+        0,
+      );
       // Belt entry — measured offset table, one keyframe per source frame, linear between
       const entryX = [
         0, -11.39, -21.64, -30.9, -39.04, -46.29, -52.55, -57.98, -62.72, -66.71, -69.99, -72.75,
@@ -427,26 +630,33 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         );
       }
 
-      // Header waterfall — measured fades
+      // Header waterfall — measured fades, from cue 1
       tl.fromTo(
         "#apc-hdr-logo",
         { autoAlpha: 0 },
         { autoAlpha: 1, duration: 0.4, ease: "power2.out" },
-        0.0,
+        h,
       );
       tl.fromTo(
         "#apc-hdr-title",
         { autoAlpha: 0 },
         { autoAlpha: 1, duration: 0.6, ease: "power2.out" },
-        0.1,
+        h + 0.1,
       );
       tl.fromTo(
         "#apc-hdr-subhead",
         { autoAlpha: 0 },
         { autoAlpha: 1, duration: 0.4, ease: "power2.out" },
-        0.5,
+        h + 0.5,
       );
-      // pills static from frame 0
+      if (exit === "fade")
+        // the ground layer leaves with the card: after the exit the frame is transparent, like every other block
+        tl.to(
+          [root.querySelector("#apc-card"), root.querySelector(".bgfill")].filter(Boolean),
+          { autoAlpha: 0, duration: 0.5, ease: "power2.in" },
+          at(1, 9.5),
+        );
+      tl.set({}, {}, 30);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["heygen-avatar-promo-card"] = tl;
@@ -461,7 +671,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add heygen-avatar-promo-card" item="heygen-avatar-promo-card" />
 
-That writes `compositions/heygen-avatar-promo-card.html`, plus 15 supporting files under `assets/` and `assets/fonts/`.
+That writes `compositions/heygen-avatar-promo-card.html`, plus 6 supporting files under `assets/` and `assets/img/`.
 
 </CatalogSlot>
 
@@ -471,14 +681,14 @@ That writes `compositions/heygen-avatar-promo-card.html`, plus 15 supporting fil
 
 ## Add it to your video
 
-It runs for 10 seconds at 1080×1920. Paste this into your composition:
+It runs for 30 seconds at 1080×1920. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="heygen-avatar-promo-card"
   data-composition-src="compositions/heygen-avatar-promo-card.html"
   data-start="0"
-  data-duration="10"
+  data-duration="30"
   data-track-index="1"
   data-width="1080"
   data-height="1920"

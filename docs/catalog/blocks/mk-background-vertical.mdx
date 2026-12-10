@@ -1,0 +1,240 @@
+---
+title: "Soft Backdrop (vertical)"
+description: "Vertical soft-blob backdrop: a muted red and a grey glow (brand 24 % and 20 %) drift slowly over the brand ground, from the first frame when it starts at 0. Placement full fills the frame; top or bottom makes it a rounded 780x652 card with the rest transparent. Lives 180 s, so one mount covers a whole reel; cues set fade-in and fade-out; holds."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Soft Backdrop (vertical)</h1>
+  <p>Vertical soft-blob backdrop: a muted red and a grey glow (brand 24 % and 20 %) drift slowly over the brand ground, from the first frame when it starts at 0. Placement full fills the frame; top or bottom makes it a rounded 780x652 card with the rest transparent. Lives 180 s, so one mount covers a whole reel; cues set fade-in and fade-out; holds.</p>
+</div>
+
+<CatalogDetail
+  compositionId="mk-background-vertical"
+  compositionSrc="compositions/mk-background-vertical.html"
+  title="Soft Backdrop (vertical)"
+  variables={[]}
+  meta={{"duration":180,"width":1080,"height":1920,"category":"Blocks","badge":"Stable","codeLines":164}}
+  attribution={{"path":"registry/blocks/mk-background-vertical","tags":["background","gradient","minimal","backdrop","presentation","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-background-vertical.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-background-vertical.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/mk-background-vertical/mk-background-vertical.html"
+>
+
+<CatalogSlot slot="code">
+
+```html mk-background-vertical.html
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "full: the backdrop fills the frame. top / bottom: the backdrop is a rounded card 780x652 at y 288-940 / 708-1360, rest of the frame transparent.", "default": "full", "options": [{ "value": "full", "label": "Full screen" }, { "value": "top", "label": "Top" }, { "value": "bottom", "label": "Bottom" }] },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the backdrop fades in (0: it is already there on the first frame), 2 it shrinks into the card (wide, shape card), 3 it fades out (only when exit is fade). Empty keeps 0 and 1.6. The block lives 180 s, so one mount covers a whole reel.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the backdrop to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        width: 1080px;
+        height: 1920px;
+      }
+      #mbgv-root {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+      #mbgv-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg, #0c1014);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      }
+      .mbgv-blob {
+        position: absolute;
+        border-radius: 50%;
+      }
+      #mbgv-blob1 {
+        background: radial-gradient(
+          circle closest-side,
+          color-mix(in srgb, var(--accent, #ff0000) 24%, transparent) 0%,
+          transparent 72%
+        );
+      }
+      #mbgv-blob2 {
+        background: radial-gradient(
+          circle closest-side,
+          color-mix(in srgb, var(--muted, #8a8a90) 20%, transparent) 0%,
+          transparent 72%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="mbgv-root"
+      data-composition-id="mk-background-vertical"
+      data-width="1080"
+      data-height="1920"
+      data-start="0"
+      data-duration="180"
+    >
+      <div id="mbgv-card" data-layout-allow-occlusion>
+        <div id="mbgv-blob1" class="mbgv-blob" data-layout-allow-overflow data-layout-ignore></div>
+        <div id="mbgv-blob2" class="mbgv-blob" data-layout-allow-overflow data-layout-ignore></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById("mbgv-root");
+        var card = document.getElementById("mbgv-card");
+        var b1 = document.getElementById("mbgv-blob1"),
+          b2 = document.getElementById("mbgv-blob2");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        var W = 1080,
+          H = 1920;
+        var k = Math.max(W, H) / 1920;
+        function place(el, x, y, r, w, h) {
+          el.style.cssText =
+            "width:" +
+            2 * r +
+            "px;height:" +
+            2 * r +
+            "px;left:" +
+            (x * w - r) +
+            "px;top:" +
+            (y * h - r) +
+            "px";
+        }
+        place(b1, 0.28, 0.32, 950 * k, W, H);
+        place(b2, 0.74, 0.66, 1100 * k, W, H);
+
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var cB = isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 1.6;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+
+        var LIFE = 180;
+        var drift = Math.ceil((LIFE - c0 - 0.3) / 2.35);
+        var tl = gsap.timeline({ paused: true });
+        /* a backdrop that starts at 0 is there on the first frame: the first frame is the reel's thumbnail */
+        if (c0 > 0) tl.from(card, { opacity: 0, duration: 0.7, ease: "power2.out" }, c0);
+        tl.from([b1, b2], { scale: 1.14, duration: 1.2, ease: "power3.out" }, c0);
+        tl.to(
+          b1,
+          { x: 70 * k, y: 42 * k, duration: 2.35, ease: "sine.inOut", yoyo: true, repeat: drift },
+          c0 + 0.3,
+        );
+        tl.to(
+          b2,
+          { x: -84 * k, y: -36 * k, duration: 2.35, ease: "sine.inOut", yoyo: true, repeat: drift },
+          c0 + 0.3,
+        );
+
+        var placement = oneOf(V.placement, ["full", "top", "bottom"], "full");
+        if (placement !== "full") {
+          // пятна – по размеру карточки, иначе второе уходит за её край
+          k = 780 / 1920;
+          place(b1, 0.28, 0.32, 950 * k, 780, 652);
+          place(b2, 0.74, 0.66, 1100 * k, 780, 652);
+        }
+        if (placement !== "full")
+          gsap.set(card, {
+            x: 150,
+            y: placement === "top" ? 288 : 708,
+            width: 780,
+            height: 652,
+            borderRadius: 32,
+          });
+
+        if (exit === "fade")
+          tl.to(
+            card,
+            { opacity: 0, duration: 0.5, ease: "power2.in" },
+            isFinite(cues[2]) ? cues[2] : cB + 4,
+          );
+        tl.set({}, {}, LIFE);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["mk-background-vertical"] = tl;
+      })();
+    </script>
+  </body>
+</html>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add mk-background-vertical" item="mk-background-vertical" />
+
+That writes one file: `compositions/mk-background-vertical.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Add it to your video
+
+It runs for 180 seconds at 1080×1920. Paste this into your composition:
+
+```html index.html
+<div
+  data-composition-id="mk-background-vertical"
+  data-composition-src="compositions/mk-background-vertical.html"
+  data-start="0"
+  data-duration="180"
+  data-track-index="1"
+  data-width="1080"
+  data-height="1920"
+></div>
+```
+
+Move it in time with `data-start`. Put it on a different timeline row with
+`data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
+
+{/* hf:generated-footer */}
+
+Tagged `background` `gradient` `minimal` `backdrop` `presentation` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

@@ -1,6 +1,6 @@
 ---
 title: "Slot Machine Roll"
-description: "A vertical reel scrolls characters from one value to another."
+description: "A vertical reel scrolls characters from one value to another. Mount it with data-composition-src on a host with data-composition-id=\"slot-machine-roll\", once for each place it plays."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Slot Machine Roll</h1>
-  <p>A vertical reel scrolls characters from one value to another.</p>
+  <p>A vertical reel scrolls characters from one value to another. Mount it with data-composition-src on a host with data-composition-id="slot-machine-roll", once for each place it plays.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="slot-machine-roll"
   compositionSrc="compositions/components/slot-machine-roll.html"
   title="Slot Machine Roll"
-  variables={[{"id":"result","type":"string","role":"content","label":"Result","description":"Characters the reels land on, one reel column per character. Whitespace is stripped and every reel starts on a zero.","default":"A7K"},{"id":"direction","type":"enum","role":"motion","label":"Direction","description":"Which way the reels roll: up lifts the zero out through the top, down drops it out through the bottom.","default":"up","options":[{"value":"up","label":"Up"},{"value":"down","label":"Down"}]},{"id":"size","type":"enum","role":"layout","label":"Size","description":"Reel height and type size. The roll distance scales with it so the reel always lands exactly one row on.","default":"standard","options":[{"value":"small","label":"Small"},{"value":"standard","label":"Standard"},{"value":"large","label":"Large"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Character colour: ink for light frames, paper for dark ones, accent rides --brand.","default":"ink","options":[{"value":"ink","label":"Ink"},{"value":"paper","label":"Paper"},{"value":"accent","label":"Accent"}]}]}
-  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":136}}
-  attribution={{"path":"registry/components/slot-machine-roll","tags":["video-primitive","motion-primitive","typography"]}}
+  variables={[{"id":"result","type":"string","role":"content","label":"Result","description":"Characters the reels land on, one reel column per character. Whitespace is stripped and every reel starts on a zero.","default":"A7K","maxLength":6},{"id":"direction","type":"enum","role":"motion","label":"Direction","description":"Which way the reels roll: up lifts the zero out through the top, down drops it out through the bottom.","default":"up","options":[{"value":"up","label":"Up"},{"value":"down","label":"Down"}]},{"id":"size","type":"enum","role":"layout","label":"Size","description":"Reel height and type size. The roll distance scales with it so the reel always lands exactly one row on.","default":"standard","options":[{"value":"small","label":"Small"},{"value":"standard","label":"Standard"},{"value":"large","label":"Large"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Character colour: ink for light frames, paper for dark ones, accent rides --brand.","default":"paper","options":[{"value":"ink","label":"Ink"},{"value":"paper","label":"Paper"},{"value":"accent","label":"Accent"}]}]}
+  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":190}}
+  attribution={{"path":"registry/components/slot-machine-roll","tags":["video-primitive","motion-primitive","typography","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/slot-machine-roll/slot-machine-roll.html"
 >
@@ -30,7 +30,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   Slot Machine Roll - typography primitive for HyperFrames.
 
-  Paste the markup, CSS and script into a composition. Drive the timeline
+  Mount this file with data-composition-src, once for each place it plays (note at the bottom). Drive the timeline
   integration from a paused GSAP timeline so renders remain deterministic.
 
   Variables. The script reads each one, falls back to the declared default on
@@ -47,122 +47,176 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     - size (small | standard | large, default standard): reel height and type
       size, 48px, 74px or 104px. The roll distance is scaled by the same factor,
       so whatever the size the reel still lands exactly one row on.
-    - tone (ink | paper | accent, default ink): character colour. ink is
+    - tone (ink | paper | accent, default paper: the reels are dark): character colour. ink is
       near-black for light frames, paper near-white for dark ones, accent rides
       --brand.
 
   On every default the result is identical to the original: three 74px reels in
   near-black rolling 0 up to A, 7 and K.
 -->
-
-<div
-  class="hf-catalog-slot-machine-roll"
-  data-composition-variables='[
-    { "id": "result", "type": "string", "role": "content", "label": "Result", "description": "Characters the reels land on, one reel column per character. Whitespace is stripped and every reel starts on a zero.", "default": "A7K" },
+<div data-composition-id="slot-machine-roll">
+  <div
+    class="hf-catalog-slot-machine-roll"
+    data-composition-variables='[
+    { "id": "result", "type": "string", "role": "content", "label": "Result", "description": "Characters the reels land on, one reel column per character. Whitespace is stripped and every reel starts on a zero.", "default": "A7K", "maxLength": 6 },
     { "id": "direction", "type": "enum", "role": "motion", "label": "Direction", "description": "Which way the reels roll: up lifts the zero out through the top, down drops it out through the bottom.", "default": "up", "options": [{ "value": "up", "label": "Up" }, { "value": "down", "label": "Down" }] },
     { "id": "size", "type": "enum", "role": "layout", "label": "Size", "description": "Reel height and type size. The roll distance scales with it so the reel always lands exactly one row on.", "default": "standard", "options": [{ "value": "small", "label": "Small" }, { "value": "standard", "label": "Standard" }, { "value": "large", "label": "Large" }] },
-    { "id": "tone", "type": "enum", "role": "style", "label": "Tone", "description": "Character colour: ink for light frames, paper for dark ones, accent rides --brand.", "default": "ink", "options": [{ "value": "ink", "label": "Ink" }, { "value": "paper", "label": "Paper" }, { "value": "accent", "label": "Accent" }] }
+    { "id": "tone", "type": "enum", "role": "style", "label": "Tone", "description": "Character colour: ink for light frames, paper for dark ones, accent rides --brand.", "default": "paper", "options": [{ "value": "ink", "label": "Ink" }, { "value": "paper", "label": "Paper" }, { "value": "accent", "label": "Accent" }] }
   ]'
->
-  <span
-    ><i>0<br />A</i></span
-  ><span
-    ><i>0<br />7</i></span
-  ><span
-    ><i>0<br />K</i></span
   >
-</div>
+    <span
+      ><i>0<br />A</i></span
+    ><span
+      ><i>0<br />7</i></span
+    ><span
+      ><i>0<br />K</i></span
+    >
+  </div>
 
-<style>
-  .hf-catalog-slot-machine-roll {
-    color: var(--hf-slot-color, #18181b);
-    font-family: Inter, system-ui, sans-serif;
-    font-weight: 900;
-    letter-spacing: -0.04em;
-  }
-  .hf-catalog-slot-machine-roll {
-    display: inline-flex;
-    gap: 6px;
-    height: var(--hf-slot-row, 74px);
-    overflow: hidden;
-    font:
-      900 var(--hf-slot-row, 74px)/1 ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      monospace;
-  }
-  .hf-catalog-slot-machine-roll span {
-    display: block;
-    height: var(--hf-slot-row, 74px);
-    overflow: hidden;
-  }
-  .hf-catalog-slot-machine-roll i {
-    display: block;
-    font-style: normal;
-    transform: translateY(
-      calc(
-        var(--hf-slot-base, 0px) + var(--hf-slot-y, 0px) * var(--hf-slot-dir, 1) *
-          var(--hf-slot-gain, 1)
-      )
-    );
-  }
-</style>
-
-<script>
-  (function () {
-    "use strict";
-
-    var vars =
-      window.__hyperframes && window.__hyperframes.getVariables
-        ? window.__hyperframes.getVariables()
-        : {};
-
-    // Unrecognised overrides return to their declared defaults.
-    function pick(table, value, fallback) {
-      return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+  <style>
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
     }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+        U+2C60-2C7F, U+A720-A7FF;
+    }
+    .hf-catalog-slot-machine-roll {
+      color: var(--hf-slot-color, var(--fg, #f2f2f2));
+      font-family: "Montserrat", system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+    .hf-catalog-slot-machine-roll {
+      display: inline-flex;
+      gap: 6px;
+      height: var(--hf-slot-row, 93px);
+      overflow: hidden;
+      font:
+        900 var(--hf-slot-font, 74px)/var(--hf-slot-row, 93px) "Montserrat",
+        sans-serif;
+      font-variant-numeric: tabular-nums; /* brand: digits in Montserrat, columns kept even */
+    }
+    .hf-catalog-slot-machine-roll span {
+      display: block;
+      height: var(--hf-slot-row, 93px);
+      overflow: hidden;
+    }
+    .hf-catalog-slot-machine-roll i {
+      display: block;
+      font-style: normal;
+      transform: translateY(
+        calc(
+          var(--hf-slot-base, 0px) + var(--hf-slot-y, 0px) * var(--hf-slot-dir, 1) *
+            var(--hf-slot-gain, 1)
+        )
+      );
+    }
+  </style>
 
-    var directions = { up: 1, down: -1 };
-    var sizes = { small: 48, standard: 74, large: 104 };
-    var tones = {
-      ink: "#18181b",
-      paper: "#fafafa",
-      accent: "var(--brand, #34d399)",
-    };
+  <script>
+    (function () {
+      "use strict";
 
-    var dir = directions[pick(directions, vars.direction, "up")];
-    var row = sizes[pick(sizes, vars.size, "standard")];
-    var tone = tones[pick(tones, vars.tone, "ink")];
-    var result = (typeof vars.result === "string" ? vars.result : "").replace(/\s+/g, "");
-    if (result.length === 0) result = "A7K";
+      var vars =
+        window.__hyperframes && window.__hyperframes.getVariables
+          ? window.__hyperframes.getVariables()
+          : {};
 
-    var roots = document.querySelectorAll(".hf-catalog-slot-machine-roll");
-    for (var i = 0; i < roots.length; i += 1) {
-      var root = roots[i];
-      root.style.setProperty("--hf-slot-row", row + "px");
-      root.style.setProperty("--hf-slot-gain", String(row / 74));
-      root.style.setProperty("--hf-slot-dir", String(dir));
-      // Rolling down starts one row up, so the zero still sits in frame at rest.
-      root.style.setProperty("--hf-slot-base", (dir === 1 ? 0 : -row) + "px");
-      root.style.setProperty("--hf-slot-color", tone);
-      root.textContent = "";
-      for (var j = 0; j < result.length; j += 1) {
-        var reel = document.createElement("i");
-        reel.appendChild(document.createTextNode(dir === 1 ? "0" : result.charAt(j)));
-        reel.appendChild(document.createElement("br"));
-        reel.appendChild(document.createTextNode(dir === 1 ? result.charAt(j) : "0"));
-        var slot = document.createElement("span");
-        slot.appendChild(reel);
-        root.appendChild(slot);
+      // Unrecognised overrides return to their declared defaults.
+      function pick(table, value, fallback) {
+        return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
       }
-    }
-  })();
-</script>
 
-<!--
-  Timeline integration:
-  tl.fromTo('.hf-catalog-slot-machine-roll i', { '--hf-slot-y': '0px' }, { '--hf-slot-y': '-74px', duration: 0.52, stagger: 0.06, ease: 'power3.inOut' }, startTime);
+      var directions = { up: 1, down: -1 };
+      var sizes = { small: 48, standard: 74, large: 104 };
+      var tones = {
+        ink: "var(--bg, #0c1014)",
+        paper: "var(--fg, #f2f2f2)",
+        accent: "var(--brand, #ff0000)",
+      };
+
+      var dir = directions[pick(directions, vars.direction, "up")];
+      var font = sizes[pick(sizes, vars.size, "standard")];
+      // The window is one row tall and clips; a Montserrat glyph with its descender spans ~1.22 em.
+      var row = Math.round(font * 1.25);
+      var tone = tones[pick(tones, vars.tone, "paper")];
+      var result = (typeof vars.result === "string" ? vars.result : "").replace(/\s+/g, "");
+      if (result.length === 0) result = "A7K";
+
+      var roots = document.querySelectorAll(".hf-catalog-slot-machine-roll");
+      for (var i = 0; i < roots.length; i += 1) {
+        var root = roots[i];
+        root.style.setProperty("--hf-slot-row", row + "px");
+        root.style.setProperty("--hf-slot-font", font + "px");
+        root.style.setProperty("--hf-slot-gain", String(row / 74));
+        root.style.setProperty("--hf-slot-dir", String(dir));
+        // Rolling down starts one row up, so the zero still sits in frame at rest.
+        root.style.setProperty("--hf-slot-base", (dir === 1 ? 0 : -row) + "px");
+        root.style.setProperty("--hf-slot-color", tone);
+        root.textContent = "";
+        for (var j = 0; j < result.length; j += 1) {
+          var reel = document.createElement("i");
+          reel.appendChild(document.createTextNode(dir === 1 ? "0" : result.charAt(j)));
+          reel.appendChild(document.createElement("br"));
+          reel.appendChild(document.createTextNode(dir === 1 ? result.charAt(j) : "0"));
+          var slot = document.createElement("span");
+          slot.appendChild(reel);
+          root.appendChild(slot);
+        }
+      }
+    })();
+  </script>
+
+  <!--
+  Timeline integration: built in, see the script below. It registers its own paused timeline as
+  window.__timelines["slot-machine-roll"]; mount this file with data-composition-src on a host with
+  data-composition-id="slot-machine-roll", once for each place it plays: each mount keeps its own
+  elements, timeline and variables (docs/concepts/compositions.mdx: "Use a separate file when
+  you want to reuse it").
 -->
+
+  <script>
+    /* own timeline (component-quality-bar.md X1): the host clip carries data-composition-id="slot-machine-roll" */
+    (function () {
+      var startTime = 0;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        ".hf-catalog-slot-machine-roll i",
+        { "--hf-slot-y": "0px" },
+        { "--hf-slot-y": "-74px", duration: 0.52, stagger: 0.06, ease: "power3.inOut" },
+        startTime,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["slot-machine-roll"] = tl;
+    })();
+  </script>
+</div>
 ```
 
 </CatalogSlot>
@@ -197,7 +251,7 @@ want to change on the element:
 | `result` | `A7K` | string | Characters the reels land on, one reel column per character. Whitespace is stripped and every reel starts on a zero. |
 | `direction` | `up` | `up`, `down` | Which way the reels roll: up lifts the zero out through the top, down drops it out through the bottom. |
 | `size` | `standard` | `small`, `standard`, `large` | Reel height and type size. The roll distance scales with it so the reel always lands exactly one row on. |
-| `tone` | `ink` | `ink`, `paper`, `accent` | Character colour: ink for light frames, paper for dark ones, accent rides --brand. |
+| `tone` | `paper` | `ink`, `paper`, `accent` | Character colour: ink for light frames, paper for dark ones, accent rides --brand. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -206,13 +260,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="slot-machine-roll"
   data-composition-src="compositions/components/slot-machine-roll.html"
-  data-variable-values='{"result":"A7K","direction":"up","size":"standard","tone":"ink"}'
+  data-variable-values='{"result":"A7K","direction":"up","size":"standard","tone":"paper"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `video-primitive` `motion-primitive` `typography`.
+Tagged `video-primitive` `motion-primitive` `typography` `vertical`.
 
 ## Related topics
 

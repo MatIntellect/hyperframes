@@ -1,6 +1,6 @@
 ---
-title: "Minimal Gradient Background"
-description: "Procedural soft-blob gradient backdrop in a minimalist presentation style: two radial blobs drifting over a base color, with an animatable rounded-card bar mask and optional frosted-glass mode"
+title: "Soft Backdrop"
+description: "Soft-blob backdrop on the brand ground: a muted red and a grey radial glow drift slowly; fades in, can shrink into a rounded 1440x800 card over a transparent frame. Shape and cues are variables; holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -8,18 +8,18 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Minimal Gradient Background</h1>
-  <p>Procedural soft-blob gradient backdrop in a minimalist presentation style: two radial blobs drifting over a base color, with an animatable rounded-card bar mask and optional frosted-glass mode</p>
+  <h1>Soft Backdrop</h1>
+  <p>Soft-blob backdrop on the brand ground: a muted red and a grey radial glow drift slowly; fades in, can shrink into a rounded 1440x800 card over a transparent frame. Shape and cues are variables; holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/mk-background.json"
   compositionId="mk-background"
   compositionSrc="compositions/mk-background.html"
-  title="Minimal Gradient Background"
-  variables={[]}
-  meta={{"duration":10,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":235}}
-  attribution={{"path":"registry/blocks/mk-background","tags":["background","gradient","minimal","professional","presentation"]}}
+  title="Soft Backdrop"
+  variables={[{"id":"shape","type":"enum","role":"layout","label":"Shape","description":"full keeps the backdrop full-bleed. card shrinks it into a rounded card 1440x800 at the second cue, the frame around it turns transparent.","default":"full","options":[{"value":"full","label":"Full-bleed"},{"value":"card","label":"Card"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the backdrop fades in, 2 it shrinks into the card (wide, shape card), 3 it fades out (only when exit is fade). Empty keeps 0 and 1.6.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the backdrop to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":112}}
+  attribution={{"path":"registry/blocks/mk-background","tags":["background","gradient","minimal","backdrop","presentation"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/mk-background/mk-background.html"
 >
@@ -28,235 +28,112 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html mk-background.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "shape", "type": "enum", "role": "layout", "label": "Shape", "description": "full keeps the backdrop full-bleed. card shrinks it into a rounded card 1440x800 at the second cue, the frame around it turns transparent.", "default": "full", "options": [{ "value": "full", "label": "Full-bleed" }, { "value": "card", "label": "Card" }] },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the backdrop fades in, 2 it shrinks into the card (wide, shape card), 3 it fades out (only when exit is fade). Empty keeps 0 and 1.6.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the backdrop to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      *,
-      *::before,
-      *::after {
+      * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
         background: transparent;
         overflow: hidden;
       }
-      #mk-bg-root {
-        /* ---- mk tokens: override these in the host to re-skin the family ---- */
-        --mk-font: "Inter", -apple-system, sans-serif;
-        --mk-stage: #f5f5f7;
-        --mk-base: #ffffff;
-        --mk-blob-1: #ff7ac8;
-        --mk-blob-2: #45d6c8;
-        --mk-stage-dark: #000000;
-        --mk-base-dark: #0a0a0c;
-        --mk-blob-1-dark: #7d5cff;
-        --mk-blob-2-dark: #2d1b69;
-        --mk-radius-card: 40px;
-        --mk-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
-
-        position: relative;
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: var(--mk-stage);
       }
-      #mk-bg-root.mk-dark {
-        background: var(--mk-stage-dark);
-      }
-      /* The "Bar" — an animatable rounded-rect mask. Full-bleed by default,
-         animatable down to a floating card over the stage. */
-      #mk-bg-card {
+      #mbg-root {
         position: absolute;
-        top: 0;
+        inset: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+      #mbg-card {
+        position: absolute;
         left: 0;
+        top: 0;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        border-radius: 0;
-        background: var(--mk-base);
-        box-shadow: var(--mk-shadow);
+        background: var(--bg, #0c1014);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
       }
-      .mk-dark #mk-bg-card {
-        background: var(--mk-base-dark);
-      }
-      /* Soft radial blobs — the procedural "mesh gradient". Two oversized
-         radial gradients with a long falloff, drifting slowly. */
-      .mk-bg-blob {
+      .mbg-blob {
         position: absolute;
         border-radius: 50%;
-        will-change: transform;
       }
-      #mk-bg-blob1 {
-        background: radial-gradient(
-          circle closest-side,
-          var(--mk-blob-1) 0%,
-          rgba(255, 255, 255, 0) 72%
-        );
+      #mbg-blob1 {
+        background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent, #ff0000) 45%, transparent) 0%, transparent 72%);
       }
-      #mk-bg-blob2 {
-        background: radial-gradient(
-          circle closest-side,
-          var(--mk-blob-2) 0%,
-          rgba(255, 255, 255, 0) 72%
-        );
-      }
-      .mk-dark #mk-bg-blob1 {
-        background: radial-gradient(
-          circle closest-side,
-          var(--mk-blob-1-dark) 0%,
-          rgba(0, 0, 0, 0) 72%
-        );
-      }
-      .mk-dark #mk-bg-blob2 {
-        background: radial-gradient(
-          circle closest-side,
-          var(--mk-blob-2-dark) 0%,
-          rgba(0, 0, 0, 0) 72%
-        );
+      #mbg-blob2 {
+        background: radial-gradient(circle closest-side, color-mix(in srgb, var(--muted, #8a8a90) 30%, transparent) 0%, transparent 72%);
       }
     </style>
   </head>
   <body>
-    <div
-      id="mk-bg-root"
-      data-composition-id="mk-background"
-      data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="mk-bg-card">
-        <div id="mk-bg-blob1" class="mk-bg-blob" data-layout-allow-overflow></div>
-        <div id="mk-bg-blob2" class="mk-bg-blob" data-layout-allow-overflow></div>
+    <div id="mbg-root" data-composition-id="mk-background" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="mbg-card" data-layout-allow-occlusion>
+        <div id="mbg-blob1" class="mbg-blob" data-layout-allow-overflow data-layout-ignore></div>
+        <div id="mbg-blob2" class="mbg-blob" data-layout-allow-overflow data-layout-ignore></div>
       </div>
-      <div
-        id="mk-bg-drv"
-        class="clip"
-        data-start="0"
-        data-duration="10"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
     </div>
     <script>
       (function () {
-        window.__timelines = window.__timelines || {};
-
-        /* ---- published parameters (inspector-style CONFIG) ---- */
-        var CONFIG = {
-          scheme: "light", // "light" | "dark"
-          animationIn: true, // fade/settle entrance
-          animationOut: true, // fade exit
-          drift: true, // ambient blob motion
-          // Soft BG blobs: center as fraction of canvas, radius in px
-          blob1: { x: 0.28, y: 0.32, r: 950, opacity: 0.85 },
-          blob2: { x: 0.74, y: 0.66, r: 1100, opacity: 0.8 },
-          // Bar mask (rounded-rect card). demo:true plays full-bleed -> card -> full-bleed
-          bar: {
-            demo: true, // full-bleed -> rounded card -> full-bleed showcase
-            x: 240,
-            y: 140,
-            width: 1440,
-            height: 800,
-            roundness: 40,
-          },
-          // Content opacity + frost only matter with footage beneath the block
-          contentOpacity: 1,
-          frostBlur: 0, // px; e.g. 24 for the frosted-card look over footage
-        };
-
+        var root = document.getElementById("mbg-root");
+        var card = document.getElementById("mbg-card");
+        var b1 = document.getElementById("mbg-blob1"),
+          b2 = document.getElementById("mbg-blob2");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
         var W = 1920,
-          H = 1080,
-          DUR = 10;
-
-        var root = document.getElementById("mk-bg-root");
-        var card = document.getElementById("mk-bg-card");
-        var blob1 = document.getElementById("mk-bg-blob1");
-        var blob2 = document.getElementById("mk-bg-blob2");
-
-        if (CONFIG.scheme === "dark") root.classList.add("mk-dark");
-
-        function placeBlob(el, b) {
-          var d = b.r * 2;
-          el.style.width = d + "px";
-          el.style.height = d + "px";
-          el.style.left = b.x * W - b.r + "px";
-          el.style.top = b.y * H - b.r + "px";
-          el.style.opacity = String(b.opacity);
+          H = 1080;
+        var k = Math.max(W, H) / 1920;
+        function place(el, x, y, r, w, h) {
+          el.style.cssText = "width:" + 2 * r + "px;height:" + 2 * r + "px;left:" + (x * w - r) + "px;top:" + (y * h - r) + "px";
         }
-        placeBlob(blob1, CONFIG.blob1);
-        placeBlob(blob2, CONFIG.blob2);
+        place(b1, 0.28, 0.32, 950 * k, W, H);
+        place(b2, 0.74, 0.66, 1100 * k, W, H);
 
-        card.style.opacity = String(CONFIG.contentOpacity);
-        if (CONFIG.frostBlur > 0) {
-          card.style.backdropFilter = "blur(" + CONFIG.frostBlur + "px) saturate(1.4)";
-        }
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var cB = isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 1.6;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
 
         var tl = gsap.timeline({ paused: true });
-
-        /* entrance — fade + blobs settle (power3, no bounce) */
-        if (CONFIG.animationIn) {
-          tl.from(root, { opacity: 0, duration: 0.7, ease: "power2.out" }, 0);
-          tl.from([blob1, blob2], { scale: 1.14, duration: 1.2, ease: "power3.out" }, 0);
-        }
-
-        /* ambient drift — slow sine yoyo, seek-safe timeline tweens */
-        if (CONFIG.drift) {
-          tl.to(
-            blob1,
-            { x: 70, y: 42, duration: 2.35, ease: "sine.inOut", yoyo: true, repeat: 3 },
-            0.3,
-          );
-          tl.to(
-            blob2,
-            { x: -84, y: -36, duration: 2.35, ease: "sine.inOut", yoyo: true, repeat: 3 },
-            0.3,
-          );
-        }
-
-        /* bar-mask demo: full-bleed -> rounded card over the stage -> full-bleed.
-           Offset via x/y transforms, not top/left: layout properties snap to
-           integer device pixels and stutter under seek-by-frame capture. The
-           card's CSS base is top:0/left:0, so the transform values match 1:1. */
-        if (CONFIG.bar.demo) {
-          tl.to(
-            card,
-            {
-              y: CONFIG.bar.y,
-              x: CONFIG.bar.x,
-              width: CONFIG.bar.width,
-              height: CONFIG.bar.height,
-              borderRadius: CONFIG.bar.roundness,
-              duration: 1.1,
-              ease: "power3.inOut",
-            },
-            3.8,
-          );
-          tl.to(
-            card,
-            {
-              y: 0,
-              x: 0,
-              width: W,
-              height: H,
-              borderRadius: 0,
-              duration: 1.0,
-              ease: "power3.inOut",
-            },
-            7.6,
-          );
-        }
-
-        /* exit + hard kill */
-        if (CONFIG.animationOut) {
-          tl.to(root, { opacity: 0, duration: 0.4, ease: "power2.in" }, DUR - 0.45);
-        }
-        tl.set(root, { visibility: "hidden" }, DUR - 0.02);
-
+        tl.from(card, { opacity: 0, duration: 0.7, ease: "power2.out" }, c0);
+        tl.from([b1, b2], { scale: 1.14, duration: 1.2, ease: "power3.out" }, c0);
+        tl.to(b1, { x: 70 * k, y: 42 * k, duration: 2.35, ease: "sine.inOut", yoyo: true, repeat: 11 }, c0 + 0.3);
+        tl.to(b2, { x: -84 * k, y: -36 * k, duration: 2.35, ease: "sine.inOut", yoyo: true, repeat: 11 }, c0 + 0.3);
+        
+        if (oneOf(V.shape, ["full", "card"], "full") === "card")
+          tl.to(card, { x: 240, y: 140, width: 1440, height: 800, borderRadius: 40, duration: 1.1, ease: "power3.inOut" }, cB);
+        
+        
+        if (exit === "fade") tl.to(card, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) ? cues[2] : cB + 4);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
         window.__timelines["mk-background"] = tl;
       })();
     </script>
@@ -280,14 +157,14 @@ That writes one file: `compositions/mk-background.html`.
 
 ## Add it to your video
 
-It runs for 10 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="mk-background"
   data-composition-src="compositions/mk-background.html"
   data-start="0"
-  data-duration="10"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -299,7 +176,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `background` `gradient` `minimal` `professional` `presentation`.
+Tagged `background` `gradient` `minimal` `backdrop` `presentation`.
 
 ## Related topics
 

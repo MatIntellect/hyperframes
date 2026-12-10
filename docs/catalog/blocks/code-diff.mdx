@@ -1,6 +1,6 @@
 ---
 title: "Code Diff"
-description: "An edit shown as a colored diff — removed lines collapse in red, added lines expand in green."
+description: "An edit shown as a diff: removed lines collapse in red, added lines expand in green. Code, language and file name are fields; colours of the github-dark theme; on the brand ground; holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Code Diff</h1>
-  <p>An edit shown as a colored diff — removed lines collapse in red, added lines expand in green.</p>
+  <p>An edit shown as a diff: removed lines collapse in red, added lines expand in green. Code, language and file name are fields; colours of the github-dark theme; on the brand ground; holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="code-diff"
   compositionSrc="compositions/code-diff.html"
   title="Code Diff"
-  variables={[]}
-  meta={{"duration":6,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":816}}
+  variables={[{"id":"code","type":"string","role":"content","label":"Code","description":"The code, newlines kept: up to 12 lines, a line up to 60 characters.","maxLength":732,"default":"function greet(name) {\n  console.log(\"hi \" + name)\n}"},{"id":"codeAfter","type":"string","role":"content","label":"Code after","description":"The code after the change, newlines kept: up to 12 lines, a line up to 60 characters.","maxLength":732,"default":"function greet(name, lang) {\n  const msg = translate(\"hi\", lang)\n  console.log(`${msg} ${name}`)\n}"},{"id":"lang","type":"enum","role":"content","label":"Language","description":"Language of the code, for the colours.","default":"js","options":[{"value":"js","label":"JavaScript"},{"value":"ts","label":"TypeScript"},{"value":"python","label":"Python"},{"value":"bash","label":"Bash"},{"value":"json","label":"JSON"}]},{"id":"filename","type":"string","role":"content","label":"File name","description":"Name in the window title bar.","maxLength":28,"default":"greet.js"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the code starts, 2 the block fades out (only when exit is fade). Empty keeps 0.45.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the last frame to the end of the mount; fade fades the whole block at cue 2, by default 2 s after the code is complete.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":627}}
   attribution={{"path":"registry/blocks/code-diff","tags":["code","code-animation","diff","developer"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/code-diff/code-diff.html"
@@ -28,12 +28,31 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html code-diff.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id": "code", "type": "string", "role": "content", "label": "Code", "description": "The code, newlines kept: up to 12 lines, a line up to 60 characters.", "maxLength": 732, "default": "function greet(name) {\n  console.log(\"hi \" + name)\n}"},
+    {"id": "codeAfter", "type": "string", "role": "content", "label": "Code after", "description": "The code after the change, newlines kept: up to 12 lines, a line up to 60 characters.", "maxLength": 732, "default": "function greet(name, lang) {\n  const msg = translate(\"hi\", lang)\n  console.log(`${msg} ${name}`)\n}"},
+    {"id": "lang", "type": "enum", "role": "content", "label": "Language", "description": "Language of the code, for the colours.", "default": "js", "options": [{"value": "js", "label": "JavaScript"}, {"value": "ts", "label": "TypeScript"}, {"value": "python", "label": "Python"}, {"value": "bash", "label": "Bash"}, {"value": "json", "label": "JSON"}]},
+    {"id": "filename", "type": "string", "role": "content", "label": "File name", "description": "Name in the window title bar.", "maxLength": 28, "default": "greet.js"},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the code starts, 2 the block fades out (only when exit is fade). Empty keeps 0.45.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the last frame to the end of the mount; fade fades the whole block at cue 2, by default 2 s after the code is complete.", "default": "none", "options": [{"value": "none", "label": "Hold"}, {"value": "fade", "label": "Fade"}]}
+
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>Code Diff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
     <style>
       * {
         margin: 0;
@@ -45,9 +64,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #05070b;
+        background: transparent;
       }
-      #root {
+      #kddiff-root {
         position: relative;
         width: 1920px;
         height: 1080px;
@@ -57,14 +76,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       .bg-field {
         position: absolute;
         inset: 0;
-        background: radial-gradient(1200px 700px at 50% 18%, #0e1726 0%, #070b12 55%, #05070b 100%);
+        background: radial-gradient(1200px 700px at 50% 18%, var(--surface, #18181a) 0%, var(--bg, #0c1014) 70%);
       }
       .bg-grid {
         position: absolute;
         inset: 0;
         background-image:
-          linear-gradient(rgba(88, 166, 255, 0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(88, 166, 255, 0.05) 1px, transparent 1px);
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
         background-size: 64px 64px;
         mask-image: radial-gradient(1100px 620px at 50% 42%, #000 0%, transparent 78%);
       }
@@ -77,12 +96,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         opacity: 0.5;
       }
       .bg-glow.a {
-        background: #1f6feb55;
+        background: color-mix(in srgb, var(--accent, #ff0000) 30%, transparent);
         left: -180px;
         top: -200px;
       }
       .bg-glow.b {
-        background: #2ea04355;
+        background: color-mix(in srgb, var(--muted, #8a8a90) 25%, transparent);
         right: -200px;
         bottom: -260px;
       }
@@ -90,7 +109,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         position: absolute;
         left: 50%;
         top: 50%;
-        transform: translate(-50%, -50%);
+        /* centred by GSAP (xPercent/yPercent in the entrance fromTo): a CSS transform is lost when
+           GSAP first reads it on a host the runtime keeps display:none */
         width: 1380px;
         height: 800px;
         background: #0b0f17;
@@ -254,14 +274,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         border-radius: 14px;
         opacity: 0;
       }
+      .filename {
+        font-size: 28px;
+      }
+      
     </style>
   </head>
   <body>
     <div
-      id="root"
+      id="kddiff-root"
       data-composition-id="code-diff"
       data-start="0"
-      data-duration="6"
+      data-duration="30"
       data-width="1920"
       data-height="1080"
     >
@@ -269,363 +293,143 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       <div class="bg-grid" data-layout-ignore></div>
       <div class="bg-glow a" data-layout-ignore></div>
       <div class="bg-glow b" data-layout-ignore></div>
-      <div class="editor" id="editor" data-layout-ignore>
+      <div class="editor" id="kddiff-editor" data-layout-ignore>
         <div class="titlebar">
           <div class="dots">
             <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
           </div>
-          <span class="filename"><span class="accent">greet.js</span> — Code Diff</span>
+          <span class="filename"><span class="accent" id="kddiff-fname">greet.js</span></span>
         </div>
-        <div class="code-surface" id="surface"></div>
+        <div class="code-surface" id="kddiff-surface"></div>
       </div>
     </div>
     <script>
-      window.__TOKENS = {
-        diff: {
-          lang: "js",
-          theme: "github-dark",
-          bg: "#24292e",
-          fg: "#e1e4e8",
-          states: [
-            {
-              code: 'function greet(name) {\n  console.log("hi " + name)\n}',
-              tokens: [
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-0",
-                  content: "function",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-1",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-2",
-                  content: "greet",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-3",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-4",
-                  content: "name",
-                  color: "#FFAB70",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-5",
-                  content: ") {",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-6",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-7",
-                  content: "  ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-8",
-                  content: "console.",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-9",
-                  content: "log",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-10",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-11",
-                  content: '"hi "',
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-12",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-13",
-                  content: "+",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-14",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-15",
-                  content: "name)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-16",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-17",
-                  content: "}",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-18",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-              ],
-            },
-            {
-              code: 'function greet(name, lang) {\n  const msg = translate("hi", lang)\n  console.log(`${msg} ${name}`)\n}',
-              tokens: [
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-0",
-                  content: "function",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-1",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-2",
-                  content: "greet",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-3",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-4",
-                  content: "name",
-                  color: "#FFAB70",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-5",
-                  content: ",",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-6",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-7",
-                  content: "lang",
-                  color: "#FFAB70",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-5",
-                  content: ") {",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-6",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-7",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-11",
-                  content: "const",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-12",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-13",
-                  content: "msg",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-14",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-15",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-16",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-17",
-                  content: "translate",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-10",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-19",
-                  content: '"hi"',
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-20",
-                  content: ", lang)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-21",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-22",
-                  content: "  ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-23",
-                  content: "console.",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-9",
-                  content: "log",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-25",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-26",
-                  content: "`${",
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-27",
-                  content: "msg",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-28",
-                  content: "} ${",
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-29",
-                  content: "name",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-30",
-                  content: "}`",
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-31",
-                  content: ")",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-16",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "97wperY-uI8_OA5W5UX94Q5keKEoIobaKXQ6V8Tcd5I-17",
-                  content: "}",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "w2rmoAdPXgC70S4pDXgHIIwz8Jqq0QKYf1B6jvTMUJ8-34",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-              ],
-            },
-          ],
-        },
-      };
-      window.__BLOCK = { id: "code-diff", effect: "diff", seq: "diff", duration: 6 };
+      // Код – поле блока. Раскраска – Prism в момент загрузки, цвета родной темы github-dark (как у запечённых
+      // разработчиками токенов Shiki); кусочки двух версий кода сопоставляются по наибольшей общей
+      // последовательности, чтобы родные превращение и правка работали на любом коде
+      (function () {
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        var DEF = {"seq": "diff", "codes": ["function greet(name) {\n  console.log(\"hi \" + name)\n}", "function greet(name, lang) {\n  const msg = translate(\"hi\", lang)\n  console.log(`${msg} ${name}`)\n}"], "fields": ["code", "codeAfter"], "block": {"id": "code-diff", "effect": "diff", "seq": "diff", "duration": 6}, "start": 0.45, "exitAt": 6, "filename": "greet.js", "lineBase": 1, "line1": 0};
+        var LANGS = { js: "javascript", ts: "typescript", python: "python", bash: "bash", json: "json" };
+        var lang = LANGS[V.lang] ? V.lang : "js";
+        var COLORS = {
+          keyword: "#F97583",
+          operator: "#F97583",
+          "function": "#B392F0",
+          "class-name": "#B392F0",
+          decorator: "#B392F0",
+          number: "#79B8FF",
+          boolean: "#79B8FF",
+          constant: "#79B8FF",
+          builtin: "#79B8FF",
+          property: "#79B8FF",
+          string: "#9ECBFF",
+          "template-string": "#9ECBFF",
+          char: "#9ECBFF",
+          regex: "#DBEDFF",
+          comment: "#6A737D",
+        };
+        var FG = "#E1E4E8";
+        function flat(list, type, out) {
+          list.forEach(function (t) {
+            if (typeof t === "string") out.push({ content: t, color: COLORS[type] || FG });
+            else if (Array.isArray(t.content)) flat(t.content, COLORS[t.type] ? t.type : type, out);
+            else flat([t.content], COLORS[t.type] ? t.type : type, out);
+          });
+          return out;
+        }
+        function tokens(code) {
+          var out = [];
+          flat(Prism.tokenize(code, Prism.languages[LANGS[lang]]), null, []).forEach(function (t) {
+            t.content.split(/(\n)/).forEach(function (part) {
+              if (part) out.push({ content: part, color: part === "\n" ? FG : t.color, fontStyle: 0 });
+            });
+          });
+          return out;
+        }
+        function keyed(prev, cur, tag) {
+          // наибольшая общая последовательность по тексту кусочков: совпавшие берут ключ предыдущей версии
+          var n = prev.length,
+            m = cur.length,
+            dp = [];
+          for (var i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+          for (var i = n - 1; i >= 0; i--)
+            for (var j = m - 1; j >= 0; j--)
+              dp[i][j] = prev[i].content === cur[j].content ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+          var i = 0,
+            j = 0;
+          while (i < n && j < m) {
+            if (prev[i].content === cur[j].content) {
+              cur[j].key = prev[i].key;
+              i++;
+              j++;
+            } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+            else j++;
+          }
+          cur.forEach(function (t, k) {
+            if (!t.key) t.key = tag + "-" + k;
+          });
+        }
+        var codes = DEF.codes.map(function (d, k) {
+          var v = V[DEF.fields[k]];
+          return typeof v === "string" && v.replace(/\s/g, "") ? v.replace(/\r/g, "").replace(/\t/g, "  ") : d;
+        });
+        var states = [];
+        codes.forEach(function (code, k) {
+          var tk = tokens(code);
+          if (k === 0)
+            tk.forEach(function (t, i) {
+              t.key = "s0-" + i;
+            });
+          else keyed(states[k - 1].tokens, tk, "s" + k);
+          states.push({ code: code, tokens: tk });
+        });
+        window.__TOKENS = {};
+        window.__TOKENS[DEF.seq] = { lang: lang, theme: "github-dark", bg: "#24292e", fg: "#e1e4e8", states: states };
+        var line = parseInt(V.line, 10);
+        window.__BLOCK = DEF.block;
+        window.__BLOCK.id = "code-diff";
+        if (DEF.block.line) window.__BLOCK.line = (line >= 1 ? line : DEF.line1) - (1 - DEF.lineBase);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        window.__BLOCK.start = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : DEF.start;
+        window.__kodExit = function (tl) {
+          if (V.exit !== "fade") return;
+          // default: 2 s after the last move of the content (the pad to the mount length is not content)
+          var end = 0;
+          tl.getChildren(false, true, true).forEach(function (c) {
+            if (!(c.startTime() === 0 && c.duration() >= tl.duration() - 0.001)) end = Math.max(end, c.endTime());
+          });
+          tl.to(document.getElementById("kddiff-root"), { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[1]) ? cues[1] : Math.max(DEF.exitAt, end + 2));
+        };
+        var root = document.getElementById("kddiff-root");
+        // своя графика сцены – из меток темы: фон и кромка растворения
+        var cs = getComputedStyle(root);
+        window.__kodBg = cs.getPropertyValue("--bg").trim() || "#0c1014";
+        var probe = document.createElement("i");
+        probe.style.color = cs.getPropertyValue("--accent").trim() || "#ff0000";
+        root.appendChild(probe);
+        window.__kodAccent = getComputedStyle(probe)
+          .color.match(/[\d.]+/g)
+          .slice(0, 3)
+          .map(function (c) {
+            return (Number(c) / 255).toFixed(3);
+          })
+          .join(",");
+        window.__kodAccentCss = getComputedStyle(probe).color;
+        probe.remove();
+        
+        var fname = document.getElementById("kddiff-fname");
+        if (fname) fname.textContent = typeof V.filename === "string" && V.filename.trim() ? V.filename.trim() : DEF.filename;
+      })();
     </script>
+
     <script>
       // hf-code-anim.js — self-contained code-animation engine for HyperFrames registry blocks.
       //
@@ -808,15 +612,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
 
         function buildEffect(tl, surface, spec) {
-          var start = 0.45;
+          var start = window.__BLOCK.start;
           var seq = T[spec.seq];
           if (spec.effect === "diff") diff(tl, surface, seq.states, start);
         }
 
         function go() {
           var spec = window.__BLOCK;
-          var surface = document.getElementById("surface");
-          var root = document.getElementById("root");
+          var surface = document.getElementById("kddiff-surface");
+          var root = document.getElementById("kddiff-root");
           window.__timelines = window.__timelines || {};
           var tl = gsap.timeline({ paused: true });
           // Build inside fonts.ready (glyph metrics must be final), then register.
@@ -826,10 +630,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           // would be nested empty and never re-nested → blank render when used as
           // a sub-composition. See the contract in engine frameCapture.ts.
           document.fonts.ready.then(function () {
-            tl.from("#editor", { opacity: 0, scale: 0.985, duration: 0.5, ease: "power2.out" }, 0);
+            // GSAP owns the whole editor transform, centring included (lint gsap_css_transform_conflict)
+            tl.fromTo(
+              "#kddiff-editor",
+              { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.985 },
+              { xPercent: -50, yPercent: -50, opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" },
+              0,
+            );
             buildEffect(tl, surface, spec);
             var dur = parseFloat(root.dataset.duration) || tl.duration();
             tl.to({}, { duration: dur }, 0); // pad to full composition length
+            window.__kodExit(tl);
             window.__timelines["code-diff"] = tl; // register AFTER setup completes
             if (typeof window.__hfForceTimelineRebind === "function") {
               window.__hfForceTimelineRebind(); // re-nest now that we are populated
@@ -861,14 +672,14 @@ That writes one file: `compositions/code-diff.html`.
 
 ## Add it to your video
 
-It runs for 6 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="code-diff"
   data-composition-src="compositions/code-diff.html"
   data-start="0"
-  data-duration="6"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

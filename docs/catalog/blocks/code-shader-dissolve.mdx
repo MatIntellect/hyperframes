@@ -1,6 +1,6 @@
 ---
 title: "Code Shader Dissolve"
-description: "The code compiles into existence: a GPU fragment shader resolves it out of seeded noise with a chromatic dissolve front and edge glow, then holds crisp."
+description: "The code resolves out of noise under a GPU shader with a chromatic dissolve front, then holds crisp. Code, language are fields; colours of the github-dark theme; on the brand ground; holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Code Shader Dissolve</h1>
-  <p>The code compiles into existence: a GPU fragment shader resolves it out of seeded noise with a chromatic dissolve front and edge glow, then holds crisp.</p>
+  <p>The code resolves out of noise under a GPU shader with a chromatic dissolve front, then holds crisp. Code, language are fields; colours of the github-dark theme; on the brand ground; holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="code-shader-dissolve"
   compositionSrc="compositions/code-shader-dissolve.html"
   title="Code Shader Dissolve"
-  variables={[]}
-  meta={{"duration":7,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":538}}
+  variables={[{"id":"code","type":"string","role":"content","label":"Code","description":"The code, newlines kept: up to 12 lines, a line up to 60 characters.","maxLength":732,"default":"function compile(src) {\n  const ast = parse(src)\n  const ir = optimize(ast)\n  return emit(ir)\n}"},{"id":"lang","type":"enum","role":"content","label":"Language","description":"Language of the code, for the colours.","default":"js","options":[{"value":"js","label":"JavaScript"},{"value":"ts","label":"TypeScript"},{"value":"python","label":"Python"},{"value":"bash","label":"Bash"},{"value":"json","label":"JSON"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 is not used (the move starts with the block), 2 the block fades out (only when exit is fade).","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the last frame to the end of the mount; fade fades the whole block at cue 2, by default 2 s after the code is complete.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":449}}
   attribution={{"path":"registry/blocks/code-shader-dissolve","tags":["code","code-animation","shader","webgl","developer"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/code-shader-dissolve/code-shader-dissolve.html"
@@ -28,12 +28,29 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html code-shader-dissolve.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id": "code", "type": "string", "role": "content", "label": "Code", "description": "The code, newlines kept: up to 12 lines, a line up to 60 characters.", "maxLength": 732, "default": "function compile(src) {\n  const ast = parse(src)\n  const ir = optimize(ast)\n  return emit(ir)\n}"},
+    {"id": "lang", "type": "enum", "role": "content", "label": "Language", "description": "Language of the code, for the colours.", "default": "js", "options": [{"value": "js", "label": "JavaScript"}, {"value": "ts", "label": "TypeScript"}, {"value": "python", "label": "Python"}, {"value": "bash", "label": "Bash"}, {"value": "json", "label": "JSON"}]},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 is not used (the move starts with the block), 2 the block fades out (only when exit is fade).", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the last frame to the end of the mount; fade fades the whole block at cue 2, by default 2 s after the code is complete.", "default": "none", "options": [{"value": "none", "label": "Hold"}, {"value": "fade", "label": "Fade"}]}
+
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>Code Shader Dissolve</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
     <style>
       * {
@@ -46,14 +63,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #05070b;
+        background: transparent;
       }
-      #root {
+      #kdshad-root {
         position: relative;
         width: 1920px;
         height: 1080px;
       }
-      #gl {
+      #kdshad-gl {
         position: absolute;
         inset: 0;
         width: 1920px;
@@ -64,249 +81,142 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   </head>
   <body>
     <div
-      id="root"
+      id="kdshad-root"
       data-composition-id="code-shader-dissolve"
       data-start="0"
-      data-duration="7"
+      data-duration="30"
       data-width="1920"
       data-height="1080"
     >
-      <canvas id="gl" width="1920" height="1080"></canvas>
+      <canvas id="kdshad-gl" width="1920" height="1080"></canvas>
     </div>
     <script>
-      window.__TOKENS = {
-        compile: {
-          lang: "js",
-          theme: "github-dark",
-          bg: "#24292e",
-          fg: "#e1e4e8",
-          states: [
-            {
-              code: "function compile(src) {\n  const ast = parse(src)\n  const ir = optimize(ast)\n  return emit(ir)\n}",
-              tokens: [
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-0",
-                  content: "function",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-1",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-2",
-                  content: "compile",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-3",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-4",
-                  content: "src",
-                  color: "#FFAB70",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-5",
-                  content: ") {",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-6",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-7",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-8",
-                  content: "const",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-9",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-10",
-                  content: "ast",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-11",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-12",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-13",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-14",
-                  content: "parse",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-15",
-                  content: "(src)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-16",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-17",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-18",
-                  content: "const",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-19",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-20",
-                  content: "ir",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-21",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-22",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-23",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-24",
-                  content: "optimize",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-25",
-                  content: "(ast)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-26",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-27",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-28",
-                  content: "return",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-29",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-30",
-                  content: "emit",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-31",
-                  content: "(ir)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-32",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-33",
-                  content: "}",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "zGtBjd8ajYlOewpKFJD53Oc7W94UowxIfV0186O1l8A-34",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-              ],
-            },
-          ],
-        },
-      };
-      window.__BLOCK = {
-        id: "code-shader-dissolve",
-        effect: "dissolve",
-        seq: "compile",
-        duration: 7,
-        seed: 11,
-      };
+      // Код – поле блока. Раскраска – Prism в момент загрузки, цвета родной темы github-dark (как у запечённых
+      // разработчиками токенов Shiki); кусочки двух версий кода сопоставляются по наибольшей общей
+      // последовательности, чтобы родные превращение и правка работали на любом коде
+      (function () {
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        var DEF = {"seq": "compile", "codes": ["function compile(src) {\n  const ast = parse(src)\n  const ir = optimize(ast)\n  return emit(ir)\n}"], "fields": ["code"], "block": {"id": "code-shader-dissolve", "effect": "dissolve", "seq": "compile", "duration": 7, "seed": 11}, "start": 0.45, "exitAt": 7, "filename": "main.js", "lineBase": 1, "line1": 0};
+        var LANGS = { js: "javascript", ts: "typescript", python: "python", bash: "bash", json: "json" };
+        var lang = LANGS[V.lang] ? V.lang : "js";
+        var COLORS = {
+          keyword: "#F97583",
+          operator: "#F97583",
+          "function": "#B392F0",
+          "class-name": "#B392F0",
+          decorator: "#B392F0",
+          number: "#79B8FF",
+          boolean: "#79B8FF",
+          constant: "#79B8FF",
+          builtin: "#79B8FF",
+          property: "#79B8FF",
+          string: "#9ECBFF",
+          "template-string": "#9ECBFF",
+          char: "#9ECBFF",
+          regex: "#DBEDFF",
+          comment: "#6A737D",
+        };
+        var FG = "#E1E4E8";
+        function flat(list, type, out) {
+          list.forEach(function (t) {
+            if (typeof t === "string") out.push({ content: t, color: COLORS[type] || FG });
+            else if (Array.isArray(t.content)) flat(t.content, COLORS[t.type] ? t.type : type, out);
+            else flat([t.content], COLORS[t.type] ? t.type : type, out);
+          });
+          return out;
+        }
+        function tokens(code) {
+          var out = [];
+          flat(Prism.tokenize(code, Prism.languages[LANGS[lang]]), null, []).forEach(function (t) {
+            t.content.split(/(\n)/).forEach(function (part) {
+              if (part) out.push({ content: part, color: part === "\n" ? FG : t.color, fontStyle: 0 });
+            });
+          });
+          return out;
+        }
+        function keyed(prev, cur, tag) {
+          // наибольшая общая последовательность по тексту кусочков: совпавшие берут ключ предыдущей версии
+          var n = prev.length,
+            m = cur.length,
+            dp = [];
+          for (var i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+          for (var i = n - 1; i >= 0; i--)
+            for (var j = m - 1; j >= 0; j--)
+              dp[i][j] = prev[i].content === cur[j].content ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+          var i = 0,
+            j = 0;
+          while (i < n && j < m) {
+            if (prev[i].content === cur[j].content) {
+              cur[j].key = prev[i].key;
+              i++;
+              j++;
+            } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+            else j++;
+          }
+          cur.forEach(function (t, k) {
+            if (!t.key) t.key = tag + "-" + k;
+          });
+        }
+        var codes = DEF.codes.map(function (d, k) {
+          var v = V[DEF.fields[k]];
+          return typeof v === "string" && v.replace(/\s/g, "") ? v.replace(/\r/g, "").replace(/\t/g, "  ") : d;
+        });
+        var states = [];
+        codes.forEach(function (code, k) {
+          var tk = tokens(code);
+          if (k === 0)
+            tk.forEach(function (t, i) {
+              t.key = "s0-" + i;
+            });
+          else keyed(states[k - 1].tokens, tk, "s" + k);
+          states.push({ code: code, tokens: tk });
+        });
+        window.__TOKENS = {};
+        window.__TOKENS[DEF.seq] = { lang: lang, theme: "github-dark", bg: "#24292e", fg: "#e1e4e8", states: states };
+        var line = parseInt(V.line, 10);
+        window.__BLOCK = DEF.block;
+        window.__BLOCK.id = "code-shader-dissolve";
+        if (DEF.block.line) window.__BLOCK.line = (line >= 1 ? line : DEF.line1) - (1 - DEF.lineBase);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        window.__BLOCK.start = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : DEF.start;
+        window.__kodExit = function (tl) {
+          if (V.exit !== "fade") return;
+          // default: 2 s after the last move of the content (the pad to the mount length is not content)
+          var end = 0;
+          tl.getChildren(false, true, true).forEach(function (c) {
+            if (!(c.startTime() === 0 && c.duration() >= tl.duration() - 0.001)) end = Math.max(end, c.endTime());
+          });
+          tl.to(document.getElementById("kdshad-root"), { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[1]) ? cues[1] : Math.max(DEF.exitAt, end + 2));
+        };
+        var root = document.getElementById("kdshad-root");
+        // своя графика сцены – из меток темы: фон и кромка растворения
+        var cs = getComputedStyle(root);
+        window.__kodBg = cs.getPropertyValue("--bg").trim() || "#0c1014";
+        var probe = document.createElement("i");
+        probe.style.color = cs.getPropertyValue("--accent").trim() || "#ff0000";
+        root.appendChild(probe);
+        window.__kodAccent = getComputedStyle(probe)
+          .color.match(/[\d.]+/g)
+          .slice(0, 3)
+          .map(function (c) {
+            return (Number(c) / 255).toFixed(3);
+          })
+          .join(",");
+        window.__kodAccentCss = getComputedStyle(probe).color;
+        probe.remove();
+        
+        var fname = document.getElementById("kdshad-fname");
+        if (fname) fname.textContent = typeof V.filename === "string" && V.filename.trim() ? V.filename.trim() : DEF.filename;
+      })();
     </script>
+
     <script>
       // hf-code-anim-gl.js — WebGL code-animation engine for the "crazy" Code Animations blocks.
       //
@@ -407,7 +317,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
 
         function fxDissolve(THREE, scene, camera, renderer, state, st, tl, dur, seed) {
-          scene.background = new THREE.Color(0x05070b);
+          scene.background = new THREE.Color(window.__kodBg);
           var code = drawCodeToCanvas(state, {
             fontPx: 40,
             lineH: 60,
@@ -458,7 +368,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               "  float b = texture2D(uTex, uv-vec2(off,0.0)).b;",
               "  vec3 codeCol = vec3(r,g,b);",
               // additive cyan edge glow along the dissolve front
-              "  vec3 glow = vec3(0.30,0.72,1.0) * band * 0.9;",
+              "  vec3 glow = vec3(" + window.__kodAccent + ") * band * 0.9;",
               "  vec3 outc = codeCol*reveal + glow;",
               "  float a = max(reveal, band*0.8);",
               "  gl_FragColor = vec4(outc, a);",
@@ -471,9 +381,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           camera.position.set(0, 0, 10);
           var vfov = (camera.fov * Math.PI) / 180;
-          var screenAspect = 1920 / 1080;
-          var fitH = planeH / 2 / Math.tan(vfov / 2) / 0.82;
-          var fitW = planeW / 2 / (Math.tan(vfov / 2) * screenAspect) / 0.82;
+          var screenAspect = camera.aspect;
+          var fitH = planeH / 2 / Math.tan(vfov / 2) / (0.82);
+          var fitW = planeW / 2 / (Math.tan(vfov / 2) * screenAspect) / (0.82);
           camera.position.z = Math.max(fitH, fitW);
           camera.lookAt(0, 0, 0);
 
@@ -519,10 +429,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         function go() {
           var spec = window.__BLOCK;
-          var root = document.getElementById("root");
-          var glcanvas = document.getElementById("gl");
-          var W = 1920;
-          var H = 1080;
+          var root = document.getElementById("kdshad-root");
+          var glcanvas = document.getElementById("kdshad-gl");
+          var W = window.__kodW || 1920;
+          var H = window.__kodH || 1080;
           window.__timelines = window.__timelines || {};
           var tl = gsap.timeline({ paused: true });
 
@@ -552,6 +462,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             window.addEventListener("beforeunload", function () {
               disposeGL(renderer, scene);
             });
+            window.__kodExit(tl);
             window.__timelines[spec.id] = tl; // register AFTER setup completes
             if (typeof window.__hfForceTimelineRebind === "function") {
               window.__hfForceTimelineRebind(); // re-nest now that we are populated
@@ -583,14 +494,14 @@ That writes one file: `compositions/code-shader-dissolve.html`.
 
 ## Add it to your video
 
-It runs for 7 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="code-shader-dissolve"
   data-composition-src="compositions/code-shader-dissolve.html"
   data-start="0"
-  data-duration="7"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

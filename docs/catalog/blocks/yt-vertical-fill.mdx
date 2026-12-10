@@ -1,6 +1,6 @@
 ---
-title: "Vertical Media Filler"
-description: "Portrait media filling a widescreen frame via blurred-scale, mirror, or copy side fills; grid texture and foreground contrast lift (images inside the block; keep live footage in the host)"
+title: "Vertical Fill"
+description: "Portrait image filling a widescreen frame: blurred-scale, mirror or copy side fills under a faint grid, the picture rising in with a contrast lift and slow push. Image, fill mode and cues are variables; images only, live footage stays in the host; holds."
 mode: "frame"
 ---
 
@@ -8,17 +8,17 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Vertical Media Filler</h1>
-  <p>Portrait media filling a widescreen frame via blurred-scale, mirror, or copy side fills; grid texture and foreground contrast lift (images inside the block; keep live footage in the host)</p>
+  <h1>Vertical Fill</h1>
+  <p>Portrait image filling a widescreen frame: blurred-scale, mirror or copy side fills under a faint grid, the picture rising in with a contrast lift and slow push. Image, fill mode and cues are variables; images only, live footage stays in the host; holds.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/yt-vertical-fill.json"
   compositionId="yt-vertical-fill"
   compositionSrc="compositions/yt-vertical-fill.html"
-  title="Vertical Media Filler"
-  variables={[]}
-  meta={{"duration":8,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":228}}
+  title="Vertical Fill"
+  variables={[{"id":"image","type":"string","role":"content","label":"Portrait image","description":"Path to a portrait IMAGE (for example assets/shot.jpg). Media inside a block is not seeked, so live footage stays in the host over the picture slot (x 656, width 608). Empty shows a 9:16 stand-in.","maxLength":200,"default":""},{"id":"mode","type":"enum","role":"style","label":"Fill mode","description":"scale: a big blurred copy behind. mirror: dimmed mirrored copies on both sides. copy: dimmed straight copies on both sides.","default":"scale","options":[{"value":"scale","label":"Blurred scale"},{"value":"mirror","label":"Mirror"},{"value":"copy","label":"Copy"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the picture rises in over the fill (then eases out of a slow 5% push), 2 the block fades out (only when exit is fade). Empty keeps 0.3.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the picture to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":201}}
   attribution={{"path":"registry/blocks/yt-vertical-fill","tags":["placeholder","vertical","media"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/yt-vertical-fill/yt-vertical-fill.html"
@@ -28,228 +28,201 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html yt-vertical-fill.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "image", "type": "string", "role": "content", "label": "Portrait image", "description": "Path to a portrait IMAGE (for example assets/shot.jpg). Media inside a block is not seeked, so live footage stays in the host over the picture slot (x 656, width 608). Empty shows a 9:16 stand-in.", "maxLength": 200, "default": "" },
+    { "id": "mode", "type": "enum", "role": "style", "label": "Fill mode", "description": "scale: a big blurred copy behind. mirror: dimmed mirrored copies on both sides. copy: dimmed straight copies on both sides.", "default": "scale", "options": [{ "value": "scale", "label": "Blurred scale" }, { "value": "mirror", "label": "Mirror" }, { "value": "copy", "label": "Copy" }] },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the picture rises in over the fill (then eases out of a slow 5% push), 2 the block fades out (only when exit is fade). Empty keeps 0.3.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the picture to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      *,
-      *::before,
-      *::after {
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
         background: transparent;
         overflow: hidden;
       }
-      #yt-vf-root {
-        /* ---- yt tokens ---- */
-        --yt-font: "Inter", -apple-system, sans-serif;
-        --yt-grid-size: 28px;
-        --yt-grid-alpha: 0.05;
-        --yt-stage: #101012;
-        --yt-scrim: rgba(8, 8, 10, 0.28);
-        --yt-cyan: #35c8d9;
-        --yt-prism-b: #2a7fff;
-        --yt-violet: #7d5cff;
-
-        position: relative;
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: var(--yt-stage);
-        font-family: var(--yt-font);
       }
-      .yt-vf-media {
+      #yvf-root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+      }
+      #yvf-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--bg, #0c1014);
+      }
+      .yvf-media {
         position: absolute;
         overflow: hidden;
       }
-      .yt-vf-media img,
-      .yt-vf-media .yt-vf-fill {
+      .yvf-media img,
+      .yvf-media .yvf-fill {
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
-      #yt-vf-bg {
+      #yvf-bg {
         inset: -60px;
         filter: blur(42px) brightness(0.75);
       }
-      .yt-vf-side {
-        top: 0;
-        bottom: 0;
-        width: 656px;
-      }
-      #yt-vf-scrim {
+      #yvf-scrim {
         position: absolute;
         inset: 0;
-        background: var(--yt-scrim);
+        background: color-mix(in srgb, var(--bg, #0c1014) 28%, transparent);
       }
-      #yt-vf-grid {
+      #yvf-grid {
         position: absolute;
         inset: 0;
         background:
-          repeating-linear-gradient(
-            0deg,
-            rgba(255, 255, 255, var(--yt-grid-alpha)) 0 1px,
-            transparent 1px var(--yt-grid-size)
-          ),
-          repeating-linear-gradient(
-            90deg,
-            rgba(255, 255, 255, var(--yt-grid-alpha)) 0 1px,
-            transparent 1px var(--yt-grid-size)
-          );
+          repeating-linear-gradient(0deg, color-mix(in srgb, var(--fg, #f2f2f2) 5%, transparent) 0 1px, transparent 1px 28px),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg, #f2f2f2) 5%, transparent) 0 1px, transparent 1px 28px);
       }
-      #yt-vf-fg {
-        top: 0;
-        bottom: 0;
-        left: 656px;
-        width: 608px;
-        box-shadow: 0 0 90px rgba(0, 0, 0, 0.55);
+      #yvf-fg {
+        box-shadow: 0 0 90px rgb(0 0 0 / 55%);
       }
-      /* stand-in portrait when no media is configured (self-demo) */
-      .yt-vf-fill {
+      .yvf-fill {
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 700;
         font-size: 120px;
-        color: rgba(255, 255, 255, 0.9);
-        background: linear-gradient(
-          160deg,
-          var(--yt-cyan) 0%,
-          var(--yt-prism-b) 50%,
-          var(--yt-violet) 100%
-        );
+        color: var(--muted, #8a8a90);
+        background: linear-gradient(160deg, color-mix(in srgb, var(--surface, #18181a) 70%, var(--fg, #f2f2f2)) 0%, var(--surface, #18181a) 60%, color-mix(in srgb, var(--surface, #18181a) 80%, var(--accent, #ff0000)) 100%);
       }
+      
+      .yvf-side {
+        top: 0;
+        bottom: 0;
+        width: 656px;
+      }
+      #yvf-fg {
+        top: 0;
+        bottom: 0;
+        left: 656px;
+        width: 608px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="yt-vf-root"
-      data-composition-id="yt-vertical-fill"
-      data-start="0"
-      data-duration="8"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div class="yt-vf-media" id="yt-vf-bg" data-layout-allow-overflow></div>
-      <div class="yt-vf-media yt-vf-side" id="yt-vf-side-l" style="left: 0"></div>
-      <div class="yt-vf-media yt-vf-side" id="yt-vf-side-r" style="right: 0"></div>
-      <div id="yt-vf-scrim"></div>
-      <div id="yt-vf-grid"></div>
-      <div class="yt-vf-media" id="yt-vf-fg"></div>
-      <div
-        id="yt-vf-drv"
-        class="clip"
-        data-start="0"
-        data-duration="8"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
+    <div id="yvf-root" data-composition-id="yt-vertical-fill" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="yvf-stage">
+        <div class="yvf-media" id="yvf-bg" data-layout-allow-overflow data-layout-ignore></div>
+        <div class="yvf-media yvf-side" id="yvf-side-a" data-layout-ignore></div>
+        <div class="yvf-media yvf-side" id="yvf-side-b" data-layout-ignore></div>
+        <div id="yvf-scrim"></div>
+        <div id="yvf-grid"></div>
+        <div class="yvf-media" id="yvf-fg"></div>
+      </div>
     </div>
     <script>
       (function () {
-        window.__timelines = window.__timelines || {};
-
-        /* ---- published parameters ----
-           Vertical media filling a 16:9 frame — three fill modes:
-           mode "scale" (big blurred copy behind), "mirror" (flanking
-           mirrored copies), "copy" (flanking straight copies).
-           IMAGES ONLY inside this block: the runtime never seeks media
-           elements inside a sub-composition (renders black). For live
-           vertical FOOTAGE, keep the media element in the HOST root
-           positioned over the fg slot (left:656px width:608px) and feed
-           this block a representative still for the fill layers. */
-        var CONFIG = {
-          src: null, // portrait IMAGE path; null -> stand-in gradient (demo)
-          mode: "scale", // "scale" | "mirror" | "copy"
-          fgContrast: 1.06,
-          fgBrightness: 1.03,
-          fgSaturation: 1.08,
-          grid: { enabled: true },
-          kenBurns: true,
-          animationIn: true,
-          animationOut: true,
-        };
-
-        var DUR = 8;
-        function clamp(v, lo, hi) {
-          return Math.min(hi, Math.max(lo, v));
+        var root = document.getElementById("yvf-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
         }
-        var IN = clamp(DUR * 0.08, 0.3, 0.8);
-        var OUT = clamp(DUR * 0.06, 0.25, 0.6);
-
-        var root = document.getElementById("yt-vf-root");
-        var bg = document.getElementById("yt-vf-bg");
-        var sideL = document.getElementById("yt-vf-side-l");
-        var sideR = document.getElementById("yt-vf-side-r");
-        var fg = document.getElementById("yt-vf-fg");
-        var grid = document.getElementById("yt-vf-grid");
-
-        if (!CONFIG.grid.enabled) grid.style.display = "none";
-
-        function media(id) {
-          if (!CONFIG.src) {
+        var src = typeof V.image === "string" ? V.image.trim() : "";
+        var mode = oneOf(V.mode, ["scale", "mirror", "copy"], "scale");
+        var bg = document.getElementById("yvf-bg"),
+          sA = document.getElementById("yvf-side-a"),
+          sB = document.getElementById("yvf-side-b"),
+          fg = document.getElementById("yvf-fg");
+        var stand = "9:16",
+          flip = "scaleX(-1)";
+        
+        sA.style.left = "0";
+        sB.style.right = "0";
+        
+        
+        function media() {
+          if (!src) {
             var d = document.createElement("div");
-            d.className = "yt-vf-fill";
-            d.textContent = "9:16";
+            d.className = "yvf-fill";
+            d.textContent = stand;
             return d;
           }
           var img = document.createElement("img");
-          img.src = CONFIG.src;
-          img.id = id;
+          img.src = src;
           return img;
         }
-
-        fg.appendChild(media("yt-vf-m-fg"));
-        fg.style.filter =
-          "contrast(" +
-          CONFIG.fgContrast +
-          ") brightness(" +
-          CONFIG.fgBrightness +
-          ") saturate(" +
-          CONFIG.fgSaturation +
-          ")";
-
-        if (CONFIG.mode === "scale") {
-          bg.appendChild(media("yt-vf-m-bg"));
-          sideL.style.display = "none";
-          sideR.style.display = "none";
+        fg.appendChild(media());
+        fg.style.filter = "contrast(1.06) brightness(1.03) saturate(1.08)";
+        if (mode === "scale") {
+          bg.appendChild(media());
+          sA.style.display = sB.style.display = "none";
         } else {
           bg.style.display = "none";
-          sideL.appendChild(media("yt-vf-m-l"));
-          sideR.appendChild(media("yt-vf-m-r"));
-          if (CONFIG.mode === "mirror") {
-            sideL.firstChild.style.transform = "scaleX(-1)";
-            sideR.firstChild.style.transform = "scaleX(-1)";
-          }
-          sideL.style.filter = "blur(6px) brightness(0.72)";
-          sideR.style.filter = "blur(6px) brightness(0.72)";
+          [sA, sB].forEach(function (s) {
+            var m = media();
+            if (mode === "mirror") m.style.transform = flip;
+            s.appendChild(m);
+            s.style.filter = "blur(6px) brightness(0.72)";
+          });
         }
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.3;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
 
         var tl = gsap.timeline({ paused: true });
-
-        if (CONFIG.animationIn) {
-          tl.from(root, { opacity: 0, duration: IN, ease: "power2.out" }, 0);
-          gsap.set(fg, { y: 34, opacity: 0 });
-          tl.to(fg, { y: 0, opacity: 1, duration: IN * 1.6, ease: "power3.out" }, IN * 0.5);
-        }
-        if (CONFIG.kenBurns) {
-          tl.fromTo(
-            fg.firstChild,
-            { scale: 1.05 },
-            { scale: 1, duration: DUR - 1, ease: "sine.out" },
-            0.4,
-          );
-        }
-
-        if (CONFIG.animationOut) {
-          tl.to(root, { opacity: 0, duration: OUT, ease: "power2.in" }, DUR - OUT - 0.05);
-        }
-        tl.set(root, { visibility: "hidden" }, DUR - 0.02);
-
+        tl.from("#yvf-stage", { opacity: 0, duration: 0.6, ease: "power2.out" }, 0);
+        tl.fromTo(fg, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.96, ease: "power3.out" }, c0);
+        tl.fromTo(fg.firstChild, { scale: 1.05 }, { scale: 1, duration: 7, ease: "sine.out" }, c0);
+        if (exit === "fade") tl.to("#yvf-stage", { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 4);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
         window.__timelines["yt-vertical-fill"] = tl;
       })();
     </script>
@@ -273,14 +246,14 @@ That writes one file: `compositions/yt-vertical-fill.html`.
 
 ## Add it to your video
 
-It runs for 8 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="yt-vertical-fill"
   data-composition-src="compositions/yt-vertical-fill.html"
   data-start="0"
-  data-duration="8"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

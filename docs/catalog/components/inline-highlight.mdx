@@ -1,6 +1,6 @@
 ---
 title: "Inline Highlight"
-description: "A clean marker-style inline highlight that animates behind text using a CSS scale variable"
+description: "Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. A clean marker-style inline highlight that animates behind text using a CSS scale variable"
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Inline Highlight</h1>
-  <p>A clean marker-style inline highlight that animates behind text using a CSS scale variable</p>
+  <p>Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. A clean marker-style inline highlight that animates behind text using a CSS scale variable</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="inline-highlight"
   compositionSrc="compositions/components/inline-highlight.html"
   title="Inline Highlight"
-  variables={[{"id":"tint","type":"enum","role":"style","label":"Tint","description":"Marker colour. Green, blue and violet ride --brand, --accent and --accent-2.","default":"yellow","options":[{"value":"yellow","label":"Yellow"},{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"thickness","type":"enum","role":"style","label":"Thickness","description":"Height of the marker band behind the text, as a share of the font size.","default":"standard","options":[{"value":"thin","label":"Thin"},{"value":"standard","label":"Standard"},{"value":"thick","label":"Thick"}]},{"id":"origin","type":"enum","role":"motion","label":"Origin","description":"Edge the marker grows out of as the scale variable runs from 0 to 1.","default":"left","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"},{"value":"center","label":"Center"}]}]}
+  variables={[{"id":"tint","type":"enum","role":"style","label":"Tint","description":"Marker colour. Green, blue and violet ride --brand, --accent and --accent-2.","default":"yellow","options":[{"value":"yellow","label":"Accent"},{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"thickness","type":"enum","role":"style","label":"Thickness","description":"Height of the marker band behind the text, as a share of the font size.","default":"standard","options":[{"value":"thin","label":"Thin"},{"value":"standard","label":"Standard"},{"value":"thick","label":"Thick"}]},{"id":"origin","type":"enum","role":"motion","label":"Origin","description":"Edge the marker grows out of as the scale variable runs from 0 to 1.","default":"left","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"},{"value":"center","label":"Center"}]}]}
   meta={{"category":"Typography & Text","badge":"Stable","codeLines":92}}
-  attribution={{"path":"registry/components/inline-highlight","tags":["motion-primitive","text","highlight","caption"]}}
+  attribution={{"path":"registry/components/inline-highlight","tags":["motion-primitive","text","highlight","caption","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/inline-highlight/inline-highlight.html"
 >
@@ -51,7 +51,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <style
   data-composition-variables='[
-    { "id": "tint", "type": "enum", "role": "style", "label": "Tint", "description": "Marker colour. Green, blue and violet ride --brand, --accent and --accent-2.", "default": "yellow", "options": [{ "value": "yellow", "label": "Yellow" }, { "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "tint", "type": "enum", "role": "style", "label": "Tint", "description": "Marker colour. Green, blue and violet ride --brand, --accent and --accent-2.", "default": "yellow", "options": [{ "value": "yellow", "label": "Accent" }, { "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
     { "id": "thickness", "type": "enum", "role": "style", "label": "Thickness", "description": "Height of the marker band behind the text, as a share of the font size.", "default": "standard", "options": [{ "value": "thin", "label": "Thin" }, { "value": "standard", "label": "Standard" }, { "value": "thick", "label": "Thick" }] },
     { "id": "origin", "type": "enum", "role": "motion", "label": "Origin", "description": "Edge the marker grows out of as the scale variable runs from 0 to 1.", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }, { "value": "center", "label": "Center" }] }
   ]'
@@ -69,7 +69,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     right: -0.08em;
     bottom: 0.05em;
     height: var(--hf-highlight-height, 0.38em);
-    background: var(--hf-highlight-color, #fff06a);
+    background: var(--hf-highlight-color, var(--accent, #ff0000));
     transform: scaleX(var(--hf-highlight-scale));
     transform-origin: var(--hf-highlight-origin, left center);
     z-index: -1;
@@ -91,10 +91,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     }
 
     var tints = {
-      yellow: "#fff06a",
-      green: "var(--brand, #34d399)",
-      blue: "var(--accent, #38bdf8)",
-      violet: "var(--accent-2, #a78bfa)",
+      yellow: "var(--accent, #ff0000)",
+      green: "var(--brand, #ff0000)",
+      blue: "var(--accent, #ff0000)",
+      violet: "var(--accent-2, #ff0000)",
     };
     var heights = { thin: "0.22em", standard: "0.38em", thick: "0.62em" };
     var origins = { left: "left center", right: "right center", center: "center" };
@@ -167,7 +167,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `text` `highlight` `caption`.
+Tagged `motion-primitive` `text` `highlight` `caption` `vertical`.
 
 ## Related topics
 

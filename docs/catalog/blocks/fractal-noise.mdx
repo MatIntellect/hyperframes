@@ -1,6 +1,6 @@
 ---
 title: "Fractal Noise"
-description: "Soft grey fractal noise drifts across the frame like slow clouds. A WebGPU shader from the Shaders library (shaders.com, MIT)."
+description: "Soft grey fractal noise drifts across the dark frame like slow clouds. A WebGPU shader from the Shaders library (shaders.com, MIT) on the brand ground; brand colours by default (dark ground, red and grey); every colour is a variable. Fades in and out on cues, holds 30 s."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Fractal Noise</h1>
-  <p>Soft grey fractal noise drifts across the frame like slow clouds. A WebGPU shader from the Shaders library (shaders.com, MIT).</p>
+  <p>Soft grey fractal noise drifts across the dark frame like slow clouds. A WebGPU shader from the Shaders library (shaders.com, MIT) on the brand ground; brand colours by default (dark ground, red and grey); every colour is a variable. Fades in and out on cues, holds 30 s.</p>
 </div>
 
 <CatalogDetail
@@ -17,11 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="fractal-noise"
   compositionSrc="compositions/fractal-noise.html"
   title="Fractal Noise"
-  variables={[]}
-  meta={{"duration":2,"width":1920,"height":1080,"category":"Texture","badge":"Stable","codeLines":31}}
-  attribution={{"path":"registry/blocks/fractal-noise","tags":["webgpu","webgpu-shader","background","noise","texture","clouds"]}}
-  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/fractal-noise.mp4"
-  webgpu
+  variables={[{"id":"ground","type":"string","role":"style","label":"Background","description":"Ground behind the shader, seen where it is transparent. Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"colorA","type":"string","role":"style","label":"Color A","description":"First color. Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"colorB","type":"string","role":"style","label":"Color B","description":"Second color. Any CSS colour; by default the theme token --border.","default":"var(--border, #2e2e32)"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the shader fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the shader running to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Texture","badge":"Stable","codeLines":134}}
+  attribution={{"path":"registry/blocks/fractal-noise","tags":["webgpu","webgpu-shader","background","noise","texture","clouds","loopable"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/fractal-noise/fractal-noise.html"
 >
@@ -30,34 +28,137 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html fractal-noise.html
 <!doctype html>
-<html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id": "ground", "type": "string", "role": "style", "label": "Background", "description": "Ground behind the shader, seen where it is transparent. Any CSS colour; by default the theme token --bg.", "default": "var(--bg, #0c1014)"},
+    {"id": "colorA", "type": "string", "role": "style", "label": "Color A", "description": "First color. Any CSS colour; by default the theme token --bg.", "default": "var(--bg, #0c1014)"},
+    {"id": "colorB", "type": "string", "role": "style", "label": "Color B", "description": "Second color. Any CSS colour; by default the theme token --border.", "default": "var(--border, #2e2e32)"},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the shader fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none keeps the shader running to the end of the mount.", "default": "none", "options": [{"value": "none", "label": "Hold"}, {"value": "fade", "label": "Fade"}]}
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      [data-composition-id="fractal-noise"] canvas[data-shader] {
-        position: absolute;
-        inset: 0;
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
         width: 1920px;
         height: 1080px;
-        display: block;
-        background: #000;
+        overflow: hidden;
+        background: transparent;
       }
+      #shfractalnoise-root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      /* Full-bleed child carries the ground; never the composition root. */
+      #shfractalnoise-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--shfractalnoise-ground, var(--bg, #0c1014));
+      }
+      #shfractalnoise-stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      
     </style>
   </head>
   <body>
-    <div
-      data-composition-id="fractal-noise"
-      data-start="0"
-      data-duration="2"
-      data-width="1920"
-      data-height="1080"
-      data-requires-webgpu
-      data-no-timeline
-      style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000"
-    >
-      <canvas data-shader="FractalNoise" width="1920" height="1080"></canvas>
+    <div id="shfractalnoise-root" data-composition-id="fractal-noise" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-requires-webgpu>
+      <div id="shfractalnoise-stage">
+        <canvas data-shader="FractalNoise" width="1920" height="1080"></canvas>
+      </div>
+      <!-- Driver clip: gives the block a timed element for the host timeline. -->
+      <div
+        id="shfractalnoise-drv"
+        class="clip"
+        data-start="0"
+        data-duration="30"
+        data-track-index="0"
+        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
+      ></div>
     </div>
-    <script src="lib/shaders.iife.js"></script>
+    <script>
+      // The shared library (assets/lib/shaders.iife.js, below) draws the canvas from HyperFrames time and reads
+      // the canvas's data-shader-props once at start (its driver: JSON.parse(canvas.dataset.shaderProps || "{}")).
+      // This script runs first: it turns the variables into those props and sizes the canvas.
+      (function () {
+        var COMP_ID = "fractal-noise";
+        var DURATION = 30;
+        // colour variables: id -> default (the same default as in the variables list above)
+        var COLORS = {"colorA": "var(--bg, #0c1014)", "colorB": "var(--border, #2e2e32)"};
+        // gradient stop variables stop1..stopN, at these positions; null when the shader has no stop list
+        var STOPS = null;
+        var MODE = null;
+        // settings the brand fixes that are not variables (colour blending)
+        var FIXED = {};
+        var vars =
+          window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+        var root = document.getElementById("shfractalnoise-root");
+        var stage = document.getElementById("shfractalnoise-stage");
+        var cv = stage.querySelector("canvas");
+        // A colour variable is any CSS colour, by default a theme token ("var(--accent, #ff0000)"). The shader needs
+        // the resolved colour: a probe inside the root takes the value and the browser resolves it against the reel's
+        // palette – the developers' own way (registry/components/halftone-dissolve/halftone-dissolve.html:258-262).
+        var probe = document.createElement("span");
+        root.appendChild(probe);
+        function colour(id, fallback) {
+          var v = vars[id];
+          probe.style.color = typeof v === "string" && v.trim() ? v.trim() : fallback;
+          return getComputedStyle(probe).color || fallback;
+        }
+        var props = Object.assign({}, FIXED);
+        Object.keys(COLORS).forEach(function (id) {
+          props[id] = colour(id, COLORS[id]);
+        });
+        if (STOPS)
+          props.stops = STOPS.map(function (s, i) {
+            return { color: colour("stop" + (i + 1), s.color), position: s.position };
+          });
+        if (MODE) props.mode = MODE.indexOf(vars.mode) >= 0 ? vars.mode : MODE[0];
+        probe.remove();
+        // the ground stays CSS: the variable goes to the block's own token, as camera-scan-gate does (:370-382)
+        if (typeof vars.ground === "string" && vars.ground.trim()) root.style.setProperty("--shfractalnoise-ground", vars.ground.trim());
+        var W = 1920,
+          H = 1080;
+        
+        cv.width = W;
+        cv.height = H;
+        cv.dataset.shaderProps = JSON.stringify(props);
+
+        var cues = String(vars.cues || "")
+          .split(",")
+          .map(parseFloat);
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var end = isFinite(cues[1]) && cues[1] > c0 + 0.6 ? cues[1] : DURATION;
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+        if (c0 > 0) tl.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (vars.exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
+        tl.set({}, {}, DURATION);
+        window.__timelines[COMP_ID] = tl;
+      })();
+    </script>
+    <script src="assets/lib/shaders.iife.js"></script>
   </body>
 </html>
 ```
@@ -68,7 +169,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add fractal-noise" item="fractal-noise" />
 
-That writes `compositions/fractal-noise.html`, plus 2 supporting files under `compositions/lib/`.
+That writes `compositions/fractal-noise.html`, plus 2 supporting files under `assets/lib/`.
 
 </CatalogSlot>
 
@@ -78,14 +179,14 @@ That writes `compositions/fractal-noise.html`, plus 2 supporting files under `co
 
 ## Add it to your video
 
-It runs for 2 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="fractal-noise"
   data-composition-src="compositions/fractal-noise.html"
   data-start="0"
-  data-duration="2"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -97,7 +198,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `webgpu` `webgpu-shader` `background` `noise` `texture` `clouds`.
+Tagged `webgpu` `webgpu-shader` `background` `noise` `texture` `clouds` `loopable`.
 
 ## Related topics
 

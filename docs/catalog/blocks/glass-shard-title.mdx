@@ -1,6 +1,6 @@
 ---
 title: "Glass Shard Title"
-description: "Glass shards fly in through fog and tile themselves into the headline."
+description: "Glass shards fly in through fog on the brand ground and tile themselves into a Bebas headline, hold with a slight drift, then fly out past the camera. Headline, shard look, flight and cues are variables; flies out, fades or holds."
 mode: "frame"
 ---
 
@@ -9,16 +9,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Glass Shard Title</h1>
-  <p>Glass shards fly in through fog and tile themselves into the headline.</p>
+  <p>Glass shards fly in through fog on the brand ground and tile themselves into a Bebas headline, hold with a slight drift, then fly out past the camera. Headline, shard look, flight and cues are variables; flies out, fades or holds.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/glass-shard-title.json"
   compositionId="glass-shard-title"
-  compositionSrc="compositions/glass-shard-title/glass-shard-title.html"
+  compositionSrc="compositions/glass-shard-title.html"
   title="Glass Shard Title"
-  variables={[{"id":"headline","type":"string","label":"Headline","default":"Designed in glass","maxLength":40},{"id":"tileCount","type":"number","label":"Tiles","default":8,"min":1,"max":400,"step":1},{"id":"roundness","type":"number","label":"Roundness (0-1)","default":0.4,"min":0,"max":1,"step":0.01},{"id":"bevel","type":"number","label":"Bevel (0-1)","default":0.35,"min":0,"max":1,"step":0.01},{"id":"meshSmooth","type":"number","label":"Surface smoothness (0-1)","default":0.6,"min":0,"max":1,"step":0.01},{"id":"flyInTime","type":"number","label":"Fly-in time (s)","default":2.3,"min":0.2,"max":6,"step":0.05},{"id":"flyOutTime","type":"number","label":"Fly-out time (s)","default":2.4,"min":0.2,"max":6,"step":0.05},{"id":"stagger","type":"number","label":"Stagger (0-1)","default":0.27,"min":0,"max":1,"step":0.01},{"id":"flyInRotation","type":"number","label":"Fly-in rotation (0-60)","description":"Amount of inbound tumbling over the entire flight. 0 disables flight rotation; final orientation lands with each shard position.","default":5,"min":0,"max":60,"step":0.1},{"id":"flyOutRotation","type":"number","label":"Fly-out rotation (0-6)","default":6,"min":0,"max":6,"step":0.1},{"id":"chaos","type":"number","label":"Outline chaos (0-1)","default":0.25,"min":0,"max":1,"step":0.01},{"id":"padding","type":"number","label":"Edge padding (0-1)","default":1,"min":0,"max":1,"step":0.01},{"id":"sizeVariance","type":"number","label":"Size variance (0-1)","default":0.35,"min":0,"max":1,"step":0.01},{"id":"gap","type":"number","label":"Tile gap","default":0.03,"min":0,"max":0.3,"step":0.002},{"id":"easePow","type":"number","label":"Fly-in position ease (1-10)","description":"Shapes lateral and depth travel. Rotation uses the same staggered flight window with a gentle settle through arrival.","default":10,"min":1,"max":10,"step":0.1},{"id":"sideDist","type":"number","label":"Side fly distance","default":3,"min":0,"max":60,"step":0.5},{"id":"zDist","type":"number","label":"Z fly-from (negative)","default":-42,"min":-400,"max":0,"step":2},{"id":"zOut","type":"number","label":"Z fly-out to (+ = past camera)","default":14,"min":-400,"max":60,"step":2},{"id":"fog","type":"number","label":"Fog distance (0 = off)","default":36,"min":0,"max":400,"step":2}]}
-  meta={{"duration":12.16,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":356}}
+  variables={[{"id":"headline","type":"string","label":"Headline","default":"Монтаж из стекла","maxLength":20,"role":"content","description":"Bebas Neue, one line; a long line scales down to fit the field (20 letters keep at least 28 px)."},{"id":"tileCount","type":"number","label":"Tiles","default":8,"min":1,"max":400,"step":1,"role":"style"},{"id":"roundness","type":"number","label":"Roundness (0-1)","default":0.4,"min":0,"max":1,"step":0.01,"role":"style"},{"id":"bevel","type":"number","label":"Bevel (0-1)","default":0.35,"min":0,"max":1,"step":0.01,"role":"style"},{"id":"meshSmooth","type":"number","label":"Surface smoothness (0-1)","default":0.6,"min":0,"max":1,"step":0.01,"role":"style"},{"id":"flyInTime","type":"number","label":"Fly-in time (s)","default":2.3,"min":0.2,"max":6,"step":0.05,"role":"motion"},{"id":"flyOutTime","type":"number","label":"Fly-out time (s)","default":2.4,"min":0.2,"max":6,"step":0.05,"role":"motion"},{"id":"stagger","type":"number","label":"Stagger (0-1)","default":0.27,"min":0,"max":1,"step":0.01,"role":"motion"},{"id":"flyInRotation","type":"number","label":"Fly-in rotation (0-60)","description":"Amount of inbound tumbling over the entire flight. 0 disables flight rotation; final orientation lands with each shard position.","default":5,"min":0,"max":60,"step":0.1,"role":"motion"},{"id":"flyOutRotation","type":"number","label":"Fly-out rotation (0-6)","default":6,"min":0,"max":6,"step":0.1,"role":"motion"},{"id":"chaos","type":"number","label":"Outline chaos (0-1)","default":0.25,"min":0,"max":1,"step":0.01,"role":"style"},{"id":"padding","type":"number","label":"Edge padding (0-1)","default":1,"min":0,"max":1,"step":0.01,"role":"style"},{"id":"sizeVariance","type":"number","label":"Size variance (0-1)","default":0.35,"min":0,"max":1,"step":0.01,"role":"style"},{"id":"gap","type":"number","label":"Tile gap","default":0.03,"min":0,"max":0.3,"step":0.002,"role":"style"},{"id":"easePow","type":"number","label":"Fly-in position ease (1-10)","description":"Shapes lateral and depth travel. Rotation uses the same staggered flight window with a gentle settle through arrival.","default":10,"min":1,"max":10,"step":0.1,"role":"motion"},{"id":"sideDist","type":"number","label":"Side fly distance","default":3,"min":0,"max":60,"step":0.5,"role":"motion"},{"id":"zDist","type":"number","label":"Z fly-from (negative)","default":-42,"min":-400,"max":0,"step":2,"role":"motion"},{"id":"zOut","type":"number","label":"Z fly-out to (+ = past camera)","default":14,"min":-400,"max":60,"step":2,"role":"motion"},{"id":"fog","type":"number","label":"Fog distance (0 = off)","default":36,"min":0,"max":400,"step":2,"role":"style"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the shards start flying in (default 0.12), 2 the exit starts: the shards fly out, or the block fades (default 6.13 s after cue 1). Empty keeps the native times.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"fly is the native fly-out past the camera; fade dissolves the seated headline; none holds it to the end of the mount.","default":"fly","options":[{"value":"fade","label":"Fade"},{"value":"fly","label":"Fly out"},{"value":"none","label":"Hold"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":406}}
   attribution={{"path":"registry/blocks/glass-shard-title","tags":["3d-motion","title-card","glass","voronoi","shards","fog","hdr"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/glass-shard-title/glass-shard-title.html"
@@ -29,33 +29,63 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 ```html glass-shard-title.html
 <!doctype html>
 <html
-  lang="en"
-  data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"Designed in glass","maxLength":40},{"id":"tileCount","type":"number","label":"Tiles","default":8,"min":1,"max":400,"step":1},{"id":"roundness","type":"number","label":"Roundness (0-1)","default":0.4,"min":0,"max":1,"step":0.01},{"id":"bevel","type":"number","label":"Bevel (0-1)","default":0.35,"min":0,"max":1,"step":0.01},{"id":"meshSmooth","type":"number","label":"Surface smoothness (0-1)","default":0.6,"min":0,"max":1,"step":0.01},{"id":"flyInTime","type":"number","label":"Fly-in time (s)","default":2.3,"min":0.2,"max":6,"step":0.05},{"id":"flyOutTime","type":"number","label":"Fly-out time (s)","default":2.4,"min":0.2,"max":6,"step":0.05},{"id":"stagger","type":"number","label":"Stagger (0-1)","default":0.27,"min":0,"max":1,"step":0.01},{"id":"flyInRotation","type":"number","label":"Fly-in rotation (0-60)","description":"Amount of inbound tumbling over the entire flight. 0 disables flight rotation; final orientation lands with each shard position.","default":5,"min":0,"max":60,"step":0.1},{"id":"flyOutRotation","type":"number","label":"Fly-out rotation (0-6)","default":6,"min":0,"max":6,"step":0.1},{"id":"chaos","type":"number","label":"Outline chaos (0-1)","default":0.25,"min":0,"max":1,"step":0.01},{"id":"padding","type":"number","label":"Edge padding (0-1)","default":1,"min":0,"max":1,"step":0.01},{"id":"sizeVariance","type":"number","label":"Size variance (0-1)","default":0.35,"min":0,"max":1,"step":0.01},{"id":"gap","type":"number","label":"Tile gap","default":0.03,"min":0,"max":0.3,"step":0.002},{"id":"easePow","type":"number","label":"Fly-in position ease (1-10)","description":"Shapes lateral and depth travel. Rotation uses the same staggered flight window with a gentle settle through arrival.","default":10,"min":1,"max":10,"step":0.1},{"id":"sideDist","type":"number","label":"Side fly distance","default":3,"min":0,"max":60,"step":0.5},{"id":"zDist","type":"number","label":"Z fly-from (negative)","default":-42,"min":-400,"max":0,"step":2},{"id":"zOut","type":"number","label":"Z fly-out to (+ = past camera)","default":14,"min":-400,"max":60,"step":2},{"id":"fog","type":"number","label":"Fog distance (0 = off)","default":36,"min":0,"max":400,"step":2}]'
+  lang="ru"
+  data-composition-variables='[
+    {"id": "headline", "type": "string", "label": "Headline", "default": "Монтаж из стекла", "maxLength": 20, "role": "content", "description": "Bebas Neue, one line; a long line scales down to fit the field (20 letters keep at least 28 px)."},
+    {"id": "tileCount", "type": "number", "label": "Tiles", "default": 8, "min": 1, "max": 400, "step": 1, "role": "style"},
+    {"id": "roundness", "type": "number", "label": "Roundness (0-1)", "default": 0.4, "min": 0, "max": 1, "step": 0.01, "role": "style"},
+    {"id": "bevel", "type": "number", "label": "Bevel (0-1)", "default": 0.35, "min": 0, "max": 1, "step": 0.01, "role": "style"},
+    {"id": "meshSmooth", "type": "number", "label": "Surface smoothness (0-1)", "default": 0.6, "min": 0, "max": 1, "step": 0.01, "role": "style"},
+    {"id": "flyInTime", "type": "number", "label": "Fly-in time (s)", "default": 2.3, "min": 0.2, "max": 6, "step": 0.05, "role": "motion"},
+    {"id": "flyOutTime", "type": "number", "label": "Fly-out time (s)", "default": 2.4, "min": 0.2, "max": 6, "step": 0.05, "role": "motion"},
+    {"id": "stagger", "type": "number", "label": "Stagger (0-1)", "default": 0.27, "min": 0, "max": 1, "step": 0.01, "role": "motion"},
+    {"id": "flyInRotation", "type": "number", "label": "Fly-in rotation (0-60)", "description": "Amount of inbound tumbling over the entire flight. 0 disables flight rotation; final orientation lands with each shard position.", "default": 5, "min": 0, "max": 60, "step": 0.1, "role": "motion"},
+    {"id": "flyOutRotation", "type": "number", "label": "Fly-out rotation (0-6)", "default": 6, "min": 0, "max": 6, "step": 0.1, "role": "motion"},
+    {"id": "chaos", "type": "number", "label": "Outline chaos (0-1)", "default": 0.25, "min": 0, "max": 1, "step": 0.01, "role": "style"},
+    {"id": "padding", "type": "number", "label": "Edge padding (0-1)", "default": 1, "min": 0, "max": 1, "step": 0.01, "role": "style"},
+    {"id": "sizeVariance", "type": "number", "label": "Size variance (0-1)", "default": 0.35, "min": 0, "max": 1, "step": 0.01, "role": "style"},
+    {"id": "gap", "type": "number", "label": "Tile gap", "default": 0.03, "min": 0, "max": 0.3, "step": 0.002, "role": "style"},
+    {"id": "easePow", "type": "number", "label": "Fly-in position ease (1-10)", "description": "Shapes lateral and depth travel. Rotation uses the same staggered flight window with a gentle settle through arrival.", "default": 10, "min": 1, "max": 10, "step": 0.1, "role": "motion"},
+    {"id": "sideDist", "type": "number", "label": "Side fly distance", "default": 3, "min": 0, "max": 60, "step": 0.5, "role": "motion"},
+    {"id": "zDist", "type": "number", "label": "Z fly-from (negative)", "default": -42, "min": -400, "max": 0, "step": 2, "role": "motion"},
+    {"id": "zOut", "type": "number", "label": "Z fly-out to (+ = past camera)", "default": 14, "min": -400, "max": 60, "step": 2, "role": "motion"},
+    {"id": "fog", "type": "number", "label": "Fog distance (0 = off)", "default": 36, "min": 0, "max": 400, "step": 2, "role": "style"},
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the shards start flying in (default 0.12), 2 the exit starts: the shards fly out, or the block fades (default 6.13 s after cue 1). Empty keeps the native times.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "fly is the native fly-out past the camera; fade dissolves the seated headline; none holds it to the end of the mount.", "default": "fly", "options": [{ "value": "fade", "label": "Fade" }, { "value": "fly", "label": "Fly out" }, { "value": "none", "label": "Hold" }] }
+  ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Glass Shard Title</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/dist/d3-delaunay.min.js"></script>
     <style>
       @font-face {
-        font-family: "Geist";
-        src: url("assets/fonts/Geist-Regular.ttf") format("truetype");
-        font-weight: 400;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: "Geist";
-        src: url("assets/fonts/Geist-SemiBold.ttf") format("truetype");
-        font-weight: 600;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: "Geist";
-        src: url("assets/fonts/Geist-Bold.ttf") format("truetype");
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
         font-weight: 700;
-        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
       * {
         margin: 0;
@@ -67,22 +97,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #0a0a0f;
-      }
-      body {
-        font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+        background: transparent;
       }
       #gst-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #0a0a0f; /* flat — no gradients, no glow */
+        font-family: var(--font-body, "Montserrat"), sans-serif;
       }
-      .clip {
+      #gst-canvas-clip {
         position: absolute;
         inset: 0;
+        overflow: hidden;
+        background: var(--bg, #0c1014); /* flat — no gradients, no glow */
       }
+      
       #gst-canvas {
         display: block;
         width: 100%;
@@ -101,7 +131,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       id="gst-root"
       data-composition-id="glass-shard-title"
       data-start="0"
-      data-duration="12.16"
+      data-duration="30"
       data-width="1920"
       data-height="1080"
     >
@@ -110,7 +140,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         id="gst-canvas-clip"
         class="clip"
         data-start="0"
-        data-duration="12.16"
+        data-duration="30"
         data-track-index="1"
         data-media-start="0"
       ></div>
@@ -119,11 +149,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         id="gst-fontload"
         aria-hidden="true"
         data-start="0"
-        data-duration="12.16"
+        data-duration="30"
         data-media-start="0"
       >
-        <span data-hf-id="hf-kqtg" style="font-weight: 400">Aa</span
-        ><span data-hf-id="hf-7bxm" style="font-weight: 600">Aa</span>
+        <span data-hf-id="hf-kqtg" style="font-family: var(--font-display, 'Bebas Neue'); font-weight: 700">Аа</span>
       </div>
       <!-- glass-main.js reads these hrefs: a mounted block's src/href are rebased, strings in its script are not. -->
       <link
@@ -185,11 +214,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
 
       (function () {
-        var DUR = 9;
+        var DUR = 30;
 
         /* ---- Studio variables ---- */
         var vars = {
-          headline: "Designed in glass",
+          headline: "Монтаж из стекла",
           tileCount: 8,
           roundness: 0.4,
           bevel: 0.35,
@@ -273,23 +302,37 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         vars.zDist = Math.min(0, Math.max(-400, vars.zDist > 0 ? -vars.zDist : vars.zDist));
         vars.fog = Math.max(0, Math.min(400, vars.fog));
 
-        /* ---- Phase windows (speed compresses fly phases, hold absorbs) ---- */
-        var IN_START = 0.12;
-        var OUT_END = DUR - 0.35;
-        /* Explicit flight durations; if in + out + a minimum hold exceed the
-           composition, both scale down proportionally. */
+        /* ---- Layout and theme for glass-main.js ---- */
+        var V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        var root = document.getElementById("gst-root");
+        var clip = document.getElementById("gst-canvas-clip");
+        /* W x H canvas; VHV/VY: the full view the camera is built for and the canvas offset
+           in it; FW x FH: the field that bounds text and glass. Wide = the native frame. */
+        var layout = { W: 1920, H: 1080, VHV: 1080, VY: 0, FW: 1920, FH: 1080 };
+        
+        var cs = getComputedStyle(root);
+        var probe = function (name, d) {
+          var p = document.createElement("i");
+          p.style.color = cs.getPropertyValue(name).trim() || d;
+          root.appendChild(p);
+          var c = getComputedStyle(p).color;
+          p.remove();
+          return c;
+        };
+
+        /* ---- Phase windows: cue 1 starts the fly-in, cue 2 the exit ---- */
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(parseFloat);
+        var IN_START = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.12;
+        /* Native: the fly-out ends 0.35 s before the 9 s scene end, the hold absorbs the rest. */
+        var OUT_START = isFinite(cues[1]) && cues[1] > IN_START ? cues[1] : IN_START + 6.13;
+        /* Explicit flight durations; if the fly-in and a minimum hold exceed the time
+           before the exit, the fly-in scales down. */
         var MIN_HOLD = 0.5;
-        var avail = OUT_END - IN_START - MIN_HOLD;
-        var tIn = vars.flyInTime,
-          tOut = vars.flyOutTime;
-        if (tIn + tOut > avail) {
-          var k = avail / (tIn + tOut);
-          tIn *= k;
-          tOut *= k;
-        }
+        var tIn = Math.min(vars.flyInTime, Math.max(0.2, OUT_START - IN_START - MIN_HOLD));
         var IN_WINDOW = tIn;
-        var OUT_WINDOW = tOut;
-        var OUT_START = OUT_END - OUT_WINDOW;
+        var OUT_WINDOW = vars.flyOutTime;
 
         /* Scripted state read by renderScene. */
         var st = {
@@ -301,7 +344,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           ior: 1.52,
         };
 
-        window.__GST = { DUR: DUR, st: st, vars: vars };
+        window.__GST = {
+          DUR: DUR,
+          st: st,
+          vars: vars,
+          layout: layout,
+          bg: probe("--bg", "#0c1014"),
+          fg: probe("--fg", "#f2f2f2"),
+          font: (cs.getPropertyValue("--font-display").trim() || '"Bebas Neue"').split(",")[0],
+        };
 
         /* ---- Timeline: paused, registered, hf-seek wired ---- */
         var tl = gsap.timeline({ paused: true });
@@ -316,10 +367,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
            seek would drive N timelines and repaint N times. Declared as a
            named function (not an arrow) so the reference read back off window
            is identical and removeEventListener actually matches. */
-        function gstOnSeek(event) {
-          var d = event && event.detail;
-          if (d && typeof d.time === "number")
-            tl.totalTime(Math.min(d.time, tl.totalDuration()), true);
+        /* the runtime has already put tl at the block's own time; event.detail.time is the reel's */
+        function gstOnSeek() {
           var fn = tl.eventCallback("onUpdate");
           if (fn) fn();
         }
@@ -350,7 +399,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         tl.to(st, { time: DUR, duration: DUR, ease: "none" }, 0);
         tl.to(st, { tin: 1, duration: IN_WINDOW, ease: "none" }, IN_START);
-        tl.to(st, { tout: 1, duration: OUT_WINDOW, ease: "none" }, OUT_START);
+        if (V.exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, OUT_START);
+        else if (V.exit !== "none") tl.to(st, { tout: 1, duration: OUT_WINDOW, ease: "none" }, OUT_START);
 
         /* Glass stays clear throughout. The old frosted->clear resolve made
            still-flying shards transmit a BLURRED copy of the already-seated
@@ -391,7 +441,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add glass-shard-title" item="glass-shard-title" />
 
-That writes `compositions/glass-shard-title/glass-shard-title.html`, plus 11 supporting files under `compositions/glass-shard-title/assets/`, `compositions/glass-shard-title/assets/fonts/`, and `compositions/glass-shard-title/`.
+That writes `compositions/glass-shard-title.html`, plus 4 supporting files under `assets/`.
 
 </CatalogSlot>
 
@@ -401,14 +451,14 @@ That writes `compositions/glass-shard-title/glass-shard-title.html`, plus 11 sup
 
 ## Add it to your video
 
-It runs for 12.16 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="glass-shard-title"
-  data-composition-src="compositions/glass-shard-title/glass-shard-title.html"
+  data-composition-src="compositions/glass-shard-title.html"
   data-start="0"
-  data-duration="12.16"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

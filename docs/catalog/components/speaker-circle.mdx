@@ -1,0 +1,206 @@
+---
+title: "Speaker Circle"
+description: "Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. The speaker's recording in a round window with no outline over a vertical reel: opens large (1.95x) in the centre of the frame, then moves between the places you give it (time, centre, size 1x–1.95x) or leaves the frame for full-screen graphics and comes back. The window grows, the face is never zoomed."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Speaker Circle</h1>
+  <p>Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. The speaker's recording in a round window with no outline over a vertical reel: opens large (1.95x) in the centre of the frame, then moves between the places you give it (time, centre, size 1x–1.95x) or leaves the frame for full-screen graphics and comes back. The window grows, the face is never zoomed.</p>
+</div>
+
+<CatalogDetail
+  compositionId="speaker-circle"
+  compositionSrc="compositions/components/speaker-circle.html"
+  title="Speaker Circle"
+  variables={[]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":141}}
+  attribution={{"path":"registry/components/speaker-circle","tags":["circle","speaker","talking-head","picture-in-picture","recording","overlay","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/speaker-circle.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/speaker-circle.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/speaker-circle/speaker-circle.html"
+>
+
+<CatalogSlot slot="code">
+
+```html speaker-circle.html
+<!--
+  Speaker Circle – the speaker's recording in a round window over a vertical reel (1080x1920).
+  No outline. It opens large (1.95x, Ø780) in the centre of the frame (x 540, y 960) at 0 s, then
+  moves between the places you give it, 1x (Ø400) to 1.95x (Ø780), or leaves the frame (size 0)
+  for full-screen graphics. The picture is never stretched or zoomed: the window grows, not the face.
+
+  Usage:
+  1. Paste the style block and the script block below into the reel's <head>, before the reel's
+     own script: that script calls speakerCircle, and pasted after it check fails with
+     "speakerCircle is not defined".
+  2. Wrap the recording (its own timed clip, as always) in an untimed div with class="speaker-circle":
+       <div id="krug" class="speaker-circle">
+         <video id="a-roll" class="clip" src="assets/footage/rec.mp4" playsinline data-has-audio="true"
+                data-start="0" data-duration="<recording length>" data-track-index="0"></video>
+       </div>
+  3. In the reel's paused timeline, one line:
+       speakerCircle(tl, "#krug", "2.0|540|1150|1; 9.4|540|498|1; 14.7|0; 21.95|540|940|1.6");
+     Each place is time|x|y|size[|move seconds[|how]]: seconds on the reel's timeline, the circle's
+     centre in frame pixels, size 1–1.95 (0 = leaves the frame), the move length (default 0.6 s), and
+     how it gets there: a GSAP ease name for the move (default power3.inOut), or cut – the circle is
+     at its place on that frame, no move (the second half of a match cut; move seconds are ignored,
+     so leave them empty: "23.3|540|700|1.4||cut").
+     A leave is time|0: the circle shrinks and fades in 0.3 s. Under a flash, a wipe or any other
+     cover it leaves by cut instead, time|0|cut, on the second the cover peaks: a fading circle
+     under a cover reads as a grey veil ("2.06|0|cut" under a flash that peaks at 2.06).
+     Moves never overlap: each place starts after the previous move has finished (a leave
+     takes 0.3 s, a come-back 0.45 s, a cut none); a leave while the circle is already gone is
+     an error.
+     At rest the whole circle stays inside x 60–930, y 288–1360 (the reel's safe zone for graphics
+     and the circle); a place outside it, or a size outside 1–1.95, throws an error naming the place.
+  The circle moves with transforms on the wrapper (overlays.md: "move it with transforms on a
+  wrapper").
+-->
+
+<style>
+  .speaker-circle {
+    position: absolute;
+    left: 340px;
+    top: 760px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    overflow: hidden;
+    transform-origin: 50% 50%;
+    z-index: 1;
+  }
+  .speaker-circle > video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  window.speakerCircle = function (tl, sel, places) {
+    var ZONE = { x0: 60, x1: 930, y0: 288, y1: 1360 };
+    var list = String(places || "")
+      .split(";")
+      .map(function (p) {
+        return p.trim();
+      })
+      .filter(Boolean)
+      .map(function (p) {
+        var f = p.split("|").map(Number);
+        var leave = f.length <= 3 && f[1] === 0;
+        var how = (p.split("|")[leave ? 2 : 5] || "").trim();
+        var pl = {
+          at: f[0],
+          x: f[1],
+          y: f[2],
+          size: f.length === 2 || leave ? f[1] : f[3],
+          text: p,
+        };
+        pl.cut = how === "cut";
+        if (leave && how && !pl.cut)
+          throw new Error("speakerCircle: a leave is time|0 or time|0|cut in '" + p + "'");
+        pl.ease = how && !pl.cut ? how : "power3.inOut";
+        if (!(pl.at >= 0)) throw new Error("speakerCircle: bad time in '" + p + "'");
+        if (f.length >= 5 && !pl.cut && !(f[4] > 0))
+          throw new Error("speakerCircle: move seconds must be above 0 in '" + p + "'");
+        pl.dur = f.length >= 5 && !pl.cut ? f[4] : 0.6;
+        if (pl.size !== 0) {
+          var r = 200 * pl.size;
+          if (!(pl.size >= 1 && pl.size <= 1.95))
+            throw new Error("speakerCircle: size must be 1–1.95 or 0 in '" + p + "'");
+          if (
+            !(
+              pl.x - r >= ZONE.x0 &&
+              pl.x + r <= ZONE.x1 &&
+              pl.y - r >= ZONE.y0 &&
+              pl.y + r <= ZONE.y1
+            )
+          )
+            throw new Error(
+              "speakerCircle: circle leaves the safe zone x 60–930, y 288–1360 in '" + p + "'",
+            );
+        }
+        return pl;
+      })
+      .sort(function (a, b) {
+        return a.at - b.at;
+      });
+    // one move at a time: a place starts after the previous move ends (leave 0.3 s, come back 0.45 s)
+    var shownAt = true;
+    list.forEach(function (pl, k) {
+      if (pl.size === 0 && !shownAt)
+        throw new Error("speakerCircle: the circle is already gone at '" + pl.text + "'");
+      pl.len = pl.cut ? 0 : pl.size === 0 ? 0.3 : shownAt ? pl.dur : 0.45;
+      var prev = list[k - 1];
+      if (prev && pl.at < prev.at + prev.len)
+        throw new Error(
+          "speakerCircle: '" + pl.text + "' starts before '" + prev.text + "' has finished",
+        );
+      shownAt = pl.size !== 0;
+    });
+    // opens large in the centre of the frame (Mat's rule for every reel)
+    tl.set(sel, { x: 0, y: 0, scale: 1.95, opacity: 1 }, 0);
+    var shown = true;
+    list.forEach(function (pl) {
+      if (pl.size === 0) {
+        if (pl.cut) tl.set(sel, { opacity: 0 }, pl.at);
+        else tl.to(sel, { scale: "*=0.8", opacity: 0, duration: 0.3, ease: "power2.in" }, pl.at);
+        shown = false;
+        return;
+      }
+      var to = { x: pl.x - 540, y: pl.y - 960, scale: pl.size };
+      if (pl.cut) {
+        tl.set(sel, Object.assign({ opacity: 1 }, to), pl.at);
+        shown = true;
+      } else if (shown) {
+        tl.to(sel, Object.assign({ duration: pl.dur, ease: pl.ease }, to), pl.at);
+      } else {
+        tl.set(sel, { x: to.x, y: to.y, scale: pl.size * 0.8 }, pl.at);
+        tl.to(sel, { scale: pl.size, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, pl.at);
+        shown = true;
+      }
+    });
+  };
+</script>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add speaker-circle" item="speaker-circle" />
+
+That writes one file: `compositions/components/speaker-circle.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Paste it into your composition
+
+Open `compositions/components/speaker-circle.html` and copy what is inside into your own composition.
+The file opens with a comment header that walks you through it.
+
+A component has no size or duration of its own. It takes both from the composition
+you paste it into.
+
+{/* hf:generated-footer */}
+
+Tagged `circle` `speaker` `talking-head` `picture-in-picture` `recording` `overlay` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

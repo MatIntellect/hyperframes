@@ -1,6 +1,6 @@
 ---
-title: "Code Scroll To Line"
-description: "The camera scrolls a long file to bring a target line to center and spotlights it — for walking through real modules."
+title: "Code Scroll"
+description: "The editor scrolls a long file to bring one line to the centre and spotlights it. Code, language and file name are fields; colours of the github-dark theme; on the brand ground; holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -8,17 +8,17 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Code Scroll To Line</h1>
-  <p>The camera scrolls a long file to bring a target line to center and spotlights it — for walking through real modules.</p>
+  <h1>Code Scroll</h1>
+  <p>The editor scrolls a long file to bring one line to the centre and spotlights it. Code, language and file name are fields; colours of the github-dark theme; on the brand ground; holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/code-scroll.json"
   compositionId="code-scroll"
   compositionSrc="compositions/code-scroll.html"
-  title="Code Scroll To Line"
-  variables={[]}
-  meta={{"duration":6,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":1560}}
+  title="Code Scroll"
+  variables={[{"id":"code","type":"string","role":"content","label":"Code","description":"The code, newlines kept: up to 60 lines, a line up to 60 characters.","maxLength":3660,"default":"import { createClient } from \"./client\"\nimport { logger } from \"./logger\"\n\nconst RETRIES = 3\n\nexport async function fetchWithRetry(url, opts = {}) {\n  const client = createClient(opts)\n  let lastError = null\n\n  for (let attempt = 1; attempt <= RETRIES; attempt++) {\n    try {\n      const res = await client.get(url)\n      if (res.ok) return res.body\n      lastError = new Error(\"bad status \" + res.status)\n    } catch (err) {\n      lastError = err\n      logger.warn(\"attempt \" + attempt + \" failed\")\n    }\n    await sleep(attempt * 250)\n  }\n\n  throw lastError\n}"},{"id":"line","type":"string","role":"content","label":"Line","description":"Number of the line to bring forward (1 is the first line).","maxLength":3,"default":"12"},{"id":"lang","type":"enum","role":"content","label":"Language","description":"Language of the code, for the colours.","default":"js","options":[{"value":"js","label":"JavaScript"},{"value":"ts","label":"TypeScript"},{"value":"python","label":"Python"},{"value":"bash","label":"Bash"},{"value":"json","label":"JSON"}]},{"id":"filename","type":"string","role":"content","label":"File name","description":"Name in the window title bar.","maxLength":28,"default":"fetchWithRetry.js"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the code starts, 2 the block fades out (only when exit is fade). Empty keeps 0.45.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the last frame to the end of the mount; fade fades the whole block at cue 2, by default 2 s after the code is complete.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Code Animations","badge":"Stable","codeLines":702}}
   attribution={{"path":"registry/blocks/code-scroll","tags":["code","code-animation","scroll","developer"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/code-scroll/code-scroll.html"
@@ -28,12 +28,34 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html code-scroll.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id": "code", "type": "string", "role": "content", "label": "Code", "description": "The code, newlines kept: up to 60 lines, a line up to 60 characters.", "maxLength": 3660, "default": "import { createClient } from \"./client\"\nimport { logger } from \"./logger\"\n\nconst RETRIES = 3\n\nexport async function fetchWithRetry(url, opts = {}) {\n  const client = createClient(opts)\n  let lastError = null\n\n  for (let attempt = 1; attempt <= RETRIES; attempt++) {\n    try {\n      const res = await client.get(url)\n      if (res.ok) return res.body\n      lastError = new Error(\"bad status \" + res.status)\n    } catch (err) {\n      lastError = err\n      logger.warn(\"attempt \" + attempt + \" failed\")\n    }\n    await sleep(attempt * 250)\n  }\n\n  throw lastError\n}"},
+    {"id": "line", "type": "string", "role": "content", "label": "Line", "description": "Number of the line to bring forward (1 is the first line).", "maxLength": 3, "default": "12"},
+    {"id": "lang", "type": "enum", "role": "content", "label": "Language", "description": "Language of the code, for the colours.", "default": "js", "options": [{"value": "js", "label": "JavaScript"}, {"value": "ts", "label": "TypeScript"}, {"value": "python", "label": "Python"}, {"value": "bash", "label": "Bash"}, {"value": "json", "label": "JSON"}]},
+    {"id": "filename", "type": "string", "role": "content", "label": "File name", "description": "Name in the window title bar.", "maxLength": 28, "default": "fetchWithRetry.js"},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the code starts, 2 the block fades out (only when exit is fade). Empty keeps 0.45.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the last frame to the end of the mount; fade fades the whole block at cue 2, by default 2 s after the code is complete.", "default": "none", "options": [{"value": "none", "label": "Hold"}, {"value": "fade", "label": "Fade"}]}
+
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>Code Scroll To Line</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
     <style>
       * {
         margin: 0;
@@ -45,9 +67,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #05070b;
+        background: transparent;
       }
-      #root {
+      #kdscro-root {
         position: relative;
         width: 1920px;
         height: 1080px;
@@ -57,14 +79,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       .bg-field {
         position: absolute;
         inset: 0;
-        background: radial-gradient(1200px 700px at 50% 18%, #0e1726 0%, #070b12 55%, #05070b 100%);
+        background: radial-gradient(
+          1200px 700px at 50% 18%,
+          var(--surface, #18181a) 0%,
+          var(--bg, #0c1014) 70%
+        );
       }
       .bg-grid {
         position: absolute;
         inset: 0;
         background-image:
-          linear-gradient(rgba(88, 166, 255, 0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(88, 166, 255, 0.05) 1px, transparent 1px);
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
         background-size: 64px 64px;
         mask-image: radial-gradient(1100px 620px at 50% 42%, #000 0%, transparent 78%);
       }
@@ -77,12 +103,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         opacity: 0.5;
       }
       .bg-glow.a {
-        background: #1f6feb55;
+        background: color-mix(in srgb, var(--accent, #ff0000) 30%, transparent);
         left: -180px;
         top: -200px;
       }
       .bg-glow.b {
-        background: #2ea04355;
+        background: color-mix(in srgb, var(--muted, #8a8a90) 25%, transparent);
         right: -200px;
         bottom: -260px;
       }
@@ -90,7 +116,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         position: absolute;
         left: 50%;
         top: 50%;
-        transform: translate(-50%, -50%);
+        /* centred by GSAP (xPercent/yPercent in the entrance fromTo): a CSS transform is lost when
+           GSAP first reads it on a host the runtime keeps display:none */
         width: 1380px;
         height: 800px;
         background: #0b0f17;
@@ -254,14 +281,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         border-radius: 14px;
         opacity: 0;
       }
+      .filename {
+        font-size: 28px;
+      }
     </style>
   </head>
   <body>
     <div
-      id="root"
+      id="kdscro-root"
       data-composition-id="code-scroll"
       data-start="0"
-      data-duration="6"
+      data-duration="30"
       data-width="1920"
       data-height="1080"
     >
@@ -269,1116 +299,183 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       <div class="bg-grid" data-layout-ignore></div>
       <div class="bg-glow a" data-layout-ignore></div>
       <div class="bg-glow b" data-layout-ignore></div>
-      <div class="editor" id="editor" data-layout-ignore>
+      <div class="editor" id="kdscro-editor" data-layout-ignore>
         <div class="titlebar">
           <div class="dots">
             <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
           </div>
           <span class="filename"
-            ><span class="accent">fetchWithRetry.js</span> — Code Scroll To Line</span
+            ><span class="accent" id="kdscro-fname">fetchWithRetry.js</span></span
           >
         </div>
-        <div class="code-surface" id="surface"></div>
+        <div class="code-surface" id="kdscro-surface"></div>
       </div>
     </div>
     <script>
-      window.__TOKENS = {
-        scroll: {
-          lang: "js",
+      // Код – поле блока. Раскраска – Prism в момент загрузки, цвета родной темы github-dark (как у запечённых
+      // разработчиками токенов Shiki); кусочки двух версий кода сопоставляются по наибольшей общей
+      // последовательности, чтобы родные превращение и правка работали на любом коде
+      (function () {
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        var DEF = {
+          seq: "scroll",
+          codes: [
+            'import { createClient } from "./client"\nimport { logger } from "./logger"\n\nconst RETRIES = 3\n\nexport async function fetchWithRetry(url, opts = {}) {\n  const client = createClient(opts)\n  let lastError = null\n\n  for (let attempt = 1; attempt <= RETRIES; attempt++) {\n    try {\n      const res = await client.get(url)\n      if (res.ok) return res.body\n      lastError = new Error("bad status " + res.status)\n    } catch (err) {\n      lastError = err\n      logger.warn("attempt " + attempt + " failed")\n    }\n    await sleep(attempt * 250)\n  }\n\n  throw lastError\n}',
+          ],
+          fields: ["code"],
+          block: { id: "code-scroll", effect: "scroll", seq: "scroll", line: 12, duration: 6 },
+          start: 0.45,
+          exitAt: 6,
+          filename: "fetchWithRetry.js",
+          lineBase: 1,
+          line1: 12,
+        };
+        var LANGS = {
+          js: "javascript",
+          ts: "typescript",
+          python: "python",
+          bash: "bash",
+          json: "json",
+        };
+        var lang = LANGS[V.lang] ? V.lang : "js";
+        var COLORS = {
+          keyword: "#F97583",
+          operator: "#F97583",
+          function: "#B392F0",
+          "class-name": "#B392F0",
+          decorator: "#B392F0",
+          number: "#79B8FF",
+          boolean: "#79B8FF",
+          constant: "#79B8FF",
+          builtin: "#79B8FF",
+          property: "#79B8FF",
+          string: "#9ECBFF",
+          "template-string": "#9ECBFF",
+          char: "#9ECBFF",
+          regex: "#DBEDFF",
+          comment: "#6A737D",
+        };
+        var FG = "#E1E4E8";
+        function flat(list, type, out) {
+          list.forEach(function (t) {
+            if (typeof t === "string") out.push({ content: t, color: COLORS[type] || FG });
+            else if (Array.isArray(t.content)) flat(t.content, COLORS[t.type] ? t.type : type, out);
+            else flat([t.content], COLORS[t.type] ? t.type : type, out);
+          });
+          return out;
+        }
+        function tokens(code) {
+          var out = [];
+          flat(Prism.tokenize(code, Prism.languages[LANGS[lang]]), null, []).forEach(function (t) {
+            t.content.split(/(\n)/).forEach(function (part) {
+              if (part)
+                out.push({ content: part, color: part === "\n" ? FG : t.color, fontStyle: 0 });
+            });
+          });
+          return out;
+        }
+        function keyed(prev, cur, tag) {
+          // наибольшая общая последовательность по тексту кусочков: совпавшие берут ключ предыдущей версии
+          var n = prev.length,
+            m = cur.length,
+            dp = [];
+          for (var i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+          for (var i = n - 1; i >= 0; i--)
+            for (var j = m - 1; j >= 0; j--)
+              dp[i][j] =
+                prev[i].content === cur[j].content
+                  ? dp[i + 1][j + 1] + 1
+                  : Math.max(dp[i + 1][j], dp[i][j + 1]);
+          var i = 0,
+            j = 0;
+          while (i < n && j < m) {
+            if (prev[i].content === cur[j].content) {
+              cur[j].key = prev[i].key;
+              i++;
+              j++;
+            } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+            else j++;
+          }
+          cur.forEach(function (t, k) {
+            if (!t.key) t.key = tag + "-" + k;
+          });
+        }
+        var codes = DEF.codes.map(function (d, k) {
+          var v = V[DEF.fields[k]];
+          return typeof v === "string" && v.replace(/\s/g, "")
+            ? v.replace(/\r/g, "").replace(/\t/g, "  ")
+            : d;
+        });
+        var states = [];
+        codes.forEach(function (code, k) {
+          var tk = tokens(code);
+          if (k === 0)
+            tk.forEach(function (t, i) {
+              t.key = "s0-" + i;
+            });
+          else keyed(states[k - 1].tokens, tk, "s" + k);
+          states.push({ code: code, tokens: tk });
+        });
+        window.__TOKENS = {};
+        window.__TOKENS[DEF.seq] = {
+          lang: lang,
           theme: "github-dark",
           bg: "#24292e",
           fg: "#e1e4e8",
-          states: [
-            {
-              code: 'import { createClient } from "./client"\nimport { logger } from "./logger"\n\nconst RETRIES = 3\n\nexport async function fetchWithRetry(url, opts = {}) {\n  const client = createClient(opts)\n  let lastError = null\n\n  for (let attempt = 1; attempt <= RETRIES; attempt++) {\n    try {\n      const res = await client.get(url)\n      if (res.ok) return res.body\n      lastError = new Error("bad status " + res.status)\n    } catch (err) {\n      lastError = err\n      logger.warn("attempt " + attempt + " failed")\n    }\n    await sleep(attempt * 250)\n  }\n\n  throw lastError\n}',
-              tokens: [
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-0",
-                  content: "import",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-1",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-2",
-                  content: "{ createClient }",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-3",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-4",
-                  content: "from",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-5",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-6",
-                  content: '"./client"',
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-7",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-8",
-                  content: "import",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-9",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-10",
-                  content: "{ logger }",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-11",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-12",
-                  content: "from",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-13",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-14",
-                  content: '"./logger"',
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-15",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-16",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-17",
-                  content: "const",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-18",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-19",
-                  content: "RETRIES",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-20",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-21",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-22",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-23",
-                  content: "3",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-24",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-25",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-26",
-                  content: "export",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-27",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-28",
-                  content: "async",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-29",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-30",
-                  content: "function",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-31",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-32",
-                  content: "fetchWithRetry",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-33",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-34",
-                  content: "url",
-                  color: "#FFAB70",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-35",
-                  content: ",",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-36",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-37",
-                  content: "opts",
-                  color: "#FFAB70",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-38",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-39",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-40",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-41",
-                  content: "{}) {",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-42",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-43",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-44",
-                  content: "const",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-45",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-46",
-                  content: "client",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-47",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-48",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-49",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-50",
-                  content: "createClient",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-51",
-                  content: "(opts)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-52",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-53",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-54",
-                  content: "let",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-55",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-56",
-                  content: "lastError",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-57",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-58",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-59",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-60",
-                  content: "null",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-61",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-62",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-63",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-64",
-                  content: "for",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-65",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-66",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-67",
-                  content: "let",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-68",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-69",
-                  content: "attempt",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-70",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-71",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-72",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-73",
-                  content: "1",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-74",
-                  content: "; attempt",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-75",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-76",
-                  content: "<=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-77",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-78",
-                  content: "RETRIES",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-79",
-                  content: "; attempt",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-80",
-                  content: "++",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-81",
-                  content: ") {",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-82",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-83",
-                  content: "    ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-84",
-                  content: "try",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-85",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-86",
-                  content: "{",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-87",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-88",
-                  content: "      ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-89",
-                  content: "const",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-90",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-91",
-                  content: "res",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-92",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-93",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-94",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-95",
-                  content: "await",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-96",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-97",
-                  content: "client.",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-98",
-                  content: "get",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-99",
-                  content: "(url)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-100",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-101",
-                  content: "      ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-102",
-                  content: "if",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-103",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-104",
-                  content: "(res.ok)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-105",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-106",
-                  content: "return",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-107",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-108",
-                  content: "res.body",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-109",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-110",
-                  content: "      ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-111",
-                  content: "lastError",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-112",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-113",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-114",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-115",
-                  content: "new",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-116",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-117",
-                  content: "Error",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-118",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-119",
-                  content: '"bad status "',
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-120",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-121",
-                  content: "+",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-122",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-123",
-                  content: "res.status)",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-124",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-125",
-                  content: "    ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-126",
-                  content: "}",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-127",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-128",
-                  content: "catch",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-129",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-130",
-                  content: "(err) {",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-131",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-132",
-                  content: "      ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-133",
-                  content: "lastError",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-134",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-135",
-                  content: "=",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-136",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-137",
-                  content: "err",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-138",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-139",
-                  content: "      ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-140",
-                  content: "logger.",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-141",
-                  content: "warn",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-142",
-                  content: "(",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-143",
-                  content: '"attempt "',
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-144",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-145",
-                  content: "+",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-146",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-147",
-                  content: "attempt",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-148",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-149",
-                  content: "+",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-150",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-151",
-                  content: '" failed"',
-                  color: "#9ECBFF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-152",
-                  content: ")",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-153",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-154",
-                  content: "    ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-155",
-                  content: "}",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-156",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-157",
-                  content: "    ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-158",
-                  content: "await",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-159",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-160",
-                  content: "sleep",
-                  color: "#B392F0",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-161",
-                  content: "(attempt",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-162",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-163",
-                  content: "*",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-164",
-                  content: " ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-165",
-                  content: "250",
-                  color: "#79B8FF",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-166",
-                  content: ")",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-167",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-168",
-                  content: "  ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-169",
-                  content: "}",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-170",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-171",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-172",
-                  content: "  ",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-173",
-                  content: "throw",
-                  color: "#F97583",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-174",
-                  content: " ",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-175",
-                  content: "lastError",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-176",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-177",
-                  content: "}",
-                  color: "#E1E4E8",
-                  fontStyle: 0,
-                },
-                {
-                  key: "6U7qGxh2CDhvI0ceuM27xH3XqTO366G3BCJIpOE3Ez8-178",
-                  content: "\n",
-                  color: "#e1e4e8",
-                  fontStyle: 0,
-                },
-              ],
-            },
-          ],
-        },
-      };
-      window.__BLOCK = {
-        id: "code-scroll",
-        effect: "scroll",
-        seq: "scroll",
-        line: 12,
-        duration: 6,
-      };
+          states: states,
+        };
+        var line = parseInt(V.line, 10);
+        window.__BLOCK = DEF.block;
+        window.__BLOCK.id = "code-scroll";
+        if (DEF.block.line)
+          window.__BLOCK.line = (line >= 1 ? line : DEF.line1) - (1 - DEF.lineBase);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        window.__BLOCK.start = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : DEF.start;
+        window.__kodExit = function (tl) {
+          if (V.exit !== "fade") return;
+          // default: 2 s after the last move of the content (the pad to the mount length is not content)
+          var end = 0;
+          tl.getChildren(false, true, true).forEach(function (c) {
+            if (!(c.startTime() === 0 && c.duration() >= tl.duration() - 0.001))
+              end = Math.max(end, c.endTime());
+          });
+          tl.to(
+            document.getElementById("kdscro-root"),
+            { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+            isFinite(cues[1]) ? cues[1] : Math.max(DEF.exitAt, end + 2),
+          );
+        };
+        var root = document.getElementById("kdscro-root");
+        // своя графика сцены – из меток темы: фон и кромка растворения
+        var cs = getComputedStyle(root);
+        window.__kodBg = cs.getPropertyValue("--bg").trim() || "#0c1014";
+        var probe = document.createElement("i");
+        probe.style.color = cs.getPropertyValue("--accent").trim() || "#ff0000";
+        root.appendChild(probe);
+        window.__kodAccent = getComputedStyle(probe)
+          .color.match(/[\d.]+/g)
+          .slice(0, 3)
+          .map(function (c) {
+            return (Number(c) / 255).toFixed(3);
+          })
+          .join(",");
+        window.__kodAccentCss = getComputedStyle(probe).color;
+        probe.remove();
+
+        var fname = document.getElementById("kdscro-fname");
+        if (fname)
+          fname.textContent =
+            typeof V.filename === "string" && V.filename.trim() ? V.filename.trim() : DEF.filename;
+      })();
     </script>
+
     <script>
       // hf-code-anim.js — self-contained code-animation engine for HyperFrames registry blocks.
       //
@@ -1421,7 +518,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             keyToEl.set(t.key, span);
           }
           var last = codeEl.lastChild;
-          if (last && last.className === "line" && last.children.length === 0)
+          if (
+            last &&
+            last !== codeEl.firstChild &&
+            last.className === "line" &&
+            last.children.length === 0
+          )
             codeEl.removeChild(last);
           return keyToEl;
         }
@@ -1516,25 +618,50 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           renderState(code, state);
           var lines = code.querySelectorAll(".line");
           fillGutter(parts.gutter, lines.length);
-          var surfRect = surface.getBoundingClientRect();
           var idx = Math.max(0, Math.min(lines.length - 1, targetLine - 1));
-          var lr = lines[idx].getBoundingClientRect();
-          var lineCenter = lr.top + lr.height / 2 - surfRect.top;
-          var dy = surfRect.height * 0.5 - lineCenter;
+          // geometry comes from computed styles, not client rects or offsets: the runtime keeps a
+          // host that starts later display:none while this runs, where layout reads 0
+          var edCs = getComputedStyle(surface.parentElement);
+          var barCs = getComputedStyle(surface.parentElement.querySelector(".titlebar"));
+          var codeCs = getComputedStyle(code);
+          var lineCs = getComputedStyle(lines[idx]);
+          var surfH =
+            parseFloat(edCs.height) -
+            parseFloat(edCs.borderTopWidth) -
+            parseFloat(edCs.borderBottomWidth) -
+            parseFloat(barCs.height);
+          var LH = Math.max(parseFloat(lineCs.lineHeight) || 0, parseFloat(lineCs.minHeight) || 0);
+          var pad = parseFloat(codeCs.top);
+          var lineCenter = pad + parseFloat(codeCs.paddingTop) + idx * LH + LH / 2;
+          // Scroll by whole rows, as an editor does: the target line as near the middle as the
+          // row grid allows, the top row at rest flush with the window's top edge (not cut by
+          // the title bar), never above line 1 or past the last row; the sliver under the last
+          // whole row is clipped, so no row rests half-cut at the bottom edge.
+          var rows = Math.floor(surfH / LH);
+          var n = Math.round((lineCenter - surfH * 0.5 - pad) / LH);
+          n = Math.max(0, Math.min(Math.max(0, lines.length - rows), n));
+          var dy = -pad - n * LH;
+          surface.style.clipPath = "inset(0 0 " + (surfH - rows * LH) + "px 0)";
+          // the box is placed by layout inside its line: 8 px into the gutter side, flush with the
+          // line's right end so the code's right padding keeps it clear of the window edge
           var box = document.createElement("div");
           box.className = "hl-box";
-          box.style.left = lines[idx].offsetLeft - 8 + "px";
-          box.style.top = lines[idx].offsetTop - 1 + "px";
-          box.style.width = lr.width + 18 + "px";
-          box.style.height = lr.height + 2 + "px";
-          code.insertBefore(box, code.firstChild);
+          box.style.left = "-8px";
+          box.style.right = "0";
+          box.style.top = "-1px";
+          box.style.bottom = "-1px";
+          box.style.zIndex = "-1";
+          lines[idx].insertBefore(box, lines[idx].firstChild);
           tl.set(parts.scene, { opacity: 0 }, 0);
           tl.to(parts.scene, { opacity: 1, duration: FADE, ease: "power1.out" }, start);
           tl.set(box, { opacity: 0 }, 0);
           var at = start + FADE + 0.35;
+          // the start rests on the same row grid as the end (the nearest whole row at or below the
+          // natural top): with the 28 px top it left the clip cutting the last row in half before the scroll
+          var y0 = Math.ceil(pad / LH) * LH - pad;
           tl.fromTo(
             [code, parts.gutter],
-            { y: 0 },
+            { y: y0 },
             { y: dy, duration: SCROLL, ease: "power2.inOut" },
             at,
           );
@@ -1552,15 +679,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         }
 
         function buildEffect(tl, surface, spec) {
-          var start = 0.45;
+          var start = window.__BLOCK.start;
           var seq = T[spec.seq];
           if (spec.effect === "scroll") scroll(tl, surface, seq.states[0], start, spec.line || 1);
         }
 
         function go() {
           var spec = window.__BLOCK;
-          var surface = document.getElementById("surface");
-          var root = document.getElementById("root");
+          var surface = document.getElementById("kdscro-surface");
+          var root = document.getElementById("kdscro-root");
           window.__timelines = window.__timelines || {};
           var tl = gsap.timeline({ paused: true });
           // Build inside fonts.ready (glyph metrics must be final), then register.
@@ -1570,10 +697,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           // would be nested empty and never re-nested → blank render when used as
           // a sub-composition. See the contract in engine frameCapture.ts.
           document.fonts.ready.then(function () {
-            tl.from("#editor", { opacity: 0, scale: 0.985, duration: 0.5, ease: "power2.out" }, 0);
+            // GSAP owns the whole editor transform, centring included (lint gsap_css_transform_conflict)
+            tl.fromTo(
+              "#kdscro-editor",
+              { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.985 },
+              {
+                xPercent: -50,
+                yPercent: -50,
+                opacity: 1,
+                scale: 1,
+                duration: 0.5,
+                ease: "power2.out",
+              },
+              0,
+            );
+
             buildEffect(tl, surface, spec);
             var dur = parseFloat(root.dataset.duration) || tl.duration();
             tl.to({}, { duration: dur }, 0); // pad to full composition length
+            window.__kodExit(tl);
             window.__timelines["code-scroll"] = tl; // register AFTER setup completes
             if (typeof window.__hfForceTimelineRebind === "function") {
               window.__hfForceTimelineRebind(); // re-nest now that we are populated
@@ -1605,14 +747,14 @@ That writes one file: `compositions/code-scroll.html`.
 
 ## Add it to your video
 
-It runs for 6 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="code-scroll"
   data-composition-src="compositions/code-scroll.html"
   data-start="0"
-  data-duration="6"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

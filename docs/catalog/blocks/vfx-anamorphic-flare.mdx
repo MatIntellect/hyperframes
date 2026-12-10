@@ -1,6 +1,6 @@
 ---
 title: "Anamorphic Streak Flare"
-description: "A drifting field of bright points, each one throwing the long horizontal blue-violet streak a real anamorphic cinema lens produces. Built from the measured filter constants: a 0.3 high-pass, 80 horizontal taps at quarter resolution, a samples/3 gain and a 0x7a8aff tint."
+description: "Anamorphic light background: points of light in the brand red and white drift slowly, each throwing a long horizontal lens streak over the theme ground, brightest mid-way. Point colours, their share, streak tint, ground, intensity, threshold, streak length, bloom, drift and point count are variables; drifts or fades."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Anamorphic Streak Flare</h1>
-  <p>A drifting field of bright points, each one throwing the long horizontal blue-violet streak a real anamorphic cinema lens produces. Built from the measured filter constants: a 0.3 high-pass, 80 horizontal taps at quarter resolution, a samples/3 gain and a 0x7a8aff tint.</p>
+  <p>Anamorphic light background: points of light in the brand red and white drift slowly, each throwing a long horizontal lens streak over the theme ground, brightest mid-way. Point colours, their share, streak tint, ground, intensity, threshold, streak length, bloom, drift and point count are variables; drifts or fades.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="vfx-anamorphic-flare"
   compositionSrc="compositions/vfx-anamorphic-flare.html"
   title="Anamorphic Streak Flare"
-  variables={[{"id":"intensity","type":"number","label":"Streak intensity","default":5,"min":0,"max":20,"step":0.1},{"id":"threshold","type":"number","label":"High-pass threshold","default":0.3,"min":0,"max":1,"step":0.01},{"id":"streakLength","type":"number","label":"Streak length gain","default":1,"min":0.1,"max":6,"step":0.05},{"id":"tint","type":"color","label":"Streak tint","default":"#7a8aff"},{"id":"bloomRadius","type":"number","label":"Bloom radius","default":0,"min":0,"max":80,"step":1,"unit":"px"},{"id":"timeScale","type":"number","label":"Drift rate","default":0.5,"min":0,"max":3,"step":0.05},{"id":"emitters","type":"number","label":"Emitter count","default":140,"min":1,"max":400,"step":1},{"id":"backdrop","type":"color","label":"Backdrop","default":"#04040a"}]}
-  meta={{"duration":10,"width":1920,"height":1080,"category":"Showcases","badge":"Experimental","codeLines":372}}
-  attribution={{"path":"registry/blocks/vfx-anamorphic-flare","tags":["vfx","background","showcase","optical","canvas"]}}
+  variables={[{"id":"color1","type":"color","role":"style","label":"Main colour","description":"Colour of most light points. Empty takes the theme accent.","default":""},{"id":"color2","type":"color","role":"style","label":"Second colour","description":"Colour of the other light points. Empty takes the theme text colour.","default":""},{"id":"share","type":"number","role":"style","label":"Main colour share","description":"Share of points in the main colour.","default":0.7,"min":0,"max":1,"step":0.05},{"id":"tint","type":"color","role":"style","label":"Streak tint","description":"Tint multiplied into the horizontal streaks. Empty takes the theme text colour (streaks keep the point colour).","default":""},{"id":"backdrop","type":"color","role":"style","label":"Backdrop","description":"Ground colour. Empty takes the theme background.","default":""},{"id":"intensity","type":"number","role":"style","label":"Streak intensity","default":5,"min":0,"max":20,"step":0.1},{"id":"threshold","type":"number","role":"style","label":"High-pass threshold","default":0.3,"min":0,"max":1,"step":0.01},{"id":"streakLength","type":"number","role":"style","label":"Streak length gain","default":1,"min":0.1,"max":6,"step":0.05},{"id":"bloomRadius","type":"number","role":"style","label":"Bloom radius","default":0,"min":0,"max":80,"step":1,"unit":"px"},{"id":"timeScale","type":"number","role":"style","label":"Drift rate","default":0.5,"min":0,"max":3,"step":0.05},{"id":"emitters","type":"number","role":"style","label":"Emitter count","description":"Points per 1920x1080; scaled to the stage area.","default":140,"min":1,"max":400,"step":1},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the block fades out (only when exit is fade). The points drift for the whole mount, brightest around 5 s. Empty keeps 10.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps drifting to the end of the mount; fade fades the block out.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":365}}
+  attribution={{"path":"registry/blocks/vfx-anamorphic-flare","tags":["background","light","flare","streak","ambient"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/vfx-anamorphic-flare/vfx-anamorphic-flare.html"
 >
@@ -28,11 +28,27 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html vfx-anamorphic-flare.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "color1", "type": "color", "role": "style", "label": "Main colour", "description": "Colour of most light points. Empty takes the theme accent.", "default": "" },
+    { "id": "color2", "type": "color", "role": "style", "label": "Second colour", "description": "Colour of the other light points. Empty takes the theme text colour.", "default": "" },
+    { "id": "share", "type": "number", "role": "style", "label": "Main colour share", "description": "Share of points in the main colour.", "default": 0.7, "min": 0, "max": 1, "step": 0.05 },
+    { "id": "tint", "type": "color", "role": "style", "label": "Streak tint", "description": "Tint multiplied into the horizontal streaks. Empty takes the theme text colour (streaks keep the point colour).", "default": "" },
+    { "id": "backdrop", "type": "color", "role": "style", "label": "Backdrop", "description": "Ground colour. Empty takes the theme background.", "default": "" },
+    { "id": "intensity", "type": "number", "role": "style", "label": "Streak intensity", "default": 5, "min": 0, "max": 20, "step": 0.1 },
+    { "id": "threshold", "type": "number", "role": "style", "label": "High-pass threshold", "default": 0.3, "min": 0, "max": 1, "step": 0.01 },
+    { "id": "streakLength", "type": "number", "role": "style", "label": "Streak length gain", "default": 1, "min": 0.1, "max": 6, "step": 0.05 },
+    { "id": "bloomRadius", "type": "number", "role": "style", "label": "Bloom radius", "default": 0, "min": 0, "max": 80, "step": 1, "unit": "px" },
+    { "id": "timeScale", "type": "number", "role": "style", "label": "Drift rate", "default": 0.5, "min": 0, "max": 3, "step": 0.05 },
+    { "id": "emitters", "type": "number", "role": "style", "label": "Emitter count", "description": "Points per 1920x1080; scaled to the stage area.", "default": 140, "min": 1, "max": 400, "step": 1 },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the block fades out (only when exit is fade). The points drift for the whole mount, brightest around 5 s. Empty keeps 10.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none keeps drifting to the end of the mount; fade fades the block out.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Anamorphic Streak Flare</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       *,
@@ -42,78 +58,59 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #000;
+        width: 1920px;
+        height: 1080px;
+        background: transparent;
         overflow: hidden;
       }
-      #af-root {
+      #afl-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
       }
-      #af-canvas {
+      #afl-frame {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      
+      #afl-canvas {
         position: absolute;
         top: 0;
         left: 0;
-        width: 1920px;
-        height: 1080px;
       }
     </style>
   </head>
   <body>
-    <div
-      id="af-root"
-      data-composition-id="vfx-anamorphic-flare"
-      data-root="true"
-      data-width="1920"
-      data-height="1080"
-      data-start="0"
-      data-duration="10"
-      data-composition-variables='[
-        {"id":"intensity","type":"number","label":"Streak intensity","default":5,"min":0,"max":20,"step":0.1},
-        {"id":"threshold","type":"number","label":"High-pass threshold","default":0.3,"min":0,"max":1,"step":0.01},
-        {"id":"streakLength","type":"number","label":"Streak length gain","default":1,"min":0.1,"max":6,"step":0.05},
-        {"id":"tint","type":"color","label":"Streak tint","default":"#7a8aff"},
-        {"id":"bloomRadius","type":"number","label":"Bloom radius","default":0,"min":0,"max":80,"step":1,"unit":"px"},
-        {"id":"timeScale","type":"number","label":"Drift rate","default":0.5,"min":0,"max":3,"step":0.05},
-        {"id":"emitters","type":"number","label":"Emitter count","default":140,"min":1,"max":400,"step":1},
-        {"id":"backdrop","type":"color","label":"Backdrop","default":"#04040a"}
-      ]'
-    >
-      <canvas id="af-canvas" width="1920" height="1080"></canvas>
-
-      <!-- Driver clip: gives HyperFrames a timed element to own on track 0. -->
-      <div
-        id="af-drv"
-        class="clip"
-        data-start="0"
-        data-duration="10"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
+    <div id="afl-root" data-composition-id="vfx-anamorphic-flare" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="afl-frame">
+        <canvas id="afl-canvas" width="1920" height="1080"></canvas>
+      </div>
     </div>
-
     <script>
       (function () {
         var DUR = 10;
         var W = 1920;
         var H = 1080;
-
-        var root = document.getElementById("af-root");
-        var V = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+        var root = document.getElementById("afl-root"),
+          frame = document.getElementById("afl-frame");
+        var V = (window.__hyperframes && typeof window.__hyperframes.getVariables === "function" && window.__hyperframes.getVariables()) || {};
+        
+        var cv = document.getElementById("afl-canvas");
+        cv.width = W;
+        cv.height = H;
+        cv.style.width = W + "px";
+        cv.style.height = H + "px";
         var CS = getComputedStyle(root);
-
-        // A declared variable reaches CSS as a custom property on the root.
-        // Read that first so a host stylesheet can retheme the block, then
-        // fall back to the declared value. Both the namespaced and the bare
-        // property name are probed: which one the runtime emits has changed
-        // across versions, and the block should not care.
+        function tok(n, d) {
+          return CS.getPropertyValue(n).trim() || d;
+        }
         function raw(id) {
           var slug = id.toLowerCase();
-          var css =
-            CS.getPropertyValue("--hf-var-" + slug).trim() ||
-            CS.getPropertyValue("--" + slug).trim();
+          var css = CS.getPropertyValue("--hf-var-" + slug).trim() || CS.getPropertyValue("--" + slug).trim();
           return css !== "" ? css : V[id];
         }
         function num(id, fallback) {
@@ -124,31 +121,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var s = raw(id);
           return typeof s === "string" && s !== "" ? s : fallback;
         }
-
-        // ---------------------------------------------------------------
-        // Measured constants.
-        //
-        // Read from the three.js anamorphic post-processing example (MIT),
-        // cross-checked against a live capture of that demo's own GUI:
-        //
-        //   tint 0x7a8aff, threshold 0.3, intensity 5, bloom radius 0,
-        //   samples 80, time scale 0.5, resolution scale 0.25.
-        //
-        // The filter walks samples/2 taps in each direction HORIZONTALLY
-        // only, weights each tap by 1 - |i| / halfSamples (a tent), and
-        // normalises the sum by samples / 3.0. Dividing by samples/3 rather
-        // than by the weight sum is deliberate: it is a gain above 1, not
-        // an average, which is why a dim highlight still throws a readable
-        // streak.
-        //
-        // This implementation evaluates that convolution in closed form
-        // instead of running the 80-tap loop. For a small bright source the
-        // tent-weighted horizontal blur has an exact analytic result: the
-        // tent itself, centred on the source. So one horizontal gradient
-        // per highlight is the same arithmetic the loop would perform, at
-        // a fraction of the cost, and with no dependence on WebGL surviving
-        // seek capture.
-        // ---------------------------------------------------------------
+        // любой цвет CSS (поле, токен темы) → доли 0..1
+        function toRgb(c) {
+          var i = document.createElement("i");
+          i.style.color = c;
+          frame.appendChild(i);
+          var m = (getComputedStyle(i).color.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(function (v) {
+            return Number(v) / 255;
+          });
+          i.remove();
+          return m;
+        }
         var SAMPLES = 80;
         var HALF_SAMPLES = SAMPLES / 2; // 40 taps each side
         var RES_SCALE = 0.25; // the streak buffer runs at quarter resolution
@@ -165,9 +148,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var STREAK_LEN = num("streakLength", 1);
         var BLOOM_R = num("bloomRadius", 0);
         var TIME_SCALE = num("timeScale", 0.5);
-        var COUNT = Math.max(1, Math.round(num("emitters", 140)));
-        var BACKDROP = str("backdrop", "#04040a");
-        var TINT = hexRgb(str("tint", "#7a8aff"), [0.478, 0.541, 1.0]);
+        // число точек – по площади сцены (у разработчиков 140 на 1920x1080)
+        var COUNT = Math.max(1, Math.round((num("emitters", 140) * W * H) / (1920 * 1080)));
+        var BACKDROP = str("backdrop", tok("--bg", "#0c1014"));
+        var TINT = toRgb(str("tint", tok("--fg", "#f2f2f2")));
+        var C1 = toRgb(str("color1", tok("--accent", "#ff0000"))),
+          C2 = toRgb(str("color2", tok("--fg", "#f2f2f2")));
+        var SHARE = Math.min(1, Math.max(0, num("share", 0.7)));
+        // цвет точки: доля SHARE – первый цвет, остальные – второй (у разработчиков – случайный оттенок радуги)
+        function tone(e, v) {
+          var c = e.mix < SHARE ? C1 : C2;
+          return [c[0] * v, c[1] * v, c[2] * v];
+        }
 
         function hexRgb(hex, fallback) {
           var m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
@@ -238,13 +230,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             h: rng() * 360,
             s: 0.62 + rng() * 0.38,
             v: 0.7 + rng() * 0.3,
+            mix: rng(),
             fb: 0.03 + rng() * 0.09,
             pb: rng(),
           });
         }
 
         var TAU = Math.PI * 2;
-        var canvas = document.getElementById("af-canvas");
+        var canvas = document.getElementById("afl-canvas");
         var ctx = canvas.getContext("2d");
 
         // Streaks are accumulated in a quarter-resolution buffer, matching
@@ -299,7 +292,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             x = e.x0 + e.ax * Math.sin(TAU * (e.fx * tau + e.px));
             y = e.y0 + e.ay * Math.sin(TAU * (e.fy * tau + e.py));
             bright = e.v * (0.62 + 0.38 * Math.sin(TAU * (e.fb * tau + e.pb)));
-            col = hsv(e.h, e.s, Math.max(0, bright));
+            col = tone(e, Math.max(0, bright));
 
             // High pass, then tint, exactly as the reference filter does:
             // max(colour - threshold, 0) * tint. Below threshold there is no
@@ -348,7 +341,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             x = e.x0 + e.ax * Math.sin(TAU * (e.fx * tau + e.px));
             y = e.y0 + e.ay * Math.sin(TAU * (e.fy * tau + e.py));
             bright = e.v * (0.62 + 0.38 * Math.sin(TAU * (e.fb * tau + e.pb)));
-            col = hsv(e.h, e.s, Math.max(0, bright));
+            col = tone(e, Math.max(0, bright));
 
             if (BLOOM_R > 0) {
               var br = e.r + BLOOM_R;
@@ -372,15 +365,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
         }
 
-        window.__timelines = window.__timelines || {};
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var exit = V.exit === "fade" ? "fade" : "none";
         var tl = gsap.timeline({ paused: true });
-
-        // The canvas is repainted from a property SETTER, not from a
-        // timeline onUpdate callback: gsap suppresses events on seek(), so a
-        // callback-driven canvas silently freezes on frame 0 under any
-        // consumer that scrubs. Tweened values are written on every render,
-        // suppressed or not, so the setter fires on seek and hands us the
-        // frame time directly.
         var driver = { _t: 0 };
         Object.defineProperty(driver, "t", {
           get: function () {
@@ -391,9 +382,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             draw(v);
           },
         });
-        tl.to(driver, { t: DUR, duration: DUR, ease: "none" }, 0);
+        // точки плывут всю длину блока; яркость – по родной дуге первых 10 с, дальше ровная
+        tl.to(driver, { t: 30, duration: 30, ease: "none" }, 0);
+        if (exit === "fade") tl.to(frame, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[0]) && cues[0] > 0 ? cues[0] : DUR);
+        window.__timelines = window.__timelines || {};
         window.__timelines["vfx-anamorphic-flare"] = tl;
-
         draw(0);
       })();
     </script>
@@ -417,14 +410,14 @@ That writes one file: `compositions/vfx-anamorphic-flare.html`.
 
 ## Add it to your video
 
-It runs for 10 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="vfx-anamorphic-flare"
   data-composition-src="compositions/vfx-anamorphic-flare.html"
   data-start="0"
-  data-duration="10"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -434,49 +427,9 @@ It runs for 10 seconds at 1920×1080. Paste this into your composition:
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
 
-## Change how it looks
-
-Set these CSS variables on the block:
-
-- `--intensity` — Streak intensity. Defaults to `5`.
-- `--threshold` — High-pass threshold. Defaults to `0.3`.
-- `--streaklength` — Streak length gain. Defaults to `1`.
-- `--tint` — Streak tint. Defaults to `#7a8aff`.
-- `--bloomradius` — Bloom radius. Defaults to `0`.
-- `--timescale` — Drift rate. Defaults to `0.5`.
-- `--emitters` — Emitter count. Defaults to `140`.
-- `--backdrop` — Backdrop. Defaults to `#04040a`.
-
-## Variables
-
-Every one of these has a default, so the piece works untouched. Set the ones you
-want to change on the element:
-
-| Variable | Default | Accepts | What it does |
-| --- | --- | --- | --- |
-| `intensity` | `5` | 0 to 20, step 0.1 |  |
-| `threshold` | `0.3` | 0 to 1, step 0.01 |  |
-| `streakLength` | `1` | 0.1 to 6, step 0.05 |  |
-| `tint` | `#7a8aff` | color |  |
-| `bloomRadius` | `0` | 0px to 80px, step 1px |  |
-| `timeScale` | `0.5` | 0 to 3, step 0.05 |  |
-| `emitters` | `140` | 1 to 400, step 1 |  |
-| `backdrop` | `#04040a` | color |  |
-
-Set them with `data-variable-values` on the element that mounts it. These are the
-defaults, so this behaves exactly like the preview above until you change one:
-
-```html wrap
-<div
-  data-composition-id="vfx-anamorphic-flare"
-  data-composition-src="compositions/vfx-anamorphic-flare.html"
-  data-variable-values='{"intensity":5,"threshold":0.3,"streakLength":1,"tint":"#7a8aff","bloomRadius":0,"timeScale":0.5,"emitters":140,"backdrop":"#04040a"}'
-></div>
-```
-
 {/* hf:generated-footer */}
 
-Tagged `vfx` `background` `showcase` `optical` `canvas`.
+Tagged `background` `light` `flare` `streak` `ambient`.
 
 ## Related topics
 

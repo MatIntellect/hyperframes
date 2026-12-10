@@ -1,6 +1,6 @@
 ---
 title: "Camera Scan Gate"
-description: "A camera and QR recognition moment with a viewfinder sweep, bracket lock, confirmation pulse, and verified next beat."
+description: "Camera scan gate for vertical reels: a viewfinder sweeps once, its four corner brackets tighten onto the target, then a pulse, check flash and a Montserrat confirmation chip lock it in. Scan line, brackets and glow ride the reel's brand red; the label and sweep speed are fields. Sized for the 780 px graphics field."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Camera Scan Gate</h1>
-  <p>A camera and QR recognition moment with a viewfinder sweep, bracket lock, confirmation pulse, and verified next beat.</p>
+  <p>Camera scan gate for vertical reels: a viewfinder sweeps once, its four corner brackets tighten onto the target, then a pulse, check flash and a Montserrat confirmation chip lock it in. Scan line, brackets and glow ride the reel's brand red; the label and sweep speed are fields. Sized for the 780 px graphics field.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="camera-scan-gate"
   compositionSrc="compositions/components/camera-scan-gate.html"
   title="Camera Scan Gate"
-  variables={[{"id":"scanColor","type":"string","role":"style","label":"Scan color","description":"Any CSS color value used by the scan line and recognition glow.","default":"var(--brand)"},{"id":"targetLabel","type":"string","role":"content","label":"Target label","description":"Confirmation label revealed at recognition lock. Blank hides the line.","default":"Verified"},{"id":"sweepSpeed","type":"number","role":"timing","label":"Sweep speed","description":"Speed multiplier for the scan sweep phase only.","default":1,"min":0.8,"max":1.6,"step":0.1,"unit":"x"}]}
-  meta={{"category":"Camera","badge":"Stable","codeLines":522}}
-  attribution={{"path":"registry/components/camera-scan-gate","tags":["prop","ui-props","camera","qr","scan","recognition","interaction","demonstrate"]}}
+  variables={[{"id":"targetLabel","type":"string","role":"content","label":"Target label","description":"Confirmation label revealed at recognition lock. Blank hides the line.","default":"Проверено","maxLength":16},{"id":"sweepSpeed","type":"number","role":"timing","label":"Sweep speed","description":"Speed multiplier for the scan sweep phase only.","default":1,"min":0.8,"max":1.6,"step":0.1,"unit":"x"}]}
+  meta={{"category":"Camera","badge":"Stable","codeLines":559}}
+  attribution={{"path":"registry/components/camera-scan-gate","tags":["prop","ui-props","camera","qr","scan","recognition","interaction","demonstrate","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/camera-scan-gate/camera-scan-gate.html"
 >
@@ -44,9 +44,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   it for passive camera decoration or a generic loading state.
 
   Variables (declared in data-composition-variables below):
-    - scanColor (string, default "var(--brand)"): any CSS color value used by
-      the scan line, lock brackets, and confirmation glow.
-    - targetLabel (string, default "Verified"): label revealed at lock. Empty
+    - targetLabel (string, default "Проверено"): label revealed at lock. Empty
       string hides the label line entirely.
     - sweepSpeed (number, default 1, range 0.8 to 1.6): scan sweep speed only.
       It changes the sweep start while its landing sync point stays fixed.
@@ -84,8 +82,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <html
   lang="en"
   data-composition-variables='[
-    { "id": "scanColor", "type": "string", "role": "style", "label": "Scan color", "description": "Any CSS color value used by the scan line and recognition glow.", "default": "var(--brand)" },
-    { "id": "targetLabel", "type": "string", "role": "content", "label": "Target label", "description": "Confirmation label revealed at recognition lock. Blank hides the line.", "default": "Verified" },
+    { "id": "targetLabel", "type": "string", "role": "content", "label": "Target label", "description": "Confirmation label revealed at recognition lock. Blank hides the line.", "default": "Проверено", "maxLength": 16 },
     { "id": "sweepSpeed", "type": "number", "role": "timing", "label": "Sweep speed", "description": "Speed multiplier for the scan sweep phase only.", "default": 1, "min": 0.8, "max": 1.6, "step": 0.1, "unit": "x" }
   ]'
 >
@@ -106,6 +103,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         data-fps="30"
       >
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -120,8 +149,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
           .csg-clip {
@@ -131,7 +160,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: grid;
             place-items: center;
             overflow: hidden;
-            background: var(--bg, #0b1120);
+            background: var(--bg, #0c1014);
           }
 
           .csg-stage {
@@ -151,10 +180,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .csg-frame {
-            border: 0.16cqw solid color-mix(in srgb, var(--border, #334155) 74%, transparent);
+            border: 0.16cqw solid color-mix(in srgb, var(--border, #2e2e32) 74%, transparent);
             border-radius: var(--space-2, 2.4cqw);
-            background: color-mix(in srgb, var(--surface, #1e293b) 34%, transparent);
-            box-shadow: inset 0 0 5cqw color-mix(in srgb, var(--bg, #0b1120) 60%, transparent);
+            background: color-mix(in srgb, var(--surface, #18181a) 34%, transparent);
+            box-shadow: inset 0 0 5cqw color-mix(in srgb, var(--bg, #0c1014) 60%, transparent);
           }
 
           .csg-grid {
@@ -165,17 +194,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               linear-gradient(
                 to right,
                 transparent 33%,
-                color-mix(in srgb, var(--border, #334155) 32%, transparent) 33% 33.25%,
+                color-mix(in srgb, var(--border, #2e2e32) 32%, transparent) 33% 33.25%,
                 transparent 33.25% 66.5%,
-                color-mix(in srgb, var(--border, #334155) 32%, transparent) 66.5% 66.75%,
+                color-mix(in srgb, var(--border, #2e2e32) 32%, transparent) 66.5% 66.75%,
                 transparent 66.75%
               ),
               linear-gradient(
                 to bottom,
                 transparent 33%,
-                color-mix(in srgb, var(--border, #334155) 32%, transparent) 33% 33.25%,
+                color-mix(in srgb, var(--border, #2e2e32) 32%, transparent) 33% 33.25%,
                 transparent 33.25% 66.5%,
-                color-mix(in srgb, var(--border, #334155) 32%, transparent) 66.5% 66.75%,
+                color-mix(in srgb, var(--border, #2e2e32) 32%, transparent) 66.5% 66.75%,
                 transparent 66.75%
               );
             opacity: 0.55;
@@ -185,10 +214,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: absolute;
             inset: -4%;
             border: 0.45cqw solid
-              color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 48%, transparent);
+              color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 48%, transparent);
             border-radius: var(--space-3, 3.2cqw);
             box-shadow: 0 0 4.5cqw
-              color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 38%, transparent);
+              color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 38%, transparent);
             opacity: 0;
           }
 
@@ -201,11 +230,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: absolute;
             width: 18%;
             height: 18%;
-            border-color: var(--csg-scan-color, var(--brand, #22c55e));
+            border-color: var(--csg-scan-color, var(--brand, #ff0000));
             border-style: solid;
             filter: drop-shadow(
               0 0 0.9cqw
-                color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 56%, transparent)
+                color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 56%, transparent)
             );
           }
 
@@ -256,11 +285,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 100%;
             height: 0.38cqh;
             border-radius: 999cqw;
-            background: var(--csg-scan-color, var(--brand, #22c55e));
+            background: var(--csg-scan-color, var(--brand, #ff0000));
             box-shadow:
-              0 0 1.2cqw var(--csg-scan-color, var(--brand, #22c55e)),
+              0 0 1.2cqw var(--csg-scan-color, var(--brand, #ff0000)),
               0 1.8cqh 3.6cqh
-                color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 42%, transparent);
+                color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 42%, transparent);
           }
 
           .csg-target {
@@ -271,11 +300,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             top: 20%;
             left: 20%;
             border: 0.2cqw solid
-              color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 65%, transparent);
+              color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 65%, transparent);
             border-radius: var(--space-2, 2.4cqw);
             background: color-mix(
               in srgb,
-              var(--csg-scan-color, var(--brand, #22c55e)) 7%,
+              var(--csg-scan-color, var(--brand, #ff0000)) 7%,
               transparent
             );
             opacity: 0;
@@ -296,10 +325,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: absolute;
             width: 30%;
             aspect-ratio: 1;
-            border: 0.42cqw solid var(--csg-scan-color, var(--brand, #22c55e));
+            border: 0.42cqw solid var(--csg-scan-color, var(--brand, #ff0000));
             border-radius: 50%;
             box-shadow: 0 0 4.5cqw
-              color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 58%, transparent);
+              color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 58%, transparent);
             opacity: 0;
           }
 
@@ -308,11 +337,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 8.5%;
             height: 15%;
             margin-top: -5%;
-            border-right: 0.8cqw solid var(--csg-scan-color, var(--brand, #22c55e));
-            border-bottom: 0.8cqw solid var(--csg-scan-color, var(--brand, #22c55e));
+            border-right: 0.8cqw solid var(--csg-scan-color, var(--brand, #ff0000));
+            border-bottom: 0.8cqw solid var(--csg-scan-color, var(--brand, #ff0000));
             filter: drop-shadow(
               0 0 1.1cqw
-                color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 65%, transparent)
+                color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 65%, transparent)
             );
             opacity: 0;
             transform: rotate(45deg);
@@ -322,12 +351,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             min-width: 34%;
             padding: var(--space-1, 1cqh) var(--space-3, 3cqw);
             border: 0.14cqw solid
-              color-mix(in srgb, var(--csg-scan-color, var(--brand, #22c55e)) 48%, transparent);
+              color-mix(in srgb, var(--csg-scan-color, var(--brand, #ff0000)) 48%, transparent);
             border-radius: 999cqw;
-            background: color-mix(in srgb, var(--surface, #1e293b) 88%, transparent);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: clamp(2cqh, 2.8cqw, 3.3cqh);
+            background: color-mix(in srgb, var(--surface, #18181a) 88%, transparent);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, clamp(2cqh, 2.8cqw, 3.3cqh));
             font-weight: 760;
             letter-spacing: 0.035em;
             line-height: 1.1;
@@ -372,6 +401,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("camera-scan-gate-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -396,10 +433,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
-            var scanColor =
-              vars.scanColor == null || String(vars.scanColor).trim() === ""
-                ? "var(--brand)"
-                : String(vars.scanColor);
             var targetLabel = vars.targetLabel == null ? "" : String(vars.targetLabel);
             var rawSweepSpeed = Number(vars.sweepSpeed);
             // INVARIANT: sweep speed is finite and clamped to the declared
@@ -407,8 +440,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var sweepSpeed = Number.isFinite(rawSweepSpeed)
               ? Math.max(0.8, Math.min(1.6, rawSweepSpeed))
               : 1;
-
-            root.style.setProperty("--csg-scan-color", scanColor);
             label.textContent = targetLabel;
 
             var beatValue = parseFloat(getComputedStyle(root).getPropertyValue("--dur-beat"));
@@ -428,7 +459,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var CONFIRM_DURATION_BASE = 0.2;
             var PULSE_HALF_BASE = 0.18;
 
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -579,8 +616,7 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `scanColor` | `var(--brand)` | string | Any CSS color value used by the scan line and recognition glow. |
-| `targetLabel` | `Verified` | string | Confirmation label revealed at recognition lock. Blank hides the line. |
+| `targetLabel` | `Проверено` | string | Confirmation label revealed at recognition lock. Blank hides the line. |
 | `sweepSpeed` | `1` | 0.8x to 1.6x, step 0.1x | Speed multiplier for the scan sweep phase only. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -590,13 +626,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="camera-scan-gate"
   data-composition-src="compositions/components/camera-scan-gate.html"
-  data-variable-values='{"scanColor":"var(--brand)","targetLabel":"Verified","sweepSpeed":1}'
+  data-variable-values='{"targetLabel":"Проверено","sweepSpeed":1}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `prop` `ui-props` `camera` `qr` `scan` `recognition` `interaction` `demonstrate`.
+Tagged `prop` `ui-props` `camera` `qr` `scan` `recognition` `interaction` `demonstrate` `vertical`.
 
 ## Related topics
 

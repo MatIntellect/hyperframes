@@ -1,6 +1,6 @@
 ---
 title: "Glass Hero"
-description: "A solid glass object rises in front of a giant headline and keeps turning, so the type bends and splits into colour through it."
+description: "A clear glass lens or ring rises in front of a giant Bebas headline on the brand ground and keeps turning, so the type bends and splits into colour through it; a grey subline fades up. Headline, subline and shape are variables; cues set the beats; holds."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Glass Hero</h1>
-  <p>A solid glass object rises in front of a giant headline and keeps turning, so the type bends and splits into colour through it.</p>
+  <p>A clear glass lens or ring rises in front of a giant Bebas headline on the brand ground and keeps turning, so the type bends and splits into colour through it; a grey subline fades up. Headline, subline and shape are variables; cues set the beats; holds.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="glass-hero"
   compositionSrc="compositions/glass-hero.html"
   title="Glass Hero"
-  variables={[{"id":"headline","type":"string","role":"content","label":"Headline behind the glass","default":"CLARITY","maxLength":12},{"id":"subline","type":"string","role":"content","label":"Subline","default":"See every detail, nothing in the way.","maxLength":48},{"id":"shape","type":"enum","role":"style","label":"Glass shape","default":"lens","options":[{"value":"lens","label":"Lens"},{"value":"ring","label":"Ring"}]},{"id":"glass_tint","type":"color","role":"style","label":"Glass tint","default":"#cfe9ff"},{"id":"type_color","type":"color","role":"style","label":"Headline color","default":"#f4efe4"},{"id":"background","type":"color","role":"style","label":"Backdrop","default":"#0b0b0c"}]}
-  meta={{"duration":5,"width":1920,"height":1080,"category":"3D objects","badge":"Stable","codeLines":281}}
+  variables={[{"id":"headline","type":"string","role":"content","label":"Headline behind the glass","description":"One word or two, Bebas Neue, set as large as the width allows.","default":"Ясность","maxLength":12},{"id":"subline","type":"string","role":"content","label":"Subline","description":"Line under the scene. Empty hides it.","default":"Каждая деталь видна, ничего не мешает","maxLength":48},{"id":"shape","type":"enum","role":"style","label":"Glass shape","default":"lens","options":[{"value":"lens","label":"Lens"},{"value":"ring","label":"Ring"}]},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the glass starts rising (it settles in 1.8 s and keeps turning), 2 the subline fades up, 3 the block fades out (only when exit is fade). Empty keeps 0 and 1.5.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the glass turning to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D objects","badge":"Stable","codeLines":287}}
   attribution={{"path":"registry/blocks/glass-hero","tags":["3d-object","three-js","webgl","glass","refraction","hero","title-card"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/glass-hero/glass-hero.html"
@@ -34,27 +34,46 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Seek-safe: every frame is render(t), driven by one linear GSAP clock.
 -->
 <html
-  lang="en"
+  lang="ru"
   data-composition-variables='[
-    { "id": "headline", "type": "string", "role": "content", "label": "Headline behind the glass", "default": "CLARITY", "maxLength": 12 },
-    { "id": "subline", "type": "string", "role": "content", "label": "Subline", "default": "See every detail, nothing in the way.", "maxLength": 48 },
+    { "id": "headline", "type": "string", "role": "content", "label": "Headline behind the glass", "description": "One word or two, Bebas Neue, set as large as the width allows.", "default": "Ясность", "maxLength": 12 },
+    { "id": "subline", "type": "string", "role": "content", "label": "Subline", "description": "Line under the scene. Empty hides it.", "default": "Каждая деталь видна, ничего не мешает", "maxLength": 48 },
     { "id": "shape", "type": "enum", "role": "style", "label": "Glass shape", "default": "lens", "options": [ { "value": "lens", "label": "Lens" }, { "value": "ring", "label": "Ring" } ] },
-    { "id": "glass_tint", "type": "color", "role": "style", "label": "Glass tint", "default": "#cfe9ff" },
-    { "id": "type_color", "type": "color", "role": "style", "label": "Headline color", "default": "#f4efe4" },
-    { "id": "background", "type": "color", "role": "style", "label": "Backdrop", "default": "#0b0b0c" }
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the glass starts rising (it settles in 1.8 s and keeps turning), 2 the subline fades up, 3 the block fades out (only when exit is fade). Empty keeps 0 and 1.5.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none keeps the glass turning to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
   ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Glass Hero</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       @font-face {
-        font-family: "GH Caption";
-        font-weight: 500;
-        src: url(https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.woff2)
-          format("woff2");
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
       html,
       body {
@@ -62,84 +81,91 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #0b0b0c;
+        background: transparent;
       }
-      #gh-root {
+      #glh-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #0b0b0c;
       }
-      #gh-canvas {
+      #glh-box {
         position: absolute;
         inset: 0;
-        width: 1920px;
-        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #0c1014);
+      }
+      #glh-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         display: block;
       }
-      #gh-subline {
+      #glh-subline {
         position: absolute;
         left: 0;
         right: 0;
-        bottom: 118px;
         text-align: center;
-        font:
-          500 36px/1.2 "GH Caption",
-          system-ui,
-          sans-serif;
-        letter-spacing: 0.01em;
-        color: rgba(244, 239, 228, 0.78);
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--muted, #8a8a90);
         opacity: 0;
       }
+      
+      #glh-subline {
+        bottom: 118px;
+        font-size: 36px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="gh-root"
-      data-composition-id="glass-hero"
-      data-start="0"
-      data-duration="5"
-      data-width="1920"
-      data-height="1080"
-    >
-      <canvas
-        id="gh-canvas"
-        class="clip"
-        data-start="0"
-        data-duration="5"
-        data-track-index="1"
-      ></canvas>
-      <div id="gh-subline"></div>
+    <div id="glh-root" data-composition-id="glass-hero" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div id="glh-box">
+        <canvas id="glh-canvas" class="clip" data-start="0" data-duration="30" data-track-index="1"></canvas>
+        <div id="glh-subline"></div>
+      </div>
     </div>
 
     <script>
       (function () {
-        var html = document.documentElement;
-        var defaults = {};
-        try {
-          JSON.parse(html.getAttribute("data-composition-variables") || "[]").forEach(function (v) {
-            defaults[v.id] = v.default;
-          });
-        } catch (error) {
-          /* malformed declaration: the scene module falls back to its own defaults */
+        var V =
+          (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        function txt(v, d) {
+          return typeof v === "string" ? v.trim() : d;
         }
-        var scoped =
-          (window.__hyperframes &&
-            window.__hyperframes.getVariables &&
-            window.__hyperframes.getVariables()) ||
-          {};
-        var vars = Object.assign({}, defaults, window.__hfVariables || {}, scoped);
-        var root = document.getElementById("gh-root");
-        var duration = Math.max(0.001, parseFloat(root.dataset.duration) || 5);
-        var bg = /^#[0-9a-f]{6}$/i.test(String(vars.background)) ? vars.background : "#0b0b0c";
-        root.style.background = bg;
-        var subline = document.getElementById("gh-subline");
-        subline.textContent = vars.subline || "";
+        var root = document.getElementById("glh-root");
+        var W = 1920,
+          H = 1080,
+          card = false;
+        
+        var subline = document.getElementById("glh-subline");
+        subline.textContent = txt(V.subline, "Каждая деталь видна, ничего не мешает");
+        var cs = getComputedStyle(root);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(parseFloat);
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var c1 = isFinite(cues[1]) && cues[1] >= 0 ? cues[1] : c0 + 1.5;
 
         var clock = { t: 0 };
-        var scene = { vars: vars, duration: duration, clock: clock, background: bg, render: null };
-        window.__glassHero = scene;
+        var scene = {
+          headline: txt(V.headline, "") || "Ясность",
+          shape: V.shape === "ring" ? "ring" : "lens",
+          W: W,
+          H: H,
+          card: card,
+          start: c0,
+          bg: cs.getPropertyValue("--bg").trim() || "#0c1014",
+          fg: cs.getPropertyValue("--fg").trim() || "#f2f2f2",
+          font: (cs.getPropertyValue("--font-display").trim() || '"Bebas Neue"').split(",")[0],
+          clock: clock,
+          render: null,
+        };
+        window.glhGlass = scene;
         window.__hf = window.__hf || {};
         window.__hf.buildReady = window.__hf.buildReady || {};
         window.__hf.buildReady["glass-hero"] = new Promise(function (resolve) {
@@ -148,19 +174,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         var tl = gsap.timeline({ paused: true });
         tl.to(clock, {
-          t: duration,
-          duration: duration,
+          t: 30,
+          duration: 30,
           ease: "none",
           onUpdate: function () {
             if (scene.render) scene.render(clock.t);
           },
         });
-        tl.fromTo(
-          subline,
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" },
-          Math.min(1.5, duration * 0.3),
-        );
+        if (subline.textContent) tl.fromTo(subline, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, c1);
+        if (V.exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) && cues[2] > c0 ? cues[2] : c0 + 5);
         window.__timelines = window.__timelines || {};
         window.__timelines["glass-hero"] = tl;
       })();
@@ -169,34 +191,28 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <script type="module">
       import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
 
-      const host = window.__glassHero;
-      const V = host.vars;
-      const hex = (v, fallback) => (/^#[0-9a-f]{6}$/i.test(String(v)) ? String(v) : fallback);
+      const host = window.glhGlass;
+      const W = host.W,
+        H = host.H;
 
       const renderer = new THREE.WebGLRenderer({
-        canvas: document.getElementById("gh-canvas"),
+        canvas: document.getElementById("glh-canvas"),
         antialias: true,
         preserveDrawingBuffer: true,
       });
       renderer.setPixelRatio(1);
-      renderer.setSize(1920, 1080, false);
+      renderer.setSize(W, H, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       // No tone mapping: the glass passes the ground and type through at their true values.
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(host.background);
+      scene.background = new THREE.Color(host.bg);
       const pmrem = new THREE.PMREMGenerator(renderer);
       // Studio light for the reflections: a soft key box overhead and two tall strips at the sides.
       const studio = new THREE.Scene();
       studio.background = new THREE.Color(0.08, 0.08, 0.08);
       const softbox = (w, h, x, y, z, level) => {
-        const m = new THREE.Mesh(
-          new THREE.PlaneGeometry(w, h),
-          new THREE.MeshBasicMaterial({
-            color: new THREE.Color(level, level, level),
-            side: THREE.DoubleSide,
-          }),
-        );
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(level, level, level), side: THREE.DoubleSide }));
         m.position.set(x, y, z);
         m.lookAt(0, 0, 0);
         studio.add(m);
@@ -206,37 +222,34 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       softbox(1.2, 9, 7, 0, -1, 4);
       scene.environment = pmrem.fromScene(studio, 0.02).texture;
 
-      const camera = new THREE.PerspectiveCamera(30, 1920 / 1080, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
       camera.position.set(0, 0, 10);
 
+      // заголовок: Bebas бренда, ширина – доля кадра, высота строки в вертикали – центр поля
+      const LAYOUT =  { width: 3100 / 3840, y: 0.47, glass: 1 }  ;
       async function headlineTexture() {
         try {
-          const face = new FontFace(
-            "GH Inter",
-            "url(https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-900-normal.woff2)",
-            { weight: "900" },
-          );
-          document.fonts.add(await face.load());
+          await document.fonts.load("700 200px " + host.font, host.headline);
         } catch (error) {
-          console.error("[glass-hero] headline font failed to load, using system sans", error);
+          console.error("[glass-hero] headline font failed to load", error);
         }
         const c = document.createElement("canvas");
-        c.width = 3840;
-        c.height = 2160;
+        c.width = W * 2;
+        c.height = H * 2;
         const g = c.getContext("2d");
-        g.fillStyle = host.background;
+        g.fillStyle = host.bg;
         g.fillRect(0, 0, c.width, c.height);
-        const text = String(V.headline || "CLARITY").toUpperCase();
-        let size = 1000;
-        g.font = `900 ${size}px "GH Inter", system-ui, sans-serif`;
-        while (g.measureText(text).width > 3100 && size > 200) {
-          size -= 20;
-          g.font = `900 ${size}px "GH Inter", system-ui, sans-serif`;
+        const text = host.headline.toUpperCase();
+        let size = Math.round(c.height * 0.6);
+        g.font = `700 ${size}px ${host.font}, sans-serif`;
+        while (g.measureText(text).width > c.width * LAYOUT.width && size > 120) {
+          size -= 10;
+          g.font = `700 ${size}px ${host.font}, sans-serif`;
         }
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.fillStyle = hex(V.type_color, "#f4efe4");
-        g.fillText(text, c.width / 2, c.height * 0.47);
+        g.fillStyle = host.fg;
+        g.fillText(text, c.width / 2, c.height * LAYOUT.y);
         const tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -245,10 +258,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
       // The backdrop plane fills the frustum at z = -2, so it reads as the page itself.
       const planeHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 12;
-      const backdrop = new THREE.Mesh(
-        new THREE.PlaneGeometry(planeHeight * (1920 / 1080), planeHeight),
-        new THREE.MeshBasicMaterial({ map: await headlineTexture() }),
-      );
+      const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(planeHeight * (W / H), planeHeight), new THREE.MeshBasicMaterial({ map: await headlineTexture() }));
       backdrop.position.z = -2;
       scene.add(backdrop);
 
@@ -261,7 +271,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         },
       };
       const glass = new THREE.Mesh(
-        (geometries[V.shape] || geometries.lens)(),
+        geometries[host.shape](),
         new THREE.MeshPhysicalMaterial({
           color: 0xffffff,
           transmission: 1,
@@ -270,7 +280,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           roughness: 0.03,
           metalness: 0,
           dispersion: 0.6,
-          attenuationColor: new THREE.Color(hex(V.glass_tint, "#cfe9ff")),
+          attenuationColor: new THREE.Color(host.fg),
           attenuationDistance: 2.2,
           specularIntensity: 1,
           clearcoat: 1,
@@ -284,23 +294,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       scene.add(key);
 
       const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
-      const lens = V.shape !== "ring";
+      const lens = host.shape !== "ring";
+      // вертикаль: центр стекла по высоте – на строке заголовка (в широкой – как у разработчиков, по центру)
+      const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (10 - 1.2);
+      const cy =  0  ;
 
       host.render = (t) => {
-        // Rise and settle over the first 1.6 s, then keep turning; the turn never stops,
+        // Rise and settle over the first 1.8 s, then keep turning; the turn never stops,
         // so a held frame still shows the type moving through the glass.
-        const rise = easeOut(t / 1.8);
-        glass.position.set(
-          Math.sin(t * 0.55) * 0.35,
-          -3.2 * (1 - rise) + Math.sin(t * 0.9) * 0.06,
-          1.2,
-        );
-        glass.scale.setScalar(0.62 + 0.14 * rise);
-        glass.rotation.set(
-          lens ? Math.sin(t * 0.7) * 0.35 : 0.5 + t * 0.22,
-          lens ? Math.sin(t * 0.5) * 0.5 + 0.2 : t * 0.34,
-          lens ? 0 : 0.2 + t * 0.08,
-        );
+        const T = t - host.start;
+        const rise = easeOut(T / 1.8);
+        glass.position.set(Math.sin(T * 0.55) * 0.35 * LAYOUT.glass, cy - 3.2 * (1 - rise) + Math.sin(T * 0.9) * 0.06, 1.2);
+        glass.scale.setScalar((0.62 + 0.14 * rise) * LAYOUT.glass);
+        glass.rotation.set(lens ? Math.sin(T * 0.7) * 0.35 : 0.5 + T * 0.22, lens ? Math.sin(T * 0.5) * 0.5 + 0.2 : T * 0.34, lens ? 0 : 0.2 + T * 0.08);
         renderer.render(scene, camera);
       };
       host.render(host.clock.t);
@@ -326,14 +332,14 @@ That writes one file: `compositions/glass-hero.html`.
 
 ## Add it to your video
 
-It runs for 5 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="glass-hero"
   data-composition-src="compositions/glass-hero.html"
   data-start="0"
-  data-duration="5"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

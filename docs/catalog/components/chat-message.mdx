@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="chat-message"
   compositionSrc="compositions/components/chat-message.html"
   title="Chat Message"
-  variables={[{"id":"type","type":"enum","role":"content","label":"Type","description":"Which message form arrives.","default":"sent","options":[{"value":"recv","label":"Received"},{"value":"sent","label":"Sent"},{"value":"emoji","label":"Emoji"},{"value":"img","label":"Image"},{"value":"card","label":"Link card"}]},{"id":"text","type":"string","role":"content","label":"Text","description":"Bubble text, or the emoji row for the Emoji type.","default":"wait look 👀"},{"id":"cardTitle","type":"string","role":"content","label":"Card title","description":"Link-card title (Link card type only).","default":"HyperFrames — Write HTML, render pixel-perfect video"},{"id":"cardDomain","type":"string","role":"content","label":"Card domain","description":"Link-card domain line (Link card type only).","default":"hyperframes.heygen.com"},{"id":"tail","type":"enum","role":"style","label":"Tail","description":"The bubble tail anchoring the message to its side.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"delivered","type":"enum","role":"content","label":"Delivered","description":"The receipt under a sent message.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]}]}
-  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":304}}
-  attribution={{"author":"Miao Yang","path":"registry/components/chat-message","tags":["video-primitive","chat","mock-ui","message"]}}
+  variables={[{"id":"type","type":"enum","role":"content","label":"Type","description":"Which message form arrives.","default":"sent","options":[{"value":"recv","label":"Received"},{"value":"sent","label":"Sent"},{"value":"emoji","label":"Emoji"},{"value":"img","label":"Image"},{"value":"card","label":"Link card"}]},{"id":"text","type":"string","role":"content","label":"Text","description":"Bubble text, or the emoji row for the Emoji type. Up to 140 characters; longer is refused.","default":"смотри 👀","maxLength":140},{"id":"cardTitle","type":"string","role":"content","label":"Card title","description":"Link-card title (Link card type only). Up to 80 characters.","default":"MatIntellect – монтаж роликов с ИИ","maxLength":80},{"id":"cardDomain","type":"string","role":"content","label":"Card domain","description":"Link-card domain line (Link card type only). Up to 40 characters.","default":"matintellect.com","maxLength":40},{"id":"tail","type":"enum","role":"style","label":"Tail","description":"The bubble tail anchoring the message to its side.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"delivered","type":"enum","role":"content","label":"Delivered","description":"The receipt under a sent message.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]}]}
+  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":338}}
+  attribution={{"author":"Miao Yang","path":"registry/components/chat-message","tags":["video-primitive","chat","mock-ui","message","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/chat-message/chat-message.html"
 >
@@ -45,7 +45,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="en"
   data-composition-id="chat-message"
   data-composition-duration="3"
-  data-composition-variables='[{"id": "type", "type": "enum", "role": "content", "label": "Type", "description": "Which message form arrives.", "default": "sent", "options": [{"value": "recv", "label": "Received"}, {"value": "sent", "label": "Sent"}, {"value": "emoji", "label": "Emoji"}, {"value": "img", "label": "Image"}, {"value": "card", "label": "Link card"}]}, {"id": "text", "type": "string", "role": "content", "label": "Text", "description": "Bubble text, or the emoji row for the Emoji type.", "default": "wait look 👀"}, {"id": "cardTitle", "type": "string", "role": "content", "label": "Card title", "description": "Link-card title (Link card type only).", "default": "HyperFrames — Write HTML, render pixel-perfect video"}, {"id": "cardDomain", "type": "string", "role": "content", "label": "Card domain", "description": "Link-card domain line (Link card type only).", "default": "hyperframes.heygen.com"}, {"id": "tail", "type": "enum", "role": "style", "label": "Tail", "description": "The bubble tail anchoring the message to its side.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}, {"id": "delivered", "type": "enum", "role": "content", "label": "Delivered", "description": "The receipt under a sent message.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}]'
+  data-composition-variables='[{"id": "type", "type": "enum", "role": "content", "label": "Type", "description": "Which message form arrives.", "default": "sent", "options": [{"value": "recv", "label": "Received"}, {"value": "sent", "label": "Sent"}, {"value": "emoji", "label": "Emoji"}, {"value": "img", "label": "Image"}, {"value": "card", "label": "Link card"}]}, {"id": "text", "type": "string", "role": "content", "label": "Text", "description": "Bubble text, or the emoji row for the Emoji type. Up to 140 characters; longer is refused.", "default": "смотри 👀", "maxLength": 140}, {"id": "cardTitle", "type": "string", "role": "content", "label": "Card title", "description": "Link-card title (Link card type only). Up to 80 characters.", "default": "MatIntellect – монтаж роликов с ИИ", "maxLength": 80}, {"id": "cardDomain", "type": "string", "role": "content", "label": "Card domain", "description": "Link-card domain line (Link card type only). Up to 40 characters.", "default": "matintellect.com", "maxLength": 40}, {"id": "tail", "type": "enum", "role": "style", "label": "Tail", "description": "The bubble tail anchoring the message to its side.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}, {"id": "delivered", "type": "enum", "role": "content", "label": "Delivered", "description": "The receipt under a sent message.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}]'
 >
   <head>
     <meta charset="UTF-8" />
@@ -55,6 +55,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="chat-message" data-duration="3" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -67,13 +99,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             background: #000;
-            font-family: var(
-              --font-body,
-              -apple-system,
-              BlinkMacSystemFont,
-              "Segoe UI",
-              sans-serif
-            );
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
           .cm-slot {
@@ -99,7 +125,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             max-width: 78cqw;
             padding: 2cqh 5cqw;
             border-radius: 6.4cqmin;
-            font-size: 4.6cqmin;
+            font-size: max(28px, 4.6cqmin);
             line-height: 1.35;
             color: #fff;
           }
@@ -151,13 +177,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           .cm-delivered {
             color: #8e8e93;
-            font-size: 3.4cqmin;
+            font-size: max(28px, 3.4cqmin);
             margin-top: 1.2cqh;
             padding-right: 1cqw;
             text-align: right;
           }
           .cm-emoji {
-            font-size: 15cqmin;
+            font-size: max(28px, 15cqmin);
             line-height: 1.25;
             letter-spacing: 0.02em;
             color: #fff;
@@ -169,7 +195,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             aspect-ratio: 4 / 3;
             border-radius: 5cqmin;
             position: relative;
-            background: linear-gradient(165deg, #0f3a2c 0%, #0a9c6b 78%, #3ce6ac 100%);
+            background: color-mix(
+              in srgb,
+              var(--fg, #f2f2f2) 10%,
+              var(--surface, #18181a)
+            ); /* monochrome media placeholder (placeholder-material.md:78) */
           }
           .cm-play {
             position: absolute;
@@ -202,7 +232,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 100%;
             aspect-ratio: 1.02;
             position: relative;
-            background: linear-gradient(165deg, #0f3a2c 0%, #0a9c6b 78%, #3ce6ac 100%);
+            background: color-mix(
+              in srgb,
+              var(--fg, #f2f2f2) 10%,
+              var(--surface, #18181a)
+            ); /* monochrome media placeholder (placeholder-material.md:78) */
           }
           .cm-cardmeta {
             background: #28282c;
@@ -217,19 +251,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .cm-cardtitle {
             display: block;
             color: #fff;
-            font-size: 3.5cqmin;
+            font-size: max(28px, 3.5cqmin);
             font-weight: 600;
             line-height: 1.3;
           }
           .cm-carddomain {
             display: block;
             color: #8e8e93;
-            font-size: 3cqmin;
+            font-size: max(28px, 3cqmin);
             margin-top: 0.6cqh;
           }
           .cm-cardchev {
             color: #8e8e93;
-            font-size: 6cqmin;
+            font-size: max(28px, 6cqmin);
             padding-left: 1.4cqw;
           }
         </style>
@@ -249,13 +283,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               if (typeof v !== "string") return fb;
               var t = v.trim();
               if (!t) return fb;
-              return t.length > mx ? t.slice(0, mx) : t;
+              if (t.length > mx)
+                throw new Error(
+                  "text over " + mx + " characters (the field limit): " + t.slice(0, 24) + "…",
+                ); // refuse, never cut silently
+              return t;
             }
             function pick(table, value, fallback) {
               return table.indexOf(value) >= 0 ? value : fallback;
             }
             var type = pick(["recv", "sent", "emoji", "img", "card"], vars.type, "sent");
-            var body = text(vars.text, "wait look \ud83d\udc40", 140);
+            var body = text(vars.text, "смотри \ud83d\udc40", 140);
             var tailOn = vars.tail !== "off";
             var deliveredOn = vars.delivered !== "off";
 
@@ -286,15 +324,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               txt.className = "cm-cardtxt";
               var title = document.createElement("span");
               title.className = "cm-cardtitle";
-              title.textContent = text(
-                vars.cardTitle,
-                "HyperFrames \u2014 Write HTML, render pixel-perfect video",
-                80,
-              );
+              title.textContent = text(vars.cardTitle, "MatIntellect – монтаж роликов с ИИ", 80);
               txt.appendChild(title);
               var domain = document.createElement("span");
               domain.className = "cm-carddomain";
-              domain.textContent = text(vars.cardDomain, "hyperframes.heygen.com", 40);
+              domain.textContent = text(vars.cardDomain, "matintellect.com", 40);
               txt.appendChild(domain);
               meta.appendChild(txt);
               var chev = document.createElement("span");
@@ -307,7 +341,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             if (deliveredOn && (type === "sent" || type === "card" || type === "img")) {
               var receipt = document.createElement("div");
               receipt.className = "cm-delivered";
-              receipt.textContent = "Delivered";
+              receipt.textContent = "Доставлено";
               pop.appendChild(receipt);
             }
 
@@ -362,9 +396,9 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `type` | `sent` | `recv`, `sent`, `emoji`, `img`, `card` | Which message form arrives. |
-| `text` | `wait look 👀` | string | Bubble text, or the emoji row for the Emoji type. |
-| `cardTitle` | `HyperFrames — Write HTML, render pixel-perfect video` | string | Link-card title (Link card type only). |
-| `cardDomain` | `hyperframes.heygen.com` | string | Link-card domain line (Link card type only). |
+| `text` | `смотри 👀` | string | Bubble text, or the emoji row for the Emoji type. Up to 140 characters; longer is refused. |
+| `cardTitle` | `MatIntellect – монтаж роликов с ИИ` | string | Link-card title (Link card type only). Up to 80 characters. |
+| `cardDomain` | `matintellect.com` | string | Link-card domain line (Link card type only). Up to 40 characters. |
 | `tail` | `on` | `on`, `off` | The bubble tail anchoring the message to its side. |
 | `delivered` | `on` | `on`, `off` | The receipt under a sent message. |
 
@@ -375,13 +409,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="chat-message"
   data-composition-src="compositions/components/chat-message.html"
-  data-variable-values='{"type":"sent","text":"wait look 👀","cardTitle":"HyperFrames — Write HTML, render pixel-perfect video","cardDomain":"hyperframes.heygen.com","tail":"on","delivered":"on"}'
+  data-variable-values='{"type":"sent","text":"смотри 👀","cardTitle":"MatIntellect – монтаж роликов с ИИ","cardDomain":"matintellect.com","tail":"on","delivered":"on"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `video-primitive` `chat` `mock-ui` `message`.
+Tagged `video-primitive` `chat` `mock-ui` `message` `vertical`.
 
 Created by Miao Yang.
 

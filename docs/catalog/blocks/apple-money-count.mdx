@@ -1,6 +1,6 @@
 ---
-title: "Apple Money Count"
-description: "Apple-style finance counter that counts from $0 to $10,000, flashes green, and bursts money icons with sound."
+title: "Money Count"
+description: "Money counter: counts from 0 to the amount in 3.2 s, flashes the brand red and bursts grey bills and coins, with its own counting sound. Amount, currency sign and label are variables; starts at the mount start; holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -8,18 +8,18 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Apple Money Count</h1>
-  <p>Apple-style finance counter that counts from $0 to $10,000, flashes green, and bursts money icons with sound.</p>
+  <h1>Money Count</h1>
+  <p>Money counter: counts from 0 to the amount in 3.2 s, flashes the brand red and bursts grey bills and coins, with its own counting sound. Amount, currency sign and label are variables; starts at the mount start; holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/apple-money-count.json"
   compositionId="apple-money-count"
   compositionSrc="compositions/apple-money-count.html"
-  title="Apple Money Count"
-  variables={[]}
-  meta={{"duration":5,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":320}}
-  attribution={{"author":"Stronkter","authorUrl":"https://x.com/Stronkter","path":"registry/blocks/apple-money-count","tags":["showcase","finance","kinetic","youtube","sfx"]}}
+  title="Money Count"
+  variables={[{"id":"amount","type":"number","role":"content","label":"Amount","description":"The count runs from 0 to this number in 3.2 s, then flashes red and bursts bills and coins, with its own sound.","default":10000,"min":1,"max":9999999,"step":1},{"id":"currency","type":"string","role":"content","label":"Currency","description":"Currency sign, also printed on the bills and coins.","maxLength":1,"default":"$"},{"id":"currencyAfter","type":"boolean","role":"content","label":"Sign after the number","description":"true prints 10 000 ₽, false prints $10 000.","default":false},{"id":"label","type":"string","role":"content","label":"Label","description":"Line under the amount, up to two lines. Empty hides it.","maxLength":40,"default":"Выручка за первый месяц"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the amount fades out (only when exit is fade). The count itself starts at the mount start and lands at 3.2 s, tied to its sound.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the amount to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Data","badge":"Stable","codeLines":282}}
+  attribution={{"path":"registry/blocks/apple-money-count","tags":["data","money","counter","finance","sound"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/apple-money-count/apple-money-count.html"
 >
@@ -28,322 +28,284 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html apple-money-count.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "amount", "type": "number", "role": "content", "label": "Amount", "description": "The count runs from 0 to this number in 3.2 s, then flashes red and bursts bills and coins, with its own sound.", "default": 10000, "min": 1, "max": 9999999, "step": 1 },
+    { "id": "currency", "type": "string", "role": "content", "label": "Currency", "description": "Currency sign, also printed on the bills and coins.", "maxLength": 1, "default": "$" },
+    { "id": "currencyAfter", "type": "boolean", "role": "content", "label": "Sign after the number", "description": "true prints 10 000 ₽, false prints $10 000.", "default": false },
+    { "id": "label", "type": "string", "role": "content", "label": "Label", "description": "Line under the amount, up to two lines. Empty hides it.", "maxLength": 40, "default": "Выручка за первый месяц" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the amount fades out (only when exit is fade). The count itself starts at the mount start and lands at 3.2 s, tied to its sound.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the amount to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-
       html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
       body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: var(--bg, #fdfefe);
       }
-
-      #root {
-        position: relative;
-        width: 1920px;
-        height: 1080px;
+      #amc-root {
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+        color: var(--fg, #f2f2f2);
         overflow: hidden;
-        background: var(--bg, #fdfefe);
-        color: var(--fg, #111315);
-        font-family: var(
-          --font-display,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Helvetica Neue",
-          Arial,
-          sans-serif
-        );
       }
-
-      .green-flash {
+      #amc-root .amc-ground {
         position: absolute;
         inset: 0;
-        z-index: 1;
-        background: var(--accent, #30d158);
+        background: var(--bg, #0c1014);
+      }
+      #amc-stage {
+        position: absolute;
+        overflow: hidden;
+      }
+      #amc-flash {
+        position: absolute;
+        inset: 0;
+        background: var(--accent, #ff0000);
         opacity: 0;
       }
-
-      .stage-content {
-        position: relative;
-        z-index: 5;
+      #amc-center {
+        position: absolute;
         display: flex;
-        width: 100%;
-        height: 100%;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: var(--space-3, 120px) var(--space-3, 160px);
-      }
-
-      .amount-wrap {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 1080px;
-        min-height: 260px;
-      }
-
-      .amount {
-        position: relative;
-        color: var(--fg, #111315);
-        font-size: 190px;
-        font-weight: 900;
-        line-height: 0.9;
-        letter-spacing: 0;
-        font-variant-numeric: tabular-nums;
         text-align: center;
-        white-space: nowrap;
-        text-shadow:
-          0 3px 0 var(--bg, rgba(255, 255, 255, 0.58)),
-          0 18px 36px var(--fg, rgba(17, 19, 21, 0.14)),
-          0 42px 92px var(--fg, rgba(17, 19, 21, 0.1));
-        will-change: transform, color, opacity, text-shadow;
+        z-index: 5;
       }
-
-      .money-burst {
+      #amc-amount {
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      #amc-label {
+        margin-top: 24px;
+        font-weight: 600;
+        color: var(--muted, #8a8a90);
+        line-height: 1.2;
+      }
+      #amc-burst {
         position: absolute;
         inset: 0;
         z-index: 8;
         pointer-events: none;
       }
-
-      .money-icon {
+      .amc-icon {
         position: absolute;
         left: 50%;
         top: 50%;
         display: grid;
         place-items: center;
         opacity: 0;
-        filter: drop-shadow(0 20px 24px var(--brand, rgba(7, 84, 31, 0.2)));
-        will-change: transform, opacity, filter;
       }
-
-      .money-icon.bill {
-        width: 96px;
-        height: 52px;
-        border-radius: var(--radius, 10px);
-        background: var(--accent, #30d158);
-        box-shadow:
-          inset 0 0 0 3px var(--brand, rgba(7, 84, 31, 0.2)),
-          inset 0 -10px 18px var(--brand, rgba(7, 84, 31, 0.1)),
-          0 16px 26px var(--brand, rgba(7, 84, 31, 0.2)),
-          0 34px 64px var(--brand, rgba(7, 84, 31, 0.16));
+      .amc-icon.amc-bill {
+        width: 104px;
+        height: 56px;
+        border-radius: 10px;
+        background: var(--surface, #242427);
+        border: 3px solid var(--muted, #8a8a90);
       }
-
-      .money-icon.bill::before {
-        position: absolute;
-        inset: var(--space-1, 9px) var(--space-2, 16px);
-        border: 2px solid var(--border, rgba(7, 84, 31, 0.28));
-        border-radius: 999px;
-        content: "";
-      }
-
-      .money-icon.coin {
-        width: 64px;
-        height: 64px;
+      .amc-icon.amc-coin {
+        width: 68px;
+        height: 68px;
         border-radius: 50%;
-        background: radial-gradient(
-          circle at 34% 30%,
-          var(--accent-2, #fff7a6) 0%,
-          var(--accent, #ffd54f) 40%,
-          var(--brand, #d9a514) 100%
-        );
-        box-shadow:
-          inset 0 0 0 4px var(--brand, rgba(111, 76, 0, 0.12)),
-          inset 0 -8px 14px var(--brand, rgba(111, 76, 0, 0.1)),
-          0 16px 30px var(--brand, rgba(111, 76, 0, 0.18)),
-          0 34px 58px var(--brand, rgba(111, 76, 0, 0.12));
+        background: var(--muted, #8a8a90);
+        border: 4px solid var(--fg, #f2f2f2);
       }
-
-      .money-icon .mark {
-        position: relative;
-        z-index: 1;
-        color: var(--fg, #07541f);
+      .amc-icon span {
         font-size: 30px;
         font-weight: 900;
         line-height: 1;
+        color: var(--fg, #f2f2f2);
       }
-
-      .money-icon.coin .mark {
-        color: var(--fg, #6f4c00);
-        font-size: 28px;
+      .amc-icon.amc-coin span {
+        color: var(--bg, #0c1014);
       }
+      
+      #amc-stage {
+        inset: 0;
+      }
+      #amc-center {
+        left: 160px;
+        top: 120px;
+        width: 1600px;
+        height: 840px;
+      }
+      #amc-label {
+        font-size: 48px;
+        max-width: 1200px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="apple-money-count"
-      data-root="true"
-      data-start="0"
-      data-duration="5"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="greenFlash" class="green-flash"></div>
-      <div class="stage-content">
-        <div class="amount-wrap">
-          <div id="amount" class="amount">$0</div>
+    <div id="amc-root" data-composition-id="apple-money-count" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div class="amc-ground"></div>
+      <div id="amc-stage">
+        <div id="amc-flash"></div>
+        <div id="amc-center">
+          <div id="amc-amount">$0</div>
+          <div id="amc-label">Выручка за первый месяц</div>
         </div>
+        <div id="amc-burst" data-layout-allow-overflow data-layout-ignore></div>
       </div>
-      <div id="moneyBurst" class="money-burst" data-layout-allow-overflow></div>
-      <audio
-        id="sfxTrack"
-        data-start="0"
-        data-duration="5"
-        data-track-index="9"
-        src="assets/sfx-production.wav"
-        data-volume="0.92"
-      ></audio>
+      <audio id="amc-sfx" data-start="0" data-duration="5" data-track-index="9" src="assets/money-count.wav" data-volume="0.92"></audio>
     </div>
-
     <script>
-      window.__timelines = window.__timelines || {};
+      (function () {
+        var root = document.getElementById("amc-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function num(value, fallback, lo, hi) {
+          var n = typeof value === "number" ? value : Number.parseFloat(value);
+          if (!Number.isFinite(n)) n = fallback;
+          return Math.min(hi, Math.max(lo, n));
+        }
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
 
-      const amount = document.querySelector("#amount");
-      const moneyBurst = document.querySelector("#moneyBurst");
-      const countState = { value: 0 };
+        
+        var SIZE = 230,
+          FIT = 1600,
+          SPREAD = [860, 470],
+          ICON = 1.3,
+          LOW = 470;
+        
+        
 
-      function formatMoney(value) {
-        const bounded = Math.max(0, Math.min(10000, value));
-        const rounded = Math.round(bounded);
-        return "$" + rounded.toLocaleString("en-US");
-      }
+        var AMOUNT = Math.round(num(V.amount, 10000, 1, 9999999));
+        var SIGN = typeof V.currency === "string" ? V.currency : "$";
+        var AFTER = V.currencyAfter === true || V.currencyAfter === "true";
+        function fmt(v) {
+          var n = Math.round(Math.max(0, Math.min(AMOUNT, v))).toLocaleString("ru-RU");
+          return AFTER ? n + (SIGN ? " " + SIGN : "") : SIGN + n;
+        }
+        var label = typeof V.label === "string" ? V.label : "Выручка за первый месяц";
+        var labelEl = document.getElementById("amc-label");
+        labelEl.textContent = label;
+        if (!label) labelEl.style.display = "none";
 
-      function renderAmount(value) {
-        amount.textContent = formatMoney(value);
-      }
+        var amountEl = document.getElementById("amc-amount");
+        amountEl.style.fontSize = Math.round(Math.min(SIZE, FIT / (fmt(AMOUNT).length * 0.68))) + "px";
+        amountEl.textContent = fmt(0);
 
-      const moneyIcons = [];
-      const moneySpecs = [];
+        /* bills and coins: placed by index (golden angle), no randomness */
+        var burst = document.getElementById("amc-burst");
+        var icons = [],
+          specs = [];
+        for (var i = 0; i < 62; i++) {
+          var icon = document.createElement("div");
+          var coin = i % 3 === 0;
+          icon.className = "amc-icon " + (coin ? "amc-coin" : "amc-bill");
+          var mark = document.createElement("span");
+          mark.textContent = SIGN || "$";
+          icon.appendChild(mark);
+          burst.appendChild(icon);
+          icons.push(icon);
+          var a = i * 2.399963229728653;
+          var ring = i % 5;
+          var k = 0.3 + ring * 0.17 + (i % 7) * 0.012;
+          specs.push({
+            x: Math.max(-SPREAD[0], Math.min(SPREAD[0], Math.cos(a) * SPREAD[0] * k)),
+            y: Math.max(-SPREAD[1], Math.min(LOW, Math.sin(a * 1.13) * SPREAD[1] * k)),
+            delay: (i % 8) * 0.025,
+            duration: 0.74 + (i % 5) * 0.045,
+            fadeDelay: (i % 5) * 0.05,
+            rotation: ((i * 43) % 160) - 80,
+            scale: ICON * (coin ? 0.72 + (i % 4) * 0.08 : 0.68 + (i % 5) * 0.07),
+          });
+        }
 
-      for (let i = 0; i < 62; i += 1) {
-        const icon = document.createElement("div");
-        const isCoin = i % 3 === 0;
-        icon.className = "money-icon " + (isCoin ? "coin" : "bill");
-        icon.innerHTML = '<span class="mark">$</span>';
-        moneyBurst.appendChild(icon);
-        moneyIcons.push(icon);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
 
-        const angle = i * 2.399963229728653;
-        const ring = i % 5;
-        const radiusX = 260 + ring * 145 + (i % 7) * 12;
-        const radiusY = 160 + ring * 78 + (i % 6) * 12;
-        const offsetX = (i % 4) * 24 - 36;
-        const offsetY = (i % 5) * 18 - 36;
-        const x = Math.max(-865, Math.min(865, Math.cos(angle) * radiusX + offsetX));
-        const y = Math.max(-465, Math.min(465, Math.sin(angle * 1.13) * radiusY + offsetY));
-
-        moneySpecs.push({
-          x,
-          y,
-          delay: (i % 8) * 0.025,
-          duration: 0.74 + (i % 5) * 0.045,
-          fadeDelay: (i % 5) * 0.05,
-          rotation: ((i * 43) % 160) - 80,
-          scale: isCoin ? 0.72 + (i % 4) * 0.08 : 0.68 + (i % 5) * 0.07,
+        var center = document.getElementById("amc-center");
+        var st = { v: 0 };
+        var tl = gsap.timeline({ paused: true });
+        gsap.set(icons, { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.18 });
+        tl.fromTo(center, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+        tl.fromTo(
+          st,
+          { v: 0 },
+          {
+            v: AMOUNT,
+            duration: 3.16,
+            ease: "none",
+            onUpdate: function () {
+              amountEl.textContent = fmt(st.v);
+            },
+          },
+          0,
+        );
+        /* the landing colour is the theme accent, brand red when the theme has none */
+        var accent = getComputedStyle(root).getPropertyValue("--accent").trim() || "#ff0000";
+        tl.to(amountEl, { color: accent, duration: 0.18 }, 3.16);
+        tl.to(amountEl, { scale: 1.06, duration: 0.16, ease: "back.out(2.2)" }, 3.16);
+        tl.to(amountEl, { scale: 1, duration: 0.23, ease: "power2.out" }, 3.33);
+        tl.to("#amc-flash", { opacity: 0.14, duration: 0.08, ease: "none" }, 3.16);
+        tl.to("#amc-flash", { opacity: 0.07, duration: 0.76, ease: "none" }, 3.24);
+        tl.to("#amc-flash", { opacity: 0, duration: 0.16, ease: "power2.out" }, 4);
+        icons.forEach(function (icon, i) {
+          var s = specs[i];
+          tl.to(icon, { x: s.x, y: s.y, rotation: s.rotation, scale: s.scale, opacity: 1, duration: s.duration, ease: "power4.out" }, 3.28 + s.delay);
+          tl.to(icon, { y: s.y + (s.y < 0 ? -58 : Math.min(58, LOW - s.y)), scale: s.scale * 0.54, opacity: 0, duration: 0.38, ease: "power2.in" }, 4.18 + s.fadeDelay);
         });
-      }
-
-      renderAmount(0);
-
-      const tl = gsap.timeline({
-        paused: true,
-        defaults: { ease: "power3.out" },
-      });
-
-      gsap.set(moneyIcons, {
-        x: 0,
-        y: 0,
-        xPercent: -50,
-        yPercent: -50,
-        opacity: 0,
-        scale: 0.18,
-        transformOrigin: "50% 50%",
-      });
-
-      tl.from(
-        "#amount",
-        {
-          y: 26,
-          opacity: 0,
-          scale: 0.985,
-          duration: 0.45,
-          ease: "power2.out",
-        },
-        0,
-      );
-
-      tl.to(
-        countState,
-        {
-          value: 10000,
-          duration: 3.16,
-          ease: "none",
-          onUpdate: () => renderAmount(countState.value),
-          onComplete: () => renderAmount(10000),
-        },
-        0,
-      );
-
-      tl.to(
-        "#amount",
-        {
-          color: "var(--accent, #30d158)",
-          textShadow:
-            "0 3px 0 var(--bg, rgba(255,255,255,0.52)), 0 18px 40px var(--accent, rgba(48,209,88,0.3)), 0 46px 96px var(--brand, rgba(7,84,31,0.2))",
-          duration: 0.18,
-        },
-        3.16,
-      );
-      tl.to("#amount", { scale: 1.06, duration: 0.16, ease: "back.out(2.2)" }, 3.16);
-      tl.to("#amount", { scale: 1, duration: 0.23, ease: "power2.out" }, 3.33);
-
-      tl.to("#greenFlash", { opacity: 0.34, duration: 0.08, ease: "none" }, 3.16);
-      tl.to("#greenFlash", { opacity: 0.22, duration: 0.76, ease: "none" }, 3.24);
-      tl.to("#greenFlash", { opacity: 0, duration: 0.16, ease: "power2.out" }, 4);
-
-      moneyIcons.forEach((icon, i) => {
-        const spec = moneySpecs[i];
-        tl.to(
-          icon,
-          {
-            x: spec.x,
-            y: spec.y,
-            rotation: spec.rotation,
-            scale: spec.scale,
-            opacity: 1,
-            duration: spec.duration,
-            ease: "power4.out",
-          },
-          3.28 + spec.delay,
-        );
-        tl.to(
-          icon,
-          {
-            y: spec.y + (spec.y < 0 ? -58 : 58),
-            scale: spec.scale * 0.54,
-            opacity: 0,
-            duration: 0.38,
-            ease: "power2.in",
-          },
-          4.18 + spec.fadeDelay,
-        );
-      });
-
-      tl.to("#amount", { opacity: 0, scale: 0.985, duration: 0.28, ease: "power2.in" }, 4.36);
-
-      window.__timelines["apple-money-count"] = tl;
+        if (exit === "fade") tl.to(center, { opacity: 0, duration: 0.3, ease: "power2.in" }, isFinite(cues[0]) ? cues[0] : 6);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["apple-money-count"] = tl;
+      })();
     </script>
   </body>
 </html>
@@ -365,14 +327,14 @@ That writes `compositions/apple-money-count.html`, plus 1 supporting file under 
 
 ## Add it to your video
 
-It runs for 5 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="apple-money-count"
   data-composition-src="compositions/apple-money-count.html"
   data-start="0"
-  data-duration="5"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -384,17 +346,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `showcase` `finance` `kinetic` `youtube` `sfx`.
-
-Created by [Stronkter](https://x.com/Stronkter).
-
-<Accordion title="The prompt this was built from">
-
-```text
-📷HyperFrames by HeyGen Make me a five-second video of, on a white background, of a Apple-style bold font counting from $0 to $10,000. Once it counts to $10,000, it changes to a green color and the screen also flashes green for a second, and then money icons come out of the $10,000 amount all over the screen and then disappear.
-```
-
-</Accordion>
+Tagged `data` `money` `counter` `finance` `sound`.
 
 ## Related topics
 

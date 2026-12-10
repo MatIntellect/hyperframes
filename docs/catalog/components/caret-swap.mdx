@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="caret-swap"
   compositionSrc="compositions/components/caret-swap/caret-swap.html"
   title="Caret Swap"
-  variables={[{"id":"from_text","type":"string","role":"content","label":"From text","description":"The phrase covered by the expanding caret.","default":"Executing it?"},{"id":"to_text","type":"string","role":"content","label":"To text","description":"The replacement phrase, typed one character at a time.","default":"That's where everyone quits"},{"id":"font_size","type":"number","role":"style","label":"Font size","description":"Maximum size in pixels. Both phrases shrink together to fit the host.","default":72,"min":36,"max":160,"step":2,"unit":"px"},{"id":"font_weight","type":"enum","role":"style","label":"Font weight","description":"Weight used by both phrases. Every option is included in the bundled Geist font.","default":"400","options":[{"value":"400","label":"Regular"},{"value":"500","label":"Medium"},{"value":"600","label":"Semibold"},{"value":"700","label":"Bold"}]},{"id":"color","type":"color","role":"style","label":"Text color","description":"Color of both phrases.","default":"#171717"},{"id":"caret_color","type":"color","role":"style","label":"Caret top","description":"Top color of the caret gradient.","default":"#FF4DAA"},{"id":"caret_color_end","type":"color","role":"style","label":"Caret bottom","description":"Bottom color of the caret gradient.","default":"#8A5CF6"}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":355}}
-  attribution={{"author":"Remocn","authorUrl":"https://github.com/Remocn/remocn","path":"registry/components/caret-swap","tags":["motion-primitive","text-effects","typography","swap","typewriter","remocn-port"]}}
+  variables={[{"id":"from_text","type":"string","role":"content","label":"From text","description":"The phrase covered by the expanding caret.","default":"Снять ролик?","maxLength":28},{"id":"to_text","type":"string","role":"content","label":"To text","description":"The replacement phrase, typed one character at a time.","default":"Вот где все сдаются","maxLength":28},{"id":"font_size","type":"number","role":"style","label":"Font size","description":"Maximum size in pixels. Both phrases shrink together to fit the host.","default":72,"min":36,"max":160,"step":2,"unit":"px"},{"id":"font_weight","type":"enum","role":"style","label":"Font weight","description":"Weight used by both phrases. Every option is included in the bundled Geist font.","default":"400","options":[{"value":"400","label":"Regular"},{"value":"500","label":"Medium"},{"value":"600","label":"Semibold"},{"value":"700","label":"Bold"}]},{"id":"color","type":"string","role":"style","label":"Text color","description":"Color of both phrases. Any CSS colour; by default the theme token --fg.","default":"var(--fg, #f2f2f2)"},{"id":"caret_color","type":"string","role":"style","label":"Caret top","description":"Top color of the caret gradient. Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"},{"id":"caret_color_end","type":"string","role":"style","label":"Caret bottom","description":"Bottom color of the caret gradient. Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":379}}
+  attribution={{"author":"Remocn","authorUrl":"https://github.com/Remocn/remocn","path":"registry/components/caret-swap","tags":["motion-primitive","text-effects","typography","swap","typewriter","remocn-port","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/caret-swap/caret-swap.html"
 >
@@ -71,13 +71,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="caret-swap"
   data-composition-duration="3.3333333333333335"
   data-composition-variables='[
-    {"id":"from_text","type":"string","role":"content","label":"From text","description":"The phrase covered by the expanding caret.","default":"Executing it?"},
-    {"id":"to_text","type":"string","role":"content","label":"To text","description":"The replacement phrase, typed one character at a time.","default":"That&#39;s where everyone quits"},
+    {"id":"from_text","type":"string","role":"content","label":"From text","description":"The phrase covered by the expanding caret.","default":"Снять ролик?", "maxLength": 28},
+    {"id":"to_text","type":"string","role":"content","label":"To text","description":"The replacement phrase, typed one character at a time.","default":"Вот где все сдаются", "maxLength": 28},
     {"id":"font_size","type":"number","role":"style","label":"Font size","description":"Maximum size in pixels. Both phrases shrink together to fit the host.","default":72,"min":36,"max":160,"step":2,"unit":"px"},
     {"id":"font_weight","type":"enum","role":"style","label":"Font weight","description":"Weight used by both phrases. Every option is included in the bundled Geist font.","default":"400","options":[{"value":"400","label":"Regular"},{"value":"500","label":"Medium"},{"value":"600","label":"Semibold"},{"value":"700","label":"Bold"}]},
-    {"id":"color","type":"color","role":"style","label":"Text color","description":"Color of both phrases.","default":"#171717"},
-    {"id":"caret_color","type":"color","role":"style","label":"Caret top","description":"Top color of the caret gradient.","default":"#FF4DAA"},
-    {"id":"caret_color_end","type":"color","role":"style","label":"Caret bottom","description":"Bottom color of the caret gradient.","default":"#8A5CF6"}
+    {"id":"color","type":"string","role":"style","label":"Text color","description":"Color of both phrases. Any CSS colour; by default the theme token --fg.","default":"var(--fg, #f2f2f2)"},
+    {"id":"caret_color","type":"string","role":"style","label":"Caret top","description":"Top color of the caret gradient. Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"},
+    {"id":"caret_color_end","type":"string","role":"style","label":"Caret bottom","description":"Bottom color of the caret gradient. Any CSS colour; by default the theme token --accent.","default":"var(--accent, #ff0000)"}
   ]'
 >
   <head>
@@ -88,11 +88,36 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <style>
         @font-face {
-          font-family: "Caret Swap Geist";
-          src: url("./Geist-Latin.woff2") format("woff2");
-          font-style: normal;
+          font-family: "Bebas Neue";
+          src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+          font-weight: 700;
+          font-display: block;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
           font-weight: 100 900;
           font-display: block;
+          unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range:
+            U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+            U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: "Montserrat";
+          src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+          font-weight: 100 900;
+          font-display: block;
+          unicode-range:
+            U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+            U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+            U+2C60-2C7F, U+A720-A7FF;
         }
 
         #root,
@@ -106,8 +131,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           overflow: hidden;
           isolation: isolate;
           pointer-events: none;
-          color: var(--color, #171717);
-          font-family: var(--font-display, "Caret Swap Geist", system-ui, sans-serif);
+          color: var(--color, var(--fg, #f2f2f2));
+          font-family: var(--font-display, "Bebas Neue", sans-serif);
         }
 
         .cs-clip {
@@ -152,8 +177,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           border-radius: 0.03em;
           background: linear-gradient(
             180deg,
-            var(--caret_color, #ff4daa),
-            var(--caret_color_end, #8a5cf6)
+            var(--caret_color, var(--accent, #ff0000)),
+            var(--caret_color_end, var(--accent, #ff0000))
           );
         }
 
@@ -232,9 +257,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
-            var fromText = typeof vars.from_text === "string" ? vars.from_text : "Executing it?";
-            var toText =
-              typeof vars.to_text === "string" ? vars.to_text : "That's where everyone quits";
+            var fromText = typeof vars.from_text === "string" ? vars.from_text : "Снять ролик?";
+            var toText = typeof vars.to_text === "string" ? vars.to_text : "Вот где все сдаются";
             fromText = fromText.replace(/[\r\n\u2028\u2029]+/g, " ");
             toText = toText.replace(/[\r\n\u2028\u2029]+/g, " ");
             var fontSize = Number(vars.font_size);
@@ -390,7 +414,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add caret-swap" item="caret-swap" />
 
-That writes `compositions/components/caret-swap/caret-swap.html`, plus 2 supporting files under `compositions/components/caret-swap/`.
+That writes one file: `compositions/components/caret-swap/caret-swap.html`.
 
 </CatalogSlot>
 
@@ -412,13 +436,13 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `from_text` | `Executing it?` | string | The phrase covered by the expanding caret. |
-| `to_text` | `That's where everyone quits` | string | The replacement phrase, typed one character at a time. |
+| `from_text` | `Снять ролик?` | string | The phrase covered by the expanding caret. |
+| `to_text` | `Вот где все сдаются` | string | The replacement phrase, typed one character at a time. |
 | `font_size` | `72` | 36px to 160px, step 2px | Maximum size in pixels. Both phrases shrink together to fit the host. |
 | `font_weight` | `400` | `400`, `500`, `600`, `700` | Weight used by both phrases. Every option is included in the bundled Geist font. |
-| `color` | `#171717` | color | Color of both phrases. |
-| `caret_color` | `#FF4DAA` | color | Top color of the caret gradient. |
-| `caret_color_end` | `#8A5CF6` | color | Bottom color of the caret gradient. |
+| `color` | `var(--fg, #f2f2f2)` | string | Color of both phrases. Any CSS colour; by default the theme token --fg. |
+| `caret_color` | `var(--accent, #ff0000)` | string | Top color of the caret gradient. Any CSS colour; by default the theme token --accent. |
+| `caret_color_end` | `var(--accent, #ff0000)` | string | Bottom color of the caret gradient. Any CSS colour; by default the theme token --accent. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -427,13 +451,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="caret-swap"
   data-composition-src="compositions/components/caret-swap/caret-swap.html"
-  data-variable-values='{"from_text":"Executing it?","to_text":"That's where everyone quits","font_size":72,"font_weight":"400","color":"#171717","caret_color":"#FF4DAA","caret_color_end":"#8A5CF6"}'
+  data-variable-values='{"from_text":"Снять ролик?","to_text":"Вот где все сдаются","font_size":72,"font_weight":"400","color":"var(--fg, #f2f2f2)","caret_color":"var(--accent, #ff0000)","caret_color_end":"var(--accent, #ff0000)"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `text-effects` `typography` `swap` `typewriter` `remocn-port`.
+Tagged `motion-primitive` `text-effects` `typography` `swap` `typewriter` `remocn-port` `vertical`.
 
 Created by [Remocn](https://github.com/Remocn/remocn).
 

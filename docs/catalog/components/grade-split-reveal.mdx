@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="grade-split-reveal"
   compositionSrc="compositions/components/grade-split-reveal.html"
   title="Grade Split Reveal"
-  variables={[{"id":"look","type":"enum","role":"style","label":"Look","description":"Grade carried by the upper copy, and the label printed over it. All three are real grading blocks handed to the shader, not CSS filters.","default":"warm-cinematic","options":[{"value":"warm-cinematic","label":"Warm Cinematic"},{"value":"cool-teal","label":"Cool Teal"},{"value":"bleach-bypass","label":"Bleach Bypass"}]},{"id":"split","type":"number","role":"motion","label":"Split point","description":"How far across the plate the edge stops to hold the comparison, before it commits and takes the rest.","default":62,"min":25,"max":85,"step":1,"unit":"%"},{"id":"edge","type":"enum","role":"style","label":"Edge","description":"The divider line riding the wipe. Hidden drops it entirely so the grade arrives with no seam.","default":"hairline","options":[{"value":"hairline","label":"Hairline"},{"value":"bold","label":"Bold"},{"value":"hidden","label":"Hidden"}]},{"id":"labels","type":"enum","role":"style","label":"Labels","description":"Show or hide the two captions naming each half of the plate.","default":"on","options":[{"value":"on","label":"Show"},{"value":"off","label":"Hide"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":446}}
-  attribution={{"path":"registry/components/grade-split-reveal","tags":["color-grading","media","compare","reveal","motion-primitive","grade"]}}
+  variables={[{"id":"look","type":"enum","role":"style","label":"Look","description":"Grade carried by the upper copy, and the label printed over it. All three are real grading blocks handed to the shader, not CSS filters.","default":"warm-cinematic","options":[{"value":"warm-cinematic","label":"Warm Cinematic"},{"value":"cool-teal","label":"Cool Teal"},{"value":"bleach-bypass","label":"Bleach Bypass"}]},{"id":"split","type":"number","role":"motion","label":"Split point","description":"How far across the plate the edge stops to hold the comparison, before it commits and takes the rest. With labels on it is held where both captions fit their halves.","default":62,"min":25,"max":85,"step":1,"unit":"%"},{"id":"edge","type":"enum","role":"style","label":"Edge","description":"The divider line riding the wipe. Hidden drops it entirely so the grade arrives with no seam.","default":"hairline","options":[{"value":"hairline","label":"Hairline"},{"value":"bold","label":"Bold"},{"value":"hidden","label":"Hidden"}]},{"id":"labels","type":"enum","role":"style","label":"Labels","description":"Show or hide the two captions naming each half of the plate.","default":"on","options":[{"value":"on","label":"Show"},{"value":"off","label":"Hide"}]}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":500}}
+  attribution={{"path":"registry/components/grade-split-reveal","tags":["color-grading","media","compare","reveal","motion-primitive","grade","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/grade-split-reveal/grade-split-reveal.html"
 >
@@ -44,7 +44,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   to <video> and <img>, never to text, SVG or ordinary DOM.
 
   The plate here is a procedural SVG scene built in this file, so the primitive is
-  deterministic and ships nothing licensed. Replace PLATE_SRC with your own photo or a video
+  deterministic and ships nothing licensed. Your own photo comes as a host slot,
+  <template data-slot="grade-split-reveal-plate"><img src="..."></template>, or replace PLATE_SRC with a video
   poster and the whole move still works. Swap AFTER_GRADE for any preset id or hand written
   adjust block.
 
@@ -62,7 +63,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     - look (warm-cinematic | cool-teal | bleach-bypass, default warm-cinematic): the grade the
       upper copy carries, and the label printed over it. All three are real grading blocks
       handed to the shader, not CSS filters.
-    - split (25 to 85, default 62, percent of the plate width): where the edge stops to hold
+    - split (25 to 85, default 62, percent of the plate width): where the edge stops to hold (with labels on,
+      held where both captions fit their halves)
       the comparison before it commits and takes the rest.
     - edge (hairline | bold | hidden, default hairline): the divider line riding the wipe.
       hidden removes it, so the grade arrives with no visible seam.
@@ -77,7 +79,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="en"
   data-composition-variables='[
     { "id": "look", "type": "enum", "role": "style", "label": "Look", "description": "Grade carried by the upper copy, and the label printed over it. All three are real grading blocks handed to the shader, not CSS filters.", "default": "warm-cinematic", "options": [{ "value": "warm-cinematic", "label": "Warm Cinematic" }, { "value": "cool-teal", "label": "Cool Teal" }, { "value": "bleach-bypass", "label": "Bleach Bypass" }] },
-    { "id": "split", "type": "number", "role": "motion", "label": "Split point", "description": "How far across the plate the edge stops to hold the comparison, before it commits and takes the rest.", "default": 62, "min": 25, "max": 85, "step": 1, "unit": "%" },
+    { "id": "split", "type": "number", "role": "motion", "label": "Split point", "description": "How far across the plate the edge stops to hold the comparison, before it commits and takes the rest. With labels on it is held where both captions fit their halves.", "default": 62, "min": 25, "max": 85, "step": 1, "unit": "%" },
     { "id": "edge", "type": "enum", "role": "style", "label": "Edge", "description": "The divider line riding the wipe. Hidden drops it entirely so the grade arrives with no seam.", "default": "hairline", "options": [{ "value": "hairline", "label": "Hairline" }, { "value": "bold", "label": "Bold" }, { "value": "hidden", "label": "Hidden" }] },
     { "id": "labels", "type": "enum", "role": "style", "label": "Labels", "description": "Show or hide the two captions naming each half of the plate.", "default": "on", "options": [{ "value": "on", "label": "Show" }, { "value": "off", "label": "Hide" }] }
   ]'
@@ -96,9 +98,41 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         data-fps="30"
       >
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           [data-composition-id="grade-split-reveal"] {
-            --ink: #f6f4ef;
-            --rule: rgba(246, 244, 239, 0.55);
+            --ink: var(--fg, #f2f2f2);
+            --rule: color-mix(in srgb, var(--fg, #f2f2f2) 55%, transparent);
             position: absolute;
             inset: 0;
             overflow: hidden;
@@ -109,7 +143,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: absolute;
             overflow: hidden;
             border-radius: 10px;
-            background: #08080a;
+            background: var(--surface, #18181a);
             box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
           }
           .gs-layer {
@@ -134,10 +168,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           .gs-tag {
             position: absolute;
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-family: var(--font-body, "Montserrat", sans-serif);
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.06em;
             color: var(--ink);
             opacity: 0;
             white-space: nowrap;
@@ -162,8 +196,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <div class="gs-layer" id="gs-before"><img id="gs-img-before" alt="" /></div>
           <div class="gs-layer" id="gs-after"><img id="gs-img-after" alt="" /></div>
           <div id="gs-edge"></div>
-          <div class="gs-tag" id="gs-tag-before">Ungraded</div>
-          <div class="gs-tag" id="gs-tag-after">Warm Cinematic</div>
+          <div class="gs-tag" id="gs-tag-before">Исходник</div>
+          <div class="gs-tag" id="gs-tag-after">Тёплое кино</div>
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
@@ -256,7 +290,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               '<path d="M0 760 L118 700 L268 760 L268 900 L0 900 Z" fill="#12121e"/>' +
               '<path d="M1600 742 L1462 700 L1318 742 L1318 900 L1600 900 Z" fill="#0f0f1a"/>' +
               "</svg>";
-            var PLATE_SRC = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SCENE);
+            // The host's own photo comes as a slot: <template data-slot="grade-split-reveal-plate">
+            // <img src="..."></template> at host document level (particle-image-reveal.mdx:45/238);
+            // without it the procedural scene above is the plate.
+            var plateTpl = document
+              .getElementById("gs-plate")
+              .ownerDocument.querySelector('template[data-slot="grade-split-reveal-plate"]');
+            var plateImg = plateTpl && plateTpl.content.querySelector("img[src]");
+            var PLATE_SRC = plateImg
+              ? plateImg.getAttribute("src")
+              : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SCENE);
 
             /* ---- the two looks. Both are real color grading, applied by the shader. ---- */
             var BEFORE_GRADE = {
@@ -305,9 +348,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             }
 
             var LOOKS = {
-              "warm-cinematic": { label: "Warm Cinematic", grade: AFTER_GRADE },
+              "warm-cinematic": { label: "Тёплое кино", grade: AFTER_GRADE },
               "cool-teal": {
-                label: "Cool Teal",
+                label: "Холодный",
                 grade: {
                   preset: "deep-contrast",
                   intensity: 1,
@@ -328,7 +371,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 },
               },
               "bleach-bypass": {
-                label: "Bleach Bypass",
+                label: "Блёклый",
                 grade: {
                   preset: "neutral",
                   intensity: 1,
@@ -396,7 +439,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             });
             before.style.width = PW + "px";
 
-            var TAG = Math.max(11, Math.round(Math.min(FRAME_W, FRAME_H) * 0.019));
+            var TAG = Math.max(28, Math.round(Math.min(FRAME_W, FRAME_H) * 0.019));
             var PAD = Math.round(INSET * 0.62);
             [tagBefore, tagAfter].forEach(function (t) {
               t.style.fontSize = TAG + "px";
@@ -409,6 +452,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             tagBefore.style.textAlign = "right";
 
             tagAfter.textContent = LOOK.label;
+            /* With captions on, the hold point keeps both inside their halves: at 25 or 85 the
+               edge cut a caption in two (second head, 040). Deterministic width from the glyph
+               count (uppercase Montserrat 700 with 0.06em tracking stays under 0.8em a glyph). */
+            if (LABELS_ON) {
+              var capW = function (el) {
+                return Array.from(el.textContent).length * TAG * 0.8;
+              };
+              var splitLo = ((PAD * 2 + capW(tagAfter)) / PW) * 100;
+              var splitHi = 100 - ((PAD * 2 + capW(tagBefore)) / PW) * 100;
+              if (splitLo <= splitHi) SPLIT = Math.min(splitHi, Math.max(splitLo, SPLIT));
+            }
             edge.style.width = EDGE_WIDTHS[EDGE];
             /* The edge also casts a shadow, so zero width alone would leave a smudge. */
             if (EDGE === "hidden") edge.style.display = "none";
@@ -504,7 +558,7 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `look` | `warm-cinematic` | `warm-cinematic`, `cool-teal`, `bleach-bypass` | Grade carried by the upper copy, and the label printed over it. All three are real grading blocks handed to the shader, not CSS filters. |
-| `split` | `62` | 25% to 85%, step 1% | How far across the plate the edge stops to hold the comparison, before it commits and takes the rest. |
+| `split` | `62` | 25% to 85%, step 1% | How far across the plate the edge stops to hold the comparison, before it commits and takes the rest. With labels on it is held where both captions fit their halves. |
 | `edge` | `hairline` | `hairline`, `bold`, `hidden` | The divider line riding the wipe. Hidden drops it entirely so the grade arrives with no seam. |
 | `labels` | `on` | `on`, `off` | Show or hide the two captions naming each half of the plate. |
 
@@ -521,7 +575,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `color-grading` `media` `compare` `reveal` `motion-primitive` `grade`.
+Tagged `color-grading` `media` `compare` `reveal` `motion-primitive` `grade` `vertical`.
 
 ## Related topics
 

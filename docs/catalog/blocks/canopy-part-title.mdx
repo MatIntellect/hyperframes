@@ -1,6 +1,6 @@
 ---
 title: "Canopy Part Title"
-description: "Leaves sweep through the frame and part to reveal the headline."
+description: "A dense canopy of textured leaves sweeps across the brand ground with shallow depth of field and parts to uncover the first Bebas headline; a depth-lifted second batch carries the second headline in, a few leaves stay on a breeze. Headlines and cues are variables."
 mode: "frame"
 ---
 
@@ -9,16 +9,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Canopy Part Title</h1>
-  <p>Leaves sweep through the frame and part to reveal the headline.</p>
+  <p>A dense canopy of textured leaves sweeps across the brand ground with shallow depth of field and parts to uncover the first Bebas headline; a depth-lifted second batch carries the second headline in, a few leaves stay on a breeze. Headlines and cues are variables.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/canopy-part-title.json"
   compositionId="canopy-part-title"
-  compositionSrc="compositions/canopy-part-title/canopy-part-title.html"
+  compositionSrc="compositions/canopy-part-title.html"
   title="Canopy Part Title"
-  variables={[{"id":"headline1","type":"string","label":"Headline 1","default":"Understory"},{"id":"headline2","type":"string","label":"Headline 2","default":"Move slowly"},{"id":"font","type":"string","label":"Headline font","default":"Helvetica"},{"id":"fontWeight","type":"number","label":"Font weight","default":900,"min":100,"max":900,"step":100},{"id":"fontSize","type":"number","label":"Font size (1 = auto-fit)","default":1,"min":0.3,"max":2,"step":0.01},{"id":"letterSpacing","type":"number","label":"Letter spacing (em)","default":0.01,"min":-0.2,"max":1,"step":0.01},{"id":"background","type":"color","label":"Background","default":"#020805"},{"id":"leafCount","type":"number","label":"Leaves per sweep","default":170,"min":40,"max":320,"step":1},{"id":"stayCount","type":"number","label":"Leaves left behind","default":5,"min":0,"max":20,"step":1},{"id":"sweepSpeed","type":"number","label":"Sweep speed","default":1,"min":0.3,"max":3,"step":0.05},{"id":"retainedBreeze","type":"number","label":"Retained leaf breeze","default":1,"min":0,"max":2,"step":0.05}]}
-  meta={{"duration":12,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":1389}}
+  variables={[{"id":"headline1","type":"string","role":"content","label":"Headline 1","description":"Bebas Neue, one line; uncovered as the leaves part.","maxLength":18,"default":"Под листвой"},{"id":"headline2","type":"string","role":"content","label":"Headline 2","description":"Bebas Neue, one line; carried in by the second, depth-lifted batch.","maxLength":18,"default":"Монтаж без спешки"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the leaves sweep in (headline 1 lands about 3.6 s after it, headline 2 about 8.4 s, the scene settles at 10.5 s and holds), 2 the block fades out (only when exit is fade). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the settled canopy to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"3D motion","badge":"Stable","codeLines":1400}}
   attribution={{"path":"registry/blocks/canopy-part-title","tags":["3d-motion","title-card","leaves","organic","depth-of-field","two-headlines","sweep"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/canopy-part-title/canopy-part-title.html"
@@ -29,21 +29,46 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 ```html canopy-part-title.html
 <!doctype html>
 <html
-  lang="en"
-  data-composition-variables='[{"id":"headline1","type":"string","label":"Headline 1","default":"Understory"},{"id":"headline2","type":"string","label":"Headline 2","default":"Move slowly"},{"id":"font","type":"string","label":"Headline font","default":"Helvetica"},{"id":"fontWeight","type":"number","label":"Font weight","default":900,"min":100,"max":900,"step":100},{"id":"fontSize","type":"number","label":"Font size (1 = auto-fit)","default":1,"min":0.3,"max":2,"step":0.01},{"id":"letterSpacing","type":"number","label":"Letter spacing (em)","default":0.01,"min":-0.2,"max":1,"step":0.01},{"id":"background","type":"color","label":"Background","default":"#020805"},{"id":"leafCount","type":"number","label":"Leaves per sweep","default":170,"min":40,"max":320,"step":1},{"id":"stayCount","type":"number","label":"Leaves left behind","default":5,"min":0,"max":20,"step":1},{"id":"sweepSpeed","type":"number","label":"Sweep speed","default":1,"min":0.3,"max":3,"step":0.05},{"id":"retainedBreeze","type":"number","label":"Retained leaf breeze","default":1,"min":0,"max":2,"step":0.05}]'
+  lang="ru"
+  data-composition-variables='[
+    { "id": "headline1", "type": "string", "role": "content", "label": "Headline 1", "description": "Bebas Neue, one line; uncovered as the leaves part.", "maxLength": 18, "default": "Под листвой" },
+    { "id": "headline2", "type": "string", "role": "content", "label": "Headline 2", "description": "Bebas Neue, one line; carried in by the second, depth-lifted batch.", "maxLength": 18, "default": "Монтаж без спешки" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the leaves sweep in (headline 1 lands about 3.6 s after it, headline 2 about 8.4 s, the scene settles at 10.5 s and holds), 2 the block fades out (only when exit is fade). Empty keeps 0.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the settled canopy to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>canopy-part-title</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
       * {
         margin: 0;
         padding: 0;
@@ -55,7 +80,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #020805;
+        background: transparent;
       }
       #cpt-root {
         position: relative;
@@ -66,59 +91,36 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       #cpt-scene {
         position: absolute;
         inset: 0;
+        overflow: hidden;
       }
-      /* Full-frame background paint on a child, never on the composition root.
-         Plain flat colour — driven by the `background` variable, no gradients. */
+      /* Full-frame background paint on a child, never on the composition root. */
       #cpt-bg {
         position: absolute;
         inset: 0;
-        background: #020805;
+        background: var(--bg, #0c1014);
       }
       #cpt-canvas {
         position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
+        left: 0;
         display: block;
       }
       #cpt-fontload {
         position: absolute;
         opacity: 0;
         pointer-events: none;
-        font-family: Gelasio, Georgia, serif;
       }
+      
     </style>
   </head>
   <body>
-    <div
-      data-hf-id="hf-idkp"
-      id="cpt-root"
-      data-composition-id="canopy-part-title"
-      data-start="0"
-      data-duration="12"
-      data-width="1920"
-      data-height="1080"
-    >
-      <section
-        data-hf-id="hf-wrn4"
-        id="cpt-scene"
-        class="clip"
-        data-start="0"
-        data-duration="12"
-        data-track-index="1"
-      >
-        <div
-          style="font-family: &quot;Alan Sans&quot;, ui-sans-serif, system-ui, sans-serif"
-          data-hf-id="hf-bank"
-          id="cpt-bg"
-        ></div>
+    <div id="cpt-root" data-composition-id="canopy-part-title" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <section id="cpt-scene" class="clip" data-start="0" data-duration="30" data-track-index="1">
+        <div id="cpt-bg"></div>
       </section>
-      <div data-hf-id="hf-p1fl" id="cpt-fontload" aria-hidden="true">
-        <span data-hf-id="hf-grhl" style="font-weight: 500">Aa</span
-        ><span data-hf-id="hf-7bxm" style="font-weight: 600">Aa</span>
+      <div id="cpt-fontload" aria-hidden="true">
+        <span style="font-family: var(--font-display, 'Bebas Neue'); font-weight: 700">Аа</span>
       </div>
     </div>
-
     <!-- Seeded layout + master timeline. Runs synchronously before the Three module so
          the timeline exists the moment the page is scriptable. Zero Math.random. -->
     <script>
@@ -127,14 +129,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         window.__timelines = window.__timelines || {};
         /* Studio's variables parser fails on any composition with a <canvas>
          in its MARKUP — created at runtime instead (identical for render). */
-        (function () {
-          var c = document.createElement("canvas");
-          c.id = "cpt-canvas";
-          c.width = 1920;
-          c.height = 1080;
-          document.getElementById("cpt-scene").appendChild(c);
-        })();
-
         // getVariables carries the declared defaults, standalone and mounted.
         var V = {};
         try {
@@ -143,17 +137,43 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         } catch (e) {
           /* corrupt declarations must not blank the composition */
         }
-        var LEAF_COUNT = Math.max(40, Math.min(320, Number(V.leafCount) || 170));
-        var STAY_COUNT = Math.max(
-          0,
-          Math.min(
-            20,
-            Math.round(
-              V.stayCount === undefined || !isFinite(Number(V.stayCount)) ? 5 : Number(V.stayCount),
-            ),
-          ),
-        );
-        var SPEED = Math.max(0.3, Math.min(3, Number(V.sweepSpeed) || 1));
+        var root = document.getElementById("cpt-root");
+        /* Layout. The canvas fills the scene; in the wide frame the world keeps the native px per
+           unit on the headline plane (84.5). In the vertical the longest headline fits 780 px and the
+           canopy layout is stretched in height (sy) to fill the field, the leaf count raised by the
+           same factor to keep the density (capped at the native 320). */
+        var L = { w: 1920, h: 1080, top: 0, pxu: 84.5, sy: 1 };
+        
+        (function () {
+          var c = document.createElement("canvas");
+          c.id = "cpt-canvas";
+          c.width = L.w;
+          c.height = L.h;
+          c.style.top = L.top + "px";
+          c.style.width = L.w + "px";
+          c.style.height = L.h + "px";
+          document.getElementById("cpt-scene").appendChild(c);
+        })();
+        var cs = getComputedStyle(root);
+        var probe = function (name, d) {
+          var i = document.createElement("i");
+          i.style.color = cs.getPropertyValue(name).trim() || d;
+          root.appendChild(i);
+          var c = getComputedStyle(i).color;
+          i.remove();
+          return c;
+        };
+        window.cptTheme = {
+          layout: L,
+          bg: probe("--bg", "#0c1014"),
+          fg: probe("--fg", "#f2f2f2"),
+          display: (cs.getPropertyValue("--font-display").trim() || '"Bebas Neue"').split(",")[0].replace(/["']/g, "").trim(),
+          headline1: typeof V.headline1 === "string" && V.headline1.trim() ? V.headline1 : "Под листвой",
+          headline2: typeof V.headline2 === "string" && V.headline2.trim() ? V.headline2 : "Монтаж без спешки",
+        };
+        var LEAF_COUNT = Math.min(320, Math.round(170 * L.sy));
+        var STAY_COUNT = 5;
+        var SPEED = 1;
         var DUR = 12;
 
         function mulberry32(seed) {
@@ -284,7 +304,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             s.restRZ = i % 2 ? 0 : Math.PI;
           }
         });
-        window.__cptBatches = [batch1, batch2];
+        window.cptBatches = [batch1, batch2];
 
         var DUST_COUNT = 800;
         var dustHome = new Array(DUST_COUNT * 3);
@@ -295,7 +315,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           dustHome[d * 3 + 2] = rand() * 12 - 5;
           dustSeeds[d] = rand();
         }
-        window.__cptDust = { home: dustHome, seeds: dustSeeds };
+        window.cptDust = { home: dustHome, seeds: dustSeeds };
 
         // Separate per-leaf seeds leave the approved sweep/lift layout untouched.
         // Different periods and phases avoid a shared rocking or looping beat.
@@ -324,15 +344,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         /* Masters tweened by the timeline; all per-leaf motion is a closed-form
            function of these plus each leaf's seeded constants. */
         var state = { sw1: 0, sw2: 0 };
-        window.__cptState = state;
+        window.cptState = state;
 
         // Keep the existing speed parameter; finite holds absorb the slack.
         var d1 = Math.max(1.2, Math.min(6.0, 3.2 / SPEED));
         var s2 = Math.max(0.4 + d1 + 0.9, 5.2);
         var d2 = Math.max(1.2, Math.min(3.2 / SPEED, DUR - s2 - 1.8));
-        window.__cptWindows = { d1: d1, s2: s2, d2: d2 };
+        window.cptWindows = { d1: d1, s2: s2, d2: d2 };
 
-        var tl = gsap.timeline({ paused: true });
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(parseFloat);
+        var C0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var tl = gsap.timeline();
         tl.addLabel("opening", 0)
           .addLabel("headline-1", 0.4 + d1)
           .addLabel("canopy-lift", s2)
@@ -351,11 +375,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         tl.to(state, { sw2: 1, duration: d2, ease: "none" }, s2);
         tl.to(state, { sw2: 1, duration: 0.01 }, DUR - 0.01); // pin timeline length to DUR
 
-        tl.eventCallback("onUpdate", function () {
-          if (window.__cptRender) window.__cptRender(tl.time());
+        // the native 12 s rhythm starts at cue 1 and holds its settled frame to the end of the mount
+        var master = gsap.timeline({ paused: true });
+        master.add(tl, C0);
+        master.to({}, { duration: 30 }, 0);
+        if (V.exit === "fade") master.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > C0 ? cues[1] : C0 + 11.5);
+        window.cptClock = function (t) {
+          return Math.max(0, Math.min(DUR, t - C0));
+        };
+        master.eventCallback("onUpdate", function () {
+          if (window.cptRender) window.cptRender(window.cptClock(master.time()));
         });
 
-        window.__timelines["canopy-part-title"] = tl;
+        window.__timelines["canopy-part-title"] = master;
       })();
     </script>
 
@@ -368,8 +400,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       import { RenderPass } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js";
       import { BokehPass } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/BokehPass.js";
 
-      const W = 1920,
-        H = 1080,
+      const TH = window.cptTheme;
+      const W = TH.layout.w,
+        H = TH.layout.h,
+        SY = TH.layout.sy,
         DUR = 12;
       // Bare __hyperframes is this composition's own in a module; getVariables carries the defaults.
       let V = {};
@@ -379,52 +413,21 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       } catch (e) {
         /* corrupt declarations must not blank the composition */
       }
-      const HEADLINE1 = String(V.headline1 ?? "Understory");
-      const HEADLINE2 = String(V.headline2 ?? "Move slowly");
-      /* Headline typography is a PARAMETER — never a Design-panel edit. Any
-         Google Fonts family name works; falls back through Gelasio/serif
-         while (or if never) loading. */
-      const FONT = (String(V.font || "Helvetica").trim() || "Helvetica").replace(/["']/g, "");
-      const FONT_WEIGHT = Math.max(
-        100,
-        Math.min(
-          900,
-          Math.round(
-            isFinite(Number(V.fontWeight)) && Number(V.fontWeight) ? Number(V.fontWeight) : 900,
-          ),
-        ),
-      );
-      /* fontSize is a multiplier on the auto-fitted size (0.3-2); letterSpacing
-         is in em (fraction of the font size, may be negative). */
-      const FONT_SIZE = Math.max(
-        0.3,
-        Math.min(
-          2,
-          isFinite(Number(V.fontSize)) && Number(V.fontSize) > 0 ? Number(V.fontSize) : 1,
-        ),
-      );
-      const LETTER_SP = Math.max(
-        -0.2,
-        Math.min(1, isFinite(Number(V.letterSpacing)) ? Number(V.letterSpacing) : 0.01),
-      );
-      const FONT_STACK = '"' + FONT + '", Gelasio, Georgia, serif';
-      if (!/^(Helvetica|Arial|Gelasio|Georgia|serif|sans-serif|monospace)$/i.test(FONT)) {
-        const fl = document.createElement("link");
-        fl.rel = "stylesheet";
-        fl.href =
-          "https://fonts.googleapis.com/css2?family=" +
-          encodeURIComponent(FONT).replace(/%20/g, "+") +
-          ":wght@" +
-          FONT_WEIGHT +
-          "&display=swap";
-        document.head.appendChild(fl);
-      }
-      const BG = String(V.background || "#020805");
-      const RETAINED_BREEZE = Math.max(
-        0,
-        Math.min(2, Number.isFinite(Number(V.retainedBreeze)) ? Number(V.retainedBreeze) : 1),
-      );
-      const state = window.__cptState;
+      const HEADLINE1 = TH.headline1;
+      const HEADLINE2 = TH.headline2;
+      const FONT = TH.display;
+      const FONT_WEIGHT = 700;
+      const FONT_SIZE = 1;
+      const LETTER_SP = 0.01;
+      const FONT_STACK = '"' + FONT + '", sans-serif';
+      const BG = "#" + new THREE.Color(TH.bg).getHexString();
+      // Цепочка проходов без OutputPass пишет на экран линейные числа как есть: стена в --bg выходила
+      // #010102. Фон, туман и стена получают числа --bg как линейные – на экран ложится ровно --bg;
+      // листья и свет не тронуты (родной вид)
+      const bgS = new THREE.Color(BG).getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
+      const BG_OUT = new THREE.Color().setRGB(bgS.r, bgS.g, bgS.b, THREE.LinearSRGBColorSpace);
+      const RETAINED_BREEZE = 1;
+      const state = window.cptState;
 
       // Fixed experiment parameters (the source's tuned defaults), baked in.
       const WIND_SPEED = 1.06;
@@ -446,8 +449,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
       }
 
-      document.getElementById("cpt-bg").style.background = BG;
-      document.body.style.background = BG;
 
       const renderer = new THREE.WebGLRenderer({
         canvas: document.getElementById("cpt-canvas"),
@@ -464,11 +465,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       renderer.shadowMap.type = THREE.PCFShadowMap;
 
       const scene = new THREE.Scene();
-      const bgColor = new THREE.Color(BG);
+      const bgColor = BG_OUT.clone();
       scene.background = bgColor.clone();
       scene.fog = new THREE.FogExp2(bgColor.clone(), 0.008);
 
-      const camera = new THREE.PerspectiveCamera(41, W / H, 0.1, 40);
+      // the headline plane (z -5) sits 17.1 units from the camera: px per unit there sets the frame
+      const VH = TH.layout.vh || H;
+      const camera = new THREE.PerspectiveCamera(
+        (2 * Math.atan(VH / 2 / TH.layout.pxu / 17.1) * 180) / Math.PI,
+        W / VH,
+        0.1,
+        40,
+      );
+      if (VH !== H) camera.setViewOffset(W, VH, 0, TH.layout.vy, W, H);
       camera.position.set(0, 0.15, 12.1);
       camera.lookAt(0, 0, -1.5);
 
@@ -669,11 +678,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         return { map, bump };
       }
 
-      // Beside this file when mounted; a runtime without assetUrl keeps the plain path.
-      const assetUrl = (path) =>
-        typeof __hyperframes !== "undefined" && __hyperframes.assetUrl
-          ? __hyperframes.assetUrl(path)
-          : path;
+      // the block's files install to the project's own assets/: plain project-root paths
+      // (skills/hyperframes-registry/references/contributing.md, "All types")
+      const assetUrl = (path) => path;
       const textureLoader = new THREE.TextureLoader();
       const [photoSurface, photoNormal] = await Promise.all([
         textureLoader.loadAsync(assetUrl("assets/leaf-surface-color.webp")),
@@ -811,7 +818,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         fern: [0.46, 1.5],
       };
       const leaves = [];
-      for (const batch of window.__cptBatches) {
+      for (const batch of window.cptBatches) {
         for (const spec of batch) {
           const dims = DIMS[spec.kind];
           if (spec.batch === 2) {
@@ -834,7 +841,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           mesh.receiveShadow = spec.z < 4.8;
           group.add(mesh);
           group.visible = false;
-          group.position.set(spec.xStart, spec.y0, spec.z);
+          placeLeaf(group, spec.xStart, spec.y0, spec.z);
           group.scale.setScalar(spec.scale);
           group.rotation.set(spec.tiltX, spec.tiltY, spec.rotation);
           scene.add(group);
@@ -872,7 +879,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         g.shadowColor = "rgba(0,0,0,0.5)";
         g.shadowBlur = 30;
         g.shadowOffsetY = 8;
-        g.fillStyle = "#e4eedb";
+        g.fillStyle = TH.fg;
         g.fillText(text, c.width / 2 + Math.round(size * LETTER_SP * 0.5), c.height / 2 + 16);
         const t = new THREE.CanvasTexture(c);
         t.colorSpace = THREE.SRGBColorSpace;
@@ -929,13 +936,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         };
       }
 
+      // the canopy layout is stretched in height to the field (SY = 1 in the wide frame)
+      function placeLeaf(group, x, y, z) {
+        group.position.set(x, y * SY, z);
+      }
       const plane1 = headlinePlane(HEADLINE1);
       const plane2 = headlinePlane(HEADLINE2, true);
 
       // ---- Glow motes (drift is a pure function of seed and t).
       const DUST_COUNT = 800;
-      const dustHome = Float32Array.from(window.__cptDust.home);
-      const dustSeeds = Float32Array.from(window.__cptDust.seeds);
+      const dustHome = Float32Array.from(window.cptDust.home);
+      const dustSeeds = Float32Array.from(window.cptDust.seeds);
       const dustPositions = dustHome.slice();
       const dustGeo = new THREE.BufferGeometry();
       dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
@@ -1037,7 +1048,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       const DJ = 0.5;
 
       function motionClock(t) {
-        const end = window.__cptWindows.s2 + window.__cptWindows.d2;
+        const end = window.cptWindows.s2 + window.cptWindows.d2;
         const duration = Math.max(0.1, 10.5 - end);
         const p = clamp((t - end) / duration, 0, 1);
         return t <= end ? t : end + duration * (p - (p * p) / 2);
@@ -1057,7 +1068,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       // Sample the authored incoming path, including its actual rotation/wind.
       // Only retained leaves use this path; the passing leaf wall stays intact.
       function retainedSweepPose(s, t) {
-        const w = window.__cptWindows;
+        const w = window.cptWindows;
         if (s.batch === 2) {
           const p = clamp(clamp((t - w.s2) / w.d2, 0, 1) * 1.28 - s.liftDelay, 0, 1);
           const lift = smoothstep(0, 0.58, p),
@@ -1123,7 +1134,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       // there is no idle timer, zero-velocity rest, or later amplitude fade-in.
       for (const { spec: s } of leaves) {
         if (!s.stayer) continue;
-        const w = window.__cptWindows,
+        const w = window.cptWindows,
           first = s.batch === 1;
         const rate = first ? 1.5 / w.d1 : 1.28 / w.d2;
         const progress = (first ? 0.64 : 0.78) + s.breeze.arrival * 0.12;
@@ -1161,7 +1172,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           // Use the same unrounded clock on both sides of the handoff; GSAP's
           // rounded scalar writes must not introduce a tiny boundary jump.
           const incoming = retainedSweepPose(spec, t);
-          group.position.set(incoming[0], incoming[1], incoming[2]);
+          placeLeaf(group, incoming[0], incoming[1], incoming[2]);
           group.rotation.set(incoming[3], incoming[4], incoming[5]);
           return;
         }
@@ -1181,14 +1192,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         if (spec.batch === 1) {
           // Carry the current floating pose into takeoff, never pull it back
           // to a rest slot. Quintic lift starts with zero added speed/acceleration.
-          const m = clamp((t - window.__cptWindows.s2) / window.__cptWindows.d2, 0, 1);
+          const m = clamp((t - window.cptWindows.s2) / window.cptWindows.d2, 0, 1);
           const q = clamp(m * 1.5 - spec.delay2 * 0.4, 0, 1);
           const lift = q * q * q * (10 + q * (-15 + 6 * q));
           pose[1] += lift * 6;
           pose[2] += lift * 34;
           pose[5] += lift * spec.spin * 0.55;
         }
-        group.position.set(pose[0], pose[1], pose[2]);
+        placeLeaf(group, pose[0], pose[1], pose[2]);
         group.rotation.set(pose[3], pose[4], pose[5]);
       }
 
@@ -1196,7 +1207,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       function renderAt(t) {
         if (disposed) return;
         t = clamp(t, 0, DUR);
-        const settleTime = window.__cptWindows.s2 + window.__cptWindows.d2;
+        const settleTime = window.cptWindows.s2 + window.cptWindows.d2;
         const settleDuration = Math.max(0.1, 10.5 - settleTime);
         const settleProgress = clamp((t - settleTime) / settleDuration, 0, 1);
         const motionTime =
@@ -1232,7 +1243,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               ? THREE.MathUtils.lerp(spec.liftY, spec.restY, seat)
               : spec.liftY + lift * 2.2 + exit * 3.8;
             const y = liftedY - (spec.liftY - spec.liftStartY) * (1 - entry);
-            group.position.set(x, y, z);
+            placeLeaf(group, x, y, z);
             group.rotation.set(
               spec.tiltX + exit * 3.6 * Math.sin(spec.phase),
               spec.tiltY + exit * 3.6 * Math.cos(spec.phase * 1.7),
@@ -1294,7 +1305,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             }
           }
 
-          group.position.set(x, y + slowWind * 0.14, z);
+          placeLeaf(group, x, y + slowWind * 0.14, z);
           group.rotation.set(
             spec.tiltX + slowWind,
             spec.tiltY + slowWind * 0.65,
@@ -1327,7 +1338,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           const o = i * 3;
           const s = dustSeeds[i];
           dustPositions[o] = dustHome[o] + Math.sin(wt * 0.19 + s * 18) * 0.36;
-          dustPositions[o + 1] = dustHome[o + 1] + Math.cos(wt * 0.14 + s * 27) * 0.38;
+          dustPositions[o + 1] = (dustHome[o + 1] + Math.cos(wt * 0.14 + s * 27) * 0.38) * SY;
           dustPositions[o + 2] = dustHome[o + 2] + Math.sin(wt * 0.11 + s * 41) * 0.4;
         }
         dustGeo.attributes.position.needsUpdate = true;
@@ -1345,13 +1356,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
 
       function onSeek(event) {
-        const time = clamp(Number(event.detail?.time) || 0, 0, DUR);
+        // the runtime has already put this timeline at the block's own time; event.detail.time is the reel's
         const timeline = window.__timelines["canopy-part-title"];
-        timeline.totalTime(time, true);
-        renderAt(time);
+        renderAt(window.cptClock(timeline.time()));
       }
       window.addEventListener("hf-seek", onSeek);
-      window.__cptInstance = {
+      window.cptInstance = {
         dispose() {
           if (disposed) return;
           disposed = true;
@@ -1370,19 +1380,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           composer.dispose();
           renderer.dispose();
           renderer.forceContextLoss();
-          window.__cptRender = null;
+          window.cptRender = null;
         },
       };
-      window.__cptRender = renderAt;
+      window.cptRender = renderAt;
 
-      const tl = window.__timelines["canopy-part-title"];
+      const master = window.__timelines["canopy-part-title"];
+      const tl = { time: () => window.cptClock(master.time()), duration: () => DUR };
       // Compile every leaf material before the first time sample. Hidden leaves
       // otherwise compile on their first visible seek with uTime=0, making that
       // frame differ from a later seek to the same time.
       for (const { group } of leaves) group.visible = true;
       renderer.compile(scene, camera);
       renderAt(0);
-      renderAt(window.__hfThreeTime ?? (tl ? tl.time() : 0));
+      renderAt(tl.time());
       /* Draw across the timeline and flush the GPU before ready, so shader links
          and texture uploads land in the readiness gate, not the first visible frames. */
       async function warmGpu() {
@@ -1397,7 +1408,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       window.__hf = window.__hf || {};
       window.__hf.buildReady = window.__hf.buildReady || {};
       if (document.fonts && document.fonts.ready) {
-        window.__cptReady = Promise.all([
+        window.cptReady = Promise.all([
           document.fonts.load(`${FONT_WEIGHT} 100px "${FONT}"`).catch(() => {}),
           document.fonts.ready,
         ])
@@ -1409,7 +1420,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             return warmGpu();
           })
           .catch(() => {});
-        window.__hf.buildReady["canopy-part-title"] = window.__cptReady;
+        window.__hf.buildReady["canopy-part-title"] = window.cptReady;
       } else {
         window.__hf.buildReady["canopy-part-title"] = warmGpu();
       }
@@ -1424,7 +1435,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add canopy-part-title" item="canopy-part-title" />
 
-That writes `compositions/canopy-part-title/canopy-part-title.html`, plus 3 supporting files under `compositions/canopy-part-title/assets/` and `compositions/canopy-part-title/`.
+That writes `compositions/canopy-part-title.html`, plus 2 supporting files under `assets/`.
 
 </CatalogSlot>
 
@@ -1434,14 +1445,14 @@ That writes `compositions/canopy-part-title/canopy-part-title.html`, plus 3 supp
 
 ## Add it to your video
 
-It runs for 12 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="canopy-part-title"
-  data-composition-src="compositions/canopy-part-title/canopy-part-title.html"
+  data-composition-src="compositions/canopy-part-title.html"
   data-start="0"
-  data-duration="12"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

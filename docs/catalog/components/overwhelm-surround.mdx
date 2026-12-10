@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="overwhelm-surround"
   compositionSrc="compositions/components/overwhelm-surround.html"
   title="Overwhelm Surround"
-  variables={[{"id":"count","type":"number","role":"content","label":"Chip count","description":"Number of tasks and notifications crowding the center.","default":16,"min":8,"max":24,"step":1},{"id":"centerLabel","type":"string","role":"content","label":"Center label","description":"Text inside the calm central subject. Blank hides the text.","default":"You"},{"id":"intensity","type":"number","role":"layout","label":"Intensity","description":"How tightly and quickly the chips crowd the center.","default":1,"min":0.5,"max":2,"step":0.1}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":374}}
-  attribution={{"path":"registry/components/overwhelm-surround","tags":["effects","agitate","overwhelm","pressure","notifications"]}}
+  variables={[{"id":"count","type":"number","role":"content","label":"Chip count","description":"Number of tasks and notifications crowding the center.","default":16,"min":8,"max":24,"step":1},{"id":"centerLabel","type":"string","role":"content","label":"Center label","description":"Text inside the calm central subject. Blank hides the text.","default":"Вы","maxLength":10},{"id":"intensity","type":"number","role":"layout","label":"Intensity","description":"How tightly and quickly the chips crowd the center.","default":1,"min":0.5,"max":2,"step":0.1}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":431}}
+  attribution={{"path":"registry/components/overwhelm-surround","tags":["effects","agitate","overwhelm","pressure","notifications","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/overwhelm-surround/overwhelm-surround.html"
 >
@@ -44,7 +44,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Variables (declared in data-composition-variables below):
     - count (number, default 16): number of incoming chips, clamped to 8 through
       24. Higher values make the peak crowd visibly fuller.
-    - centerLabel (string, default "You"): text inside the still subject. An
+    - centerLabel (string, default "Вы"): text inside the still subject. An
       empty string hides the text while preserving the subject shape.
     - intensity (number, default 1): pressure level, clamped to 0.5 through 2.
       Higher values pull the resting rings inward and shorten travel time.
@@ -65,7 +65,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   composition. A host loads it via data-composition-src; the runtime only
   clones <template> contents (everything outside <template>, including the
   entire <head>, is discarded on mount), see
-  skills/hyperframes-core/references/sub-compositions.md. The root carries no
+  skills/hyperframes/references/format.md. The root carries no
   data-width/data-height: it is elastic, sized off whatever box the host clip
   gives it (position:absolute; inset:0; container-type:size), so the effect
   reads correctly whether the host mounts it into a 960x540 slot or a full
@@ -82,8 +82,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="en"
   data-composition-variables='[
     { "id": "count", "type": "number", "role": "content", "label": "Chip count", "description": "Number of tasks and notifications crowding the center.", "default": 16, "min": 8, "max": 24, "step": 1 },
-    { "id": "centerLabel", "type": "string", "role": "content", "label": "Center label", "description": "Text inside the calm central subject. Blank hides the text.", "default": "You" },
-    { "id": "intensity", "type": "number", "role": "layout", "label": "Intensity", "description": "How tightly and quickly the chips crowd the center.", "default": 1, "min": 0.5, "max": 2, "step": 0.1 }
+    { "id": "centerLabel", "type": "string", "role": "content", "label": "Center label", "description": "Text inside the calm central subject. Blank hides the text.", "default": "Вы", "maxLength": 10 },
+    { "id": "intensity", "type": "number", "role": "layout", "label": "Intensity", "description": "How tightly and quickly the chips crowd the center.", "default": 1, "min": 0.5, "max": 2, "step": 0.1 },
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -100,6 +101,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="overwhelm-surround" data-duration="4.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -116,9 +149,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            background: var(--bg, #0b1120);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+          }
+
+          #root.hf-no-ground {
+            background: transparent;
           }
 
           .os-clip {
@@ -145,15 +182,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             justify-content: center;
             gap: var(--space-1, 1cqw);
             padding: var(--space-2, 1.4cqh) var(--space-3, 2cqw);
-            border: 0.14cqw solid color-mix(in srgb, var(--border, #334155) 72%, transparent);
+            border: 0.14cqw solid color-mix(in srgb, var(--border, #2e2e32) 72%, transparent);
             border-radius: clamp(1.4cqw, 2.4cqw, 3.2cqw);
-            background: color-mix(in srgb, var(--surface, #1e293b) 94%, var(--bg, #0b1120));
-            color: var(--fg, #f8fafc);
+            background: color-mix(in srgb, var(--surface, #18181a) 94%, var(--bg, #0c1014));
+            color: var(--fg, #f2f2f2);
             box-shadow:
-              0 0.8cqh 2.4cqh color-mix(in srgb, var(--bg, #0b1120) 48%, transparent),
-              inset 0 0 0 0.08cqw color-mix(in srgb, var(--fg, #f8fafc) 6%, transparent);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: clamp(1.8cqw, 2.4cqw, 3.2cqw);
+              0 0.8cqh 2.4cqh color-mix(in srgb, var(--bg, #0c1014) 48%, transparent),
+              inset 0 0 0 0.08cqw color-mix(in srgb, var(--fg, #f2f2f2) 6%, transparent);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, clamp(1.8cqw, 2.4cqw, 3.2cqw));
             font-weight: 700;
             letter-spacing: 0.01em;
             line-height: 1;
@@ -168,17 +205,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             aspect-ratio: 1;
             flex: 0 0 auto;
             border-radius: 50%;
-            background: var(--accent, #38bdf8);
-            box-shadow: 0 0 1.5cqw color-mix(in srgb, var(--accent, #38bdf8) 62%, transparent);
+            background: var(--accent, #ff0000);
+            box-shadow: 0 0 1.5cqw color-mix(in srgb, var(--accent, #ff0000) 62%, transparent);
           }
 
           .os-chip[data-kind="alert"] {
-            border-color: color-mix(in srgb, var(--brand, #22c55e) 62%, var(--border, #334155));
+            border-color: var(--brand, #ff0000);
           }
 
           .os-chip[data-kind="alert"]::before {
-            background: var(--brand, #22c55e);
-            box-shadow: 0 0 1.5cqw color-mix(in srgb, var(--brand, #22c55e) 62%, transparent);
+            background: var(--brand, #ff0000);
+            box-shadow: 0 0 1.5cqw color-mix(in srgb, var(--brand, #ff0000) 62%, transparent);
           }
 
           .os-chip[data-kind="ping"] {
@@ -187,7 +224,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             min-height: auto;
             aspect-ratio: 1;
             padding: var(--space-2, 1.4cqh);
-            color: var(--accent, #38bdf8);
+            color: var(--accent, #ff0000);
           }
 
           .os-chip[data-kind="ping"]::before {
@@ -199,20 +236,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             left: 50%;
             top: 50%;
             z-index: 5;
-            width: clamp(13cqw, 16cqw, 20cqw);
-            aspect-ratio: 1.4 / 1;
+            /* grows with a long label instead of letting it spill out */
+            width: max-content;
+            min-width: clamp(13cqw, 16cqw, 20cqw);
+            min-height: clamp(9cqw, 11.4cqw, 14cqw);
+            padding: 0 3cqw;
             display: grid;
             place-items: center;
-            border: 0.2cqw solid
-              color-mix(in srgb, var(--accent, #38bdf8) 78%, var(--border, #334155));
+            border: 0.2cqw solid var(--brand, #ff0000);
             border-radius: clamp(2.2cqw, 3.4cqw, 4.5cqw);
-            background: var(--surface, #1e293b);
-            color: var(--fg, #f8fafc);
+            background: var(--surface, #18181a);
+            color: var(--fg, #f2f2f2);
             box-shadow:
-              0 0 0 0.75cqw color-mix(in srgb, var(--bg, #0b1120) 82%, transparent),
-              0 1.2cqh 3.8cqh color-mix(in srgb, var(--accent, #38bdf8) 22%, transparent);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: clamp(2.5cqw, 3.6cqw, 4.8cqw);
+              0 0 0 0.75cqw color-mix(in srgb, var(--bg, #0c1014) 82%, transparent),
+              0 1.2cqh 3.8cqh color-mix(in srgb, var(--accent, #ff0000) 22%, transparent);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, clamp(2.5cqw, 3.6cqw, 4.8cqw));
             font-weight: 760;
             letter-spacing: -0.02em;
             line-height: 1;
@@ -238,6 +277,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("overwhelm-surround-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -263,6 +310,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
             // INVARIANT: one clamped value owns each visual decision. Empty
             // centerLabel remains distinct from a missing value.
@@ -270,7 +318,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var count = Math.round(
               Math.max(8, Math.min(24, Number.isFinite(countValue) ? countValue : 16)),
             );
-            var centerLabel = vars.centerLabel == null ? "You" : String(vars.centerLabel);
+            var centerLabel = vars.centerLabel == null ? "Вы" : String(vars.centerLabel);
             var intensityValue = Number(vars.intensity);
             var intensity = Math.max(
               0.5,
@@ -280,29 +328,29 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             centerLabelEl.textContent = centerLabel;
 
             var labels = [
-              "Inbox",
+              "Входящие",
               "99+",
-              "Due",
-              "@you",
-              "ASAP",
+              "Срок",
+              "@вы",
+              "Срочно",
               "12",
-              "Review",
+              "7",
               "!",
-              "Call",
-              "3 pings",
-              "Sync",
-              "Today",
-              "Reply",
-              "8 tabs",
-              "Update",
-              "Now",
-              "Draft",
-              "4 alerts",
-              "Fix",
-              "Follow up",
-              "Queue",
-              "2 min",
-              "Waiting",
+              "Звонок",
+              "3 пинга",
+              "Созвон",
+              "5",
+              "Ответить",
+              "8 вкладок",
+              "Обновить",
+              "Сейчас",
+              "3",
+              "4 тревоги",
+              "Исправить",
+              "Напомнить",
+              "Очередь",
+              "+9",
+              "Ждёт",
               "+7",
             ];
             var chips = [];
@@ -312,6 +360,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               chip.className = "os-chip";
               chip.dataset.kind = i % 5 === 1 ? "ping" : i % 3 === 0 ? "alert" : "task";
               chip.textContent = labels[i];
+              // the crowd overlaps by design (pressure); lint-validate-inspect.md:72-76
+              chip.setAttribute("data-layout-allow-overlap", "");
+              chip.setAttribute("data-layout-allow-occlusion", "");
               crowdEl.appendChild(chip);
               chips.push(chip);
             }
@@ -322,7 +373,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var IN_BASE = 2.2;
             var OUT_BASE = 0.5;
             var TRAVEL_BASE = 0.54;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4.5",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -432,7 +489,7 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `count` | `16` | 8 to 24, step 1 | Number of tasks and notifications crowding the center. |
-| `centerLabel` | `You` | string | Text inside the calm central subject. Blank hides the text. |
+| `centerLabel` | `Вы` | string | Text inside the calm central subject. Blank hides the text. |
 | `intensity` | `1` | 0.5 to 2, step 0.1 | How tightly and quickly the chips crowd the center. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -442,13 +499,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="overwhelm-surround"
   data-composition-src="compositions/components/overwhelm-surround.html"
-  data-variable-values='{"count":16,"centerLabel":"You","intensity":1}'
+  data-variable-values='{"count":16,"centerLabel":"Вы","intensity":1}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `effects` `agitate` `overwhelm` `pressure` `notifications`.
+Tagged `effects` `agitate` `overwhelm` `pressure` `notifications` `vertical`.
 
 ## Related topics
 

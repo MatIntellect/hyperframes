@@ -1,6 +1,6 @@
 ---
 title: "Text Match Cut"
-description: "One line of text becomes another mid-move: both ride a single 85 % easy-ease curve and hard-swap at the speed peak, as scale, tracking, or a same-direction slide."
+description: "One line of text becomes another mid-move: both ride a single 85 % easy-ease curve and hard-swap at the speed peak, as scale, tracking, or a same-direction slide; a brand-red bar sweeps the glyphs through the cut."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Text Match Cut</h1>
-  <p>One line of text becomes another mid-move: both ride a single 85 % easy-ease curve and hard-swap at the speed peak, as scale, tracking, or a same-direction slide.</p>
+  <p>One line of text becomes another mid-move: both ride a single 85 % easy-ease curve and hard-swap at the speed peak, as scale, tracking, or a same-direction slide; a brand-red bar sweeps the glyphs through the cut.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="text-match-cut"
   compositionSrc="compositions/components/text-match-cut.html"
   title="Text Match Cut"
-  variables={[{"id":"text_a","type":"string","role":"content","label":"Outgoing text","description":"The line on screen before the cut.","default":"Basic Interface Behavior"},{"id":"text_b","type":"string","role":"content","label":"Incoming text","description":"The line that continues the move after the cut.","default":"Thoughtful Experience Design"},{"id":"mode","type":"enum","role":"style","label":"Move","description":"Which property carries the cut. Both texts ride the same curve.","default":"scale-down","options":[{"value":"scale-down","label":"Scale down (tutorial)"},{"value":"scale-up","label":"Scale up"},{"value":"tracking-in","label":"Tracking in"},{"value":"slide-left","label":"Slide left"},{"value":"slide-right","label":"Slide right"},{"value":"slide-up","label":"Slide up"},{"value":"slide-down","label":"Slide down"}]},{"id":"sweep","type":"enum","role":"style","label":"Gradient sweep","description":"Cyan-to-blue bar sweeping through the glyphs around the cut.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"background","type":"enum","role":"style","label":"Background","description":"The tutorial navy glow, or transparent so the host shows through.","default":"navy","options":[{"value":"navy","label":"Navy glow"},{"value":"transparent","label":"Transparent"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":324}}
-  attribution={{"path":"registry/components/text-match-cut","tags":["motion-primitive","transition","typography","match-cut","hard-cut","continuity"]}}
+  variables={[{"id":"text_a","type":"string","role":"content","label":"Outgoing text","description":"The line on screen before the cut.","default":"Обычный монтаж","maxLength":24},{"id":"text_b","type":"string","role":"content","label":"Incoming text","description":"The line that continues the move after the cut.","default":"Монтаж с ИИ","maxLength":24},{"id":"mode","type":"enum","role":"style","label":"Move","description":"Which property carries the cut. Both texts ride the same curve.","default":"scale-down","options":[{"value":"scale-down","label":"Scale down (tutorial)"},{"value":"scale-up","label":"Scale up"},{"value":"tracking-in","label":"Tracking in"},{"value":"slide-left","label":"Slide left"},{"value":"slide-right","label":"Slide right"},{"value":"slide-up","label":"Slide up"},{"value":"slide-down","label":"Slide down"}]},{"id":"sweep","type":"enum","role":"style","label":"Gradient sweep","description":"Brand-red bar sweeping through the glyphs around the cut.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"background","type":"enum","role":"style","label":"Background","description":"A dark brand-red glow from below, or transparent so the host shows through.","default":"transparent","options":[{"value":"glow","label":"Glow"},{"value":"transparent","label":"Transparent"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":406}}
+  attribution={{"path":"registry/components/text-match-cut","tags":["motion-primitive","transition","typography","match-cut","hard-cut","continuity","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/text-match-cut/text-match-cut.html"
 >
@@ -43,8 +43,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   the glyphs on its own 87 % curve and crosses the text centre at the cut.
 
   Variables:
-    - text_a (string, default "Basic Interface Behavior"): outgoing line.
-    - text_b (string, default "Thoughtful Experience Design"): incoming line.
+    - text_a (string, default "Обычный монтаж"): outgoing line.
+    - text_b (string, default "Монтаж с ИИ"): incoming line.
     - mode (enum, default scale-down): which property carries the cut.
         scale-down   170 → 100 %   (the tutorial's move, Z pull)
         scale-up      60 → 100 %   (same curve, opposite sign, Z push)
@@ -53,8 +53,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         the same direction, partial travel, the incoming line lands off-centre
         by the same distance the outgoing one started off-centre)
     - sweep (enum on | off, default on): the gradient bar through the glyphs.
-    - background (enum navy | transparent, default navy): the tutorial's navy
-      glow, or nothing so the host scene shows through.
+    - background (enum glow | transparent, default transparent: the reel has its own ground):
+      a dark brand-red glow from below, or nothing so the host scene shows through.
 
   Envelope (fixed IN/OUT, elastic HOLD only, never timeScale):
     IN_BASE  = 2.00s  the whole move: text A rides the curve to the peak, text
@@ -77,13 +77,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="text-match-cut"
   data-composition-duration="3"
   data-composition-variables='[
-    { "id": "text_a", "type": "string", "role": "content", "label": "Outgoing text", "description": "The line on screen before the cut.", "default": "Basic Interface Behavior" },
-    { "id": "text_b", "type": "string", "role": "content", "label": "Incoming text", "description": "The line that continues the move after the cut.", "default": "Thoughtful Experience Design" },
+    { "id": "text_a", "type": "string", "role": "content", "label": "Outgoing text", "description": "The line on screen before the cut.", "default": "Обычный монтаж", "maxLength": 24 },
+    { "id": "text_b", "type": "string", "role": "content", "label": "Incoming text", "description": "The line that continues the move after the cut.", "default": "Монтаж с ИИ", "maxLength": 24 },
     { "id": "mode", "type": "enum", "role": "style", "label": "Move", "description": "Which property carries the cut. Both texts ride the same curve.", "default": "scale-down", "options": [
       { "value": "scale-down", "label": "Scale down (tutorial)" }, { "value": "scale-up", "label": "Scale up" }, { "value": "tracking-in", "label": "Tracking in" },
       { "value": "slide-left", "label": "Slide left" }, { "value": "slide-right", "label": "Slide right" }, { "value": "slide-up", "label": "Slide up" }, { "value": "slide-down", "label": "Slide down" } ] },
-    { "id": "sweep", "type": "enum", "role": "style", "label": "Gradient sweep", "description": "Cyan-to-blue bar sweeping through the glyphs around the cut.", "default": "on", "options": [{ "value": "on", "label": "On" }, { "value": "off", "label": "Off" }] },
-    { "id": "background", "type": "enum", "role": "style", "label": "Background", "description": "The tutorial navy glow, or transparent so the host shows through.", "default": "navy", "options": [{ "value": "navy", "label": "Navy glow" }, { "value": "transparent", "label": "Transparent" }] }
+    { "id": "sweep", "type": "enum", "role": "style", "label": "Gradient sweep", "description": "Brand-red bar sweeping through the glyphs around the cut.", "default": "on", "options": [{ "value": "on", "label": "On" }, { "value": "off", "label": "Off" }] },
+    { "id": "background", "type": "enum", "role": "style", "label": "Background", "description": "A dark brand-red glow from below, or transparent so the host shows through.", "default": "transparent", "options": [{ "value": "glow", "label": "Glow" }, { "value": "transparent", "label": "Transparent" }] }
   ]'
 >
   <head>
@@ -94,6 +94,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="text-match-cut" data-duration="3" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -106,9 +138,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: #ffffff;
+            color: var(--fg, #f2f2f2);
             font-family:
-              Inter,
+              "Montserrat",
               system-ui,
               -apple-system,
               "Segoe UI",
@@ -123,14 +155,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
           }
 
-          .tmx-shell[data-bg="navy"] {
+          .tmx-shell[data-bg="glow"] {
             background: radial-gradient(
               48cqw 58cqh at 50% 104%,
-              #05055e 0%,
-              #030346 25%,
-              #02022e 50%,
-              #000012 80%,
-              #000006 100%
+              color-mix(in srgb, var(--accent, #ff0000) 37%, #000) 0%,
+              color-mix(in srgb, var(--accent, #ff0000) 27%, #000) 25%,
+              color-mix(in srgb, var(--accent, #ff0000) 18%, #000) 50%,
+              color-mix(in srgb, var(--accent, #ff0000) 7%, #000) 80%,
+              color-mix(in srgb, var(--accent, #ff0000) 2.4%, #000) 100%
             );
           }
 
@@ -141,7 +173,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             left: 50%;
             top: 50%;
             white-space: nowrap;
-            font-size: 8.2cqmin;
+            font-size: max(28px, 8.2cqmin);
             font-weight: 450;
             letter-spacing: -0.052em;
             line-height: 1;
@@ -164,12 +196,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             background-repeat: no-repeat;
             background-image: linear-gradient(
               90deg,
-              rgba(0, 197, 255, 0) 0%,
-              rgba(0, 197, 255, 1) 16%,
-              rgba(0, 180, 255, 1) 30%,
-              rgba(7, 38, 249, 1) 58%,
-              rgba(66, 71, 255, 1) 76%,
-              rgba(93, 86, 255, 0) 100%
+              color-mix(in srgb, var(--accent, #ff0000) 0%, transparent) 0%,
+              color-mix(in srgb, var(--accent, #ff0000) 60%, #fff) 16%,
+              color-mix(in srgb, var(--accent, #ff0000) 80%, #fff) 30%,
+              var(--accent, #ff0000) 58%,
+              color-mix(in srgb, var(--accent, #ff0000) 78%, #000) 76%,
+              color-mix(in srgb, var(--accent, #ff0000) 0%, transparent) 100%
             );
           }
 
@@ -185,7 +217,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           data-duration="3"
           data-track-index="0"
         >
-          <div class="tmx-shell" data-bg="navy" data-sweep="on">
+          <div class="tmx-shell" data-bg="transparent" data-sweep="on">
             <div class="tmx-text tmx-text-a" aria-label="Outgoing text">
               <span class="tmx-layer tmx-white" data-layout-allow-occlusion></span
               ><span class="tmx-layer tmx-grad" aria-hidden="true"></span>
@@ -197,6 +229,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("text-match-cut-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -214,15 +254,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               "scale-down": { prop: "scale", v0: 1.7, v1: 1.0, sweep: 1 },
               "scale-up": { prop: "scale", v0: 0.6, v1: 1.0, sweep: 1 },
               "tracking-in": { prop: "tracking", v0: 0.22, v1: -0.052, sweep: 1 },
-              "slide-left": { prop: "x", v0: 0.0885, v1: -0.0885, sweep: -1 },
-              "slide-right": { prop: "x", v0: -0.0885, v1: 0.0885, sweep: 1 },
-              "slide-up": { prop: "y", v0: 0.139, v1: -0.139, sweep: 1 },
-              "slide-down": { prop: "y", v0: -0.139, v1: 0.139, sweep: 1 },
+              // slides rest at 0: the second text lands centred, all of the travel is spent before
+              // and through the cut (natively it rested at -8.85% W / -13.9% H, off centre)
+              "slide-left": { prop: "x", v0: 0.12, v1: 0, sweep: -1 },
+              "slide-right": { prop: "x", v0: -0.12, v1: 0, sweep: 1 },
+              "slide-up": { prop: "y", v0: 0.16, v1: 0, sweep: 1 },
+              "slide-down": { prop: "y", v0: -0.16, v1: 0, sweep: 1 },
             };
             var mode = MODES[vars.mode] ? MODES[vars.mode] : MODES["scale-down"];
-            var textA = vars.text_a == null ? "Basic Interface Behavior" : String(vars.text_a);
-            var textB = vars.text_b == null ? "Thoughtful Experience Design" : String(vars.text_b);
-            shell.dataset.bg = vars.background === "transparent" ? "transparent" : "navy";
+            var textA = vars.text_a == null ? "Обычный монтаж" : String(vars.text_a);
+            var textB = vars.text_b == null ? "Монтаж с ИИ" : String(vars.text_b);
+            shell.dataset.bg = vars.background === "glow" ? "glow" : "transparent";
             shell.dataset.sweep = vars.sweep === "off" ? "off" : "on";
             var copy = [textA, textB];
             texts.forEach(function (el, i) {
@@ -257,7 +299,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             var IN_BASE = 2.0;
             var OUT_BASE = 0.3;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3",
+              ),
+            );
             var envelopeBase = IN_BASE + OUT_BASE;
             var phaseScale = duration < envelopeBase ? duration / envelopeBase : 1;
             var IN = IN_BASE * phaseScale;
@@ -268,83 +316,117 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var FPS = parseFloat(root.dataset.fps || "30") || 30;
 
             // Geometry, measured at build time so the tweens are pure functions of time.
-            var W = root.clientWidth || 1920;
-            var H = root.clientHeight || 1080;
-            var FS = parseFloat(getComputedStyle(texts[0]).fontSize) || H * 0.082;
-            var natW = texts.map(function (el, i) {
-              var w = el.querySelector(".tmx-white").getBoundingClientRect().width;
-              return w > 0 ? w : copy[i].length * FS * 0.47;
-            });
-            var CX = W / 2;
-            var D_GRAD = (2316 / 1920) * W; // gradient bar travel
-            var XG_CUT = CX - (12 / 1920) * W; // bar centre at the cut
-            var BAR = (720 / 1920) * W; // bar width (~620 px of it reads as colour)
-            texts.forEach(function (el, i) {
-              gsap.set(el, {
-                width: natW[i],
-                height: FS,
-                xPercent: -50,
-                yPercent: -50,
-                transformOrigin: "50% 50%",
+            // Fonts first (format.md:151): the line widths below are measured once, so the face must be loaded.
+            // The size fits the longer line into the box (fitTextFontSize, contributing.md:66), never below 28 px.
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["text-match-cut"] = document.fonts
+              .load('450 100px "Montserrat"', copy.join(" "))
+              .then(function () {
+                var longest = copy[0].length >= copy[1].length ? copy[0] : copy[1];
+                var fit = window.__hyperframes.fitTextFontSize(longest, {
+                  fontFamily: "Montserrat",
+                  fontWeight: 450,
+                  // fit the widest moment: scale modes enter at up to 1.7x
+                  maxWidth:
+                    (root.clientWidth * 0.92) /
+                    (mode.prop === "scale" ? Math.max(mode.v0, mode.v1) : 1),
+                  baseFontSize: Math.max(
+                    28,
+                    Math.round(Math.min(root.clientWidth, root.clientHeight) * 0.082),
+                  ),
+                  minFontSize: 28,
+                  step: 1,
+                });
+                texts.forEach(function (el) {
+                  el.style.fontSize = fit.fontSize + "px";
+                });
+                var W = root.clientWidth || 1920;
+                var H = root.clientHeight || 1080;
+                var FS = parseFloat(getComputedStyle(texts[0]).fontSize) || H * 0.082;
+                var natW = texts.map(function (el, i) {
+                  var w = el.querySelector(".tmx-white").getBoundingClientRect().width;
+                  return w > 0 ? w : copy[i].length * FS * 0.47;
+                });
+                var CX = W / 2;
+                var D_GRAD = (2316 / 1920) * W; // gradient bar travel
+                var XG_CUT = CX - (12 / 1920) * W; // bar centre at the cut
+                var BAR = (720 / 1920) * W; // bar width (~620 px of it reads as colour)
+                texts.forEach(function (el, i) {
+                  gsap.set(el, {
+                    width: natW[i],
+                    height: FS,
+                    xPercent: -50,
+                    yPercent: -50,
+                    transformOrigin: "50% 50%",
+                  });
+                });
+
+                // One value curve. p = E85(t / IN); value = v0 + (v1 - v0) * p; both texts read it.
+                var clock = { t: 0 };
+                function apply() {
+                  var tt = Math.min(1, Math.max(0, clock.t));
+                  var p = E85(tt);
+                  var val = mode.v0 + (mode.v1 - mode.v0) * p;
+                  var s = mode.prop === "scale" ? val : 1;
+                  var x = mode.prop === "x" ? val * W : 0;
+                  var y = mode.prop === "y" ? val * H : 0;
+                  var ls = mode.prop === "tracking" ? val : -0.052;
+                  var xg = XG_CUT + (EBAR(tt) - 0.5) * D_GRAD * mode.sweep;
+                  // motion smear stands in for AE motion blur: proportional to px per frame
+                  var dp =
+                    (E85(Math.min(1, tt + 0.002)) - E85(Math.max(0, tt - 0.002))) /
+                    0.004 /
+                    IN /
+                    FPS;
+                  var v = 0;
+                  if (mode.prop === "x") v = Math.abs((mode.v1 - mode.v0) * W * dp);
+                  else if (mode.prop === "y") v = Math.abs((mode.v1 - mode.v0) * H * dp);
+                  else if (mode.prop === "scale")
+                    v = Math.abs(((mode.v1 - mode.v0) * dp * natW[tt < 0.5 ? 0 : 1]) / 2);
+                  else v = Math.abs((mode.v1 - mode.v0) * dp * FS * 12);
+                  var blur = Math.min(6, v * 0.07) * (H / 1080);
+                  texts.forEach(function (el, i) {
+                    var w = natW[i] + (ls + 0.052) * FS * copy[i].length;
+                    if (mode.prop === "tracking") gsap.set(el, { width: w });
+                    el.style.letterSpacing = ls + "em";
+                    gsap.set(el, {
+                      scale: s,
+                      x: x,
+                      y: y,
+                      filter: "blur(" + blur.toFixed(2) + "px)",
+                    });
+                    var bw = BAR / s;
+                    var g = el.querySelector(".tmx-grad");
+                    g.style.backgroundSize = bw + "px 100%";
+                    g.style.backgroundPositionX = w / 2 + (xg - CX - x) / s - bw / 2 + "px";
+                  });
+                }
+
+                var tl = gsap.timeline({ paused: true });
+
+                tl.set(shell, { opacity: 0 }, 0);
+                tl.set(texts[0], { autoAlpha: 1 }, 0);
+                tl.set(texts[1], { autoAlpha: 0 }, 0);
+                tl.to(shell, { opacity: 1, duration: Math.min(0.2, IN), ease: "power2.out" }, 0);
+                tl.fromTo(
+                  clock,
+                  { t: 0 },
+                  { t: 1, duration: IN, ease: "none", onUpdate: apply, immediateRender: false },
+                  0,
+                );
+
+                // HARD CUT at the speed peak: text A leaves, text B arrives at the same value.
+                tl.set(texts[0], { autoAlpha: 0 }, CUT_AT);
+                tl.set(texts[1], { autoAlpha: 1 }, CUT_AT);
+
+                tl.to(shell, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+
+                apply();
+                tl.seek(0);
+                window.__timelines = window.__timelines || {};
+                window.__timelines["text-match-cut"] = tl;
               });
-            });
-
-            // One value curve. p = E85(t / IN); value = v0 + (v1 - v0) * p; both texts read it.
-            var clock = { t: 0 };
-            function apply() {
-              var tt = Math.min(1, Math.max(0, clock.t));
-              var p = E85(tt);
-              var val = mode.v0 + (mode.v1 - mode.v0) * p;
-              var s = mode.prop === "scale" ? val : 1;
-              var x = mode.prop === "x" ? val * W : 0;
-              var y = mode.prop === "y" ? val * H : 0;
-              var ls = mode.prop === "tracking" ? val : -0.052;
-              var xg = XG_CUT + (EBAR(tt) - 0.5) * D_GRAD * mode.sweep;
-              // motion smear stands in for AE motion blur: proportional to px per frame
-              var dp =
-                (E85(Math.min(1, tt + 0.002)) - E85(Math.max(0, tt - 0.002))) / 0.004 / IN / FPS;
-              var v = 0;
-              if (mode.prop === "x") v = Math.abs((mode.v1 - mode.v0) * W * dp);
-              else if (mode.prop === "y") v = Math.abs((mode.v1 - mode.v0) * H * dp);
-              else if (mode.prop === "scale")
-                v = Math.abs(((mode.v1 - mode.v0) * dp * natW[tt < 0.5 ? 0 : 1]) / 2);
-              else v = Math.abs((mode.v1 - mode.v0) * dp * FS * 12);
-              var blur = Math.min(6, v * 0.07) * (H / 1080);
-              texts.forEach(function (el, i) {
-                var w = natW[i] + (ls + 0.052) * FS * copy[i].length;
-                if (mode.prop === "tracking") gsap.set(el, { width: w });
-                el.style.letterSpacing = ls + "em";
-                gsap.set(el, { scale: s, x: x, y: y, filter: "blur(" + blur.toFixed(2) + "px)" });
-                var bw = BAR / s;
-                var g = el.querySelector(".tmx-grad");
-                g.style.backgroundSize = bw + "px 100%";
-                g.style.backgroundPositionX = w / 2 + (xg - CX - x) / s - bw / 2 + "px";
-              });
-            }
-
-            var tl = gsap.timeline({ paused: true });
-
-            tl.set(shell, { opacity: 0 }, 0);
-            tl.set(texts[0], { autoAlpha: 1 }, 0);
-            tl.set(texts[1], { autoAlpha: 0 }, 0);
-            tl.to(shell, { opacity: 1, duration: Math.min(0.2, IN), ease: "power2.out" }, 0);
-            tl.fromTo(
-              clock,
-              { t: 0 },
-              { t: 1, duration: IN, ease: "none", onUpdate: apply, immediateRender: false },
-              0,
-            );
-
-            // HARD CUT at the speed peak: text A leaves, text B arrives at the same value.
-            tl.set(texts[0], { autoAlpha: 0 }, CUT_AT);
-            tl.set(texts[1], { autoAlpha: 1 }, CUT_AT);
-
-            tl.to(shell, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
-
-            apply();
-            tl.seek(0);
-            window.__timelines = window.__timelines || {};
-            window.__timelines["text-match-cut"] = tl;
           })();
         </script>
       </div>
@@ -381,11 +463,11 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text_a` | `Basic Interface Behavior` | string | The line on screen before the cut. |
-| `text_b` | `Thoughtful Experience Design` | string | The line that continues the move after the cut. |
+| `text_a` | `Обычный монтаж` | string | The line on screen before the cut. |
+| `text_b` | `Монтаж с ИИ` | string | The line that continues the move after the cut. |
 | `mode` | `scale-down` | `scale-down`, `scale-up`, `tracking-in`, `slide-left`, `slide-right`, `slide-up`, `slide-down` | Which property carries the cut. Both texts ride the same curve. |
-| `sweep` | `on` | `on`, `off` | Cyan-to-blue bar sweeping through the glyphs around the cut. |
-| `background` | `navy` | `navy`, `transparent` | The tutorial navy glow, or transparent so the host shows through. |
+| `sweep` | `on` | `on`, `off` | Brand-red bar sweeping through the glyphs around the cut. |
+| `background` | `transparent` | `glow`, `transparent` | A dark brand-red glow from below, or transparent so the host shows through. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -394,13 +476,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="text-match-cut"
   data-composition-src="compositions/components/text-match-cut.html"
-  data-variable-values='{"text_a":"Basic Interface Behavior","text_b":"Thoughtful Experience Design","mode":"scale-down","sweep":"on","background":"navy"}'
+  data-variable-values='{"text_a":"Обычный монтаж","text_b":"Монтаж с ИИ","mode":"scale-down","sweep":"on","background":"transparent"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `transition` `typography` `match-cut` `hard-cut` `continuity`.
+Tagged `motion-primitive` `transition` `typography` `match-cut` `hard-cut` `continuity` `vertical`.
 
 ## Related topics
 

@@ -1,6 +1,6 @@
 ---
 title: "Hand-Drawn Arrow"
-description: "Wobbled draw-on arrow with straight, gentle, and swoop curve poses, a four-way stroke texture matrix (plain/soft/sharp/spray), and a travel-aligned head-arrival stretch pulse with spring recovery; boils while on screen"
+description: "A hand-drawn arrow that draws on and boils, rising from below-left to one phrase: straight, gentle or swoop bend, plain, soft, sharp or spray line. Ships the hw-boil and hw-arrow helpers for hosts that point at their own content."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Hand-Drawn Arrow</h1>
-  <p>Wobbled draw-on arrow with straight, gentle, and swoop curve poses, a four-way stroke texture matrix (plain/soft/sharp/spray), and a travel-aligned head-arrival stretch pulse with spring recovery; boils while on screen</p>
+  <p>A hand-drawn arrow that draws on and boils, rising from below-left to one phrase: straight, gentle or swoop bend, plain, soft, sharp or spray line. Ships the hw-boil and hw-arrow helpers for hosts that point at their own content.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="hw-arrow"
   compositionSrc="compositions/components/hw-arrow.html"
   title="Hand-Drawn Arrow"
-  variables={[]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":671}}
-  attribution={{"path":"registry/components/hw-arrow","tags":["handwritten","annotation","arrow","overlay"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The phrase the arrow points at.","default":"Вот здесь","maxLength":28},{"id":"arrowStyle","type":"enum","role":"style","label":"Arrow","description":"Bend of the arrow: straight, gentle or swoop.","default":"gentle","options":[{"value":"straight","label":"Straight"},{"value":"gentle","label":"Gentle"},{"value":"swoop","label":"Swoop"}]},{"id":"strokeType","type":"enum","role":"style","label":"Stroke","description":"Texture of the arrow line: plain, soft, sharp or spray.","default":"plain","options":[{"value":"plain","label":"Plain"},{"value":"soft","label":"Soft"},{"value":"sharp","label":"Sharp"},{"value":"spray","label":"Spray"}]},{"id":"boil","type":"enum","role":"motion","label":"Boil","description":"Hand-drawn jitter of the line: off, calm or lively.","default":"calm","options":[{"value":"off","label":"Off"},{"value":"calm","label":"Calm"},{"value":"lively","label":"Lively"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":757}}
+  attribution={{"path":"registry/components/hw-arrow","tags":["handwritten","annotation","arrow","overlay","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/hw-arrow/hw-arrow.html"
 >
@@ -28,16 +28,50 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html hw-arrow.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The phrase the arrow points at.", "default": "Вот здесь", "maxLength": 28 },
+    { "id": "arrowStyle", "type": "enum", "role": "style", "label": "Arrow", "description": "Bend of the arrow: straight, gentle or swoop.", "default": "gentle", "options": [{ "value": "straight", "label": "Straight" }, { "value": "gentle", "label": "Gentle" }, { "value": "swoop", "label": "Swoop" }] },
+    { "id": "strokeType", "type": "enum", "role": "style", "label": "Stroke", "description": "Texture of the arrow line: plain, soft, sharp or spray.", "default": "plain", "options": [{ "value": "plain", "label": "Plain" }, { "value": "soft", "label": "Soft" }, { "value": "sharp", "label": "Sharp" }, { "value": "spray", "label": "Spray" }] },
+    { "id": "boil", "type": "enum", "role": "motion", "label": "Boil", "description": "Hand-drawn jitter of the line: off, calm or lively.", "default": "calm", "options": [{ "value": "off", "label": "Off" }, { "value": "calm", "label": "Calm" }, { "value": "lively", "label": "Lively" }] }
+  ]'
+>
   <head>
     <meta charset="utf-8" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       @font-face {
-        font-family: "Caveat";
-        src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2");
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
         font-weight: 700;
         font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       *,
       *::before,
@@ -68,7 +102,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
       .hw-arrow path {
         fill: none;
-        stroke: var(--hw-arrow-color, var(--hw-ink, #f4f2ec));
+        stroke: var(--hw-arrow-color, var(--hw-ink, var(--fg, #f2f2f2)));
         stroke-width: var(--hw-arrow-w, 6);
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -76,18 +110,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       .hw-arrow.hw-soft path {
         filter: blur(0.6px);
       }
-      /* self-preview scene */
+      /* the unit: one phrase centred in the host box, the arrow rises to it from below-left */
+      #hw-ar-root {
+        position: absolute;
+        inset: 0;
+        container-type: size;
+      }
       #hw-ar-scene {
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, #274060 0%, #123 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--hw-font-print, "Caveat", cursive);
+        display: grid;
+        place-items: center;
+        font-family: var(--hw-font-print, "Montserrat", sans-serif);
         font-weight: 700;
-        font-size: 80px;
-        color: rgba(244, 242, 236, 0.92);
+        color: var(--fg, #f2f2f2);
+      }
+      #hw-ar-text {
+        white-space: nowrap;
+        line-height: 1;
       }
     </style>
   </head>
@@ -108,6 +148,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
          Each built target needs a UNIQUE id — the wobble seed and the
          sharp/spray mask id derive from it (an id-less target
          console.errors and falls back to a shared "hw-arrow" slot).
+         Colour: set --hw-arrow-color on the wrapper (default --hw-ink, then
+         --fg, then #f2f2f2).
 
          Legacy single-path wiring (a <path> in the svg + hwArrowPath)
          keeps working exactly as before:
@@ -118,22 +160,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
            hwBoil(tl, "#hw-my-arrow", { frameDrop: 3, seed: 3 });
            hwArrowOff(tl, "#hw-my-arrow", 8.0);
     -->
-    <div
-      id="hw-ar-root"
-      data-composition-id="hw-arrow"
-      data-start="0"
-      data-duration="4"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="hw-ar-scene"><span>point at things</span></div>
-      <div
-        class="hw-arrow"
-        id="hw-ar-demo"
-        style="left: 560px; top: 320px; width: 380px; height: 180px"
-      >
-        <svg viewBox="0 0 380 180"></svg>
-      </div>
+    <div id="hw-ar-root" data-composition-id="hw-arrow" data-start="0" data-duration="4">
+      <div id="hw-ar-scene"><span id="hw-ar-text"></span></div>
+      <div class="hw-arrow" id="hw-ar-demo"><svg></svg></div>
       <div
         id="hw-ar-drv"
         class="clip"
@@ -143,6 +172,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
       ></div>
     </div>
+    <script>
+      /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+      (function () {
+        var c = document.getElementById("hw-ar-drv");
+        var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+        if (h) c.dataset.duration = h.dataset.duration;
+      })();
+    </script>
     <script>
       (function () {
         window.__timelines = window.__timelines || {};
@@ -619,7 +656,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           if (!b) {
             var p = document.querySelector(target + " path");
             var len = p.getTotalLength();
-            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 }); // kill the round-cap start nub pre-draw
+            tl.set(p, { opacity: 1 }, at);
             tl.to(
               p,
               {
@@ -677,23 +715,71 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           tl.to(target, { opacity: 0, duration: 0.3, ease: "power2.in" }, at);
         };
 
-        // ---- self-preview ----
+        // ---- the unit: one phrase, an arrow sized and aimed to it ----
+        var root = document.getElementById("hw-ar-root");
+        var vars =
+          window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+        function pick(value, options, fallback) {
+          return options.indexOf(value) >= 0 ? value : fallback;
+        }
+        var text =
+          typeof vars.text === "string" && vars.text.trim() !== "" ? vars.text.trim() : "Вот здесь";
         var CONFIG = {
-          // ── Controls (family base + 2 item-specific; comment grammar is the published-parameter list) ──
-          arrowStyle: "gentle", // variant: "straight" | "gentle" | "swoop" — curve bend pose over the seeded wobble math (bend + both control points)
-          strokeType: "plain", //  variant: "plain" | "soft" | "sharp" | "spray" — curve texture via hwStrokeApply (sharp/spray draw on a mask clone); head stays plain
-          boil: "calm", //         variant: "off" | "calm" | "lively" — authored amp/rot pairs over the family-locked frameDrop 3; seed locked
-
-          // ── Locked (edit the item source to change) ─────────────────────
-          // seed (derived per target), draw ease (power2.in), arrival
-          // softness 0.06, snappy spring recovery, durations
+          arrowStyle: pick(vars.arrowStyle, ["straight", "gentle", "swoop"], "gentle"),
+          strokeType: pick(vars.strokeType, ["plain", "soft", "sharp", "spray"], "plain"),
+          boil: pick(vars.boil, ["off", "calm", "lively"], "calm"),
         };
-        var tl = gsap.timeline({ paused: true });
-        window.hwArrowBuild("#hw-ar-demo", CONFIG);
-        window.hwArrowOn(tl, "#hw-ar-demo", 0.4);
-        window.hwArrowOff(tl, "#hw-ar-demo", 3.4);
-        tl.set("#hw-ar-root", { visibility: "hidden" }, 3.98);
-        window.__timelines["hw-arrow"] = tl;
+        var textEl = document.getElementById("hw-ar-text");
+        textEl.textContent = text;
+        // length from the host clip: the runtime strips data-duration from a mounted root (flattenedRoot.ts:8-19)
+        var D = parseFloat(
+          ((root.parentElement && root.parentElement.closest("[data-duration]")) || root).dataset
+            .duration || "4",
+        );
+        // fonts first (format.md:151): the arrow is aimed at the measured phrase
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["hw-arrow"] = document.fonts
+          .load('700 100px "Montserrat"', text)
+          .then(function () {
+            var W = root.clientWidth;
+            var fit = window.__hyperframes.fitTextFontSize(text, {
+              fontFamily: "Montserrat",
+              fontWeight: 700,
+              maxWidth: W * 0.8,
+              baseFontSize: Math.max(28, Math.round(Math.min(W * 0.13, 120))),
+              minFontSize: 28,
+              step: 1,
+            });
+            textEl.style.fontSize = fit.fontSize + "px";
+            var rr = root.getBoundingClientRect();
+            var tr = textEl.getBoundingClientRect();
+            var k = W / rr.width || 1;
+            var tx = (tr.left - rr.left) * k;
+            var ty = (tr.top - rr.top) * k;
+            var tw = tr.width * k;
+            var th = tr.height * k;
+            // the drawn tip sits at (w - 10, 0.3 h) of the box (hwArrowPath): aim it just under the phrase centre
+            var w = Math.max(160, Math.min(W * 0.42, tw * 0.7));
+            var h = w * 0.47;
+            var tipX = tx + tw / 2;
+            var tipY = ty + th * 1.15;
+            var a = document.getElementById("hw-ar-demo");
+            a.style.left = tipX - (w - 10) + "px";
+            a.style.top = tipY - 0.3 * h + "px";
+            a.style.width = w + "px";
+            a.style.height = h + "px";
+            a.style.setProperty("--hw-arrow-w", String(Math.max(4, Math.round(W * 0.008))));
+            a.querySelector("svg").setAttribute("viewBox", "0 0 " + w + " " + h);
+            var tl = gsap.timeline({ paused: true });
+            window.hwArrowBuild("#hw-ar-demo", CONFIG);
+            window.hwArrowOn(tl, "#hw-ar-demo", 0.4);
+            window.hwArrowOff(tl, "#hw-ar-demo", Math.max(1.4, D - 0.6));
+            tl.set({}, {}, D);
+            window.__timelines["hw-arrow"] = tl;
+          });
       })();
     </script>
   </body>
@@ -706,7 +792,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add hw-arrow" item="hw-arrow" />
 
-That writes `compositions/components/hw-arrow.html`, plus 1 supporting file under `assets/fonts/`.
+That writes one file: `compositions/components/hw-arrow.html`.
 
 </CatalogSlot>
 
@@ -721,9 +807,32 @@ Open `compositions/components/hw-arrow.html` and copy what is inside into your o
 A component has no size or duration of its own. It takes both from the composition
 you paste it into.
 
+## Variables
+
+Every one of these has a default, so the piece works untouched. Set the ones you
+want to change on the element:
+
+| Variable | Default | Accepts | What it does |
+| --- | --- | --- | --- |
+| `text` | `Вот здесь` | string | The phrase the arrow points at. |
+| `arrowStyle` | `gentle` | `straight`, `gentle`, `swoop` | Bend of the arrow: straight, gentle or swoop. |
+| `strokeType` | `plain` | `plain`, `soft`, `sharp`, `spray` | Texture of the arrow line: plain, soft, sharp or spray. |
+| `boil` | `calm` | `off`, `calm`, `lively` | Hand-drawn jitter of the line: off, calm or lively. |
+
+Set them with `data-variable-values` on the element that mounts it. These are the
+defaults, so this behaves exactly like the preview above until you change one:
+
+```html wrap
+<div
+  data-composition-id="hw-arrow"
+  data-composition-src="compositions/components/hw-arrow.html"
+  data-variable-values='{"text":"Вот здесь","arrowStyle":"gentle","strokeType":"plain","boil":"calm"}'
+></div>
+```
+
 {/* hf:generated-footer */}
 
-Tagged `handwritten` `annotation` `arrow` `overlay`.
+Tagged `handwritten` `annotation` `arrow` `overlay` `vertical`.
 
 ## Related topics
 

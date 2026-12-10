@@ -1,6 +1,6 @@
 ---
 title: "Gallery Tunnel"
-description: "An infinite corridor of panels: a square tunnel receding to a vanishing point, its floor, ceiling and walls tiled with saturated colour slabs and caller-supplied images that swell toward camera and exit past you, the far end dissolving into fog."
+description: "An endless corridor of panels on the brand ground: a square tunnel receding to a vanishing point, floor, ceiling and walls tiled with colour slabs and your images that swell toward camera and pass you, the far end lost in fog. Images, palette, speed and cues are variables."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Gallery Tunnel</h1>
-  <p>An infinite corridor of panels: a square tunnel receding to a vanishing point, its floor, ceiling and walls tiled with saturated colour slabs and caller-supplied images that swell toward camera and exit past you, the far end dissolving into fog.</p>
+  <p>An endless corridor of panels on the brand ground: a square tunnel receding to a vanishing point, floor, ceiling and walls tiled with colour slabs and your images that swell toward camera and pass you, the far end lost in fog. Images, palette, speed and cues are variables.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="gallery-tunnel"
   compositionSrc="compositions/gallery-tunnel.html"
   title="Gallery Tunnel"
-  variables={[{"id":"images","type":"string","label":"Image slots: comma-separated paths, tiled into the panels (e.g. assets/shot-1.png,assets/shot-2.png)","default":"","placeholder":"assets/shot-1.png,assets/shot-2.png"},{"id":"imageMix","type":"number","label":"Image share of filled slots (0 = all colour, 1 = all images)","default":0.5,"min":0,"max":1,"step":0.05},{"id":"speed","type":"number","label":"Flight speed","default":3,"min":0,"max":8,"step":0.1,"unit":"segments/s"},{"id":"palette","type":"string","label":"Slab palette: comma-separated hex colours","default":"#FF6A00,#AB54F7,#EA3737,#0072E3,#00AA3C,#FFB200"},{"id":"grid","type":"number","label":"Grid density: slots per wall face per axis (2 = 4 per face, 16 per segment)","default":2,"min":1,"max":4,"step":1},{"id":"fill","type":"number","label":"Slot fill rate","default":0.5,"min":0,"max":1,"step":0.05},{"id":"fog","type":"number","label":"Fog distance: depth at which the corridor reaches pure backdrop","default":14.25,"min":3,"max":14.5,"step":0.25,"unit":"segments"},{"id":"edgeColor","type":"color","label":"Edge line colour","default":"#B0B0B0"},{"id":"edgeOpacity","type":"number","label":"Edge line opacity","default":0.5,"min":0,"max":1,"step":0.05},{"id":"backdrop","type":"color","label":"Backdrop and fog colour","default":"#000000"}]}
-  meta={{"duration":12,"width":1920,"height":1080,"category":"Showcases","badge":"Experimental","codeLines":454}}
-  attribution={{"path":"registry/blocks/gallery-tunnel","tags":["webgl","3d","background","showcase","depth","loop"]}}
+  variables={[{"id":"images","type":"string","role":"content","label":"Image slots","description":"Comma-separated paths, tiled into the panels (e.g. assets/shot-1.png,assets/shot-2.png). Empty keeps colour slabs only.","default":""},{"id":"imageMix","type":"number","role":"content","label":"Image share of filled slots","description":"0 = all colour, 1 = all images.","default":0.5,"min":0,"max":1,"step":0.05},{"id":"speed","type":"number","role":"motion","label":"Flight speed","default":3,"min":0,"max":8,"step":0.1,"unit":"segments/s"},{"id":"palette","type":"string","role":"style","label":"Slab palette","description":"Comma-separated colours. By default the theme tokens --accent, --border, --muted, --surface, --fg (the browser resolves them before the list is read).","default":"var(--accent, #ff0000),var(--border, #2e2e32),var(--muted, #8a8a90),var(--surface, #18181a),var(--fg, #f2f2f2)"},{"id":"grid","type":"number","role":"style","label":"Grid density","description":"Slots per wall face per axis (2 = 4 per face, 16 per segment).","default":2,"min":1,"max":4,"step":1},{"id":"fill","type":"number","role":"style","label":"Slot fill rate","default":0.5,"min":0,"max":1,"step":0.05},{"id":"fog","type":"number","role":"style","label":"Fog distance","description":"Depth at which the corridor reaches pure backdrop.","default":14.25,"min":3,"max":14.5,"step":0.25,"unit":"segments"},{"id":"edgeColor","type":"color","role":"style","label":"Edge line colour","default":"#B0B0B0"},{"id":"edgeOpacity","type":"number","role":"style","label":"Edge line opacity","default":0.5,"min":0,"max":1,"step":0.05},{"id":"backdrop","type":"string","role":"style","label":"Backdrop and fog colour","description":"Hex colour; empty takes the theme ground.","default":""},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the corridor fades in over 0.6 s (0 = already flying on the first frame), 2 it fades out (only when exit is fade). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps flying to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":458}}
+  attribution={{"path":"registry/blocks/gallery-tunnel","tags":["webgl","3d","background","showcase","depth","loop","tunnel"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/gallery-tunnel/gallery-tunnel.html"
 >
@@ -28,11 +28,26 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html gallery-tunnel.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "images", "type": "string", "role": "content", "label": "Image slots", "description": "Comma-separated paths, tiled into the panels (e.g. assets/shot-1.png,assets/shot-2.png). Empty keeps colour slabs only.", "default": "" },
+    { "id": "imageMix", "type": "number", "role": "content", "label": "Image share of filled slots", "description": "0 = all colour, 1 = all images.", "default": 0.5, "min": 0, "max": 1, "step": 0.05 },
+    { "id": "speed", "type": "number", "role": "motion", "label": "Flight speed", "default": 3, "min": 0, "max": 8, "step": 0.1, "unit": "segments/s" },
+    { "id": "palette", "type": "string", "role": "style", "label": "Slab palette", "description": "Comma-separated colours. By default the theme tokens --accent, --border, --muted, --surface, --fg (the browser resolves them before the list is read).", "default": "var(--accent, #ff0000),var(--border, #2e2e32),var(--muted, #8a8a90),var(--surface, #18181a),var(--fg, #f2f2f2)" },
+    { "id": "grid", "type": "number", "role": "style", "label": "Grid density", "description": "Slots per wall face per axis (2 = 4 per face, 16 per segment).", "default": 2, "min": 1, "max": 4, "step": 1 },
+    { "id": "fill", "type": "number", "role": "style", "label": "Slot fill rate", "default": 0.5, "min": 0, "max": 1, "step": 0.05 },
+    { "id": "fog", "type": "number", "role": "style", "label": "Fog distance", "description": "Depth at which the corridor reaches pure backdrop.", "default": 14.25, "min": 3, "max": 14.5, "step": 0.25, "unit": "segments" },
+    { "id": "edgeColor", "type": "color", "role": "style", "label": "Edge line colour", "default": "#B0B0B0" },
+    { "id": "edgeOpacity", "type": "number", "role": "style", "label": "Edge line opacity", "default": 0.5, "min": 0, "max": 1, "step": 0.05 },
+    { "id": "backdrop", "type": "string", "role": "style", "label": "Backdrop and fog colour", "description": "Hex colour; empty takes the theme ground.", "default": "" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the corridor fades in over 0.6 s (0 = already flying on the first frame), 2 it fades out (only when exit is fade). Empty keeps 0.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none keeps flying to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Gallery Tunnel</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
     <style>
@@ -43,35 +58,42 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #000;
+        width: 1920px;
+        height: 1080px;
+        background: transparent;
         overflow: hidden;
       }
-      #gt-root {
+      #gtn-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
       }
-      #gt-backdrop {
+      #gtn-stage {
         position: absolute;
         inset: 0;
-        background: #000000;
+        overflow: hidden;
       }
-      #gt-canvas {
+      #gtn-backdrop {
+        position: absolute;
+        inset: 0;
+        background: var(--bg, #0c1014);
+      }
+      #gtn-canvas {
         position: absolute;
         top: 0;
         left: 0;
-        width: 1920px;
-        height: 1080px;
       }
+      
       /* Off-screen decode well: the <img> elements live in the DOM so the page
          load event waits for them, but they are never composited themselves —
          WebGL reads them as textures. The well is clipped to 1px; the images
          inside keep their natural layout size on purpose, because texImage2D
          uploads an <img> at its LAID-OUT size — sizing them down with CSS
          uploads a 1x1 texture and every panel samples one dark pixel. */
-      #gt-assets {
+      #gtn-assets {
         position: absolute;
         top: 0;
         left: 0;
@@ -84,57 +106,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     </style>
   </head>
   <body>
-    <!--
-      Content slots. Every panel in the corridor is a slot, and `images` fills a
-      share of them with your own artwork — drop the files in the project's
-      assets/ and list them, either by editing the `images` default below or from
-      the host composition:
-
-        <div
-          data-composition-id="gallery-tunnel"
-          data-composition-src="compositions/gallery-tunnel.html"
-          data-start="0" data-duration="12" data-track-index="0"
-          data-width="1920" data-height="1080"
-          style="--images: assets/shot-1.png, assets/shot-2.png, assets/shot-3.png; --imagemix: 0.7"
-        ></div>
-
-      Any number of images works; they are dealt to slots by hash, so one image
-      recurs at different depths rather than appearing once. Each is contain-fit
-      inside its slot, so a 16:9 screenshot keeps its aspect. `imageMix` sets the
-      image-vs-colour split (1 = every filled slot is an image), `fill` how many
-      slots are filled at all.
-    -->
-    <div
-      id="gt-root"
-      data-composition-id="gallery-tunnel"
-      data-root="true"
-      data-width="1920"
-      data-height="1080"
-      data-start="0"
-      data-duration="12"
-      data-composition-variables='[
-        {"id":"images","type":"string","label":"Image slots: comma-separated paths, tiled into the panels (e.g. assets/shot-1.png,assets/shot-2.png)","default":"","placeholder":"assets/shot-1.png,assets/shot-2.png"},
-        {"id":"imageMix","type":"number","label":"Image share of filled slots (0 = all colour, 1 = all images)","default":0.5,"min":0,"max":1,"step":0.05},
-        {"id":"speed","type":"number","label":"Flight speed","default":3,"min":0,"max":8,"step":0.1,"unit":"segments/s"},
-        {"id":"palette","type":"string","label":"Slab palette: comma-separated hex colours","default":"#FF6A00,#AB54F7,#EA3737,#0072E3,#00AA3C,#FFB200"},
-        {"id":"grid","type":"number","label":"Grid density: slots per wall face per axis (2 = 4 per face, 16 per segment)","default":2,"min":1,"max":4,"step":1},
-        {"id":"fill","type":"number","label":"Slot fill rate","default":0.5,"min":0,"max":1,"step":0.05},
-        {"id":"fog","type":"number","label":"Fog distance: depth at which the corridor reaches pure backdrop","default":14.25,"min":3,"max":14.5,"step":0.25,"unit":"segments"},
-        {"id":"edgeColor","type":"color","label":"Edge line colour","default":"#B0B0B0"},
-        {"id":"edgeOpacity","type":"number","label":"Edge line opacity","default":0.5,"min":0,"max":1,"step":0.05},
-        {"id":"backdrop","type":"color","label":"Backdrop and fog colour","default":"#000000"}
-      ]'
-    >
-      <div id="gt-backdrop"></div>
-      <canvas id="gt-canvas" width="1920" height="1080"></canvas>
-      <div id="gt-assets" aria-hidden="true" data-layout-allow-overflow></div>
+    <div id="gtn-root" data-composition-id="gallery-tunnel" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div id="gtn-stage">
+        <div id="gtn-backdrop"></div>
+        <canvas id="gtn-canvas"></canvas>
+      </div>
+      <div id="gtn-assets" aria-hidden="true" data-layout-allow-overflow></div>
 
       <!-- Driver clip: gives HyperFrames a timed element to own on track 0. -->
       <div
-        id="gt-drv"
+        id="gtn-drv"
         class="clip"
         data-start="0"
-        data-duration="12"
+        data-duration="30"
         data-track-index="0"
         style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
       ></div>
@@ -142,7 +126,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
     <script>
       (function () {
-        var DUR = 12;
+        var DUR = 30;
         var W = 1920;
         var H = 1080;
 
@@ -156,7 +140,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var INSET = 0.94; // slab gutter inside its cell, so tiles read as discrete
         var SKIN = 0.002; // push slabs just behind the wall plane so edges stay on top
 
-        var ROOT = document.getElementById("gt-root");
+        var ROOT = document.getElementById("gtn-root");
         var CS = getComputedStyle(ROOT);
 
         // `data-composition-variables` is the single owner of every declared
@@ -166,7 +150,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         // source. Precedence: host CSS custom property, runtime variable bag,
         // declared default.
         var DECL = {};
-        JSON.parse(ROOT.getAttribute("data-composition-variables") || "[]").forEach(function (v) {
+        JSON.parse(document.documentElement.getAttribute("data-composition-variables") || "[]").forEach(function (v) {
           DECL[v.id] = v.default;
         });
         var HF = window.__hyperframes;
@@ -204,11 +188,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var FOG_FAR = Math.max(3, Math.min(14.5, num("fog")));
         var EDGE_OPACITY = num("edgeOpacity");
         var EDGE_COLOR = str("edgeColor");
-        var BACKDROP = str("backdrop");
+        var BACKDROP = /^#[0-9a-f]{3,8}$/i.test(str("backdrop"))
+          ? str("backdrop")
+          : getComputedStyle(document.getElementById("gtn-backdrop")).backgroundColor; // theme ground
         var PALETTE = list("palette");
         var IMAGE_SRCS = list("images");
 
-        document.getElementById("gt-backdrop").style.background = BACKDROP;
+        document.getElementById("gtn-backdrop").style.background = BACKDROP;
 
         // How far behind the camera a segment travels before it recycles. Tying
         // it to the fog distance is the whole trick: the recycle boundary lands
@@ -226,8 +212,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return (h >>> 0) / 4294967296;
         }
 
+        // layout: the native 1920x1080 view keeps its px per world unit; vertical full
+        // shifts the vanishing point to the field centre (y 770) with a view offset
+        var VH = H, VY = 0, ZOOM = 1;
+        
+
         var THREEJS = window.THREE;
-        var canvas = document.getElementById("gt-canvas");
+        var canvas = document.getElementById("gtn-canvas");
+        canvas.width = W;
+        canvas.height = H;
+        canvas.style.width = W + "px";
+        canvas.style.height = H + "px";
         var renderer = new THREEJS.WebGLRenderer({
           canvas: canvas,
           antialias: true,
@@ -244,9 +239,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         // Camera sits still at the origin looking down -z; the corridor moves.
         // Same picture as a moving camera, and the modulo keeps every coordinate
         // bounded no matter how long the clip runs.
-        var camera = new THREEJS.PerspectiveCamera(FOV, W / H, 0.05, 40);
+        var vfov = (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) * (VH / 1080 / ZOOM)) * 180) / Math.PI;
+        var camera = new THREEJS.PerspectiveCamera(vfov, W / VH, 0.05, 40);
         camera.position.set(0, 0, 0);
         camera.lookAt(0, 0, -1);
+        if (VH !== H) camera.setViewOffset(W, VH, 0, VY, W, H);
 
         var PLANE = new THREEJS.PlaneGeometry(1, 1);
 
@@ -259,10 +256,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         // Caller-supplied content slots. Real <img> elements (so the page load
         // event waits for the decode) used directly as WebGL textures.
-        var assets = document.getElementById("gt-assets");
+        var assets = document.getElementById("gtn-assets");
         var IMAGES = IMAGE_SRCS.map(function (src, k) {
           var el = document.createElement("img");
-          el.id = "gt-img-" + k;
+          el.id = "gtn-img-" + k;
           el.alt = "";
           el.src = src;
           assets.appendChild(el);
@@ -474,6 +471,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           },
         });
         tl.to(driver, { t: DUR, duration: DUR, ease: "none" }, 0);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(parseFloat);
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        if (c0 > 0) tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (V.exit === "fade")
+          tl.to(ROOT, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 11.5);
         window.__timelines["gallery-tunnel"] = tl;
 
         draw(0);
@@ -499,14 +503,14 @@ That writes one file: `compositions/gallery-tunnel.html`.
 
 ## Add it to your video
 
-It runs for 12 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="gallery-tunnel"
   data-composition-src="compositions/gallery-tunnel.html"
   data-start="0"
-  data-duration="12"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -516,53 +520,9 @@ It runs for 12 seconds at 1920×1080. Paste this into your composition:
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
 
-## Change how it looks
-
-Set these CSS variables on the block:
-
-- `--images` — Image slots: comma-separated paths, tiled into the panels (e.g. assets/shot-1.png,assets/shot-2.png). Defaults to ``.
-- `--imagemix` — Image share of filled slots (0 = all colour, 1 = all images). Defaults to `0.5`.
-- `--speed` — Flight speed (segments per second). Defaults to `3`.
-- `--palette` — Slab palette: comma-separated hex colours. Defaults to `#FF6A00,#AB54F7,#EA3737,#0072E3,#00AA3C,#FFB200`.
-- `--grid` — Grid density: slots per wall face per axis (2 = 4 per face, 16 per segment). Defaults to `2`.
-- `--fill` — Slot fill rate. Defaults to `0.5`.
-- `--fog` — Fog distance in segments: depth at which the corridor reaches pure backdrop. Defaults to `14.25`.
-- `--edgecolor` — Edge line colour. Defaults to `#B0B0B0`.
-- `--edgeopacity` — Edge line opacity. Defaults to `0.5`.
-- `--backdrop` — Backdrop and fog colour. Defaults to `#000000`.
-
-## Variables
-
-Every one of these has a default, so the piece works untouched. Set the ones you
-want to change on the element:
-
-| Variable | Default | Accepts | What it does |
-| --- | --- | --- | --- |
-| `images` | `` | string |  |
-| `imageMix` | `0.5` | 0 to 1, step 0.05 |  |
-| `speed` | `3` | 0segments/s to 8segments/s, step 0.1segments/s |  |
-| `palette` | `#FF6A00,#AB54F7,#EA3737,#0072E3,#00AA3C,#FFB200` | string |  |
-| `grid` | `2` | 1 to 4, step 1 |  |
-| `fill` | `0.5` | 0 to 1, step 0.05 |  |
-| `fog` | `14.25` | 3segments to 14.5segments, step 0.25segments |  |
-| `edgeColor` | `#B0B0B0` | color |  |
-| `edgeOpacity` | `0.5` | 0 to 1, step 0.05 |  |
-| `backdrop` | `#000000` | color |  |
-
-Set them with `data-variable-values` on the element that mounts it. These are the
-defaults, so this behaves exactly like the preview above until you change one:
-
-```html wrap
-<div
-  data-composition-id="gallery-tunnel"
-  data-composition-src="compositions/gallery-tunnel.html"
-  data-variable-values='{"images":"","imageMix":0.5,"speed":3,"palette":"#FF6A00,#AB54F7,#EA3737,#0072E3,#00AA3C,#FFB200","grid":2,"fill":0.5,"fog":14.25,"edgeColor":"#B0B0B0","edgeOpacity":0.5,"backdrop":"#000000"}'
-></div>
-```
-
 {/* hf:generated-footer */}
 
-Tagged `webgl` `3d` `background` `showcase` `depth` `loop`.
+Tagged `webgl` `3d` `background` `showcase` `depth` `loop` `tunnel`.
 
 ## Related topics
 

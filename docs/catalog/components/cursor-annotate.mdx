@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="cursor-annotate"
   compositionSrc="compositions/components/cursor-annotate.html"
   title="Annotate Cursor"
-  variables={[{"id":"shape","type":"enum","role":"style","label":"Mark","default":"circle","options":[{"value":"circle","label":"Loose loop"},{"value":"underline","label":"Underline"},{"value":"arrow","label":"Arrow"}]},{"id":"color","type":"color","role":"style","label":"Ink","default":"#f43f5e"},{"id":"target_x","type":"number","role":"layout","label":"Region left","default":40,"min":0,"max":95,"step":1,"unit":"%"},{"id":"target_y","type":"number","role":"layout","label":"Region top","default":38,"min":0,"max":95,"step":1,"unit":"%"},{"id":"target_w","type":"number","role":"layout","label":"Region width","default":20,"min":2,"max":90,"step":1,"unit":"%"},{"id":"target_h","type":"number","role":"layout","label":"Region height","default":16,"min":2,"max":90,"step":1,"unit":"%"}]}
-  meta={{"category":"Cursors","badge":"Stable","codeLines":494}}
-  attribution={{"path":"registry/components/cursor-annotate","tags":["cursor","motion-primitive","pen","annotation","draw-on","highlight"]}}
+  variables={[{"id":"shape","type":"enum","role":"style","label":"Mark","default":"circle","options":[{"value":"circle","label":"Loose loop"},{"value":"underline","label":"Underline"},{"value":"arrow","label":"Arrow"}]},{"id":"target_x","type":"number","role":"layout","label":"Region left","default":40,"min":0,"max":95,"step":1,"unit":"%"},{"id":"target_y","type":"number","role":"layout","label":"Region top","default":38,"min":0,"max":95,"step":1,"unit":"%"},{"id":"target_w","type":"number","role":"layout","label":"Region width","default":20,"min":2,"max":90,"step":1,"unit":"%"},{"id":"target_h","type":"number","role":"layout","label":"Region height","default":16,"min":2,"max":90,"step":1,"unit":"%"}]}
+  meta={{"category":"Cursors","badge":"Stable","codeLines":505}}
+  attribution={{"path":"registry/components/cursor-annotate","tags":["cursor","motion-primitive","pen","annotation","draw-on","highlight","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/cursor-annotate/cursor-annotate.html"
 >
@@ -36,11 +36,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   leaves. The ink is revealed exactly under the nib: both read the same path length.
 
   mount contract: loaded by a host through data-composition-src; only <template> is
-  cloned. #root fills the host clip (inset:0). See demo.html.
+  cloned. #root fills the host clip (inset:0). Mount it over the scene it marks up:
+    <div id="pen" class="clip" data-composition-id="cursor-annotate"
+      data-composition-src="compositions/components/cursor-annotate.html"
+      data-variable-values='{"shape":"circle","target_x":40,"target_y":38,"target_w":20,"target_h":16}'
+      data-start="<when the pen comes in>" data-duration="2.95" data-track-index="<a free track>"
+      data-width="1080" data-height="1920"
+      style="position: absolute; inset: 0; width: 1080px; height: 1920px"></div>
+  The target is the region the mark goes around: left, top, width and height in % of that box.
 
   variables:
     shape (circle|underline|arrow)   the mark the pen draws
-    color                            marker ink
+    marker ink: --brand of the reel palette (set on the reel root)
     target_x, target_y, target_w, target_h (% of host box)  the region being marked
 
   envelope (default 2.95s): glide in 0-0.5s, touch down, draw 0.7-1.8s, lift and step
@@ -48,16 +55,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   The ink is a tapered marker stroke: thick where the pen moves slowly, thin where it is fast.
 -->
 <html
-  lang="en"
+  lang="ru"
   data-composition-id="cursor-annotate"
   data-composition-duration="2.95"
   data-composition-variables='[
-    { "id": "shape", "type": "enum", "role": "style", "label": "Mark", "default": "circle", "options": [ { "value": "circle", "label": "Loose loop" }, { "value": "underline", "label": "Underline" }, { "value": "arrow", "label": "Arrow" } ] },
-    { "id": "color", "type": "color", "role": "style", "label": "Ink", "default": "#f43f5e" },
-    { "id": "target_x", "type": "number", "role": "layout", "label": "Region left", "default": 40, "min": 0, "max": 95, "step": 1, "unit": "%" },
-    { "id": "target_y", "type": "number", "role": "layout", "label": "Region top", "default": 38, "min": 0, "max": 95, "step": 1, "unit": "%" },
-    { "id": "target_w", "type": "number", "role": "layout", "label": "Region width", "default": 20, "min": 2, "max": 90, "step": 1, "unit": "%" },
-    { "id": "target_h", "type": "number", "role": "layout", "label": "Region height", "default": 16, "min": 2, "max": 90, "step": 1, "unit": "%" }
+    { "id": "shape", "type": "enum", "role": "style", "label": "Mark", "description": "The mark the pen draws on the region: a loose loop around it, an underline or an arrow.", "default": "circle", "options": [ { "value": "circle", "label": "Loose loop" }, { "value": "underline", "label": "Underline" }, { "value": "arrow", "label": "Arrow" } ] },
+    { "id": "target_x", "type": "number", "role": "layout", "label": "Region left", "description": "Left edge of the region being marked, % of the host box width.", "default": 40, "min": 0, "max": 95, "step": 1, "unit": "%" },
+    { "id": "target_y", "type": "number", "role": "layout", "label": "Region top", "description": "Top edge of the region being marked, % of the host box height.", "default": 38, "min": 0, "max": 95, "step": 1, "unit": "%" },
+    { "id": "target_w", "type": "number", "role": "layout", "label": "Region width", "description": "Width of the region being marked, % of the host box width.", "default": 20, "min": 2, "max": 90, "step": 1, "unit": "%" },
+    { "id": "target_h", "type": "number", "role": "layout", "label": "Region height", "description": "Height of the region being marked, % of the host box height.", "default": 16, "min": 2, "max": 90, "step": 1, "unit": "%" }
   ]'
 >
   <head>
@@ -82,7 +88,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           overflow: visible;
         }
         .ca-ink path {
-          fill: var(--ca-ink, #f43f5e);
+          fill: var(--ca-ink, var(--brand, #ff0000));
         }
         .ca-pen {
           position: absolute;
@@ -172,15 +178,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           var duration = Math.max(
             0.001,
             parseFloat(
-              root.dataset.duration || html.getAttribute("data-composition-duration") || "2.95",
+              ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                .dataset.duration ||
+                html.getAttribute("data-composition-duration") ||
+                "2.95",
             ),
           );
           var shape =
             ["circle", "underline", "arrow"].indexOf(vars.shape) >= 0 ? vars.shape : "circle";
-          var color = /^#[0-9a-f]{3,8}$/i.test(String(vars.color)) ? vars.color : "#f43f5e";
+          var color = /^#[0-9a-f]{3,8}$/i.test(String(vars.color))
+            ? vars.color
+            : "var(--brand, #ff0000)"; // unset: the reel palette
           var W = root.clientWidth || 1920;
           var H = root.clientHeight || 1080;
-          var unit = W / 1920;
+          var unit = Math.min(W, root.clientHeight || W) / 780;
           var box = {
             x: (num(vars.target_x, 40, 0, 100) / 100) * W,
             y: (num(vars.target_y, 38, 0, 100) / 100) * H,
@@ -190,8 +201,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           ink.setAttribute("viewBox", "0 0 " + W + " " + H);
           root.style.setProperty("--ca-ink", color);
-          document.getElementById("ca-pen-tip").setAttribute("fill", color);
-          document.getElementById("ca-pen-band").setAttribute("fill", color);
+          document.getElementById("ca-pen-tip").style.fill = color;
+          document.getElementById("ca-pen-band").style.fill = color;
 
           // Each mark is one or more strokes; a stroke maps u in [0,1] to a point on the page.
           // A hand loop: starts upper-left, runs a little past its start and wider on the way out.
@@ -552,7 +563,6 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `shape` | `circle` | `circle`, `underline`, `arrow` |  |
-| `color` | `#f43f5e` | color |  |
 | `target_x` | `40` | 0% to 95%, step 1% |  |
 | `target_y` | `38` | 0% to 95%, step 1% |  |
 | `target_w` | `20` | 2% to 90%, step 1% |  |
@@ -565,13 +575,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="cursor-annotate"
   data-composition-src="compositions/components/cursor-annotate.html"
-  data-variable-values='{"shape":"circle","color":"#f43f5e","target_x":40,"target_y":38,"target_w":20,"target_h":16}'
+  data-variable-values='{"shape":"circle","target_x":40,"target_y":38,"target_w":20,"target_h":16}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `cursor` `motion-primitive` `pen` `annotation` `draw-on` `highlight`.
+Tagged `cursor` `motion-primitive` `pen` `annotation` `draw-on` `highlight` `vertical`.
 
 ## Related topics
 

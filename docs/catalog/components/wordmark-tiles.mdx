@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="wordmark-tiles"
   compositionSrc="compositions/components/wordmark-tiles.html"
   title="Wordmark Tiles"
-  variables={[{"id":"text","type":"string","role":"content","label":"Wordmark","description":"Text resolved by the tile wave.","default":"LAUNCH","maxLength":12},{"id":"columns","type":"number","role":"layout","label":"Columns","description":"Number of columns in the wordmark tile grid.","default":12,"min":8,"max":14,"step":1},{"id":"waveStagger","type":"number","role":"motion","label":"Wave stagger","description":"Delay between tile reveals in spatial wave order.","default":40,"min":15,"max":50,"step":1,"unit":"ms"}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":360}}
-  attribution={{"path":"registry/components/wordmark-tiles","tags":["typography","wordmark","tiles","raster","reveal"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Wordmark","description":"Text resolved by the tile wave.","default":"ЗАПУСК","maxLength":12},{"id":"columns","type":"number","role":"layout","label":"Columns","description":"Number of columns in the wordmark tile grid.","default":12,"min":8,"max":14,"step":1},{"id":"waveStagger","type":"number","role":"motion","label":"Wave stagger","description":"Delay between tile reveals in spatial wave order.","default":40,"min":15,"max":50,"step":1,"unit":"ms"}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":412}}
+  attribution={{"path":"registry/components/wordmark-tiles","tags":["typography","wordmark","tiles","raster","reveal","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/wordmark-tiles/wordmark-tiles.html"
 >
@@ -44,7 +44,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   reveal that can read as technical, broadcast, or digital signage.
 
   Variables (declared in data-composition-variables below):
-    - text (string, default "LAUNCH"): wordmark copy, limited to 12 characters.
+    - text (string, default "ЗАПУСК"): wordmark copy, limited to 12 characters.
     - columns (number, default 12, range 8 to 14): tile columns. Rows derive
       proportionally from this one density owner.
     - waveStagger (number, default 40, range 15 to 50 ms): delay between tiles
@@ -77,7 +77,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <html
   lang="en"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Wordmark", "description": "Text resolved by the tile wave.", "default": "LAUNCH", "maxLength": 12 },
+    { "id": "text", "type": "string", "role": "content", "label": "Wordmark", "description": "Text resolved by the tile wave.", "default": "ЗАПУСК", "maxLength": 12 },
     { "id": "columns", "type": "number", "role": "layout", "label": "Columns", "description": "Number of columns in the wordmark tile grid.", "default": 12, "min": 8, "max": 14, "step": 1 },
     { "id": "waveStagger", "type": "number", "role": "motion", "label": "Wave stagger", "description": "Delay between tile reveals in spatial wave order.", "default": 40, "min": 15, "max": 50, "step": 1, "unit": "ms" }
   ]'
@@ -98,6 +98,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         data-fps="30"
       >
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -112,8 +144,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            color: var(--fg);
-            font-family: var(--font-body);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
           .wt-clip {
@@ -122,7 +154,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: grid;
             place-items: center;
             overflow: hidden;
-            background: var(--bg);
+            background: var(--bg, #0c1014);
           }
 
           .wt-stage {
@@ -142,9 +174,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             grid-template-columns: repeat(var(--wt-columns), minmax(0, 1fr));
             grid-template-rows: repeat(var(--wt-rows), minmax(0, 1fr));
             overflow: hidden;
-            border: min(0.12cqw, 0.22cqh) solid var(--border);
-            border-radius: var(--radius);
-            background: var(--surface);
+            border: min(0.12cqw, 0.22cqh) solid var(--border, #2e2e32);
+            border-radius: var(--radius, 16px);
+            background: var(--surface, #18181a);
           }
 
           .wt-tile {
@@ -152,8 +184,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             min-width: 0;
             min-height: 0;
             overflow: hidden;
-            box-shadow: inset 0 0 0 min(0.08cqw, 0.14cqh) var(--border);
-            background: var(--surface);
+            box-shadow: inset 0 0 0 min(0.08cqw, 0.14cqh) var(--border, #2e2e32);
+            background: var(--surface, #18181a);
           }
 
           .wt-noise,
@@ -165,20 +197,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .wt-noise-a {
-            background: color-mix(in srgb, var(--surface) 64%, var(--muted));
+            background: color-mix(in srgb, var(--surface, #18181a) 64%, var(--muted, #8a8a90));
           }
 
           .wt-noise-b {
-            background: color-mix(in srgb, var(--surface) 58%, var(--brand));
+            background: color-mix(in srgb, var(--surface, #18181a) 58%, var(--brand, #ff0000));
           }
 
           .wt-noise-c {
-            background: color-mix(in srgb, var(--surface) 56%, var(--accent));
+            background: color-mix(in srgb, var(--surface, #18181a) 56%, var(--accent, #ff0000));
           }
 
           .wt-resolved {
             overflow: hidden;
-            background: color-mix(in srgb, var(--surface) 92%, var(--brand));
+            background: var(
+              --surface,
+              #18181a
+            ); /* the card is the brand card #18181a, no tint (ПЛАН:98) */
           }
 
           /* Every tile contains one crop of the same stable wordmark surface.
@@ -191,8 +226,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 48cqh;
             display: grid;
             place-items: center;
-            color: var(--fg);
-            font-family: var(--font-display);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             font-size: var(--wt-font-size);
             font-weight: 800;
             line-height: 1;
@@ -211,10 +246,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           data-track-index="0"
         >
           <div class="wt-stage">
-            <div class="wt-grid" role="img" aria-label="LAUNCH"></div>
+            <div class="wt-grid" role="img" aria-label="ЗАПУСК" data-layout-allow-overflow></div>
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("wordmark-tiles-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -232,8 +275,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
-            var text = vars.text == null ? "LAUNCH" : String(vars.text).trim().slice(0, 12);
-            if (text.length === 0) text = "LAUNCH";
+            var text = vars.text == null ? "ЗАПУСК" : String(vars.text).trim().slice(0, 12);
+            if (text.length === 0) text = "ЗАПУСК";
 
             var rawColumns = Number(vars.columns);
             var columns = Number.isFinite(rawColumns) ? Math.round(rawColumns) : 12;
@@ -285,6 +328,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               resolved.className = "wt-resolved";
               wordmark.className = "wt-fragment";
               wordmark.textContent = text;
+              // each tile holds a clipped copy of the wordmark and neighbours overlap it by design; the HF layout audit
+              // reads the occlusion mark on the text itself (layout-audit.browser.js hasAllowOcclusionFlag)
+              wordmark.setAttribute("data-layout-allow-occlusion", "");
               wordmark.style.setProperty(
                 "--wt-fragment-x",
                 String((-86 * column) / columns) + "cqw",
@@ -320,7 +366,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var WAVE_START_BASE = 0.2;
             var TILE_DURATION_BASE = 0.5;
 
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "6.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "6.5",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -417,7 +469,7 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `LAUNCH` | string | Text resolved by the tile wave. |
+| `text` | `ЗАПУСК` | string | Text resolved by the tile wave. |
 | `columns` | `12` | 8 to 14, step 1 | Number of columns in the wordmark tile grid. |
 | `waveStagger` | `40` | 15ms to 50ms, step 1ms | Delay between tile reveals in spatial wave order. |
 
@@ -428,13 +480,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="wordmark-tiles"
   data-composition-src="compositions/components/wordmark-tiles.html"
-  data-variable-values='{"text":"LAUNCH","columns":12,"waveStagger":40}'
+  data-variable-values='{"text":"ЗАПУСК","columns":12,"waveStagger":40}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `typography` `wordmark` `tiles` `raster` `reveal`.
+Tagged `typography` `wordmark` `tiles` `raster` `reveal` `vertical`.
 
 ## Related topics
 

@@ -1,6 +1,6 @@
 ---
 title: "Scribble Callout Circle"
-description: "Wobbled ellipse draws around a target with optional scribble fill and curved connector; the handwritten label pops in WITH momentum and the drawn shapes absorb the arrival with a volume-preserving contact squash; outline and connector take the family stroke matrix (plain/soft/sharp/spray); boils"
+description: "A hand-drawn circle that draws around one phrase, with an optional scribble fill, a connector and a hand-written note below or beside it, sized to the measured phrase. Ships the hw-boil and hw-callout helpers for hosts that circle their own content."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Scribble Callout Circle</h1>
-  <p>Wobbled ellipse draws around a target with optional scribble fill and curved connector; the handwritten label pops in WITH momentum and the drawn shapes absorb the arrival with a volume-preserving contact squash; outline and connector take the family stroke matrix (plain/soft/sharp/spray); boils</p>
+  <p>A hand-drawn circle that draws around one phrase, with an optional scribble fill, a connector and a hand-written note below or beside it, sized to the measured phrase. Ships the hw-boil and hw-callout helpers for hosts that circle their own content.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="hw-callout-circle"
   compositionSrc="compositions/components/hw-callout-circle.html"
   title="Scribble Callout Circle"
-  variables={[]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":623}}
-  attribution={{"path":"registry/components/hw-callout-circle","tags":["handwritten","annotation","callout","overlay"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The phrase that gets circled.","default":"Главное","maxLength":12},{"id":"label","type":"string","role":"content","label":"Note","description":"The hand-written note on the connector. Empty hides it.","default":"смотри сюда!","maxLength":16},{"id":"labelAt","type":"enum","role":"layout","label":"Note side","description":"Where the connector and the note go: left, right or below.","default":"below","options":[{"value":"below","label":"Below"},{"value":"left","label":"Left"},{"value":"right","label":"Right"}]},{"id":"scribble","type":"boolean","role":"style","label":"Scribble","description":"Hatch fill inside the circle. Off by default: on a phrase it covers the letters.","default":false},{"id":"strokeType","type":"enum","role":"style","label":"Stroke","description":"Texture of the circle and connector: plain, soft, sharp or spray.","default":"plain","options":[{"value":"plain","label":"Plain"},{"value":"soft","label":"Soft"},{"value":"sharp","label":"Sharp"},{"value":"spray","label":"Spray"}]},{"id":"boil","type":"enum","role":"motion","label":"Boil","description":"Hand-drawn jitter: off, calm or lively.","default":"calm","options":[{"value":"off","label":"Off"},{"value":"calm","label":"Calm"},{"value":"lively","label":"Lively"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":756}}
+  attribution={{"path":"registry/components/hw-callout-circle","tags":["handwritten","annotation","callout","overlay","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/hw-callout-circle/hw-callout-circle.html"
 >
@@ -28,16 +28,52 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html hw-callout-circle.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The phrase that gets circled.", "default": "Главное", "maxLength": 12 },
+    { "id": "label", "type": "string", "role": "content", "label": "Note", "description": "The hand-written note on the connector. Empty hides it.", "default": "смотри сюда!", "maxLength": 16 },
+    { "id": "labelAt", "type": "enum", "role": "layout", "label": "Note side", "description": "Where the connector and the note go: left, right or below.", "default": "below", "options": [{ "value": "below", "label": "Below" }, { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }] },
+    { "id": "scribble", "type": "boolean", "role": "style", "label": "Scribble", "description": "Hatch fill inside the circle. Off by default: on a phrase it covers the letters.", "default": false },
+    { "id": "strokeType", "type": "enum", "role": "style", "label": "Stroke", "description": "Texture of the circle and connector: plain, soft, sharp or spray.", "default": "plain", "options": [{ "value": "plain", "label": "Plain" }, { "value": "soft", "label": "Soft" }, { "value": "sharp", "label": "Sharp" }, { "value": "spray", "label": "Spray" }] },
+    { "id": "boil", "type": "enum", "role": "motion", "label": "Boil", "description": "Hand-drawn jitter: off, calm or lively.", "default": "calm", "options": [{ "value": "off", "label": "Off" }, { "value": "calm", "label": "Calm" }, { "value": "lively", "label": "Lively" }] }
+  ]'
+>
   <head>
     <meta charset="utf-8" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       @font-face {
-        font-family: "Caveat";
-        src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2");
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
         font-weight: 700;
         font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
       }
       *,
       *::before,
@@ -87,51 +123,48 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         stroke-linejoin: round;
       }
       .hw-callout .hw-co-outline {
-        stroke: var(--hw-co-ink, var(--hw-ink, #f4f2ec));
+        stroke: var(--hw-co-ink, var(--hw-ink, var(--fg, #f2f2f2)));
         stroke-width: var(--hw-co-w, 6);
       }
       .hw-callout .hw-co-scribble {
         /* Warm marker accent to match hw-frame / hw-title / hw-underline; the
            previous blue read as a default UI colour. Lighter weight and alpha
            so the hatch sits behind the labelled subject instead of over it. */
-        stroke: var(--hw-co-accent, var(--hw-accent, #ffb020));
+        stroke: var(--hw-co-accent, var(--hw-accent, var(--brand, #ff0000)));
         stroke-width: 3;
         opacity: 0.42;
       }
       .hw-callout .hw-co-connector {
-        stroke: var(--hw-co-ink, var(--hw-ink, #f4f2ec));
+        stroke: var(--hw-co-ink, var(--hw-ink, var(--fg, #f2f2f2)));
         stroke-width: 4;
       }
       .hw-callout .hw-co-label {
         position: absolute;
-        font-family: var(--hw-font-print, "Caveat", cursive);
+        font-family: var(--hw-font-print, "Montserrat", sans-serif);
         font-weight: 700;
         font-size: 54px;
-        color: var(--hw-co-ink, var(--hw-ink, #f4f2ec));
+        color: var(--hw-co-ink, var(--hw-ink, var(--fg, #f2f2f2)));
         white-space: nowrap;
         text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
       }
-      /* self-preview scene */
-      #hw-co-scene {
+      /* the unit: one phrase centred in the host box, circled */
+      #hw-co-root {
         position: absolute;
         inset: 0;
-        background: linear-gradient(150deg, #35604a 0%, #14231c 100%);
+        container-type: size;
       }
       #hw-co-target {
         position: absolute;
-        left: 700px;
-        top: 420px;
-        width: 220px;
-        height: 150px;
-        border-radius: 18px;
-        background: rgba(244, 242, 236, 0.18);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "Inter", ui-sans-serif, sans-serif;
-        font-weight: 600;
-        font-size: 30px;
-        color: rgba(244, 242, 236, 0.8);
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--fg, #f2f2f2);
+      }
+      #hw-co-text {
+        white-space: nowrap;
+        line-height: 1;
       }
     </style>
   </head>
@@ -140,7 +173,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
          boil / deform / conn-layer / pop wrapper stack is REQUIRED — boil
          owns x/y/rotation, the squash owns the deform, the label pops on
          .hw-co-pop) and ALL helpers below. Size the wrapper around your
-         target, then:
+         target and give its first svg viewBox="0 0 <width> <height>" of the
+         wrapper in px (hwCalloutBuild reads it), then:
 
            hwCalloutBuild("#hw-my-callout", { scribble: true, seed: 4,
              label: "look here!", labelAt: "right",
@@ -151,29 +185,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
          hwCalloutOn applies the boil pose internally — do NOT add a host
          hwBoil call on the callout (it would double-boil).
     -->
-    <div
-      id="hw-co-root"
-      data-composition-id="hw-callout-circle"
-      data-start="0"
-      data-duration="4"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="hw-co-scene"></div>
-      <div id="hw-co-target">subject</div>
-      <div
-        class="hw-callout"
-        id="hw-co-demo"
-        style="left: 640px; top: 370px; width: 340px; height: 250px"
-      >
+    <div id="hw-co-root" data-composition-id="hw-callout-circle" data-start="0" data-duration="4">
+      <div id="hw-co-target"><span id="hw-co-text"></span></div>
+      <div class="hw-callout" id="hw-co-demo">
         <div class="hw-co-boil">
           <div class="hw-co-deform">
-            <svg viewBox="0 0 340 250">
+            <svg>
               <path class="hw-co-scribble" id="hw-co-demo-scribble"></path>
               <path class="hw-co-outline" id="hw-co-demo-outline"></path>
             </svg>
           </div>
-          <svg class="hw-co-conn-layer" viewBox="0 0 340 250">
+          <svg class="hw-co-conn-layer">
             <path class="hw-co-connector" id="hw-co-demo-connector"></path>
           </svg>
           <div class="hw-co-pop">
@@ -192,19 +214,34 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       ></div>
     </div>
     <script>
+      /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+      (function () {
+        var c = document.getElementById("hw-co-drv");
+        var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+        if (h) c.dataset.duration = h.dataset.duration;
+      })();
+    </script>
+    <script>
       (function () {
         window.__timelines = window.__timelines || {};
 
+        var hwVars =
+          window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+        function hwVar(name, values, dflt) {
+          return values.indexOf(hwVars[name]) >= 0 ? hwVars[name] : dflt;
+        }
         var CONFIG = {
           // ── Content (freely editable — not counted) ─────────────────────
-          label: "look here!",
-          scribble: true, //  which anatomy pieces exist (content, not a feel lever)
+          label: typeof hwVars.label === "string" ? hwVars.label : "смотри сюда!",
+          scribble: hwVars.scribble === true || hwVars.scribble === "true", //  which anatomy pieces exist (content, not a feel lever)
           connector: true, // (connector: false also suppresses the label anchor)
 
           // ── Controls (family base + 2 item-specific; comment grammar is the published-parameter list) ──
-          labelAt: "right", //    variant: "left" | "right" | "below" — connector start point, sweep direction + label anchor pose (6 geometry params)
-          strokeType: "plain", // variant: "plain" | "soft" | "sharp" | "spray" — outline + connector stroke texture (authored constants per type); the scribble fill stays plain — texture-on-texture reads as mud
-          boil: "calm", //        variant: "off" | "calm" | "lively" — authored amp/rot pairs over the family-locked frameDrop 3; seed locked
+          labelAt: hwVar("labelAt", ["below", "left", "right"], "below"), //    variant: "left" | "right" | "below" — connector start point, sweep direction + label anchor pose (6 geometry params)
+          strokeType: hwVar("strokeType", ["plain", "soft", "sharp", "spray"], "plain"), // variant: "plain" | "soft" | "sharp" | "spray" — outline + connector stroke texture (authored constants per type); the scribble fill stays plain — texture-on-texture reads as mud
+          boil: hwVar("boil", ["off", "calm", "lively"], "calm"), //        variant: "off" | "calm" | "lively" — authored amp/rot pairs over the family-locked frameDrop 3; seed locked
 
           // ── Locked (edit the item source to change) ─────────────────────
           // draw durations/eases, pop ease + contact-squash constants
@@ -535,8 +572,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 " " +
                 ey.toFixed(1),
             );
-            label.style.left = (at === "left" ? ex - 180 : ex + 12) + "px";
-            label.style.top = ey - 24 + "px";
+            // the note hangs off the connector tip by its own width, not a fixed 180 px: right of the tip, left of it,
+            // or centred under it
+            label.style.left = (at === "left" ? ex - 12 : at === "below" ? ex : ex + 12) + "px";
+            label.style.transform =
+              at === "left" ? "translateX(-100%)" : at === "below" ? "translateX(-50%)" : "";
+            // below: the note starts under the tip, the connector never enters the letters (second head 026)
+            label.style.top = (at === "below" ? ey + 10 : ey - 24) + "px";
           }
           label.textContent = opts.label || "";
 
@@ -631,21 +673,112 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           tl.to(target, { opacity: 0, duration: 0.35, ease: "power2.in" }, at);
         };
 
-        // ---- self-preview (shipped-default CONFIG) ----
-        window.hwCalloutBuild("#hw-co-demo", {
-          scribble: CONFIG.scribble,
-          seed: SEED,
-          label: CONFIG.label,
-          connector: CONFIG.connector,
-          labelAt: CONFIG.labelAt,
-          strokeType: CONFIG.strokeType,
-          boil: CONFIG.boil,
-        });
-        var tl = gsap.timeline({ paused: true });
-        window.hwCalloutOn(tl, "#hw-co-demo", 0.4);
-        window.hwCalloutOff(tl, "#hw-co-demo", 3.3);
-        tl.set("#hw-co-root", { visibility: "hidden" }, 3.98);
-        window.__timelines["hw-callout-circle"] = tl;
+        // ---- the unit: one phrase, circled, the callout sized to it ----
+        var root = document.getElementById("hw-co-root");
+        var text =
+          typeof hwVars.text === "string" && hwVars.text.trim() !== ""
+            ? hwVars.text.trim()
+            : "Главное";
+        var textEl = document.getElementById("hw-co-text");
+        textEl.textContent = text;
+        // length from the host clip: the runtime strips data-duration from a mounted root (flattenedRoot.ts:8-19)
+        var D = parseFloat(
+          ((root.parentElement && root.parentElement.closest("[data-duration]")) || root).dataset
+            .duration || "4",
+        );
+        // fonts first (format.md:151): the circle is sized from the measured phrase
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["hw-callout-circle"] = document.fonts
+          .load('700 100px "Montserrat"', text + " " + CONFIG.label)
+          .then(function () {
+            var W = root.clientWidth;
+            // A side note needs the room beside the circle for its longest word (the note wraps by words,
+            // its type keeps its size): label left = 0.92 w + 82 of the circle box (hwCalloutBuild), and
+            // w = 1.785 tw + 0.286 th, so the phrase gets what is left, th taken at its largest (100 px).
+            var phraseMax = W * 0.55;
+            if (CONFIG.labelAt !== "below" && CONFIG.connector !== false && CONFIG.label) {
+              var box = document.getElementById("hw-co-demo");
+              var probe = document.createElement("span");
+              probe.className = "hw-co-label";
+              probe.style.visibility = "hidden";
+              box.appendChild(probe);
+              var noteW = 0;
+              CONFIG.label.split(/\s+/).forEach(function (word) {
+                probe.textContent = word;
+                noteW = Math.max(noteW, probe.offsetWidth);
+              });
+              box.removeChild(probe);
+              phraseMax = Math.min(phraseMax, ((W - 82 - noteW) / 0.92 - 0.286 * 100) / 1.785);
+            }
+            var fit = window.__hyperframes.fitTextFontSize(text, {
+              fontFamily: "Montserrat",
+              fontWeight: 700,
+              maxWidth: phraseMax,
+              baseFontSize: Math.max(28, Math.round(Math.min(W * 0.11, 100))),
+              minFontSize: 28,
+              step: 1,
+            });
+            textEl.style.fontSize = fit.fontSize + "px";
+            var rr = root.getBoundingClientRect();
+            var tr = textEl.getBoundingClientRect();
+            var k = W / rr.width || 1;
+            var tw = tr.width * k;
+            var th = tr.height * k;
+            // the ellipse spans 84 % x 72 % of the box (hwCalloutBuild). It is drawn AROUND the phrase box: an
+            // ellipse through the corners of a w x h box has semi-axes w/2*sqrt2, h/2*sqrt2; +6 % for the 4 % wobble,
+            // + a stroke margin (second head 026: the oval crossed the letters)
+            var w = (((tw / 2) * Math.SQRT2 * 1.06 + th * 0.12) * 2) / 0.84;
+            var h = (((th / 2) * Math.SQRT2 * 1.06 + th * 0.12) * 2) / 0.72;
+            var cxp = (tr.left - rr.left) * k + tw / 2;
+            var cyp = (tr.top - rr.top) * k + th / 2;
+            var c = document.getElementById("hw-co-demo");
+            c.style.left = cxp - w / 2 + "px";
+            c.style.top = cyp - h / 2 + "px";
+            c.style.width = w + "px";
+            c.style.height = h + "px";
+            var vb = "0 0 " + w + " " + h;
+            c.querySelectorAll("svg").forEach(function (svg) {
+              svg.setAttribute("viewBox", vb);
+            });
+            window.hwCalloutBuild("#hw-co-demo", {
+              scribble: CONFIG.scribble,
+              seed: SEED,
+              label: CONFIG.label,
+              connector: CONFIG.connector,
+              labelAt: CONFIG.labelAt,
+              strokeType: CONFIG.strokeType,
+              boil: CONFIG.boil,
+            });
+            // The side note stays inside the box (a vertical field is 780 wide): the whole group - phrase,
+            // circle, connector, note - slides away from the note as far as the circle allows; a note still
+            // wider than the room left wraps by words. Type keeps its size (spec.md:48 "never shrink type").
+            if (CONFIG.labelAt !== "below" && CONFIG.connector !== false && CONFIG.label) {
+              var lab = c.querySelector(".hw-co-label");
+              var right = CONFIG.labelAt === "right";
+              var left0 = cxp - w / 2;
+              var lw = lab.offsetWidth;
+              var noteL = (parseFloat(lab.style.left) || 0) - (right ? 0 : lw);
+              var gL = Math.min(left0, left0 + noteL);
+              var gR = Math.max(left0 + w, left0 + noteL + lw);
+              var dx = right
+                ? -Math.max(0, Math.min(gR - W, gL))
+                : Math.max(0, Math.min(-gL, W - gR));
+              textEl.style.position = "relative";
+              textEl.style.left = dx + "px";
+              c.style.left = left0 + dx + "px";
+              var over = right ? left0 + dx + noteL + lw - W : -(left0 + dx + noteL);
+              if (over > 0) {
+                lab.style.whiteSpace = "normal";
+                lab.style.width = lw - over + "px";
+              }
+            }
+            var tl = gsap.timeline({ paused: true });
+            window.hwCalloutOn(tl, "#hw-co-demo", 0.4);
+            window.hwCalloutOff(tl, "#hw-co-demo", Math.max(1.8, D - 0.7));
+            tl.set({}, {}, D);
+            window.__timelines["hw-callout-circle"] = tl;
+          });
       })();
     </script>
   </body>
@@ -658,7 +791,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add hw-callout-circle" item="hw-callout-circle" />
 
-That writes `compositions/components/hw-callout-circle.html`, plus 1 supporting file under `assets/fonts/`.
+That writes one file: `compositions/components/hw-callout-circle.html`.
 
 </CatalogSlot>
 
@@ -673,9 +806,34 @@ Open `compositions/components/hw-callout-circle.html` and copy what is inside in
 A component has no size or duration of its own. It takes both from the composition
 you paste it into.
 
+## Variables
+
+Every one of these has a default, so the piece works untouched. Set the ones you
+want to change on the element:
+
+| Variable | Default | Accepts | What it does |
+| --- | --- | --- | --- |
+| `text` | `Главное` | string | The phrase that gets circled. |
+| `label` | `смотри сюда!` | string | The hand-written note on the connector. Empty hides it. |
+| `labelAt` | `below` | `below`, `left`, `right` | Where the connector and the note go: left, right or below. |
+| `scribble` | `false` | boolean | Hatch fill inside the circle. Off by default: on a phrase it covers the letters. |
+| `strokeType` | `plain` | `plain`, `soft`, `sharp`, `spray` | Texture of the circle and connector: plain, soft, sharp or spray. |
+| `boil` | `calm` | `off`, `calm`, `lively` | Hand-drawn jitter: off, calm or lively. |
+
+Set them with `data-variable-values` on the element that mounts it. These are the
+defaults, so this behaves exactly like the preview above until you change one:
+
+```html wrap
+<div
+  data-composition-id="hw-callout-circle"
+  data-composition-src="compositions/components/hw-callout-circle.html"
+  data-variable-values='{"text":"Главное","label":"смотри сюда!","labelAt":"below","scribble":false,"strokeType":"plain","boil":"calm"}'
+></div>
+```
+
 {/* hf:generated-footer */}
 
-Tagged `handwritten` `annotation` `callout` `overlay`.
+Tagged `handwritten` `annotation` `callout` `overlay` `vertical`.
 
 ## Related topics
 

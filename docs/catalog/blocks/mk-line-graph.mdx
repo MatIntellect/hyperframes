@@ -1,6 +1,6 @@
 ---
-title: "Minimal Line Graph"
-description: "One or two SVG series draw on with dots popping and value labels riding the draw front; dim baseline axis, x-labels, color-dot legend"
+title: "Line Graph"
+description: "Line graph with one or two series: the red line and then the grey line draw on point by point, dots pop and values ride their points, under an optional Bebas headline. Labels, values, names and headline are variables; cues set each draw; holds to the end of the mount."
 mode: "frame"
 ---
 
@@ -8,18 +8,18 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Minimal Line Graph</h1>
-  <p>One or two SVG series draw on with dots popping and value labels riding the draw front; dim baseline axis, x-labels, color-dot legend</p>
+  <h1>Line Graph</h1>
+  <p>Line graph with one or two series: the red line and then the grey line draw on point by point, dots pop and values ride their points, under an optional Bebas headline. Labels, values, names and headline are variables; cues set each draw; holds to the end of the mount.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/mk-line-graph.json"
   compositionId="mk-line-graph"
   compositionSrc="compositions/mk-line-graph.html"
-  title="Minimal Line Graph"
-  variables={[]}
-  meta={{"duration":7,"width":1920,"height":1080,"category":"Data","badge":"Stable","codeLines":292}}
-  attribution={{"path":"registry/blocks/mk-line-graph","tags":["data-viz","chart","graph","minimal"]}}
+  title="Line Graph"
+  variables={[{"id":"title","type":"string","role":"content","label":"Headline","description":"Headline, Bebas Neue, up to two lines. Empty hides it.","maxLength":28,"default":"Рендеры растут"},{"id":"labels","type":"string","role":"content","label":"X labels","description":"Point labels separated by ;, 2 to 7 items, each up to 5 characters.","maxLength":48,"default":"Янв;Фев;Мар;Апр;Май;Июн"},{"id":"name1","type":"string","role":"content","label":"Series 1 name","description":"Legend name of the red line.","maxLength":18,"default":"Рендеры"},{"id":"values1","type":"string","role":"content","label":"Series 1 values","description":"Red line values separated by ;, one per label, each up to 5 characters, decimals with a comma or a dot. Shown as written.","maxLength":48,"default":"12;26;22;38;44;58"},{"id":"name2","type":"string","role":"content","label":"Series 2 name","description":"Legend name of the grey line.","maxLength":18,"default":"Проекты"},{"id":"values2","type":"string","role":"content","label":"Series 2 values","description":"Grey line values separated by ;. Empty draws one line.","maxLength":48,"default":"8;14;18;16;28;36"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the axis and labels appear, 2 the red line starts drawing (1.3 s, values pop on its points), 3 the grey line starts drawing, 4 the graph fades out (only when exit is fade). Empty keeps 0.2, 0.6, 1.0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the drawn graph to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Data","badge":"Stable","codeLines":348}}
+  attribution={{"path":"registry/blocks/mk-line-graph","tags":["data","chart","graph","line","minimal"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/mk-line-graph/mk-line-graph.html"
 >
@@ -28,292 +28,348 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html mk-line-graph.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "title", "type": "string", "role": "content", "label": "Headline", "description": "Headline, Bebas Neue, up to two lines. Empty hides it.", "maxLength": 28, "default": "Рендеры растут" },
+    { "id": "labels", "type": "string", "role": "content", "label": "X labels", "description": "Point labels separated by ;, 2 to 7 items, each up to 5 characters.", "maxLength": 48, "default": "Янв;Фев;Мар;Апр;Май;Июн" },
+    { "id": "name1", "type": "string", "role": "content", "label": "Series 1 name", "description": "Legend name of the red line.", "maxLength": 18, "default": "Рендеры" },
+    { "id": "values1", "type": "string", "role": "content", "label": "Series 1 values", "description": "Red line values separated by ;, one per label, each up to 5 characters, decimals with a comma or a dot. Shown as written.", "maxLength": 48, "default": "12;26;22;38;44;58" },
+    { "id": "name2", "type": "string", "role": "content", "label": "Series 2 name", "description": "Legend name of the grey line.", "maxLength": 18, "default": "Проекты" },
+    { "id": "values2", "type": "string", "role": "content", "label": "Series 2 values", "description": "Grey line values separated by ;. Empty draws one line.", "maxLength": 48, "default": "8;14;18;16;28;36" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the axis and labels appear, 2 the red line starts drawing (1.3 s, values pop on its points), 3 the grey line starts drawing, 4 the graph fades out (only when exit is fade). Empty keeps 0.2, 0.6, 1.0.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the drawn graph to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      *,
-      *::before,
-      *::after {
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
         background: transparent;
         overflow: hidden;
       }
-      #mk-lg-root {
-        /* ---- mk tokens: override in the host to re-skin the family ---- */
-        --mk-font: "Inter", -apple-system, sans-serif;
-        --mk-ink: #1d1d1f;
-        --mk-ink-dim: #6e6e73;
-        --mk-accent: #0071e3;
-        --mk-paper: #ffffff;
-        --mk-blob-2: #45d6c8;
-        --mk-axis: rgba(29, 29, 31, 0.22);
-
-        position: relative;
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: transparent; /* overlays footage or mk-background */
-        font-family: var(--mk-font);
       }
-      #mk-lg-svg {
+      #mlg-root {
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+        color: var(--fg, #f2f2f2);
+      }
+      #mlg-root .mlg-ground {
         position: absolute;
         inset: 0;
+        background: var(--bg, #0c1014);
       }
-      .mk-lg-line {
-        fill: none;
-        stroke-width: 5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .mk-lg-dot {
-        stroke-width: 4;
-        fill: var(--mk-paper);
-      }
-      .mk-lg-axis {
-        stroke: var(--mk-axis);
-        stroke-width: 2;
-      }
-      .mk-lg-value {
-        position: absolute;
-        font-weight: 600;
-        font-size: 30px;
-        letter-spacing: -0.01em;
-        color: var(--mk-ink);
-        font-variant-numeric: tabular-nums;
-        /* Horizontal centring only. The label's vertical offset is baked into
-           `top` instead of a CSS translate, because the entrance tween animates
-           `y` and GSAP rewrites this transform, dropping any vertical shift. */
-        transform: translate(-50%, 0);
-        line-height: 38px;
-        white-space: nowrap;
-      }
-      .mk-lg-xlabel {
-        position: absolute;
-        font-weight: 400;
-        font-size: 26px;
-        color: var(--mk-ink-dim);
-        transform: translateX(-50%);
-        white-space: nowrap;
-      }
-      .mk-lg-legend {
+      #mlg-field {
         position: absolute;
         display: flex;
-        gap: 40px;
+        flex-direction: column;
+        justify-content: center;
       }
-      .mk-lg-legend-item {
+      #mlg-title {
+        font-family: var(--font-display, "Bebas Neue"), sans-serif;
+        font-weight: 700;
+        line-height: 0.98;
+        text-transform: uppercase;
+        clip-path: inset(-0.3em 100% -0.3em 0);
+      }
+      #mlg-key {
+        display: flex;
+        gap: 36px;
+        color: var(--muted, #8a8a90);
+        white-space: nowrap;
+        opacity: 0;
+      }
+      .mlg-key-item {
         display: flex;
         align-items: center;
         gap: 12px;
-        font-weight: 500;
-        font-size: 30px;
-        color: var(--mk-ink-dim);
       }
-      .mk-lg-legend-dot {
-        width: 14px;
-        height: 14px;
+      .mlg-key-dot {
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
       }
+      #mlg-root svg {
+        display: block;
+        overflow: visible;
+      }
+      .mlg-halo {
+        paint-order: stroke;
+        stroke: var(--bg, #0c1014);
+        stroke-width: 10px;
+        stroke-linejoin: round;
+      }
+      #mlg-root.mlg-card .mlg-halo {
+        stroke: var(--surface, #18181a);
+      }
+      
+      #mlg-field {
+        left: 160px;
+        top: 90px;
+        width: 1600px;
+        height: 900px;
+      }
+      #mlg-title {
+        font-size: 92px;
+        white-space: nowrap;
+      }
+      #mlg-key {
+        font-size: 30px;
+        margin-top: 22px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="mk-lg-root"
-      data-composition-id="mk-line-graph"
-      data-start="0"
-      data-duration="7"
-      data-width="1920"
-      data-height="1080"
-    >
-      <svg id="mk-lg-svg" viewBox="0 0 1920 1080"></svg>
-      <div id="mk-lg-labels"></div>
-      <div
-        id="mk-lg-drv"
-        class="clip"
-        data-start="0"
-        data-duration="7"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
+    <div id="mlg-root" data-composition-id="mk-line-graph" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div class="mlg-ground"></div>
+      <div id="mlg-field">
+        <div id="mlg-title">Рендеры растут</div>
+        <div id="mlg-key"></div>
+        <svg id="mlg-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
     </div>
     <script>
       (function () {
-        window.__timelines = window.__timelines || {};
+        var root = document.getElementById("mlg-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function str(v, d) {
+          return typeof v === "string" ? v : d;
+        }
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        function list(v) {
+          return String(v)
+            .split(";")
+            .map(function (s) {
+              return s.trim();
+            })
+            .filter(function (s) {
+              return s.length;
+            });
+        }
+        function num(s) {
+          return parseFloat(String(s).replace(",", "."));
+        }
 
-        /* ---- published parameters (inspector-style CONFIG) ----
-           A minimal presentation line graph: 1–2 series draw on, dots pop, value labels
-           ride their points, axes dimmer than labels (clear hierarchy). */
-        var CONFIG = {
-          // no scheme param — scheme-agnostic; re-skin via the --mk-* tokens
-          series: [
-            { name: "Renders", color: null /* accent */, values: [12, 26, 22, 38, 44, 58] },
-            { name: "Projects", color: null /* blob-2 */, values: [8, 14, 18, 16, 28, 36] },
-          ],
-          xLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-          showValues: true,
-          area: { x: 160, y: 240, w: 980, h: 500 }, // plot rectangle
-          animationIn: true,
-          animationOut: true,
-        };
+        
+        var CW = 1600,
+          CH = 620,
+          FS = 30;
+        
+        
 
-        var DUR = 7;
+        var title = str(V.title, "Рендеры растут");
+        var titleEl = document.getElementById("mlg-title");
+        titleEl.textContent = title;
+        if (!title) titleEl.style.display = "none";
+
+        var labels = list(str(V.labels, "") || "Янв;Фев;Мар;Апр;Май;Июн");
+        var raw = [list(str(V.values1, "") || "12;26;22;38;44;58"), list(str(V.values2, "8;14;18;16;28;36"))];
+        var names = [str(V.name1, "Рендеры"), str(V.name2, "Проекты")];
+        var n = Math.min(labels.length, raw[0].length, 7);
+        var series = [{ raw: raw[0].slice(0, n), color: "var(--accent, #ff0000)" }];
+        if (raw[1].length >= n) series.push({ raw: raw[1].slice(0, n), color: "var(--muted, #8a8a90)" });
+        series.forEach(function (s) {
+          s.v = s.raw.map(num);
+        });
+
+        var key = document.getElementById("mlg-key");
+        series.forEach(function (s, si) {
+          var item = document.createElement("div");
+          item.className = "mlg-key-item";
+          var dot = document.createElement("span");
+          dot.className = "mlg-key-dot";
+          dot.style.background = s.color;
+          item.appendChild(dot);
+          item.appendChild(document.createTextNode(names[si]));
+          key.appendChild(item);
+        });
+
+        var svg = document.getElementById("mlg-svg");
+        svg.setAttribute("width", CW);
+        svg.setAttribute("height", CH);
+        svg.setAttribute("viewBox", "0 0 " + CW + " " + CH);
+        svg.style.marginTop = "28px";
         var NS = "http://www.w3.org/2000/svg";
-        var root = document.getElementById("mk-lg-root");
-        var svg = document.getElementById("mk-lg-svg");
-        var labels = document.getElementById("mk-lg-labels");
-        var A = CONFIG.area;
+        function el(tag, attrs, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) {
+            if (k === "fill" || k === "stroke") e.style[k] = attrs[k];
+            else e.setAttribute(k, attrs[k]);
+          }
+          if (text != null) e.textContent = text;
+          svg.appendChild(e);
+          return e;
+        }
 
-        var accent = getComputedStyle(root).getPropertyValue("--mk-accent").trim();
-        var blob2 = getComputedStyle(root).getPropertyValue("--mk-blob-2").trim();
-        if (CONFIG.series[1] && !CONFIG.series[1].color) CONFIG.series[1].color = blob2;
-
-        /* scale: 0..max(all values)*1.15 into the plot rect */
+        /* labels on the axis: the size fits the step between points, never under 28; if 28 still does not fit, two staggered rows.
+           the side pad is half of the widest label or value, so the first and last stay inside the field */
+        function w(t, f, k) {
+          return String(t).length * f * k;
+        }
+        var xl = labels.slice(0, n);
+        var longL = Math.max.apply(null, xl.map(function (t) { return w(t, 1, 0.7); }));
+        var longV = 0;
+        series.forEach(function (s) {
+          s.raw.forEach(function (t) {
+            longV = Math.max(longV, w(t, FS, 0.72));
+          });
+        });
+        var LFS = FS, rows = 1, pad = 0;
+        for (var it = 0; it < 2; it++) {
+          pad = Math.max(FS * 1.4, (longL * LFS) / 2, longV / 2) + 6;
+          var step = n > 1 ? (CW - 2 * pad) / (n - 1) : CW;
+          LFS = Math.min(FS, Math.floor((step - 12) / longL));
+          rows = LFS < 28 && n > 1 ? 2 : 1;
+          if (LFS < 28) LFS = 28;
+        }
+        var top = FS + 30,
+          base = CH - rows * (LFS + 8) - 14;
         var max = 0;
-        CONFIG.series.forEach(function (s) {
-          s.values.forEach(function (v) {
+        series.forEach(function (s) {
+          s.v.forEach(function (v) {
             if (v > max) max = v;
           });
         });
-        max *= 1.15;
-        var n = CONFIG.series[0].values.length;
+        max = max * 1.08 || 1;
         function px(i) {
-          return A.x + (i / (n - 1)) * A.w;
+          return pad + (n > 1 ? (i / (n - 1)) * (CW - 2 * pad) : (CW - 2 * pad) / 2);
         }
+        /* a value can ride under its dot (FS + 22): the plot keeps that room over the axis, as it keeps FS + 30 under the top */
+        var room = FS + 30;
         function py(v) {
-          return A.y + A.h - (v / max) * A.h;
+          return base - room - (v / max) * (base - top - room - (series.length > 1 ? FS + 30 : 0));
         }
 
-        /* baseline axis */
-        var axis = document.createElementNS(NS, "line");
-        axis.setAttribute("class", "mk-lg-axis");
-        axis.setAttribute("x1", A.x - 20);
-        axis.setAttribute("y1", A.y + A.h);
-        axis.setAttribute("x2", A.x + A.w + 20);
-        axis.setAttribute("y2", A.y + A.h);
-        axis.id = "mk-lg-axis";
-        svg.appendChild(axis);
-
-        /* series paths, dots, value labels */
-        var paths = [],
-          dots = [],
-          vals = [];
-        CONFIG.series.forEach(function (s, si) {
-          var color = s.color || accent;
-          var d = s.values
-            .map(function (v, i) {
-              return (i === 0 ? "M" : "L") + px(i) + " " + py(v);
-            })
-            .join(" ");
-          var path = document.createElementNS(NS, "path");
-          path.setAttribute("class", "mk-lg-line");
-          path.setAttribute("d", d);
-          path.setAttribute("stroke", color);
-          path.id = "mk-lg-path-" + si;
-          svg.appendChild(path);
-          paths.push(path);
-
-          s.values.forEach(function (v, i) {
-            var dot = document.createElementNS(NS, "circle");
-            dot.setAttribute("class", "mk-lg-dot");
-            dot.setAttribute("cx", px(i));
-            dot.setAttribute("cy", py(v));
-            dot.setAttribute("r", 9);
-            dot.setAttribute("stroke", color);
-            dot.id = "mk-lg-dot-" + si + "-" + i;
-            svg.appendChild(dot);
-            dots.push({ el: dot, si: si, i: i });
-
-            if (CONFIG.showValues) {
-              var val = document.createElement("div");
-              /* Series after the first label downward. With every series
-                 labelling upward the numbers collide wherever the lines run
-                 close together. GAP clears the dot radius plus line stroke. */
-              var below = si > 0;
-              var GAP = 22;
-              val.className = "mk-lg-value";
-              val.id = "mk-lg-val-" + si + "-" + i;
-              val.textContent = v;
-              val.style.left = px(i) + "px";
-              val.style.top = py(v) + (below ? GAP : -(GAP + 38)) + "px";
-              labels.appendChild(val);
-              vals.push({ el: val, si: si, i: i });
-            }
+        var grid = [];
+        for (var g = 1; g <= 3; g++) {
+          var gy = base - (g / 3) * (base - top);
+          grid.push(el("line", { x1: 0, x2: CW, y1: gy, y2: gy, stroke: "var(--border, #2e2e32)", "stroke-width": 2, opacity: 0 }));
+        }
+        var axis = el("line", { x1: 0, x2: CW, y1: base, y2: base, stroke: "var(--fg, #f2f2f2)", "stroke-width": 2, opacity: 0 });
+        var xls = labels.slice(0, n).map(function (t, i) {
+          return el("text", { x: px(i), y: base + LFS + 10 + (rows === 2 && i % 2 ? LFS + 8 : 0), "text-anchor": "middle", "font-size": LFS, fill: "var(--muted, #8a8a90)", opacity: 0 }, t);
+        });
+        /* the grey path first, so the red one is drawn over it */
+        series.slice().reverse().forEach(function (s) {
+          s.path = el("path", {
+            d: s.v
+              .map(function (v, i) {
+                return (i ? "L" : "M") + px(i) + " " + py(v);
+              })
+              .join(" "),
+            fill: "none",
+            stroke: s.color,
+            "stroke-width": 6,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+          });
+          s.dots = [];
+          s.vals = [];
+        });
+        /* dots and values after both paths, so no line crosses a number */
+        series.forEach(function (s, si) {
+          s.v.forEach(function (v, i) {
+            s.dots.push(el("circle", { cx: px(i), cy: py(v), r: 10, fill: "var(--bg, #0c1014)", stroke: s.color, "stroke-width": 5, "class": "mlg-dot" }));
           });
         });
-
-        /* x labels + legend */
-        CONFIG.xLabels.slice(0, n).forEach(function (t, i) {
-          var xl = document.createElement("div");
-          xl.className = "mk-lg-xlabel";
-          xl.id = "mk-lg-xl-" + i;
-          xl.textContent = t;
-          xl.style.left = px(i) + "px";
-          xl.style.top = A.y + A.h + 24 + "px";
-          labels.appendChild(xl);
+        /* two series: at every point the upper one carries its value over the dot, the lower one under it, so the numbers never meet.
+           one series: the value rides over the dot, a dip carries it under, off the line */
+        series.forEach(function (s, si) {
+          s.v.forEach(function (v, i) {
+            var below;
+            if (series.length > 1) {
+              var other = series[1 - si].v[i];
+              below = si ? v <= other : v < other;
+            } else below = (i === 0 || v < s.v[i - 1]) && (i === n - 1 || v < s.v[i + 1]) && n > 1;
+            s.vals.push(
+              el(
+                "text",
+                { x: px(i), y: py(v) + (below ? FS + 22 : -24), "text-anchor": "middle", "font-size": FS, "font-weight": 700, fill: si ? "var(--fg, #f2f2f2)" : "var(--accent, #ff0000)", "class": "mlg-halo", opacity: 0 },
+                s.raw[i],
+              ),
+            );
+          });
         });
-        var legend = document.createElement("div");
-        legend.className = "mk-lg-legend";
-        legend.id = "mk-lg-legend";
-        legend.style.left = A.x + "px";
-        legend.style.top = A.y + A.h + 90 + "px";
-        CONFIG.series.forEach(function (s) {
-          var item = document.createElement("div");
-          item.className = "mk-lg-legend-item";
-          var dot = document.createElement("span");
-          dot.className = "mk-lg-legend-dot";
-          dot.style.background = s.color || accent;
-          item.appendChild(dot);
-          item.appendChild(document.createTextNode(s.name));
-          legend.appendChild(item);
-        });
-        labels.appendChild(legend);
+        if (root.classList.contains("mlg-card"))
+          svg.querySelectorAll(".mlg-dot").forEach(function (d) {
+            d.style.fill = "var(--surface, #18181a)";
+          });
 
-        var tl = gsap.timeline({ paused: true });
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.2;
+        var c1 = isFinite(cues[1]) && cues[1] >= c0 ? cues[1] : c0 + 0.4;
+        var c2 = isFinite(cues[2]) && cues[2] >= c1 ? cues[2] : c1 + 0.4;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
         var DRAW = 1.3;
 
-        /* entrance: axis + x labels settle first */
-        gsap.set([axis, legend], { opacity: 0 });
-        tl.to(axis, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.2);
-        CONFIG.xLabels.slice(0, n).forEach(function (t, i) {
-          var xl = document.getElementById("mk-lg-xl-" + i);
-          gsap.set(xl, { opacity: 0, y: 10 });
-          tl.to(xl, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.25 + i * 0.05);
+        var tl = gsap.timeline({ paused: true });
+        tl.to(titleEl, { clipPath: "inset(-0.3em 0% -0.3em 0)", duration: 0.8, ease: "power1.inOut" }, c0);
+        tl.to(key, { opacity: 1, duration: 0.4, ease: "power2.out" }, c0 + 0.3);
+        tl.to([axis].concat(grid), { opacity: 1, duration: 0.4, stagger: 0.05, ease: "power2.out" }, c0);
+        xls.forEach(function (x, i) {
+          tl.fromTo(x, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, c0 + 0.05 + i * 0.05);
         });
-
-        /* draw each series, dots + values riding the draw front */
-        CONFIG.series.forEach(function (s, si) {
-          var t0 = (CONFIG.animationIn ? 0.5 : 0) + si * 0.35;
-          var path = paths[si];
-          var len = path.getTotalLength();
-          gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-          tl.to(path, { strokeDashoffset: 0, duration: DRAW, ease: "power2.inOut" }, t0);
-
-          s.values.forEach(function (v, i) {
-            var dot = document.getElementById("mk-lg-dot-" + si + "-" + i);
-            var td = t0 + (i / (n - 1)) * DRAW * 0.92;
-            gsap.set(dot, { scale: 0, transformOrigin: "50% 50%" });
-            tl.to(dot, { scale: 1, duration: 0.35, ease: "back.out(1.2)" }, td);
-            if (CONFIG.showValues) {
-              var val = document.getElementById("mk-lg-val-" + si + "-" + i);
-              gsap.set(val, { opacity: 0, y: 8 });
-              tl.to(val, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, td + 0.06);
-            }
+        series.forEach(function (s, si) {
+          var t0 = si ? c2 : c1;
+          var len = s.path.getTotalLength();
+          tl.fromTo(s.path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: DRAW, ease: "power2.inOut" }, t0);
+          s.v.forEach(function (v, i) {
+            var td = t0 + (n > 1 ? (i / (n - 1)) * DRAW * 0.92 : 0);
+            tl.fromTo(s.dots[i], { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(1.2)" }, td);
+            tl.fromTo(s.vals[i], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, td + 0.06);
           });
         });
-
-        tl.to(legend, { opacity: 1, duration: 0.5, ease: "power2.out" }, 2.3);
-
-        /* exit + hard kill */
-        if (CONFIG.animationOut) {
-          tl.to([svg, labels], { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" }, DUR - 0.5);
-        }
-        tl.set(root, { visibility: "hidden" }, DUR - 0.02);
-
+        if (exit === "fade") tl.to("#mlg-field", { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[3]) ? cues[3] : c2 + DRAW + 3);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
         window.__timelines["mk-line-graph"] = tl;
       })();
     </script>
@@ -337,14 +393,14 @@ That writes one file: `compositions/mk-line-graph.html`.
 
 ## Add it to your video
 
-It runs for 7 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="mk-line-graph"
   data-composition-src="compositions/mk-line-graph.html"
   data-start="0"
-  data-duration="7"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -356,7 +412,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `data-viz` `chart` `graph` `minimal`.
+Tagged `data` `chart` `graph` `line` `minimal`.
 
 ## Related topics
 

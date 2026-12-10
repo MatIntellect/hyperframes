@@ -1,6 +1,6 @@
 ---
 title: "Typed Prompt"
-description: "A prompt line types itself in chunked human cadence behind a deterministic blinking caret, with optional backspace-and-retype correction of the final word."
+description: "A prompt line to an AI types itself in chunked human cadence behind a deterministic blinking caret, with optional backspace-and-retype correction of the final word; a long prompt wraps, the type never drops below 28 px."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Typed Prompt</h1>
-  <p>A prompt line types itself in chunked human cadence behind a deterministic blinking caret, with optional backspace-and-retype correction of the final word.</p>
+  <p>A prompt line to an AI types itself in chunked human cadence behind a deterministic blinking caret, with optional backspace-and-retype correction of the final word; a long prompt wraps, the type never drops below 28 px.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="typed-prompt"
   compositionSrc="compositions/components/typed-prompt.html"
   title="Typed Prompt"
-  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The prompt that gets typed.","default":"Generate a product launch video"},{"id":"prompt_glyph","type":"string","role":"style","label":"Prompt glyph","description":"Leading glyph before the typed line. Empty string hides it.","default":">"},{"id":"cadence","type":"enum","role":"timing","label":"Cadence","description":"Keystroke rhythm: uniform fixed steps or seeded human chunks.","default":"human","options":[{"value":"uniform","label":"Uniform"},{"value":"human","label":"Human"}]},{"id":"caret","type":"enum","role":"style","label":"Caret","description":"Blink runs integer sine cycles during typing then goes solid.","default":"blink","options":[{"value":"blink","label":"Blink"},{"value":"solid","label":"Solid"}]},{"id":"correction","type":"string","role":"content","label":"Correction","description":"Mistyped word typed in place of the final word, then backspaced and corrected. Empty disables.","default":""},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds relative to mount start; cue N anchors the start of word N. Empty uses the authored rhythm.","default":""},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Color of the prompt glyph and caret.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Outgoing transition. Frame roots own transitions; none holds the end frame.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":384}}
-  attribution={{"path":"registry/components/typed-prompt","tags":["motion-primitive","product-demo","typing","prompt","deterministic"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The prompt that gets typed.","default":"Смонтируй ролик про запуск","maxLength":28},{"id":"prompt_glyph","type":"string","role":"style","label":"Prompt glyph","description":"Leading glyph before the typed line. Empty string hides it.","default":">","maxLength":2},{"id":"cadence","type":"enum","role":"timing","label":"Cadence","description":"Keystroke rhythm: uniform fixed steps or seeded human chunks.","default":"human","options":[{"value":"uniform","label":"Uniform"},{"value":"human","label":"Human"}]},{"id":"caret","type":"enum","role":"style","label":"Caret","description":"Blink runs integer sine cycles during typing then goes solid.","default":"blink","options":[{"value":"blink","label":"Blink"},{"value":"solid","label":"Solid"}]},{"id":"correction","type":"string","role":"content","label":"Correction","description":"Mistyped word typed in place of the final word, then backspaced and corrected. Empty disables.","default":"","maxLength":12},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds relative to mount start; cue N anchors the start of word N. Empty uses the authored rhythm.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Outgoing transition. Frame roots own transitions; none holds the end frame.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":458}}
+  attribution={{"path":"registry/components/typed-prompt","tags":["motion-primitive","product-demo","typing","prompt","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/typed-prompt/typed-prompt.html"
 >
@@ -76,14 +76,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="typed-prompt"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The prompt that gets typed.", "default": "Generate a product launch video" },
-    { "id": "prompt_glyph", "type": "string", "role": "style", "label": "Prompt glyph", "description": "Leading glyph before the typed line. Empty string hides it.", "default": ">" },
-    { "id": "cadence", "type": "enum", "role": "timing", "label": "Cadence", "description": "Keystroke rhythm: uniform fixed steps or seeded human chunks.", "default": "human", "options": [{ "value": "uniform", "label": "Uniform" }, { "value": "human", "label": "Human" }] },
-    { "id": "caret", "type": "enum", "role": "style", "label": "Caret", "description": "Blink runs integer sine cycles during typing then goes solid.", "default": "blink", "options": [{ "value": "blink", "label": "Blink" }, { "value": "solid", "label": "Solid" }] },
-    { "id": "correction", "type": "string", "role": "content", "label": "Correction", "description": "Mistyped word typed in place of the final word, then backspaced and corrected. Empty disables.", "default": "" },
-    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds relative to mount start; cue N anchors the start of word N. Empty uses the authored rhythm.", "default": "" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Color of the prompt glyph and caret.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Outgoing transition. Frame roots own transitions; none holds the end frame.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "text", "type": "string", "role": "content", "label": "Text", "description": "The prompt that gets typed.", "default": "Смонтируй ролик про запуск", "maxLength": 28},
+    {"id": "prompt_glyph", "type": "string", "role": "style", "label": "Prompt glyph", "description": "Leading glyph before the typed line. Empty string hides it.", "default": ">", "maxLength": 2},
+    {"id": "cadence", "type": "enum", "role": "timing", "label": "Cadence", "description": "Keystroke rhythm: uniform fixed steps or seeded human chunks.", "default": "human", "options": [{"value": "uniform", "label": "Uniform"}, {"value": "human", "label": "Human"}]},
+    {"id": "caret", "type": "enum", "role": "style", "label": "Caret", "description": "Blink runs integer sine cycles during typing then goes solid.", "default": "blink", "options": [{"value": "blink", "label": "Blink"}, {"value": "solid", "label": "Solid"}]},
+    {"id": "correction", "type": "string", "role": "content", "label": "Correction", "description": "Mistyped word typed in place of the final word, then backspaced and corrected. Empty disables.", "default": "", "maxLength": 12},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds relative to mount start; cue N anchors the start of word N. Empty uses the authored rhythm.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Outgoing transition. Frame roots own transitions; none holds the end frame.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -94,6 +93,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="typed-prompt" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -106,8 +137,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            color: var(--fg, #f2f2f2);
+            font-family: var(
+              --font-body,
+              "Montserrat",
+              sans-serif
+            ); /* a prompt to an AI is interface, not code (Mat 12.11) */
             pointer-events: none;
           }
 
@@ -130,12 +165,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: flex;
             align-items: flex-start;
             gap: var(--space-1, 1.6cqw);
-            min-height: 18cqh;
+            /* height comes from the text (see .tp-size), so the line sits between equal paddings */
             padding: var(--space-2, 3.4cqh) var(--space-2, 3cqw);
-            border: 0.16cqmin solid color-mix(in srgb, var(--border, #475569) 72%, transparent);
+            border: 0.16cqmin solid color-mix(in srgb, var(--border, #2e2e32) 72%, transparent);
             border-radius: var(--radius, 2.4cqmin);
-            background: color-mix(in srgb, var(--surface, #0b1016) 94%, var(--tp-accent));
-            box-shadow: 0 3cqh 9cqh color-mix(in srgb, var(--bg, #000000) 38%, transparent);
+            background: var(
+              --surface,
+              #18181a
+            ); /* the card is the brand card #18181a, no tint (ПЛАН:98) */
+            box-shadow: 0 3cqh 9cqh color-mix(in srgb, var(--bg, #0c1014) 38%, transparent);
           }
 
           .tp-glyph {
@@ -149,12 +187,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .tp-line {
             flex: 1 1 auto;
             min-width: 0;
-            color: var(--fg, #f8fafc);
+            color: var(--fg, #f2f2f2);
             font-size: var(--tp-font-size);
             font-weight: 500;
             line-height: 1.45;
             overflow-wrap: anywhere;
             white-space: pre-wrap;
+            display: grid;
+          }
+
+          /* The longest typed string, invisible, stacked under the live text: the card takes its
+             final height on the first frame instead of growing when the typing wraps a line. */
+          .tp-line > * {
+            grid-area: 1 / 1;
+          }
+          .tp-size {
+            visibility: hidden;
           }
 
           .tp-caret {
@@ -179,12 +227,21 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             <div class="tp-shell">
               <span class="tp-glyph" aria-hidden="true"></span>
               <span class="tp-line" aria-hidden="true"
-                ><span class="tp-text"></span><span class="tp-caret"></span
+                ><span class="tp-type"><span class="tp-text"></span><span class="tp-caret"></span></span
+                ><span class="tp-size"></span
               ></span>
             </div>
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("typed-prompt-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -200,7 +257,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
-            var text = vars.text == null ? "Generate a product launch video" : String(vars.text);
+            var text = vars.text == null ? "Смонтируй ролик про запуск" : String(vars.text);
             var promptGlyph = vars.prompt_glyph == null ? ">" : String(vars.prompt_glyph);
             var cadence = vars.cadence === "uniform" ? "uniform" : "human";
             var caretMode = vars.caret === "solid" ? "solid" : "blink";
@@ -210,9 +267,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // Each enum choice routes to a DIFFERENT contract token so the
             // variable stays meaningful under a theme.
             var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
+              green: "var(--brand, #ff0000)",
+              blue: "var(--brand, #ff0000)",
+              violet: "var(--accent-2, #ff0000)",
             };
             var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
               ? vars.accent
@@ -238,7 +295,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var TYPE_START = 0.35;
             var OUT_BASE = 0.45;
             var STILLNESS = 0.3;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var OUT = exitMode === "none" ? 0 : Math.min(OUT_BASE, duration * 0.2);
 
             // Fixed-seed LCG: the only randomness source, consumed in one
@@ -333,7 +396,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 return Math.max(best, row.x.length);
               }, 1) + 2;
             var fittedCqw = Math.max(2.2, Math.min(4.2, 118 / maxLength));
-            root.style.setProperty("--tp-font-size", "min(" + fittedCqw.toFixed(3) + "cqw, 9cqh)");
+            // 28 px floor (vertical.md:18): a longer prompt wraps (.tp-line is pre-wrap) instead of shrinking below it
+            root.style.setProperty(
+              "--tp-font-size",
+              "max(28px, min(" + fittedCqw.toFixed(3) + "cqw, 9cqh))",
+            );
+
+            var longestRow = rows.reduce(function (best, row) {
+              return row.x.length > best.length ? row.x : best;
+            }, "");
+            var sizeElement = root.querySelector(".tp-size");
+            sizeElement.textContent = longestRow;
+            sizeElement.appendChild(caretElement.cloneNode(false));
 
             gsap.set(stage, { opacity: 0, y: "2.6cqh" });
             textElement.textContent = "";
@@ -441,13 +515,12 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `Generate a product launch video` | string | The prompt that gets typed. |
+| `text` | `Смонтируй ролик про запуск` | string | The prompt that gets typed. |
 | `prompt_glyph` | `>` | string | Leading glyph before the typed line. Empty string hides it. |
 | `cadence` | `human` | `uniform`, `human` | Keystroke rhythm: uniform fixed steps or seeded human chunks. |
 | `caret` | `blink` | `blink`, `solid` | Blink runs integer sine cycles during typing then goes solid. |
 | `correction` | `` | string | Mistyped word typed in place of the final word, then backspaced and corrected. Empty disables. |
 | `cues` | `` | string | Comma-separated seconds relative to mount start; cue N anchors the start of word N. Empty uses the authored rhythm. |
-| `accent` | `green` | `green`, `blue`, `violet` | Color of the prompt glyph and caret. |
 | `exit` | `none` | `none`, `fade`, `up` | Outgoing transition. Frame roots own transitions; none holds the end frame. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -457,13 +530,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="typed-prompt"
   data-composition-src="compositions/components/typed-prompt.html"
-  data-variable-values='{"text":"Generate a product launch video","prompt_glyph":">","cadence":"human","caret":"blink","correction":"","cues":"","accent":"green","exit":"none"}'
+  data-variable-values='{"text":"Смонтируй ролик про запуск","prompt_glyph":">","cadence":"human","caret":"blink","correction":"","cues":"","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `product-demo` `typing` `prompt` `deterministic`.
+Tagged `motion-primitive` `product-demo` `typing` `prompt` `deterministic` `vertical`.
 
 ## Related topics
 

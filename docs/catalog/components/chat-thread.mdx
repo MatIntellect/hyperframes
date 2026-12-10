@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="chat-thread"
   compositionSrc="compositions/components/chat-thread.html"
   title="Chat Thread"
-  variables={[{"id":"contact","type":"string","role":"content","label":"Contact","description":"Name in the thread header; the avatar shows its first letter.","default":"Rachel"},{"id":"unread","type":"number","role":"content","label":"Unread badge","description":"Count in the back-button badge. 0 hides it.","default":12,"min":0,"max":99,"step":1},{"id":"messages","type":"string","role":"content","label":"Messages","description":"Pipe-separated thread. Each entry picks its type by prefix: recv: or sent: for a text bubble, emoji: for a large emoji row, img for a media placeholder, card:Title~domain for a link card. Example: recv:hey|sent:look 👀|card:HyperFrames~hyperframes.heygen.com|emoji:🤯🤯🤯","default":"recv:what r u using for the launch video??|sent:wait look 👀|card:HyperFrames — Write HTML, render pixel-perfect video~hyperframes.heygen.com|recv:OMG IT&#39;S HTML|emoji:🤯🤯🤯|sent:renders in 4K. no editor"},{"id":"beat","type":"number","role":"timing","label":"Beat","description":"Seconds between message arrivals.","default":1.7,"min":0.8,"max":3,"step":0.1},{"id":"dots","type":"enum","role":"timing","label":"Typing dots","description":"Show the three-dot indicator before received messages.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"receipt","type":"enum","role":"content","label":"Delivered receipt","description":"Show Delivered under the last sent bubble, as iMessage does.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":662}}
+  variables={[{"id":"contact","type":"string","role":"content","label":"Contact","description":"Name in the thread header; the avatar shows its first letter. Up to 16 characters.","default":"Аня","maxLength":16},{"id":"unread","type":"number","role":"content","label":"Unread badge","description":"Count in the back-button badge. 0 hides it.","default":12,"min":0,"max":99,"step":1},{"id":"messages","type":"string","role":"content","label":"Messages","description":"Pipe-separated thread. Each entry picks its type by prefix: recv: or sent: for a text bubble, emoji: for a large emoji row, img for a media placeholder, card:Title~domain for a link card. Up to 12 entries and 800 characters. Example: recv:hey|sent:look 👀|card:HyperFrames~hyperframes.heygen.com|emoji:🤯🤯🤯","default":"recv:чем делал ролик к запуску??|sent:смотри 👀|card:MatIntellect – монтаж роликов с ИИ~matintellect.com|recv:ОГО, ЗА ОДИН ВЕЧЕР|emoji:🤯🤯🤯|sent:в 4K. без монтажёра"},{"id":"beat","type":"number","role":"timing","label":"Beat","description":"Seconds between message arrivals.","default":1.7,"min":0.8,"max":3,"step":0.1},{"id":"dots","type":"enum","role":"timing","label":"Typing dots","description":"Show the three-dot indicator before received messages.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"receipt","type":"enum","role":"content","label":"Delivered receipt","description":"Show Delivered under the last sent bubble, as iMessage does.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":724}}
   attribution={{"author":"Miao Yang","path":"registry/components/chat-thread","tags":["motion-primitive","chat","mock-ui","conversation","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/chat-thread/chat-thread.html"
@@ -52,7 +52,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="en"
   data-composition-id="chat-thread"
   data-composition-duration="12"
-  data-composition-variables='[{"id": "contact", "type": "string", "role": "content", "label": "Contact", "description": "Name in the thread header; the avatar shows its first letter.", "default": "Rachel"}, {"id": "unread", "type": "number", "role": "content", "label": "Unread badge", "description": "Count in the back-button badge. 0 hides it.", "default": 12, "min": 0, "max": 99, "step": 1}, {"id": "messages", "type": "string", "role": "content", "label": "Messages", "description": "Pipe-separated thread. Each entry picks its type by prefix: recv: or sent: for a text bubble, emoji: for a large emoji row, img for a media placeholder, card:Title~domain for a link card. Example: recv:hey|sent:look 👀|card:HyperFrames~hyperframes.heygen.com|emoji:🤯🤯🤯", "default": "recv:what r u using for the launch video??|sent:wait look 👀|card:HyperFrames — Write HTML, render pixel-perfect video~hyperframes.heygen.com|recv:OMG IT&#39;S HTML|emoji:🤯🤯🤯|sent:renders in 4K. no editor"}, {"id": "beat", "type": "number", "role": "timing", "label": "Beat", "description": "Seconds between message arrivals.", "default": 1.7, "min": 0.8, "max": 3, "step": 0.1}, {"id": "dots", "type": "enum", "role": "timing", "label": "Typing dots", "description": "Show the three-dot indicator before received messages.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}, {"id": "receipt", "type": "enum", "role": "content", "label": "Delivered receipt", "description": "Show Delivered under the last sent bubble, as iMessage does.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}]'
+  data-composition-variables='[{"id": "contact", "type": "string", "role": "content", "label": "Contact", "description": "Name in the thread header; the avatar shows its first letter. Up to 16 characters.", "default": "Аня", "maxLength": 16}, {"id": "unread", "type": "number", "role": "content", "label": "Unread badge", "description": "Count in the back-button badge. 0 hides it.", "default": 12, "min": 0, "max": 99, "step": 1}, {"id": "messages", "type": "string", "role": "content", "label": "Messages", "description": "Pipe-separated thread. Each entry picks its type by prefix: recv: or sent: for a text bubble, emoji: for a large emoji row, img for a media placeholder, card:Title~domain for a link card. Up to 12 entries and 800 characters. Example: recv:hey|sent:look 👀|card:HyperFrames~hyperframes.heygen.com|emoji:🤯🤯🤯", "default": "recv:чем делал ролик к запуску??|sent:смотри 👀|card:MatIntellect – монтаж роликов с ИИ~matintellect.com|recv:ОГО, ЗА ОДИН ВЕЧЕР|emoji:🤯🤯🤯|sent:в 4K. без монтажёра"}, {"id": "beat", "type": "number", "role": "timing", "label": "Beat", "description": "Seconds between message arrivals.", "default": 1.7, "min": 0.8, "max": 3, "step": 0.1}, {"id": "dots", "type": "enum", "role": "timing", "label": "Typing dots", "description": "Show the three-dot indicator before received messages.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}, {"id": "receipt", "type": "enum", "role": "content", "label": "Delivered receipt", "description": "Show Delivered under the last sent bubble, as iMessage does.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}]'
 >
   <head>
     <meta charset="UTF-8" />
@@ -62,6 +62,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="chat-thread" data-duration="12" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -74,13 +106,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             background: #000;
-            font-family: var(
-              --font-body,
-              -apple-system,
-              BlinkMacSystemFont,
-              "Segoe UI",
-              sans-serif
-            );
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
           /* status bar */
@@ -89,7 +115,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             left: 8cqw;
             top: 2.6cqh;
             color: #fff;
-            font-size: 3.2cqmin;
+            font-size: max(28px, 3.2cqmin);
             font-weight: 600;
             letter-spacing: 0.03em;
           }
@@ -116,7 +142,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             background: #262628;
             border-radius: 2cqmin;
             color: #fff;
-            font-size: 2.6cqmin;
+            font-size: max(28px, 2.6cqmin);
             line-height: 4cqmin;
           }
           .cht-avatar {
@@ -129,7 +155,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border-radius: 50%;
             background: #9ce474;
             color: #12300c;
-            font-size: 4cqmin;
+            font-size: max(28px, 4cqmin);
             font-weight: 600;
             display: grid;
             place-items: center;
@@ -137,20 +163,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .cht-name {
             position: absolute;
             left: 50%;
-            top: 10.6cqh;
+            /* under the avatar in its own units: tops are cqh, the avatar is 8cqmin, and in a wide
+               frame cqh = cqmin left the name over the avatar's lower third (1920x1080 stand) */
+            top: max(10.6cqh, calc(5.6cqh + 8.9cqmin));
             transform: translateX(-50%);
             height: 4.2cqmin;
             padding: 0 1.9cqmin;
             background: #232325;
             border-radius: 2.1cqmin;
             color: #fff;
-            font-size: 2.7cqmin;
+            font-size: max(28px, 2.7cqmin);
             line-height: 4.2cqmin;
             white-space: nowrap;
           }
           .cht-name .chev {
             color: #8e8e93;
-            font-size: 2.4cqmin;
+            font-size: max(28px, 2.4cqmin);
             margin-left: 0.7cqmin;
           }
           .cht-cam {
@@ -163,7 +191,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .cht-view {
             position: absolute;
             left: 0;
-            top: 15.5cqh;
+            /* under the name, the same gap as at 1080x1920 */
+            top: max(15.5cqh, calc(5.6cqh + 17.6cqmin));
             width: 100cqw;
             bottom: 11cqh;
             overflow: hidden;
@@ -191,7 +220,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             max-width: 72cqw;
             padding: 1.2cqh 3.4cqw;
             border-radius: 4.6cqmin;
-            font-size: 3.3cqmin;
+            font-size: max(28px, 3.3cqmin);
             line-height: 1.35;
             color: #fff;
           }
@@ -244,13 +273,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           .cht-delivered {
             color: #8e8e93;
-            font-size: 2.7cqmin;
+            font-size: max(28px, 2.7cqmin);
             margin-top: 0.8cqh;
             padding-right: 0.7cqw;
             text-align: right;
           }
           .cht-emoji {
-            font-size: 10cqmin;
+            font-size: max(28px, 10cqmin);
             line-height: 1.3;
             letter-spacing: 0.02em;
             margin-left: 1cqw;
@@ -264,7 +293,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             aspect-ratio: 4 / 3;
             border-radius: 4cqmin;
             position: relative;
-            background: linear-gradient(165deg, #0f3a2c 0%, #0a9c6b 78%, #3ce6ac 100%);
+            background: color-mix(
+              in srgb,
+              var(--fg, #f2f2f2) 10%,
+              var(--surface, #18181a)
+            ); /* monochrome media placeholder (placeholder-material.md:78) */
           }
           .cht-play {
             position: absolute;
@@ -298,7 +331,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 100%;
             aspect-ratio: 1.02;
             position: relative;
-            background: linear-gradient(165deg, #0f3a2c 0%, #0a9c6b 78%, #3ce6ac 100%);
+            background: color-mix(
+              in srgb,
+              var(--fg, #f2f2f2) 10%,
+              var(--surface, #18181a)
+            ); /* monochrome media placeholder (placeholder-material.md:78) */
           }
           .cht-cardmeta {
             background: #28282c;
@@ -312,18 +349,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           .cht-cardtitle {
             color: #fff;
-            font-size: 2.6cqmin;
+            font-size: max(28px, 2.6cqmin);
             font-weight: 600;
             line-height: 1.3;
           }
           .cht-carddomain {
             color: #8e8e93;
-            font-size: 2.3cqmin;
+            font-size: max(28px, 2.3cqmin);
             margin-top: 0.4cqh;
           }
           .cht-cardchev {
             color: #8e8e93;
-            font-size: 4.6cqmin;
+            font-size: max(28px, 4.6cqmin);
             padding-left: 1cqw;
           }
           /* typing dots with tail circles */
@@ -375,7 +412,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border-radius: 50%;
             background: #262628;
             color: #8e8e93;
-            font-size: 4.6cqmin;
+            font-size: max(28px, 4.6cqmin);
             font-weight: 300;
             display: grid;
             place-items: center;
@@ -389,12 +426,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border: 0.35cqmin solid #202022;
             border-radius: 100cqmin;
           }
+          /* same box as .cht-composer, so the placeholder is centred in the field by layout */
           .cht-ph {
             position: absolute;
             left: 17cqw;
-            bottom: 4.4cqh;
+            bottom: 2.8cqh;
+            height: 7.6cqmin;
+            display: flex;
+            align-items: center;
             color: #8e8e93;
-            font-size: 3.1cqmin;
+            font-size: max(28px, 3.1cqmin);
           }
           .cht-mic {
             position: absolute;
@@ -443,7 +484,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         </svg>
         <div class="cht-badge" id="cht-badge">12</div>
         <div class="cht-avatar" id="cht-avatar">R</div>
-        <div class="cht-name" id="cht-name">Rachel<span class="chev">&#8250;</span></div>
+        <div class="cht-name" id="cht-name">Аня<span class="chev">&#8250;</span></div>
         <svg class="cht-cam" viewBox="0 0 52 34">
           <rect x="0" y="1" width="36" height="32" rx="9" fill="#fff" />
           <path d="M38 12 L50 4 V30 L38 22 Z" fill="#fff" />
@@ -451,7 +492,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         <div class="cht-view" id="cht-view"></div>
         <div class="cht-plus">+</div>
         <div class="cht-composer"></div>
-        <div class="cht-ph">Message</div>
+        <div class="cht-ph">Сообщение</div>
         <svg class="cht-mic" viewBox="0 0 26 42">
           <rect x="8" y="0" width="10" height="22" rx="5" fill="#8e8e93" />
           <path
@@ -477,14 +518,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               if (typeof v !== "string") return fb;
               var t = v.trim();
               if (!t) return fb;
-              return t.length > mx ? t.slice(0, mx) : t;
+              if (t.length > mx)
+                throw new Error(
+                  "text over " + mx + " characters (the field limit): " + t.slice(0, 24) + "…",
+                ); // refuse, never cut silently
+              return t;
             }
             function clampNumber(v, min, max, fb) {
               var n = typeof v === "number" ? v : parseFloat(v);
               if (!isFinite(n)) return fb;
               return Math.min(max, Math.max(min, n));
             }
-            var contact = text(vars.contact, "Rachel", 16);
+            var contact = text(vars.contact, "Аня", 16);
             document.getElementById("cht-avatar").textContent = contact.charAt(0).toUpperCase();
             var namePill = document.getElementById("cht-name");
             namePill.innerHTML = "";
@@ -502,15 +547,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var receiptOn = vars.receipt !== "off";
 
             var DEFAULT_THREAD =
-              "recv:what r u using for the launch video??|sent:wait look \ud83d\udc40|card:HyperFrames \u2014 Write HTML, render pixel-perfect video~hyperframes.heygen.com|recv:OMG IT'S HTML|emoji:\ud83e\udd2f\ud83e\udd2f\ud83e\udd2f|sent:renders in 4K. no editor";
+              "recv:чем делал ролик к запуску??|sent:смотри \ud83d\udc40|card:MatIntellect – монтаж роликов с ИИ~matintellect.com|recv:ОГО, ЗА ОДИН ВЕЧЕР|emoji:\ud83e\udd2f\ud83e\udd2f\ud83e\udd2f|sent:в 4K. без монтажёра";
             var raw = text(vars.messages, DEFAULT_THREAD, 800);
             var entries = raw
               .split("|")
               .map(function (t) {
                 return t.trim();
               })
-              .filter(Boolean)
-              .slice(0, 12);
+              .filter(Boolean);
+            if (entries.length > 12)
+              throw new Error("more than 12 messages: the thread holds 12, split it"); // refuse, never drop silently
             if (entries.length === 0) entries = ["recv:hey"];
 
             var view = document.getElementById("cht-view");
@@ -574,7 +620,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 var title = document.createElement("span");
                 title.className = "cht-cardtitle";
                 title.style.display = "block";
-                title.textContent = (parts[0] || "Shared link").trim();
+                title.textContent = (parts[0] || "Ссылка").trim();
                 txt.appendChild(title);
                 var domain = document.createElement("span");
                 domain.className = "cht-carddomain";
@@ -602,7 +648,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             if (receiptOn && lastSentIndex >= 0) {
               var receipt = document.createElement("div");
               receipt.className = "cht-delivered";
-              receipt.textContent = "Delivered";
+              receipt.textContent = "Доставлено";
               items[lastSentIndex].pop.appendChild(receipt);
             }
             var dotsItem = null;
@@ -641,35 +687,51 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 gsap.set(item.el, { autoAlpha: 0, y: 0 });
               });
               if (dotsItem) gsap.set(dotsItem, { autoAlpha: 0 });
-              items.forEach(function (item, k2) {
-                var at = starts[k2];
-                var bottom = viewH;
-                var yK = [];
-                for (var j = k2; j >= 0; j -= 1) {
-                  bottom -= heights[j];
-                  yK[j] = bottom;
+              /* One stack, one motion: the thread is a column pinned to the bottom of the view.
+                 A new entry (message or typing dots) joins at the bottom and the whole column,
+                 the newcomer included, slides up by the same amount with the same ease, so
+                 entries never cover each other mid-scroll. Dots leave the column when their
+                 message arrives; the message takes their place. */
+              var stack = [];
+              function push(entry, at) {
+                stack.push(entry);
+                var bottom = viewH,
+                  ys = [];
+                for (var j = stack.length - 1; j >= 0; j -= 1) {
+                  bottom -= stack[j].h;
+                  ys[j] = bottom;
                   bottom -= gap;
                 }
-                for (var i = 0; i <= k2; i += 1) {
-                  if (i === k2) {
-                    tl.set(item.el, { y: yK[i] }, at);
-                    tl.set(item.el, { autoAlpha: 1 }, at);
-                    tl.fromTo(
-                      item.pop,
-                      { scale: 0.75, autoAlpha: 0.6 },
-                      { scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
-                      at,
-                    );
-                  } else {
-                    tl.to(items[i].el, { y: yK[i], duration: 1.0, ease: "expo.out" }, at);
-                  }
+                var n = stack.length - 1;
+                var shift = n > 0 ? stack[n - 1].y - ys[n - 1] : entry.h + gap;
+                for (var i = 0; i < n; i += 1) {
+                  tl.to(stack[i].el, { y: ys[i], duration: 1.0, ease: "expo.out" }, at);
+                  stack[i].y = ys[i];
                 }
-                if (dotsItem && item.side === "recv" && item.kind !== "emoji" && k2 > 0) {
-                  var dAt = Math.max(starts[k2 - 1] + 0.35, at - beat * 0.55);
-                  tl.set(dotsItem, { y: viewH - dotsH }, dAt);
-                  tl.set(dotsItem, { autoAlpha: 1 }, dAt);
+                tl.set(entry.el, { autoAlpha: 1 }, at);
+                tl.fromTo(
+                  entry.el,
+                  { y: ys[n] + shift },
+                  { y: ys[n], duration: 1.0, ease: "expo.out", immediateRender: false },
+                  at,
+                );
+                entry.y = ys[n];
+              }
+              var dotsEntry = dotsItem ? { el: dotsItem, h: dotsH } : null;
+              items.forEach(function (item, k2) {
+                var at = starts[k2];
+                if (dotsEntry && item.side === "recv" && item.kind !== "emoji" && k2 > 0) {
+                  push(dotsEntry, Math.max(starts[k2 - 1] + 0.35, at - beat * 0.55));
+                  stack.pop();
                   tl.set(dotsItem, { autoAlpha: 0 }, at);
                 }
+                push({ el: item.el, h: heights[k2] }, at);
+                tl.fromTo(
+                  item.pop,
+                  { scale: 0.75, autoAlpha: 0.6 },
+                  { scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
+                  at,
+                );
               });
               tl.set({}, {}, duration);
               tl.seek(0);
@@ -719,9 +781,9 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `contact` | `Rachel` | string | Name in the thread header; the avatar shows its first letter. |
+| `contact` | `Аня` | string | Name in the thread header; the avatar shows its first letter. Up to 16 characters. |
 | `unread` | `12` | 0 to 99, step 1 | Count in the back-button badge. 0 hides it. |
-| `messages` | `recv:what r u using for the launch video??|sent:wait look 👀|card:HyperFrames — Write HTML, render pixel-perfect video~hyperframes.heygen.com|recv:OMG IT&#39;S HTML|emoji:🤯🤯🤯|sent:renders in 4K. no editor` | string | Pipe-separated thread. Each entry picks its type by prefix: recv: or sent: for a text bubble, emoji: for a large emoji row, img for a media placeholder, card:Title~domain for a link card. Example: recv:hey|sent:look 👀|card:HyperFrames~hyperframes.heygen.com|emoji:🤯🤯🤯 |
+| `messages` | `recv:чем делал ролик к запуску??|sent:смотри 👀|card:MatIntellect – монтаж роликов с ИИ~matintellect.com|recv:ОГО, ЗА ОДИН ВЕЧЕР|emoji:🤯🤯🤯|sent:в 4K. без монтажёра` | string | Pipe-separated thread. Each entry picks its type by prefix: recv: or sent: for a text bubble, emoji: for a large emoji row, img for a media placeholder, card:Title~domain for a link card. Up to 12 entries and 800 characters. Example: recv:hey|sent:look 👀|card:HyperFrames~hyperframes.heygen.com|emoji:🤯🤯🤯 |
 | `beat` | `1.7` | 0.8 to 3, step 0.1 | Seconds between message arrivals. |
 | `dots` | `on` | `on`, `off` | Show the three-dot indicator before received messages. |
 | `receipt` | `on` | `on`, `off` | Show Delivered under the last sent bubble, as iMessage does. |
@@ -733,7 +795,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="chat-thread"
   data-composition-src="compositions/components/chat-thread.html"
-  data-variable-values='{"contact":"Rachel","unread":12,"messages":"recv:what r u using for the launch video??|sent:wait look 👀|card:HyperFrames — Write HTML, render pixel-perfect video~hyperframes.heygen.com|recv:OMG IT&#39;S HTML|emoji:🤯🤯🤯|sent:renders in 4K. no editor","beat":1.7,"dots":"on","receipt":"on"}'
+  data-variable-values='{"contact":"Аня","unread":12,"messages":"recv:чем делал ролик к запуску??|sent:смотри 👀|card:MatIntellect – монтаж роликов с ИИ~matintellect.com|recv:ОГО, ЗА ОДИН ВЕЧЕР|emoji:🤯🤯🤯|sent:в 4K. без монтажёра","beat":1.7,"dots":"on","receipt":"on"}'
 ></div>
 ```
 

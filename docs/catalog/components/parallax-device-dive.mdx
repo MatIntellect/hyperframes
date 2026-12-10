@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="parallax-device-dive"
   compositionSrc="compositions/components/parallax-device-dive.html"
   title="Parallax Device Dive"
-  variables={[{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Highlight color used throughout the app UI.","default":"blue","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"app_title","type":"string","role":"content","label":"App title","description":"Title displayed in the app header.","default":"Dashboard"}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":451}}
-  attribution={{"path":"registry/components/parallax-device-dive","tags":["motion-primitive","camera","device","phone","parallax","transition"]}}
+  variables={[{"id":"app_title","type":"string","role":"content","label":"App title","description":"Title displayed in the app header.","default":"Статистика","maxLength":28}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":522}}
+  attribution={{"path":"registry/components/parallax-device-dive","tags":["motion-primitive","camera","device","phone","parallax","transition","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/parallax-device-dive/parallax-device-dive.html"
 >
@@ -32,13 +32,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   parallax-device-dive: HyperFrames video primitive (camera / device / transition)
 
   Concept: a canonical phone rises into view, then the camera pushes through
-  its screen. The app header, hero card, and supporting cards separate at
+  its screen until the screen fills the box width (top of the app in view). The app header, hero card, and supporting cards separate at
   different apparent depths during the push, then settle into one coherent UI
   that fills the frame.
 
   Variables:
-    - accent (green | blue | violet, default "blue"): app highlight color.
-    - app_title (string, default "Dashboard"): title in the app header.
+    The app highlight rides the reel brand red (--brand); the app is dark,
+    in the reel palette. Type is measured on the phone (cqh: the phone is
+    82cqh tall), not on the frame width, so the hierarchy holds in a tall box.
+    - app_title (string, default "Статистика"): title in the app header; wraps.
 
   Envelope (fixed IN/OUT, elastic HOLD only, never gsap.timeScale()):
     IN_BASE  = 1.05s  phone rises and settles on stage
@@ -57,8 +59,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="parallax-device-dive"
   data-composition-duration="4.5"
   data-composition-variables='[
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Highlight color used throughout the app UI.", "default": "blue", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "app_title", "type": "string", "role": "content", "label": "App title", "description": "Title displayed in the app header.", "default": "Dashboard" }
+    {"id": "app_title", "type": "string", "role": "content", "label": "App title", "description": "Title displayed in the app header.", "default": "Статистика", "maxLength": 28},
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -69,6 +71,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="parallax-device-dive" data-duration="4.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -81,9 +115,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            background: #0b0c0e;
-            color: #f8fafc;
-            font-family: Inter, system-ui, sans-serif;
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+          }
+
+
+          #root.hf-no-ground {
+
+            background: transparent;
+
           }
 
           .pdd-clip,
@@ -94,13 +135,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .pdd-clip {
             overflow: hidden;
-            background:
-              radial-gradient(
-                circle at 50% 48%,
-                color-mix(in srgb, var(--pdd-accent) 17%, transparent),
-                transparent 34%
-              ),
-              #0b0c0e;
+            background: var(--bg, #0c1014);
           }
 
           .pdd-camera {
@@ -116,7 +151,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             padding: 0.72cqh;
             border: 0.08cqw solid rgba(255, 255, 255, 0.28);
             border-radius: 4.4cqh;
-            background: linear-gradient(145deg, #3c4049, #17191e 44%, #08090c);
+            background: linear-gradient(
+              145deg,
+              var(--border, #2e2e32),
+              var(--surface, #18181a) 44%,
+              var(--bg, #0c1014)
+            );
             box-shadow:
               0 4.8cqh 10cqh rgba(0, 0, 0, 0.5),
               0 1.4cqh 3cqh rgba(0, 0, 0, 0.4),
@@ -132,22 +172,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 100%;
             overflow: hidden;
             border-radius: 3.72cqh;
-            background: #f4f6fb;
-            box-shadow: inset 0 0 0 0.08cqw rgba(15, 23, 42, 0.28);
-            color: #111827;
+            background: var(--bg, #0c1014);
+            box-shadow: inset 0 0 0 0.08cqw var(--border, #2e2e32);
+            color: var(--fg, #f2f2f2);
             isolation: isolate;
           }
 
           .pdd-app-glow {
             position: absolute;
             inset: 0;
-            background:
-              radial-gradient(
-                circle at 76% 8%,
-                color-mix(in srgb, var(--pdd-accent) 28%, transparent),
-                transparent 31%
-              ),
-              linear-gradient(180deg, #ffffff, #eef2f8);
+            background: var(--bg, #0c1014);
           }
 
           .pdd-cutout {
@@ -191,8 +225,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .pdd-kicker {
-            color: #788397;
-            font-size: 0.75cqw;
+            color: var(--muted, #8a8a90);
+            font-size: max(28px, 1.33cqh);
             font-weight: 700;
             letter-spacing: 0.12em;
             line-height: 1;
@@ -200,59 +234,60 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .pdd-title {
-            max-width: 13cqw;
-            overflow: hidden;
-            color: #111827;
-            font-size: 1.5cqw;
+            color: var(--fg, #f2f2f2);
+            font-size: max(28px, 3.4cqh);
             font-weight: 780;
-            letter-spacing: -0.04em;
+            letter-spacing: -0.02em;
             line-height: 1.12;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            overflow-wrap: break-word;
           }
 
           .pdd-avatar {
             flex: 0 0 auto;
-            width: 3.7cqh;
+            width: max(56px, 4.6cqh);
             aspect-ratio: 1;
             display: grid;
             place-items: center;
             border-radius: 50%;
             background: var(--pdd-accent);
-            color: #ffffff;
-            font-size: 0.72cqw;
+            color: var(--fg, #f2f2f2);
+            font-size: max(28px, 1.28cqh);
             font-weight: 800;
-            box-shadow: 0 0.55cqh 1.4cqh color-mix(in srgb, var(--pdd-accent) 32%, transparent);
+            box-shadow: 0 0.55cqh 1.4cqh rgba(0, 0, 0, 0.4);
           }
 
           .pdd-hero {
+            /* The fitted dive keeps the header in view: grown from its centre, the card's top climbed
+               another ~13 px into the title and met it 2 px apart at the deepest pose. Growing from the
+               top edge keeps the authored offsets and leaves the header clear. */
+            transform-origin: 50% 0;
             min-height: 24cqh;
             padding: 2.1cqh;
             overflow: hidden;
-            border: 0.08cqw solid rgba(255, 255, 255, 0.12);
+            border: 0.08cqw solid var(--border, #2e2e32);
             border-radius: 2.1cqh;
-            background: #101722;
-            box-shadow: 0 1.7cqh 3.8cqh rgba(15, 23, 42, 0.2);
+            background: var(--surface, #18181a);
+            box-shadow: 0 1.7cqh 3.8cqh rgba(0, 0, 0, 0.35);
           }
 
           .pdd-hero-label {
-            color: #a9b4c7;
-            font-size: 0.72cqw;
+            color: var(--muted, #8a8a90);
+            font-size: max(28px, 1.28cqh);
             font-weight: 650;
           }
 
           .pdd-value {
             margin-top: 0.45cqh;
-            color: #ffffff;
-            font-size: 2.15cqw;
+            color: var(--fg, #f2f2f2);
+            font-size: max(28px, 5.4cqh);
             font-weight: 790;
-            letter-spacing: -0.055em;
+            letter-spacing: -0.03em;
             line-height: 1;
           }
 
           .pdd-value span {
             color: var(--pdd-accent);
-            font-size: 0.76cqw;
+            font-size: max(28px, 1.35cqh);
             letter-spacing: 0;
           }
 
@@ -271,7 +306,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             flex: 1 1 0;
             min-width: 0;
             border-radius: 0.55cqh 0.55cqh 0.18cqh 0.18cqh;
-            background: color-mix(in srgb, var(--pdd-accent) 38%, #263244);
+            background: var(--border, #2e2e32);
           }
 
           .pdd-bar:nth-child(1) {
@@ -297,36 +332,42 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .pdd-bar:nth-child(6) {
             height: 92%;
             background: var(--pdd-accent);
-            box-shadow: 0 0.55cqh 1.5cqh color-mix(in srgb, var(--pdd-accent) 30%, transparent);
           }
 
           .pdd-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            /* Side by side only when both cards fit the screen (about 430px in any box,
+               the phone is sized by height); otherwise each takes its own full row. */
+            display: flex;
+            flex-wrap: wrap;
             gap: 1.15cqh;
+          }
+
+          .pdd-stats > .pdd-stat {
+            flex: 1 1 0;
+            min-width: max-content;
           }
 
           .pdd-stat {
             min-height: 11.5cqh;
             padding: 1.55cqh;
-            border: 0.08cqw solid rgba(55, 65, 81, 0.08);
+            border: 0.08cqw solid var(--border, #2e2e32);
             border-radius: 1.7cqh;
-            background: rgba(255, 255, 255, 0.94);
-            box-shadow: 0 1.1cqh 2.6cqh rgba(71, 85, 105, 0.12);
+            background: var(--surface, #18181a);
+            box-shadow: 0 1.1cqh 2.6cqh rgba(0, 0, 0, 0.3);
           }
 
           .pdd-stat-label {
-            color: #7b8799;
-            font-size: 0.65cqw;
+            color: var(--muted, #8a8a90);
+            font-size: max(28px, 1.16cqh);
             font-weight: 650;
           }
 
           .pdd-stat-value {
             margin-top: 1cqh;
-            color: #18202d;
-            font-size: 1.25cqw;
+            color: var(--fg, #f2f2f2);
+            font-size: max(28px, 3.6cqh);
             font-weight: 780;
-            letter-spacing: -0.035em;
+            letter-spacing: -0.02em;
           }
 
           .pdd-stat-value span {
@@ -348,15 +389,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 <div class="pdd-ui">
                   <div class="pdd-header">
                     <div class="pdd-heading">
-                      <div class="pdd-kicker">Overview</div>
+                      <div class="pdd-kicker">Обзор</div>
                       <div class="pdd-title"></div>
                     </div>
-                    <div class="pdd-avatar">HF</div>
+                    <div class="pdd-avatar">М</div>
                   </div>
 
                   <div class="pdd-hero">
-                    <div class="pdd-hero-label">Weekly activity</div>
-                    <div class="pdd-value">24.8k <span>+18%</span></div>
+                    <div class="pdd-hero-label">За неделю</div>
+                    <div class="pdd-value">24 800 <span>+18%</span></div>
                     <div class="pdd-chart" aria-hidden="true">
                       <span class="pdd-bar"></span>
                       <span class="pdd-bar"></span>
@@ -369,12 +410,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
                   <div class="pdd-stats">
                     <div class="pdd-stat">
-                      <div class="pdd-stat-label">Conversion</div>
-                      <div class="pdd-stat-value"><span>8.4%</span></div>
+                      <div class="pdd-stat-label">Конверсия</div>
+                      <div class="pdd-stat-value"><span>8,4%</span></div>
                     </div>
                     <div class="pdd-stat">
-                      <div class="pdd-stat-label">Active users</div>
-                      <div class="pdd-stat-value">12,604</div>
+                      <div class="pdd-stat-label">Активные</div>
+                      <div class="pdd-stat-value">12 604</div>
                     </div>
                   </div>
                 </div>
@@ -384,6 +425,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("parallax-device-dive-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -400,22 +449,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
-            var accent = vars.accent;
-            var accentColors = {
-              green: "var(--brand, #a1a1aa)",
-              blue: "var(--accent, #a1a1aa)",
-              violet: "var(--accent-2, #a1a1aa)",
-            };
-            var accentColor = accentColors[accent] || accentColors.blue;
-            var appTitle = vars.app_title == null ? "Dashboard" : String(vars.app_title);
+            // One palette: the app highlight rides the reel brand red.
+            var accentColor = "var(--brand, #ff0000)";
+            var appTitle = vars.app_title == null ? "Статистика" : String(vars.app_title);
 
             root.style.setProperty("--pdd-accent", accentColor);
             title.textContent = appTitle;
 
             var IN_BASE = 1.05;
             var OUT_BASE = 1.65;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4.5",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var envelopeScale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * envelopeScale;
@@ -447,7 +498,27 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               );
             }
 
-            tl.to(phone, { scale: 6.4, y: "2.4cqh", duration: OUT, ease: "power4.in" }, OUT_START);
+            // The dive lands with the screen filling the box width and the top of the app in view,
+            // measured once at mount: a fixed 6.4x (sized for 1920x1080) pushed the cards past the
+            // box edges in a tall box, cutting their figures.
+            var boxW = root.clientWidth || 1920;
+            var boxH = root.clientHeight || 1080;
+            var phoneW = phone.offsetWidth || 1;
+            var phoneH = phone.offsetHeight || 1;
+            // Bottom of the stats row inside the phone, at its deepest parallax pose
+            // (2.4cqh down, scale 1.12 about its centre): the dive stops before the
+            // box edge would cut it, so no line of the app is clipped silently.
+            var statsBottom = stats.offsetHeight * 1.06 + boxH * 0.024;
+            for (var el = stats; el && el !== phone; el = el.offsetParent)
+              statsBottom += el.offsetTop;
+            if (el !== phone) statsBottom = phoneH;
+            var DIVE_SCALE = Math.max(1, Math.min(boxW / phoneW, (boxH * 0.97) / statsBottom));
+            var DIVE_Y = Math.max(0, (phoneH * DIVE_SCALE - boxH) / 2);
+            tl.to(
+              phone,
+              { scale: DIVE_SCALE, y: DIVE_Y, duration: OUT, ease: "power4.in" },
+              OUT_START,
+            );
             tl.to(cutout, { opacity: 0, duration: DIVE * 0.45, ease: "power2.out" }, OUT_START);
             tl.to(
               header,
@@ -461,7 +532,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             );
             tl.to(
               stats,
-              { y: "2.4cqh", scale: 1.16, duration: DIVE, ease: "power4.in" },
+              { y: "2.4cqh", scale: 1.12, duration: DIVE, ease: "power4.in" },
               OUT_START,
             );
             tl.to(
@@ -508,8 +579,7 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `accent` | `blue` | `green`, `blue`, `violet` | Highlight color used throughout the app UI. |
-| `app_title` | `Dashboard` | string | Title displayed in the app header. |
+| `app_title` | `Статистика` | string | Title displayed in the app header. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -518,13 +588,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="parallax-device-dive"
   data-composition-src="compositions/components/parallax-device-dive.html"
-  data-variable-values='{"accent":"blue","app_title":"Dashboard"}'
+  data-variable-values='{"app_title":"Статистика"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `camera` `device` `phone` `parallax` `transition`.
+Tagged `motion-primitive` `camera` `device` `phone` `parallax` `transition` `vertical`.
 
 ## Related topics
 

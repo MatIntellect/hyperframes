@@ -1,6 +1,6 @@
 ---
-title: "Code Snippet - Dark Modern"
-description: "VS Code workbench with per-character typing animation in the Dark Modern theme. Full editor chrome with activity bar, sidebar, tabs, terminal, and status bar."
+title: "VS Code Dark Modern"
+description: "VS Code workbench in the Dark Modern theme on the brand ground: a Bebas title with a kicker and a note above the window, the file types character by character with Python colours, the terminal rises with the test run and the window tilts. Titles, file name, code, cues and exit are variables; holds or fades."
 mode: "frame"
 ---
 
@@ -8,18 +8,18 @@ import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
 import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
-  <h1>Code Snippet - Dark Modern</h1>
-  <p>VS Code workbench with per-character typing animation in the Dark Modern theme. Full editor chrome with activity bar, sidebar, tabs, terminal, and status bar.</p>
+  <h1>VS Code Dark Modern</h1>
+  <p>VS Code workbench in the Dark Modern theme on the brand ground: a Bebas title with a kicker and a note above the window, the file types character by character with Python colours, the terminal rises with the test run and the window tilts. Titles, file name, code, cues and exit are variables; holds or fades.</p>
 </div>
 
 <CatalogDetail
   previewSrc="/public/catalog/blocks/code-snippet-dark-modern.json"
   compositionId="code-snippet-dark-modern"
   compositionSrc="compositions/code-snippet-dark-modern.html"
-  title="Code Snippet - Dark Modern"
-  variables={[]}
-  meta={{"duration":11,"width":1920,"height":1080,"category":"Code Snippets","badge":"Stable","codeLines":1087}}
-  attribution={{"path":"registry/blocks/code-snippet-dark-modern","tags":["code","developer","showcase","vscode"]}}
+  title="VS Code Dark Modern"
+  variables={[{"id":"kicker","type":"string","role":"content","label":"Kicker","description":"Small line above the title.","maxLength":26,"default":"Встроенная тема VS Code"},{"id":"title","type":"string","role":"content","label":"Title","description":"Big Bebas title; empty keeps the theme name.","maxLength":18,"default":"Dark Modern"},{"id":"note","type":"string","role":"content","label":"Note","description":"Grey line on the right of the title, up to two lines.","maxLength":46,"default":"Цвета из файла dark_modern.json"},{"id":"file","type":"string","role":"content","label":"File name","description":"File in the tab, the tree, the path and the window title.","maxLength":24,"default":"functional_toolkit.py"},{"id":"code","type":"string","role":"content","label":"Code","description":"The typed file, lines split by a line break: up to 13 lines of 78 characters, Python colours; a longer file scrolls like the editor.","maxLength":1100,"default":"# A small functional toolkit\ndef pluck_deep(key):\n    return lambda obj: reduce(lambda acc, k: acc[k], key.split(&#39;.&#39;), obj)\n\ndef compose(*fns):\n    return lambda res: reduce(lambda acc, fn: fn(acc), fns, res)\n\ndef unfold(f, seed):\n    acc = []\n    while (result := f(seed)) is not None:\n        acc.append(result[0])\n        seed = result[1]\n    return acc"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 typing starts (12 ms a character, 45 ms a line), 2 the terminal rises (not before typing ends), 3 the block fades out (only when exit is fade). Empty keeps 0.95, typing end + 0.35 and terminal + 4.5.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the typed file to the end of the mount; fade fades the block out.","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}],"default":"none"}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Code Snippets","badge":"Stable","codeLines":1103}}
+  attribution={{"path":"registry/blocks/code-snippet-dark-modern","tags":["code","developer","showcase","vscode","editor","typing"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/code-snippet-dark-modern/code-snippet-dark-modern.html"
 >
@@ -28,41 +28,51 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html code-snippet-dark-modern.html
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>Dark Modern VS Code Theme Composition</title>
   </head>
   <body>
-    <template id="vscode-dark-modern-template">
+    <template id="code-snippet-dark-modern-template">
       <div
         id="root"
         class="vscode-theme-scene"
-        data-composition-id="vscode-dark-modern"
+        data-composition-id="code-snippet-dark-modern"
         data-width="1920"
         data-height="1080"
+        data-start="0"
+        data-duration="30"
+        data-composition-variables='[
+    {"id": "kicker", "type": "string", "role": "content", "label": "Kicker", "description": "Small line above the title.", "maxLength": 26, "default": "Встроенная тема VS Code"},
+    {"id": "title", "type": "string", "role": "content", "label": "Title", "description": "Big Bebas title; empty keeps the theme name.", "maxLength": 18, "default": "Dark Modern"},
+    {"id": "note", "type": "string", "role": "content", "label": "Note", "description": "Grey line on the right of the title, up to two lines.", "maxLength": 46, "default": "Цвета из файла dark_modern.json"},
+    {"id": "file", "type": "string", "role": "content", "label": "File name", "description": "File in the tab, the tree, the path and the window title.", "maxLength": 24, "default": "functional_toolkit.py"},
+    {"id": "code", "type": "string", "role": "content", "label": "Code", "description": "The typed file, lines split by a line break: up to 13 lines of 78 characters, Python colours; a longer file scrolls like the editor.", "maxLength": 1100, "default": "# A small functional toolkit\ndef pluck_deep(key):\n    return lambda obj: reduce(lambda acc, k: acc[k], key.split(&#39;.&#39;), obj)\n\ndef compose(*fns):\n    return lambda res: reduce(lambda acc, fn: fn(acc), fns, res)\n\ndef unfold(f, seed):\n    acc = []\n    while (result := f(seed)) is not None:\n        acc.append(result[0])\n        seed = result[1]\n    return acc"},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 typing starts (12 ms a character, 45 ms a line), 2 the terminal rises (not before typing ends), 3 the block fades out (only when exit is fade). Empty keeps 0.95, typing end + 0.35 and terminal + 4.5.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the typed file to the end of the mount; fade fades the block out.", "options": [{"value": "none", "label": "Hold"}, {"value": "fade", "label": "Fade"}], "default": "none"}
+  ]'
       >
         <main class="scene-content">
           <section class="header">
             <div>
-              <p class="kicker">Official VS Code built-in theme</p>
-              <h1 class="title"><span class="theme-label">Dark Modern</span></h1>
+              <p class="kicker"></p>
+              <h1 class="title"><span class="theme-label"></span></h1>
             </div>
-            <p class="source-note">
-              Typing `functional_toolkit.py` with workbench colors from
-              <span class="theme-source">dark_modern.json</span>.
-            </p>
+            <p class="source-note"></p>
           </section>
 
           <section class="workbench">
-            <div class="titlebar">
+            <div class="titlebar" data-layout-ignore>
               <div class="traffic"><span></span><span></span><span></span></div>
-              <div class="window-title">functional-toolkit - Visual Studio Code</div>
+              <div class="window-title">
+                <span class="fname"></span> – functional-toolkit – Visual Studio Code
+              </div>
               <div class="command-center">Search</div>
             </div>
 
-            <aside class="activity" aria-label="Activity bar">
+            <aside class="activity" data-layout-ignore aria-label="Activity bar">
               <svg class="activity-icon active" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="currentColor"
@@ -95,12 +105,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               </svg>
             </aside>
 
-            <aside class="sidebar">
+            <aside class="sidebar" data-layout-ignore>
               <div class="sidebar-title">Explorer</div>
               <div class="section-title">⌄ Functional Toolkit</div>
               <div class="tree">
                 <div class="tree-row">⌄ src</div>
-                <div class="tree-row child selected">◇ functional_toolkit.py</div>
+                <div class="tree-row child selected">◇ <span class="fname"></span></div>
                 <div class="tree-row child">◇ test_toolkit.py</div>
                 <div class="tree-row">◇ pyproject.toml</div>
                 <div class="tree-row">◇ README.md</div>
@@ -108,17 +118,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             </aside>
 
             <section class="editor-area">
-              <div class="tabs">
-                <div class="tab">◇ functional_toolkit.py</div>
+              <div class="tabs" data-layout-ignore>
+                <div class="tab">◇ <span class="fname"></span></div>
                 <div class="tab inactive">README.md</div>
               </div>
-              <div class="breadcrumbs">functional-toolkit › src › functional_toolkit.py</div>
+              <div class="breadcrumbs" data-layout-ignore>
+                functional-toolkit › src › <span class="fname"></span>
+              </div>
               <div class="editor">
                 <div class="active-line"></div>
-                <div class="code"></div>
+                <div class="code" data-layout-allow-overflow></div>
               </div>
               <div class="terminal">
-                <div class="panel-tabs">
+                <div class="panel-tabs" data-layout-ignore>
                   <span class="active">Terminal</span><span>Problems</span><span>Output</span>
                 </div>
                 <div class="terminal-body">
@@ -129,7 +141,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               </div>
             </section>
 
-            <footer class="statusbar">
+            <footer class="statusbar" data-layout-ignore>
               <div class="status-left">
                 <span class="remote">main</span>
                 <span>0 errors</span>
@@ -145,6 +157,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </section>
         </main>
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           * {
             box-sizing: border-box;
             letter-spacing: 0;
@@ -156,13 +200,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 1920px;
             height: 1080px;
             overflow: hidden;
-            background: #000000;
-            font-family:
-              Inter,
-              -apple-system,
-              BlinkMacSystemFont,
-              "Segoe UI",
-              sans-serif;
+            background: transparent;
+            font-family: "Montserrat", sans-serif;
           }
 
           #root {
@@ -205,8 +244,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 1080px;
             overflow: hidden;
             background:
-              linear-gradient(180deg, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.32)),
-              url("assets/background.jpeg") center / cover no-repeat;
+              radial-gradient(
+                ellipse 60% 50% at 72% 18%,
+                color-mix(in srgb, var(--accent, #ff0000) 12%, transparent),
+                transparent 70%
+              ),
+              var(--bg, #0c1014);
             color: var(--editor-fg);
           }
 
@@ -215,7 +258,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             z-index: 1;
             width: 100%;
             height: 100%;
-            padding: 54px 70px 92px;
+            padding: 40px 70px 40px;
+
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -234,9 +278,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .kicker {
-            margin: 0 0 7px;
-            color: var(--gutter-fg);
-            font-size: 15px;
+            margin: 0 0 8px;
+            color: var(--muted, #8a8a90);
+            font-size: 28px;
             font-weight: 650;
             text-transform: uppercase;
             text-shadow:
@@ -246,16 +290,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .title {
             margin: 0;
-            color: var(--editor-fg);
-            font-size: 44px;
-            line-height: 1;
-            font-weight: 760;
+            color: var(--fg, #f2f2f2);
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 76px;
+            line-height: 0.95;
+            font-weight: 700;
           }
 
           .source-note {
-            width: 510px;
-            color: var(--gutter-fg);
-            font-size: 16px;
+            width: 640px;
+            margin: 0;
+            color: var(--muted, #8a8a90);
+            font-size: 28px;
             line-height: 1.35;
             text-align: right;
             text-shadow:
@@ -264,7 +310,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .workbench {
-            height: 824px;
+            flex: 1;
+            min-height: 0;
             display: grid;
             grid-template-columns: 54px 290px 1fr;
             grid-template-rows: 36px 1fr 26px;
@@ -415,7 +462,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .editor-area {
             grid-row: 2 / 3;
             display: grid;
-            grid-template-rows: 36px 30px 1fr 138px;
+            grid-template-rows: 36px 30px 1fr 156px;
+            min-height: 0;
             min-width: 0;
             background: var(--editor-bg);
           }
@@ -462,8 +510,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             background: var(--editor-bg);
             color: var(--editor-fg);
             font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
-            font-size: 18px;
-            line-height: 1.52;
+            font-size: 28px;
+            line-height: 42px;
           }
 
           .active-line {
@@ -471,7 +519,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             left: 0;
             right: 0;
             top: 0;
-            height: 28px;
+            height: 42px;
             background: var(--editor-line);
             will-change: transform;
           }
@@ -482,9 +530,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .line {
-            height: 28px;
+            height: 42px;
             display: grid;
-            grid-template-columns: 72px 1fr;
+            grid-template-columns: 84px 1fr;
             align-items: center;
           }
 
@@ -495,7 +543,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             user-select: none;
           }
 
-          .line.is-active .line-number {
+          /* data-active is written by tl.set on the timeline (not a tl.call class toggle), so a seek
+             back reverts it and the active line number is the same whatever the seek order */
+          .line[data-active="1"] .line-number {
             color: var(--gutter-active-fg);
           }
 
@@ -544,8 +594,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             top: 0;
             z-index: 3;
             display: block;
-            width: 2px;
-            height: 22px;
+            width: 3px;
+            height: 34px;
             background: var(--editor-fg);
             pointer-events: none;
             will-change: transform, opacity;
@@ -558,7 +608,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border-top: 1px solid var(--panel-border);
             color: var(--editor-fg);
             font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
-            font-size: 14px;
+            font-size: 28px;
           }
 
           .panel-tabs {
@@ -568,12 +618,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             padding: 0 18px;
             border-bottom: 1px solid var(--panel-border);
             color: var(--gutter-fg);
-            font-family:
-              Inter,
-              -apple-system,
-              BlinkMacSystemFont,
-              "Segoe UI",
-              sans-serif;
+            font-family: "Montserrat", sans-serif;
             font-size: 12px;
             text-transform: uppercase;
           }
@@ -587,9 +632,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .terminal-body {
-            padding: 12px 20px;
+            padding: 10px 20px;
             color: var(--editor-fg);
-            line-height: 1.8;
+            line-height: 34px;
+            white-space: nowrap;
           }
 
           .prompt {
@@ -632,146 +678,78 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (() => {
-            const codeLines = [
-              [{ text: "# A small functional toolkit", token: "comment" }],
-              [
-                { text: "def", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "pluck_deep", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "key", token: "parameter" },
-                { text: "):", token: "punctuation" },
-              ],
-              [
-                { text: "    ", token: "plain" },
-                { text: "return", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "lambda", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "obj", token: "parameter" },
-                { text: ": ", token: "punctuation" },
-                { text: "reduce", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "lambda", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "acc", token: "parameter" },
-                { text: ", ", token: "punctuation" },
-                { text: "k", token: "parameter" },
-                { text: ": ", token: "punctuation" },
-                { text: "acc", token: "variable" },
-                { text: "[", token: "punctuation" },
-                { text: "k", token: "variable" },
-                { text: "]", token: "punctuation" },
-                { text: ", ", token: "punctuation" },
-                { text: "key", token: "variable" },
-                { text: ".split", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "'.'", token: "string" },
-                { text: "), ", token: "punctuation" },
-                { text: "obj", token: "variable" },
-                { text: ")", token: "punctuation" },
-              ],
-              [],
-              [
-                { text: "def", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "compose", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "*", token: "operator" },
-                { text: "fns", token: "parameter" },
-                { text: "):", token: "punctuation" },
-              ],
-              [
-                { text: "    ", token: "plain" },
-                { text: "return", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "lambda", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "res", token: "parameter" },
-                { text: ": ", token: "punctuation" },
-                { text: "reduce", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "lambda", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "acc", token: "parameter" },
-                { text: ", ", token: "punctuation" },
-                { text: "fn", token: "parameter" },
-                { text: ": ", token: "punctuation" },
-                { text: "fn", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "acc", token: "variable" },
-                { text: "), ", token: "punctuation" },
-                { text: "fns", token: "variable" },
-                { text: ", ", token: "punctuation" },
-                { text: "res", token: "variable" },
-                { text: ")", token: "punctuation" },
-              ],
-              [],
-              [
-                { text: "def", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "unfold", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "f", token: "parameter" },
-                { text: ", ", token: "punctuation" },
-                { text: "seed", token: "parameter" },
-                { text: "):", token: "punctuation" },
-              ],
-              [
-                { text: "    ", token: "plain" },
-                { text: '"""Build a list by repeatedly applying f to a seed."""', token: "string" },
-              ],
-              [
-                { text: "    acc", token: "variable" },
-                { text: " = ", token: "operator" },
-                { text: "[]", token: "punctuation" },
-              ],
-              [
-                { text: "    while", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "True", token: "className" },
-                { text: ":", token: "punctuation" },
-              ],
-              [
-                { text: "        result", token: "variable" },
-                { text: " = ", token: "operator" },
-                { text: "f", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "seed", token: "variable" },
-                { text: ")", token: "punctuation" },
-              ],
-              [
-                { text: "        if", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "result", token: "variable" },
-                { text: " is ", token: "keyword" },
-                { text: "None", token: "className" },
-                { text: ":", token: "punctuation" },
-              ],
-              [
-                { text: "            return", token: "keyword" },
-                { text: " ", token: "plain" },
-                { text: "acc", token: "variable" },
-              ],
-              [
-                { text: "        acc", token: "variable" },
-                { text: ".append", token: "function" },
-                { text: "(", token: "punctuation" },
-                { text: "result", token: "variable" },
-                { text: "[", token: "punctuation" },
-                { text: "0", token: "number" },
-                { text: "])", token: "punctuation" },
-              ],
-              [
-                { text: "        seed", token: "variable" },
-                { text: " = ", token: "operator" },
-                { text: "result", token: "variable" },
-                { text: "[", token: "punctuation" },
-                { text: "1", token: "number" },
-                { text: "]", token: "punctuation" },
-              ],
-              [],
-            ];
+            const V =
+              window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+                ? window.__hyperframes.getVariables()
+                : {};
+            const text = (v, fb) => (typeof v === "string" && v.trim() ? v.trim() : fb);
+
+            const cues = String(V.cues || "")
+              .split(",")
+              .map((v) => parseFloat(v));
+
+            /* Python colours in the theme's own token classes: keywords, strings, numbers, comments,
+               calls and definitions, parameters of def and lambda, constants and Capitalised names */
+            const KW = new Set(
+              "def return lambda if elif else while for in is not and or import from as class with try except finally yield pass break continue raise async await global nonlocal del".split(
+                " ",
+              ),
+            );
+            const CONST = new Set(["None", "True", "False"]);
+            function tokenize(line) {
+              const out = [];
+              let rest = line,
+                prevWord = "",
+                params = 0;
+              const push = (t, token) => out.push({ text: t, token });
+              while (rest) {
+                let m;
+                if ((m = rest.match(/^#.*/))) push(m[0], "comment");
+                else if (
+                  (m = rest.match(
+                    /^("""[^]*?"""|\'\'\'[^]*?\'\'\'|"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?)/,
+                  ))
+                )
+                  push(m[0], "string");
+                else if ((m = rest.match(/^\d+(\.\d+)?/))) push(m[0], "number");
+                else if ((m = rest.match(/^[A-Za-z_]\w*/))) {
+                  const w = m[0];
+                  const next = rest.slice(w.length).trimStart()[0];
+                  let token = "variable";
+                  if (KW.has(w)) token = "keyword";
+                  else if (CONST.has(w) || prevWord === "class" || /^[A-Z]/.test(w))
+                    token = "className";
+                  else if (prevWord === "def" || next === "(") token = "function";
+                  else if (params) token = "parameter";
+                  if (w === "lambda") params = 2;
+                  push(w, token);
+                  prevWord = w;
+                } else if ((m = rest.match(/^\s+/))) push(m[0], "plain");
+                else if ((m = rest.match(/^(==|!=|<=|>=|:=|\*\*|\/\/|->|[-+*\/%=<>!&|^~@])/)))
+                  push(m[0], "operator");
+                else if ((m = rest.match(/^[()\[\]{}:,.;]/))) {
+                  // parameters: inside the brackets right after def name, or between lambda and its colon
+                  if (
+                    m[0] === "(" &&
+                    out.length > 1 &&
+                    out[out.length - 1].token === "function" &&
+                    line.trimStart().startsWith("def ")
+                  )
+                    params = 1;
+                  else if (m[0] === ")" && params === 1) params = 0;
+                  else if (m[0] === ":" && params === 2) params = 0;
+                  push(m[0], "punctuation");
+                } else ((m = [rest[0]]), push(rest[0], "plain"));
+                rest = rest.slice(m[0].length);
+              }
+              return out;
+            }
+            const DEFAULT_CODE =
+              "# A small functional toolkit\ndef pluck_deep(key):\n    return lambda obj: reduce(lambda acc, k: acc[k], key.split('.'), obj)\n\ndef compose(*fns):\n    return lambda res: reduce(lambda acc, fn: fn(acc), fns, res)\n\ndef unfold(f, seed):\n    acc = []\n    while (result := f(seed)) is not None:\n        acc.append(result[0])\n        seed = result[1]\n    return acc";
+            const codeLines = text(V.code, DEFAULT_CODE)
+              .replace(/\r/g, "")
+              .split("\n")
+              .map(tokenize);
 
             const fallback = {
               "activityBar.background": "#181818",
@@ -886,6 +864,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 const line = document.createElement("div");
                 line.className = "line";
                 line.dataset.lineIndex = String(index);
+                // explicit start state for the timeline's attr sets to revert to
+                line.dataset.active = "0";
 
                 const lineNumber = document.createElement("span");
                 lineNumber.className = "line-number";
@@ -916,12 +896,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               root.querySelector(".editor").appendChild(caret);
             }
 
+            // client rects are measured while the workbench entrance is scaled; convert to editor-local px
+            function editorScale(editor, editorBox) {
+              return editorBox.width / editor.offsetWidth;
+            }
+
             function caretPointForElement(editor, el) {
               const editorBox = editor.getBoundingClientRect();
               const charBox = el.getBoundingClientRect();
+              const s = editorScale(editor, editorBox);
               return {
-                x: charBox.right - editorBox.left + 2,
-                y: charBox.top - editorBox.top + 3,
+                x: (charBox.right - editorBox.left) / s + 2,
+                y: (charBox.top - editorBox.top) / s + 3,
               };
             }
 
@@ -929,16 +915,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               const editorBox = editor.getBoundingClientRect();
               const lineBox = line.getBoundingClientRect();
               const codeBox = line.querySelector(".line-code").getBoundingClientRect();
+              const s = editorScale(editor, editorBox);
               return {
-                x: codeBox.left - editorBox.left,
-                y: lineBox.top - editorBox.top + 3,
+                x: (codeBox.left - editorBox.left) / s,
+                y: (lineBox.top - editorBox.top) / s + 3,
               };
             }
 
             function lineHighlightY(editor, line) {
               const editorBox = editor.getBoundingClientRect();
               const lineBox = line.getBoundingClientRect();
-              return lineBox.top - editorBox.top;
+              return (lineBox.top - editorBox.top) / editorScale(editor, editorBox);
             }
 
             function buildTimeline(root, compositionId) {
@@ -948,18 +935,32 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               const activeLine = root.querySelector(".active-line");
               const lineEls = gsap.utils.toArray(root.querySelectorAll(".line"));
               const lineStartTimes = [];
+              const codeEl = root.querySelector(".code");
+              const scrolls = gsap.utils
+                .toArray(root.querySelectorAll(".line"))
+                .map((line) =>
+                  Math.max(0, line.offsetTop + line.offsetHeight + 18 - editor.clientHeight),
+                );
               const charSchedule = [];
-              let cursorTime = 0.95;
+              let cursorTime = isFinite(cues[0]) && cues[0] >= 0.6 ? cues[0] : 0.95;
 
               lineEls.forEach((line, lineIndex) => {
                 const lineChars = gsap.utils.toArray(line.querySelectorAll(".char"));
                 lineStartTimes[lineIndex] = cursorTime;
                 lineChars.forEach((char, charIndex) => {
-                  charSchedule.push({ char, time: cursorTime + charIndex * 0.012 });
+                  charSchedule.push({
+                    char,
+                    line: lineIndex,
+                    time: cursorTime + charIndex * 0.012,
+                  });
                 });
                 cursorTime += Math.max(lineChars.length * 0.012, 0.08) + 0.045;
               });
 
+              const typed = cursorTime;
+              // a line exists once typing reaches it, as in a new file: no hidden rows wait below the view
+              gsap.set(lineEls.slice(1), { autoAlpha: 0 });
+              const TERM = isFinite(cues[1]) && cues[1] > typed ? cues[1] : typed + 0.35;
               gsap.set(activeLine, { y: lineHighlightY(editor, lineEls[0]) });
               gsap.set(caret, caretPointForLineStart(editor, lineEls[0]));
 
@@ -976,45 +977,53 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               tl.from(activeLine, { opacity: 0, duration: 0.22, ease: "power2.out" }, 0.74);
               lineStartTimes.forEach((time, lineIndex) => {
                 const line = lineEls[lineIndex];
-                tl.set(activeLine, { y: lineHighlightY(editor, line) }, time);
-                tl.set(caret, caretPointForLineStart(editor, line), time);
-                tl.call(
-                  () => {
-                    lineEls.forEach((item) => item.classList.toggle("is-active", item === line));
-                  },
-                  [],
-                  time,
-                );
+                const sy = scrolls[lineIndex];
+                tl.set(line, { autoAlpha: 1 }, time);
+                tl.set(codeEl, { y: -sy }, time);
+                tl.set(activeLine, { y: lineHighlightY(editor, line) - sy }, time);
+                const p0 = caretPointForLineStart(editor, line);
+                tl.set(caret, { x: p0.x, y: p0.y - sy }, time);
+                // the active line is timeline state: a tl.call toggle is not undone on a seek back,
+                // tl.set is (lint-rules.mdx css_transition_used: the visual change on the timeline)
+                tl.set(line, { attr: { "data-active": 1 } }, time);
+                if (lineIndex > 0)
+                  tl.set(lineEls[lineIndex - 1], { attr: { "data-active": 0 } }, time);
               });
-              charSchedule.forEach(({ char, time }) => {
+              charSchedule.forEach(({ char, line, time }) => {
+                const p = caretPointForElement(editor, char);
                 tl.set(char, { opacity: 1 }, time);
-                tl.set(caret, caretPointForElement(editor, char), time + 0.002);
+                tl.set(caret, { x: p.x, y: p.y - scrolls[line] }, time + 0.002);
               });
               tl.to(
                 root.querySelector(".caret"),
-                { opacity: 0, duration: 0.34, repeat: 25, yoyo: true, ease: "steps(1)" },
+                { opacity: 0, duration: 0.34, repeat: 43, yoyo: true, ease: "steps(1)" },
                 0.95,
               );
               tl.from(
                 root.querySelector(".terminal"),
                 { y: 140, opacity: 0, duration: 0.56, ease: "power3.out" },
-                7.55,
+                TERM,
               );
               tl.from(
                 root.querySelector(".terminal-body").children,
                 { opacity: 0, y: 8, duration: 0.24, stagger: 0.16, ease: "power2.out" },
-                8.05,
+                TERM + 0.5,
               );
               tl.to(
                 root.querySelector(".workbench"),
                 { rotateY: -10.5, z: 74, duration: 0.72, ease: "power2.inOut" },
-                9.35,
+                TERM + 1.8,
               );
               tl.to(
                 root.querySelector(".workbench"),
                 { rotateY: 0, z: 0, duration: 0.62, ease: "power2.inOut" },
-                10.08,
+                TERM + 2.53,
               );
+              if (V.exit === "fade") {
+                const out = isFinite(cues[2]) && cues[2] > TERM + 2 ? cues[2] : TERM + 4.5;
+                tl.to(root, { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, out);
+              }
+              tl.set({}, {}, 30);
 
               window.__timelines = window.__timelines || {};
               window.__timelines[compositionId] = tl;
@@ -1039,19 +1048,26 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   ? window.VSCODE_THEME_REGISTRY.find((item) => item.id === themeOrId)
                   : themeOrId;
               if (!root || !theme) return;
-              root.querySelector(".theme-label").textContent = theme.label;
-              root.querySelector(".theme-source").textContent = theme.sourceFile;
+              root.querySelector(".kicker").textContent = text(V.kicker, "Встроенная тема VS Code");
+              root.querySelector(".theme-label").textContent = text(V.title, theme.label);
+              const note = root.querySelector(".source-note");
+              if (note) note.textContent = text(V.note, "Цвета из файла " + theme.sourceFile);
+              root
+                .querySelectorAll(".fname")
+                .forEach((el) => (el.textContent = text(V.file, "functional_toolkit.py")));
+
               applyTheme(root, theme);
               renderCode(root);
+
               buildTimeline(root, compositionId);
             };
           })();
         </script>
         <script>
           window.__timelines = window.__timelines || {};
-          window.__timelines["vscode-dark-modern"] =
-            window.__timelines["vscode-dark-modern"] || gsap.timeline({ paused: true });
-          window.createVSCodeThemeComposition("vscode-dark-modern", {
+          window.__timelines["code-snippet-dark-modern"] =
+            window.__timelines["code-snippet-dark-modern"] || gsap.timeline({ paused: true });
+          window.createVSCodeThemeComposition("code-snippet-dark-modern", {
             id: "dark-modern",
             label: "Dark Modern",
             sourceFile: "dark_modern.json",
@@ -1122,7 +1138,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <InstallCommand command="npx hyperframes add code-snippet-dark-modern" item="code-snippet-dark-modern" />
 
-That writes `compositions/code-snippet-dark-modern.html`, plus 1 supporting file under `assets/`.
+That writes one file: `compositions/code-snippet-dark-modern.html`.
 
 </CatalogSlot>
 
@@ -1132,14 +1148,14 @@ That writes `compositions/code-snippet-dark-modern.html`, plus 1 supporting file
 
 ## Add it to your video
 
-It runs for 11 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="code-snippet-dark-modern"
   data-composition-src="compositions/code-snippet-dark-modern.html"
   data-start="0"
-  data-duration="11"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -1151,7 +1167,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `code` `developer` `showcase` `vscode`.
+Tagged `code` `developer` `showcase` `vscode` `editor` `typing`.
 
 ## Related topics
 

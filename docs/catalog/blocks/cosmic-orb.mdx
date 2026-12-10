@@ -1,6 +1,6 @@
 ---
 title: "Cosmic Orb"
-description: "An iridescent soap-bubble planet: a slowly spinning sphere of nebula bands, dust lanes and twinkling stars wrapped in a refracting glass limb with chromatic aberration at the edge."
+description: "An iridescent soap-bubble planet on the brand ground: a slowly spinning sphere of nebula bands, dust lanes and twinkling stars wrapped in a refracting glass limb with chromatic aberration at the edge; keeps its own nebula colours. Hues, spin, glow, size, beat pulse and cues are variables; holds 30 s or fades."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Cosmic Orb</h1>
-  <p>An iridescent soap-bubble planet: a slowly spinning sphere of nebula bands, dust lanes and twinkling stars wrapped in a refracting glass limb with chromatic aberration at the edge.</p>
+  <p>An iridescent soap-bubble planet on the brand ground: a slowly spinning sphere of nebula bands, dust lanes and twinkling stars wrapped in a refracting glass limb with chromatic aberration at the edge; keeps its own nebula colours. Hues, spin, glow, size, beat pulse and cues are variables; holds 30 s or fades.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="cosmic-orb"
   compositionSrc="compositions/cosmic-orb.html"
   title="Cosmic Orb"
-  variables={[{"id":"hue","type":"number","label":"Nebula hue","default":268,"min":0,"max":360,"step":1,"unit":"deg"},{"id":"accent","type":"number","label":"Accent hue","default":196,"min":0,"max":360,"step":1,"unit":"deg"},{"id":"spin","type":"number","label":"Spin rate","default":0.035,"min":0,"max":0.5,"step":0.005,"unit":"turns/s"},{"id":"stars","type":"number","label":"Star density","default":1,"min":0,"max":2,"step":0.05},{"id":"glow","type":"number","label":"Glow intensity","default":1,"min":0,"max":2,"step":0.05},{"id":"size","type":"number","label":"Orb size","default":0.86,"min":0.2,"max":1.2,"step":0.01},{"id":"pulse","type":"number","label":"Beat pulse","default":0,"min":0,"max":1,"step":0.01},{"id":"pulseEnvelope","type":"string","label":"Beat pulse envelope (comma-separated 0-1 samples)","default":"","placeholder":"0,0.2,1,0.4,0"},{"id":"backdrop","type":"color","label":"Backdrop","default":"#04040a"}]}
-  meta={{"duration":10,"width":1920,"height":1080,"category":"Showcases","badge":"Experimental","codeLines":431}}
-  attribution={{"path":"registry/blocks/cosmic-orb","tags":["webgl","shader","background","showcase","3d"]}}
+  variables={[{"id":"hue","type":"number","label":"Nebula hue","default":268,"min":0,"max":360,"step":1,"unit":"deg"},{"id":"accent","type":"number","label":"Accent hue","default":196,"min":0,"max":360,"step":1,"unit":"deg"},{"id":"spin","type":"number","label":"Spin rate","default":0.035,"min":0,"max":0.5,"step":0.005,"unit":"turns/s"},{"id":"stars","type":"number","label":"Star density","default":1,"min":0,"max":2,"step":0.05},{"id":"glow","type":"number","label":"Glow intensity","default":1,"min":0,"max":2,"step":0.05},{"id":"size","type":"number","label":"Orb size","default":0.86,"min":0.2,"max":1.2,"step":0.01},{"id":"pulse","type":"number","label":"Beat pulse","default":0,"min":0,"max":1,"step":0.01},{"id":"pulseEnvelope","type":"string","label":"Beat pulse envelope (comma-separated 0-1 samples)","default":"","placeholder":"0,0.2,1,0.4,0"},{"id":"backdrop","type":"string","role":"style","label":"Backdrop","description":"Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the orb fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the orb spinning to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Showcases","badge":"Stable","codeLines":451}}
+  attribution={{"path":"registry/blocks/cosmic-orb","tags":["webgl","shader","background","showcase","3d","loopable"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/cosmic-orb/cosmic-orb.html"
 >
@@ -28,7 +28,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html cosmic-orb.html
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, height=1080" />
@@ -42,39 +42,42 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #000;
+        width: 1920px;
+        height: 1080px;
         overflow: hidden;
+        background: transparent;
       }
-      #co-root {
+      #cob-root {
         position: relative;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
       }
-      #co-backdrop {
+      #cob-backdrop {
         position: absolute;
         inset: 0;
-        background: #04040a;
+        overflow: hidden;
+        background: var(--bg, #0c1014);
       }
-      #co-canvas {
+      
+      #cob-canvas {
         position: absolute;
         top: 0;
         left: 0;
-        width: 1920px;
-        height: 1080px;
       }
     </style>
   </head>
   <body>
     <div
-      id="co-root"
+      id="cob-root"
       data-composition-id="cosmic-orb"
       data-root="true"
       data-width="1920"
       data-height="1080"
       data-start="0"
-      data-duration="10"
+      data-duration="30"
       data-composition-variables='[
         {"id":"hue","type":"number","label":"Nebula hue","default":268,"min":0,"max":360,"step":1,"unit":"deg"},
         {"id":"accent","type":"number","label":"Accent hue","default":196,"min":0,"max":360,"step":1,"unit":"deg"},
@@ -84,18 +87,21 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         {"id":"size","type":"number","label":"Orb size","default":0.86,"min":0.2,"max":1.2,"step":0.01},
         {"id":"pulse","type":"number","label":"Beat pulse","default":0,"min":0,"max":1,"step":0.01},
         {"id":"pulseEnvelope","type":"string","label":"Beat pulse envelope (comma-separated 0-1 samples)","default":"","placeholder":"0,0.2,1,0.4,0"},
-        {"id":"backdrop","type":"color","label":"Backdrop","default":"#04040a"}
+        {"id":"backdrop","type":"string","role":"style","label":"Backdrop","description":"Any CSS colour; by default the theme token --bg.","default":"var(--bg, #0c1014)"},
+        {"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the orb fades in over 0.6 s (0 = already on the first frame), 2 it fades out over the 0.5 s before it when exit is fade (without cue 2, at the mount end). Empty keeps 0.","default":""},
+        {"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the orb spinning to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}
       ]'
     >
-      <div id="co-backdrop"></div>
-      <canvas id="co-canvas" width="1920" height="1080"></canvas>
+      <div id="cob-backdrop">
+        <canvas id="cob-canvas" width="1920" height="1080"></canvas>
+      </div>
 
       <!-- Driver clip: gives HyperFrames a timed element to own on track 0. -->
       <div
-        id="co-drv"
+        id="cob-drv"
         class="clip"
         data-start="0"
-        data-duration="10"
+        data-duration="30"
         data-track-index="0"
         style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
       ></div>
@@ -103,11 +109,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
     <script>
       (function () {
-        var DUR = 10;
+        var DUR = 30;
         var W = 1920;
         var H = 1080;
+        // the orb's size follows this length (native: the frame height)
+        var BASE = H;
 
-        var ROOT = document.getElementById("co-root");
+        var ROOT = document.getElementById("cob-root");
         var CS = getComputedStyle(ROOT);
 
         // `data-composition-variables` is the single owner of every declared
@@ -147,7 +155,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var PULSE = num("pulse");
         var BACKDROP = str("backdrop");
 
-        document.getElementById("co-backdrop").style.background = BACKDROP;
+        document.getElementById("cob-backdrop").style.background = BACKDROP;
+        
 
         // Beat hook. A precomputed envelope (comma-separated 0-1 samples spread
         // evenly across the clip) is sampled closed-form at time t — no audio
@@ -170,7 +179,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           return ENV[i] + (ENV[j] - ENV[i]) * (x - i);
         }
 
-        var canvas = document.getElementById("co-canvas");
+        var canvas = document.getElementById("cob-canvas");
+        canvas.width = W;
+        canvas.height = H;
+        canvas.style.width = W + "px";
+        canvas.style.height = H + "px";
         var gl =
           canvas.getContext("webgl", {
             alpha: true,
@@ -411,7 +424,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           gl.viewport(0, 0, W, H);
           gl.uniform2f(uni.uRes, W, H);
-          gl.uniform1f(uni.uRadius, (SIZE * H) / 2);
+          gl.uniform1f(uni.uRadius, (SIZE * BASE) / 2);
           gl.uniform1f(uni.uSpin, SPIN);
           gl.uniform1f(uni.uHue, HUE);
           gl.uniform1f(uni.uAccent, ACCENT);
@@ -451,6 +464,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           },
         });
         tl.to(driver, { t: DUR, duration: DUR, ease: "none" }, 0);
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(parseFloat);
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var end = isFinite(cues[1]) && cues[1] > c0 + 0.6 ? cues[1] : DUR;
+        if (c0 > 0) tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, c0);
+        if (V.exit === "fade") tl.to(ROOT, { opacity: 0, duration: 0.5, ease: "power2.in" }, end - 0.5);
         window.__timelines["cosmic-orb"] = tl;
 
         draw(0);
@@ -476,14 +496,14 @@ That writes one file: `compositions/cosmic-orb.html`.
 
 ## Add it to your video
 
-It runs for 10 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="cosmic-orb"
   data-composition-src="compositions/cosmic-orb.html"
   data-start="0"
-  data-duration="10"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -493,51 +513,9 @@ It runs for 10 seconds at 1920×1080. Paste this into your composition:
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
 
-## Change how it looks
-
-Set these CSS variables on the block:
-
-- `--hue` — Nebula hue. Defaults to `268`.
-- `--accent` — Accent hue. Defaults to `196`.
-- `--spin` — Spin rate (turns per second). Defaults to `0.035`.
-- `--stars` — Star density. Defaults to `1`.
-- `--glow` — Glow intensity. Defaults to `1`.
-- `--size` — Orb size (fraction of frame height). Defaults to `0.86`.
-- `--pulse` — Beat pulse (0-1, flat value when no envelope is set). Defaults to `0`.
-- `--pulseenvelope` — Beat pulse envelope: comma-separated 0-1 samples spread evenly across the clip. Defaults to ``.
-- `--backdrop` — Backdrop. Defaults to `#04040a`.
-
-## Variables
-
-Every one of these has a default, so the piece works untouched. Set the ones you
-want to change on the element:
-
-| Variable | Default | Accepts | What it does |
-| --- | --- | --- | --- |
-| `hue` | `268` | 0deg to 360deg, step 1deg |  |
-| `accent` | `196` | 0deg to 360deg, step 1deg |  |
-| `spin` | `0.035` | 0turns/s to 0.5turns/s, step 0.005turns/s |  |
-| `stars` | `1` | 0 to 2, step 0.05 |  |
-| `glow` | `1` | 0 to 2, step 0.05 |  |
-| `size` | `0.86` | 0.2 to 1.2, step 0.01 |  |
-| `pulse` | `0` | 0 to 1, step 0.01 |  |
-| `pulseEnvelope` | `` | string |  |
-| `backdrop` | `#04040a` | color |  |
-
-Set them with `data-variable-values` on the element that mounts it. These are the
-defaults, so this behaves exactly like the preview above until you change one:
-
-```html wrap
-<div
-  data-composition-id="cosmic-orb"
-  data-composition-src="compositions/cosmic-orb.html"
-  data-variable-values='{"hue":268,"accent":196,"spin":0.035,"stars":1,"glow":1,"size":0.86,"pulse":0,"pulseEnvelope":"","backdrop":"#04040a"}'
-></div>
-```
-
 {/* hf:generated-footer */}
 
-Tagged `webgl` `shader` `background` `showcase` `3d`.
+Tagged `webgl` `shader` `background` `showcase` `3d` `loopable`.
 
 ## Related topics
 

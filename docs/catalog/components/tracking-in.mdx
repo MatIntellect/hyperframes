@@ -1,6 +1,6 @@
 ---
 title: "Tracking In"
-description: "A precise letter-spacing reveal for premium headings and interface labels"
+description: "Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. A precise letter-spacing reveal for premium headings and interface labels"
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Tracking In</h1>
-  <p>A precise letter-spacing reveal for premium headings and interface labels</p>
+  <p>Attachment snippet, no markup of its own: apply it to the host's element and drive it from the host timeline with the recipe in the file. A precise letter-spacing reveal for premium headings and interface labels</p>
 </div>
 
 <CatalogDetail
@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/tracking-in.html"
   title="Tracking In"
   variables={[{"id":"tracking","type":"enum","role":"style","label":"Tracking","description":"Multiplies the letter-spacing the timeline drives, so the reveal starts and settles proportionally wider or tighter.","default":"standard","options":[{"value":"tight","label":"Tight"},{"value":"standard","label":"Standard"},{"value":"wide","label":"Wide"}]},{"id":"rise","type":"enum","role":"motion","label":"Rise","description":"Vertical offset the text starts from, which the timeline reads as the start of its travel and eases to zero.","default":"standard","options":[{"value":"subtle","label":"Subtle"},{"value":"standard","label":"Standard"},{"value":"bold","label":"Bold"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Text colour: inherit keeps the surrounding page colour, ink suits light frames, paper dark ones, accent rides --brand.","default":"inherit","options":[{"value":"inherit","label":"Inherit"},{"value":"ink","label":"Ink"},{"value":"paper","label":"Paper"},{"value":"accent","label":"Accent"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":95}}
-  attribution={{"path":"registry/components/tracking-in","tags":["motion-primitive","text","reveal","typography"]}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":98}}
+  attribution={{"path":"registry/components/tracking-in","tags":["motion-primitive","text","reveal","typography","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/tracking-in/tracking-in.html"
 >
@@ -36,8 +36,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Variables. The script reads each one, falls back to the declared default on
   anything missing or unrecognised, and writes the result as a custom property
   on the document root, which every element carrying the class inherits. The
-  timeline recipe below is untouched by them: it keeps driving one tracking
-  value and one opacity, and these decide how wide that tracking reads, where
+  timeline recipe below keeps driving one tracking value and one opacity and
+  starts its rise from --hf-tracking-y (format.md: set the start inside the
+  tween, not in a CSS transform); these decide how wide that tracking reads, where
   the text starts, and what colour it settles in.
 
     - tracking (tight | standard | wide, default standard): multiplies the
@@ -69,7 +70,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     opacity: 0;
     color: var(--hf-tracking-color, inherit);
     letter-spacing: calc(var(--hf-tracking-value, 0.28em) * var(--hf-tracking-reach, 1));
-    transform: translateY(var(--hf-tracking-y, 8px));
     will-change: opacity, letter-spacing, transform;
   }
 </style>
@@ -88,9 +88,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     var rises = { subtle: "4px", standard: "8px", bold: "18px" };
     var tones = {
       inherit: "inherit",
-      ink: "#18181b",
-      paper: "#fafafa",
-      accent: "var(--brand, #34d399)",
+      ink: "var(--bg, #0c1014)",
+      paper: "var(--fg, #f2f2f2)",
+      accent: "var(--brand, #ff0000)",
     };
 
     function pick(table, value, fallback) {
@@ -113,7 +113,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   Timeline integration:
 
-  tl.to(".hf-tracking-in", {
+  tl.fromTo(".hf-tracking-in", {
+    y: document.documentElement.style.getPropertyValue("--hf-tracking-y"),
+    "--hf-tracking-value": "0.28em",
+  }, {
     opacity: 1,
     "--hf-tracking-value": "0.02em",
     y: 0,
@@ -170,7 +173,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `text` `reveal` `typography`.
+Tagged `motion-primitive` `text` `reveal` `typography` `vertical`.
 
 ## Related topics
 

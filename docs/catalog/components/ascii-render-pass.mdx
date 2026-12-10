@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="ascii-render-pass"
   compositionSrc="compositions/components/ascii-render-pass.html"
   title="ASCII Render Pass"
-  variables={[{"id":"charset","type":"string","role":"style","label":"Charset","description":"Density ramp, dark to light. A leading space keeps dark cells empty.","default":" .:-=+*#%@"},{"id":"grid","type":"enum","role":"style","label":"Grid","description":"Final cell pitch the resolve lands on.","default":"med","options":[{"value":"coarse","label":"Coarse"},{"value":"med","label":"Medium"},{"value":"fine","label":"Fine"}]},{"id":"resolve_at","type":"number","role":"timing","label":"Resolve at","description":"Seconds from mount start when the coarse-to-fine resolve begins.","default":1.4,"min":0.6,"max":10,"step":0.1,"unit":"s"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Glyph ink: green rides --brand, blue rides --accent, violet rides --accent-2.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the fine render holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Data","badge":"Stable","codeLines":485}}
-  attribution={{"path":"registry/components/ascii-render-pass","tags":["motion-primitive","experiment","texture","ascii","quantize"]}}
+  variables={[{"id":"charset","type":"string","role":"style","label":"Charset","description":"Density ramp, dark to light. A leading space keeps dark cells empty.","default":" .:-=+*#%@"},{"id":"grid","type":"enum","role":"style","label":"Grid","description":"Final cell pitch the resolve lands on.","default":"med","options":[{"value":"coarse","label":"Coarse"},{"value":"med","label":"Medium"},{"value":"fine","label":"Fine"}]},{"id":"resolve_at","type":"number","role":"timing","label":"Resolve at","description":"Seconds from mount start when the coarse-to-fine resolve begins.","default":1.4,"min":0.6,"max":10,"step":0.1,"unit":"s"},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the fine render holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Data","badge":"Stable","codeLines":520}}
+  attribution={{"path":"registry/components/ascii-render-pass","tags":["motion-primitive","experiment","texture","ascii","quantize","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/ascii-render-pass/ascii-render-pass.html"
 >
@@ -56,8 +56,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       space so dark cells stay empty. Default " .:-=+*#%@".
     - grid ("coarse" | "med" | "fine", default "med"): final cell pitch.
     - resolve_at (seconds): when the coarse-to-fine resolve begins.
-    - accent ("green" | "blue" | "violet", default "green"): glyph ink;
-      green rides --brand, blue rides --accent, violet rides --accent-2.
+    The glyph ink rides the reel brand red (--brand).
     - exit ("none" | "fade" | "up", default "none"): frame roots own
       transitions; the default holds the fine render to the cut.
 
@@ -86,11 +85,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="ascii-render-pass"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "charset", "type": "string", "role": "style", "label": "Charset", "description": "Density ramp, dark to light. A leading space keeps dark cells empty.", "default": " .:-=+*#%@" },
-    { "id": "grid", "type": "enum", "role": "style", "label": "Grid", "description": "Final cell pitch the resolve lands on.", "default": "med", "options": [{ "value": "coarse", "label": "Coarse" }, { "value": "med", "label": "Medium" }, { "value": "fine", "label": "Fine" }] },
-    { "id": "resolve_at", "type": "number", "role": "timing", "label": "Resolve at", "description": "Seconds from mount start when the coarse-to-fine resolve begins.", "default": 1.4, "min": 0.6, "max": 10, "step": 0.1, "unit": "s" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Glyph ink: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the fine render holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "charset", "type": "string", "role": "style", "label": "Charset", "description": "Density ramp, dark to light. A leading space keeps dark cells empty.", "default": " .:-=+*#%@"},
+    {"id": "grid", "type": "enum", "role": "style", "label": "Grid", "description": "Final cell pitch the resolve lands on.", "default": "med", "options": [{"value": "coarse", "label": "Coarse"}, {"value": "med", "label": "Medium"}, {"value": "fine", "label": "Fine"}]},
+    {"id": "resolve_at", "type": "number", "role": "timing", "label": "Resolve at", "description": "Seconds from mount start when the coarse-to-fine resolve begins.", "default": 1.4, "min": 0.6, "max": 10, "step": 0.1, "unit": "s"},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the fine render holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -101,6 +99,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="ascii-render-pass" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -113,7 +143,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
+            color: var(--fg, #f2f2f2);
             font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
             pointer-events: none;
           }
@@ -151,6 +181,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("ascii-render-pass-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -176,30 +214,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 : " .:-=+*#%@";
             var grid = vars.grid === "coarse" || vars.grid === "fine" ? vars.grid : "med";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
-            // Each enum choice routes to a DIFFERENT contract token so the
-            // variable stays meaningful under a theme.
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
-            // Bundler mirrors composition variables as scoped CSS custom
-            // props; when this unit's accent variable shadows the --accent
-            // token ("blue" is a valid CSS color), fall back to the literal.
-            var computedAccent = getComputedStyle(root).getPropertyValue("--accent").trim();
-            if (
-              computedAccent === "green" ||
-              computedAccent === "blue" ||
-              computedAccent === "violet"
-            ) {
-              accentColors.blue = "#61a8ff";
-            }
+            // One palette: the accent rides the reel brand red.
+            var accentColors = { brand: "var(--brand, #ff0000)" };
+            var accent = "brand";
 
             // Envelope.
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var OUT = exit === "none" ? 0 : 0.45;
             var RESOLVE = Math.min(1.2, Math.max(0.5, duration - OUT - 1.0));
             var FADE_IN = 0.5;
@@ -228,8 +254,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               probe.remove();
               return out;
             }
-            var bgColor = resolveColor("var(--bg, #0b0c0e)", "#0b0c0e");
-            var inkColor = resolveColor(accentColors[accent], "#71f5a7");
+            var bgColor = resolveColor("var(--bg, #0c1014)", "#0c1014");
+            var inkColor = resolveColor(accentColors[accent], "#ff0000");
             var probeFont = hostDoc.createElement("span");
             probeFont.style.fontFamily =
               'var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace)';
@@ -281,22 +307,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               var x = (w - tile) / 2;
               var y = (h - tile) / 2;
               var r = m * 0.05;
-              target.fillStyle = resolveColor(
-                "color-mix(in srgb, var(--surface, #14171c) 72%, " + accentColors[accent] + ")",
-                "#1a2a22",
-              );
+              target.fillStyle = resolveColor("var(--surface, #18181a)", "#18181a");
               target.beginPath();
               if (target.roundRect) target.roundRect(x, y, tile, tile, r);
               else target.rect(x, y, tile, tile);
               target.fill();
-              target.fillStyle = resolveColor(
-                "color-mix(in srgb, var(--fg, #f8fafc) 30%, " + accentColors[accent] + ")",
-                "#a8f5c8",
-              );
-              target.font = "600 " + Math.round(m * 0.3) + "px " + monoFamily;
+              target.fillStyle = resolveColor("var(--fg, #f2f2f2)", "#f2f2f2");
+              target.font = "600 " + Math.round(m * 0.7) + "px " + monoFamily;
               target.textAlign = "center";
               target.textBaseline = "middle";
-              target.fillText("H", w / 2, h / 2 + m * 0.012);
+              target.fillText("М", w / 2, h / 2 + m * 0.012);
             }
 
             // SLOT. Rasterized through an SVG foreignObject snapshot of the
@@ -311,10 +331,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             }
 
             var rasterReady = false;
+            // The first seek waits for the raster (path-tracing.md:27): the slot snapshot decodes
+            // asynchronously, and frames captured before it were empty.
+            var rasterResolve;
+            var rasterDone = new Promise(function (resolve) {
+              rasterResolve = resolve;
+            });
             function finishRaster() {
               buildSat();
               rasterReady = true;
               root.setAttribute("data-arp-raster", "ready");
+              rasterResolve();
               paint(tl ? tl.time() : 0);
             }
 
@@ -463,7 +490,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   var x1 = Math.min(rw, Math.round((cx + 1) * cell * rasterScale));
                   var y1 = Math.min(rh, Math.round((cy + 1) * cell * rasterScale));
                   var luma = cellLuma(x0, Math.min(y0, rh), x1, Math.min(y1, rh));
-                  var idx = Math.round(luma * (GN - 1));
+                  // Threshold, not rounding: the brand background (luma ~0.06) rounded up to the
+                  // second glyph and carpeted the frame in dots (second head, 040).
+                  var idx = Math.min(GN - 1, Math.floor(luma * GN));
                   if (idx <= 0 && glyphs[0] === " ") continue;
                   var alpha = (0.3 + 0.7 * luma) * fade;
                   if (shimmerAmp > 0) {
@@ -502,8 +531,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
             }
 
+            // Without a slot the monogram is drawn synchronously above, but the source never
+            // marked it ready, so every frame stayed empty.
+            if (!slotTemplate) finishRaster();
             tl.seek(0);
             paint(0);
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["ascii-render-pass"] = rasterDone;
             window.__timelines = window.__timelines || {};
             window.__timelines["ascii-render-pass"] = tl;
           })();
@@ -545,7 +580,6 @@ want to change on the element:
 | `charset` | ` .:-=+*#%@` | string | Density ramp, dark to light. A leading space keeps dark cells empty. |
 | `grid` | `med` | `coarse`, `med`, `fine` | Final cell pitch the resolve lands on. |
 | `resolve_at` | `1.4` | 0.6s to 10s, step 0.1s | Seconds from mount start when the coarse-to-fine resolve begins. |
-| `accent` | `green` | `green`, `blue`, `violet` | Glyph ink: green rides --brand, blue rides --accent, violet rides --accent-2. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the fine render holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -555,13 +589,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="ascii-render-pass"
   data-composition-src="compositions/components/ascii-render-pass.html"
-  data-variable-values='{"charset":" .:-=+*#%@","grid":"med","resolve_at":1.4,"accent":"green","exit":"none"}'
+  data-variable-values='{"charset":" .:-=+*#%@","grid":"med","resolve_at":1.4,"exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `experiment` `texture` `ascii` `quantize`.
+Tagged `motion-primitive` `experiment` `texture` `ascii` `quantize` `vertical`.
 
 ## Related topics
 

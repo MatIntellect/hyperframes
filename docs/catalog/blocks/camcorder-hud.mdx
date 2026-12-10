@@ -1,6 +1,6 @@
 ---
 title: "Camcorder HUD"
-description: "Responsive REC, battery, editable date placeholder, and timeline-driven counter overlay for creator-camera and camcorder treatments"
+description: "Transparent camcorder overlay: blinking red REC dot, battery, date corner and a running time counter driven by the timeline. Label, date, mode and counter start are fields; holds to the end of the mount or fades."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Camcorder HUD</h1>
-  <p>Responsive REC, battery, editable date placeholder, and timeline-driven counter overlay for creator-camera and camcorder treatments</p>
+  <p>Transparent camcorder overlay: blinking red REC dot, battery, date corner and a running time counter driven by the timeline. Label, date, mode and counter start are fields; holds to the end of the mount or fades.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="camcorder-hud"
   compositionSrc="compositions/camcorder-hud.html"
   title="Camcorder HUD"
-  variables={[]}
-  meta={{"duration":4,"width":1920,"height":1080,"category":"Camera","badge":"Stable","codeLines":163}}
-  attribution={{"path":"registry/blocks/camcorder-hud","tags":["camcorder","camera","recording","hud","overlay","creator","media-treatment-overlay"]}}
+  variables={[{"id":"label","type":"string","role":"content","label":"Record label","description":"Word next to the red dot.","maxLength":8,"default":"REC"},{"id":"date","type":"string","role":"content","label":"Date","description":"Date corner, two lines separated by |.","maxLength":32,"default":"01 ЯНВ 2000|12:00"},{"id":"mode","type":"string","role":"content","label":"Mode","description":"Small line above the counter.","maxLength":12,"default":"SP · 16:9"},{"id":"counterStart","type":"string","role":"content","label":"Counter start","description":"Seconds the counter starts from.","maxLength":6,"default":"0"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the overlay fades out (only when exit is fade).","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none keeps the overlay and the running counter to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Camera","badge":"Stable","codeLines":197}}
+  attribution={{"path":"registry/blocks/camcorder-hud","tags":["camcorder","camera","recording","hud","overlay","creator"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/camcorder-hud/camcorder-hud.html"
 >
@@ -28,165 +28,199 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html camcorder-hud.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "label", "type": "string", "role": "content", "label": "Record label", "description": "Word next to the red dot.", "maxLength": 8, "default": "REC" },
+    { "id": "date", "type": "string", "role": "content", "label": "Date", "description": "Date corner, two lines separated by |.", "maxLength": 32, "default": "01 ЯНВ 2000|12:00" },
+    { "id": "mode", "type": "string", "role": "content", "label": "Mode", "description": "Small line above the counter.", "maxLength": 12, "default": "SP · 16:9" },
+    { "id": "counterStart", "type": "string", "role": "content", "label": "Counter start", "description": "Seconds the counter starts from.", "maxLength": 6, "default": "0" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the overlay fades out (only when exit is fade).", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none keeps the overlay and the running counter to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      *,
-      *::before,
-      *::after {
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      * {
+        margin: 0;
+        padding: 0;
         box-sizing: border-box;
       }
-
       html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
       body {
         width: 1920px;
         height: 1080px;
-        margin: 0;
-        overflow: hidden;
-        background: transparent;
       }
-
-      #ch-hud {
-        --hf-camcorder-color: #fff;
-        --hf-camcorder-accent: #f12c2c;
-        --hf-camcorder-inset: 5vmin;
-        --hf-camcorder-font-size: 3.7vmin;
+      #cch-root {
         position: absolute;
         inset: 0;
-        color: var(--hf-camcorder-color);
-        font-family: monospace;
-        font-size: var(--hf-camcorder-font-size);
+        color: var(--fg, #f2f2f2);
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-size: 40px;
         font-weight: 700;
         line-height: 1.25;
-        pointer-events: none;
-        -webkit-text-stroke: 0.12vmin rgb(0 0 0 / 92%);
-        text-shadow: 0 0.2vmin 0.6vmin rgb(0 0 0 / 90%);
+        -webkit-text-stroke: 1.3px rgb(0 0 0 / 92%);
+        paint-order: stroke fill;
+        text-shadow: 0 2px 6px rgb(0 0 0 / 90%);
       }
-
-      #ch-hud .ch-corner {
+      .cch-c {
         position: absolute;
       }
-
-      #ch-hud .ch-record {
-        top: var(--hf-camcorder-inset);
-        left: var(--hf-camcorder-inset);
+      .cch-rec {
         display: flex;
         align-items: center;
-        gap: 1.8vmin;
+        gap: 20px;
       }
-
-      #ch-hud .ch-record-dot {
-        width: 2.2vmin;
-        height: 2.2vmin;
+      .cch-dot {
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
-        background: var(--hf-camcorder-accent);
-        box-shadow: 0 0 0.9vmin color-mix(in srgb, var(--hf-camcorder-accent) 55%, transparent);
+        background: var(--accent, #ff0000);
+        box-shadow: 0 0 10px color-mix(in srgb, var(--accent, #ff0000) 55%, transparent);
       }
-
-      #ch-hud .ch-battery {
-        top: var(--hf-camcorder-inset);
-        right: var(--hf-camcorder-inset);
-        width: 7vmin;
-        height: 3.5vmin;
-        border: 0.35vmin solid currentcolor;
+      .cch-bat {
+        width: 76px;
+        height: 38px;
+        border: 4px solid currentcolor;
       }
-
-      #ch-hud .ch-battery::before {
+      .cch-bat::before {
         position: absolute;
-        top: 0.7vmin;
-        left: 0.7vmin;
-        width: 4.7vmin;
-        height: 1.4vmin;
+        top: 7px;
+        left: 7px;
+        width: 50px;
+        height: 16px;
         background: currentcolor;
         content: "";
       }
-
-      #ch-hud .ch-battery::after {
+      .cch-bat::after {
         position: absolute;
-        top: 0.7vmin;
-        right: -1vmin;
-        width: 0.7vmin;
-        height: 1.4vmin;
+        top: 7px;
+        right: -12px;
+        width: 8px;
+        height: 16px;
         background: currentcolor;
         content: "";
       }
-
-      #ch-hud .ch-date {
-        bottom: var(--hf-camcorder-inset);
-        left: var(--hf-camcorder-inset);
-      }
-
-      #ch-hud .ch-counter {
-        right: var(--hf-camcorder-inset);
-        bottom: var(--hf-camcorder-inset);
+      .cch-cnt {
         text-align: right;
       }
-
-      #ch-hud .ch-mode {
+      .cch-mode {
         display: block;
-        margin-bottom: 0.7vmin;
-        font-size: 2.6vmin;
+        margin-bottom: 8px;
+        font-size: 28px;
       }
+      
+      .cch-rec {
+        top: 54px;
+        left: 54px;
+      }
+      .cch-bat {
+        top: 54px;
+        right: 66px;
+      }
+      .cch-date {
+        bottom: 54px;
+        left: 54px;
+      }
+      .cch-cnt {
+        bottom: 54px;
+        right: 54px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="camcorder-hud"
-      data-composition-id="camcorder-hud"
-      data-start="0"
-      data-duration="4"
-      data-width="1920"
-      data-height="1080"
-    >
-      <div id="ch-hud" data-hf-counter-start="0" aria-hidden="true">
-        <div class="ch-corner ch-record"><span class="ch-record-dot"></span><span>REC</span></div>
-        <div class="ch-corner ch-battery"></div>
-        <div class="ch-corner ch-date">JAN 01 2000<br />12:00 AM</div>
-        <div class="ch-corner ch-counter">
-          <span class="ch-mode">SP · 16:9</span><span class="ch-counter-value">00:00:00</span>
-        </div>
+    <div id="cch-root" data-composition-id="camcorder-hud" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="cch-hud">
+        <div class="cch-c cch-rec"><span class="cch-dot" id="cch-dot"></span><span id="cch-label"></span></div>
+        <div class="cch-c cch-bat"></div>
+        <div class="cch-c cch-date" id="cch-date"></div>
+        <div class="cch-c cch-cnt"><span class="cch-mode" id="cch-mode"></span><span id="cch-counter">00:00:00</span></div>
       </div>
     </div>
-
     <script>
-      window.__timelines = window.__timelines || {};
-
-      var hud = document.getElementById("ch-hud");
-      var counter = hud && hud.querySelector(".ch-counter-value");
-      var recordDot = hud && hud.querySelector(".ch-record-dot");
-      var host = hud && hud.closest("[data-composition-id]");
-      if (!hud || !counter || !recordDot || !host) {
-        throw new Error("Camcorder HUD could not find its composition host");
-      }
-
-      var compositionId = host.getAttribute("data-composition-id");
-      var duration = Number(host.getAttribute("data-duration")) || 4;
-      var counterStart = Number(hud.getAttribute("data-hf-counter-start")) || 0;
-      var state = { seconds: 0 };
-
-      function formatCounter(value) {
-        var seconds = Math.max(0, Math.floor(value));
-        var hours = Math.floor(seconds / 3600);
-        var minutes = Math.floor((seconds % 3600) / 60);
-        var remainder = seconds % 60;
-        return [hours, minutes, remainder]
-          .map(function (part) {
-            return String(part).padStart(2, "0");
-          })
-          .join(":");
-      }
-
-      function updateHud() {
-        counter.textContent = formatCounter(counterStart + state.seconds);
-        recordDot.style.opacity = Math.floor(state.seconds / 0.55) % 2 === 0 ? "1" : "0.25";
-      }
-
-      var tl = gsap.timeline({ paused: true });
-      tl.to(state, { seconds: duration, duration: duration, ease: "none", onUpdate: updateHud }, 0);
-      updateHud();
-      window.__timelines[compositionId] = tl;
+      (function () {
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function txt(v, d) {
+          return typeof v === "string" && v.trim() ? v.trim() : d;
+        }
+        document.getElementById("cch-label").textContent = txt(V.label, "REC");
+        var date = document.getElementById("cch-date");
+        txt(V.date, "01 ЯНВ 2000|12:00")
+          .split("|")
+          .slice(0, 2)
+          .forEach(function (t, i) {
+            if (i) date.appendChild(document.createElement("br"));
+            date.appendChild(document.createTextNode(t.trim()));
+          });
+        document.getElementById("cch-mode").textContent = txt(V.mode,  "SP · 16:9"  );
+        var counter = document.getElementById("cch-counter");
+        var dot = document.getElementById("cch-dot");
+        var start = parseFloat(V.counterStart) || 0;
+        var state = { s: 0 };
+        function fmt(v) {
+          var s = Math.max(0, Math.floor(v));
+          return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60]
+            .map(function (p) {
+              return String(p).padStart(2, "0");
+            })
+            .join(":");
+        }
+        function update() {
+          counter.textContent = fmt(start + state.s);
+          dot.style.opacity = Math.floor(state.s / 0.55) % 2 === 0 ? "1" : "0.25";
+        }
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var tl = gsap.timeline({ paused: true });
+        tl.to(state, { s: 30, duration: 30, ease: "none", onUpdate: update }, 0);
+        update();
+        if (V.exit === "fade") tl.to("#cch-hud", { opacity: 0, duration: 0.4, ease: "power2.in" }, isFinite(cues[0]) ? cues[0] : 6);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["camcorder-hud"] = tl;
+      })();
     </script>
   </body>
 </html>
@@ -208,14 +242,14 @@ That writes one file: `compositions/camcorder-hud.html`.
 
 ## Add it to your video
 
-It runs for 4 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="camcorder-hud"
   data-composition-src="compositions/camcorder-hud.html"
   data-start="0"
-  data-duration="4"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -227,7 +261,7 @@ Move it in time with `data-start`. Put it on a different timeline row with
 
 {/* hf:generated-footer */}
 
-Tagged `camcorder` `camera` `recording` `hud` `overlay` `creator` `media-treatment-overlay`.
+Tagged `camcorder` `camera` `recording` `hud` `overlay` `creator`.
 
 ## Related topics
 

@@ -1,6 +1,6 @@
 ---
 title: "Icon Morph Beat"
-description: "An icon morphs between authored state silhouettes, shifts to an accent color, and marks completion with one restrained pulse."
+description: "Icon morph beat for vertical reels: one icon on a brand card holds its before state, morphs into its after state (mic, play or lock to check or unlock) while turning brand red, then marks completion with a small pulse and halo. The icon pair is a field. Brand palette, sized for the 780 px graphics field."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Icon Morph Beat</h1>
-  <p>An icon morphs between authored state silhouettes, shifts to an accent color, and marks completion with one restrained pulse.</p>
+  <p>Icon morph beat for vertical reels: one icon on a brand card holds its before state, morphs into its after state (mic, play or lock to check or unlock) while turning brand red, then marks completion with a small pulse and halo. The icon pair is a field. Brand palette, sized for the 780 px graphics field.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="icon-morph-beat"
   compositionSrc="compositions/components/icon-morph-beat.html"
   title="Icon Morph Beat"
-  variables={[{"id":"pair","type":"enum","role":"content","label":"Icon pair","description":"Before and after icon states used by the morph.","default":"mic-check","options":[{"value":"mic-check","label":"Mic to check"},{"value":"play-check","label":"Play to check"},{"value":"lock-unlock","label":"Lock to unlock"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Color applied as the morph completes.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":258}}
-  attribution={{"path":"registry/components/icon-morph-beat","tags":["motion-primitive","product-demo","icon","morph","state-change","completion"]}}
+  variables={[{"id":"pair","type":"enum","role":"content","label":"Icon pair","description":"Before and after icon states used by the morph.","default":"mic-check","options":[{"value":"mic-check","label":"Mic to check"},{"value":"play-check","label":"Play to check"},{"value":"lock-unlock","label":"Lock to unlock"}]}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":268}}
+  attribution={{"path":"registry/components/icon-morph-beat","tags":["motion-primitive","product-demo","icon","morph","state-change","completion","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/icon-morph-beat/icon-morph-beat.html"
 >
@@ -32,14 +32,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   icon-morph-beat: HyperFrames video primitive (product-demo / state-change)
 
   Concept: one icon holds as a readable before state, morphs into its after
-  state while shifting to the selected accent, then marks completion with a
+  state while shifting to the reel's brand red, then marks completion with a
   small pulse. The authored SVG paths in every pair have matching command
   structure and point count so GSAP can tween the d attribute directly.
 
   Variables:
     - pair (mic-check | play-check | lock-unlock, default mic-check): the
       before and after icon states.
-    - accent (green | blue | violet, default green): the completion color.
 
   Envelope (fixed IN, elastic HOLD, no OUT):
     IN_BASE  = 1.20s, readable before-state hold, morph, and completion pulse
@@ -58,8 +57,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="icon-morph-beat"
   data-composition-duration="2.5"
   data-composition-variables='[
-    { "id": "pair", "type": "enum", "role": "content", "label": "Icon pair", "description": "Before and after icon states used by the morph.", "default": "mic-check", "options": [{ "value": "mic-check", "label": "Mic to check" }, { "value": "play-check", "label": "Play to check" }, { "value": "lock-unlock", "label": "Lock to unlock" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Color applied as the morph completes.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] }
+    {"id": "pair", "type": "enum", "role": "content", "label": "Icon pair", "description": "Before and after icon states used by the morph.", "default": "mic-check", "options": [{"value": "mic-check", "label": "Mic to check"}, {"value": "play-check", "label": "Play to check"}, {"value": "lock-unlock", "label": "Lock to unlock"}]}
   ]'
 >
   <head>
@@ -82,7 +80,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
+            color: var(--fg, #f2f2f2);
             pointer-events: none;
           }
 
@@ -95,6 +93,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .imb-stage {
+            --imb-accent: var(--brand, #ff0000);
             position: relative;
             display: grid;
             width: 42cqmin;
@@ -122,26 +121,31 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 100%;
             aspect-ratio: 1;
             place-items: center;
-            border: 0.28cqmin solid color-mix(in srgb, var(--border, #475569) 76%, transparent);
+            border: 0.28cqmin solid color-mix(in srgb, var(--border, #2e2e32) 76%, transparent);
             border-radius: 28%;
             background: linear-gradient(
               145deg,
-              color-mix(in srgb, var(--surface, #1e293b) 86%, white 7%),
-              var(--surface, #1e293b)
+              color-mix(in srgb, var(--surface, #18181a) 86%, white 7%),
+              var(--surface, #18181a)
             );
             box-shadow:
-              0 3.2cqh 8cqh color-mix(in srgb, var(--bg, #05070d) 58%, transparent),
+              0 3.2cqh 8cqh color-mix(in srgb, var(--bg, #0c1014) 58%, transparent),
               inset 0 0 0 0.12cqmin color-mix(in srgb, white 10%, transparent);
             transform-origin: 50% 50%;
             will-change: transform;
           }
 
           .imb-icon {
+            --imb-t: 0;
             width: 58%;
             height: 58%;
             overflow: visible;
-            color: var(--fg, #f8fafc);
-            filter: drop-shadow(0 0.8cqh 1.8cqh rgba(2, 6, 23, 0.34));
+            color: color-mix(
+              in srgb,
+              var(--brand, #ff0000) calc(var(--imb-t) * 100%),
+              var(--fg, #f2f2f2)
+            );
+            filter: drop-shadow(0 0.8cqh 1.8cqh rgba(0, 0, 0, 0.34));
           }
 
           .imb-shape {
@@ -167,6 +171,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("icon-morph-beat-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -198,21 +210,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 to: "M 22 42 L 78 42 L 78 84 L 22 84 Z M 34 44 L 34 31 C 34 18 43 12 54 12 C 65 12 74 18 74 31 L 74 35 L 64 35 L 64 31 C 64 25 60 22 54 22 C 48 22 44 25 44 31 L 44 44 Z",
               },
             };
-            var accents = {
-              green: "#34d399",
-              blue: "#38bdf8",
-              violet: "#a78bfa",
-            };
+            // One palette: the icon turns from the reel's text colour into its brand red
+            // (GSAP drives --imb-t 0 to 1 inside a color-mix in the CSS above), the halo
+            // glows brand red. A reel that sets --brand recolours both with no edit here.
             var pair = Object.prototype.hasOwnProperty.call(paths, vars.pair)
               ? vars.pair
               : "mic-check";
-            var accent = Object.prototype.hasOwnProperty.call(accents, vars.accent)
-              ? vars.accent
-              : "green";
             var selectedPaths = paths[pair];
-            var accentColor = accents[accent];
-
-            root.style.setProperty("--imb-accent", accentColor);
             shape.setAttribute("d", selectedPaths.from);
             icon.setAttribute("aria-label", pair.replace("-", " to "));
 
@@ -221,7 +225,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var MORPH_BASE = 0.55;
             var PULSE_UP_BASE = 0.12;
             var PULSE_DOWN_BASE = 0.18;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "2.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "2.5",
+              ),
+            );
             var scale = duration < IN_BASE ? duration / IN_BASE : 1;
             var IN = IN_BASE * scale;
             var MORPH_AT = MORPH_AT_BASE * scale;
@@ -231,7 +241,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var COMPLETE_AT = MORPH_AT + MORPH;
             var HOLD = Math.max(0, duration - IN);
 
-            gsap.set(icon, { color: "#f8fafc" });
+            gsap.set(icon, { "--imb-t": 0 });
             gsap.set(shell, { scale: 1 });
             gsap.set(halo, { opacity: 0.14, scale: 1 });
 
@@ -242,7 +252,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               { attr: { d: selectedPaths.to }, duration: MORPH, ease: "power3.out" },
               MORPH_AT,
             );
-            tl.to(icon, { color: accentColor, duration: MORPH, ease: "power2.out" }, MORPH_AT);
+            tl.to(icon, { "--imb-t": 1, duration: MORPH, ease: "power2.out" }, MORPH_AT);
             tl.to(shell, { scale: 1.08, duration: PULSE_UP, ease: "power3.out" }, COMPLETE_AT);
             tl.to(
               shell,
@@ -316,7 +326,6 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `pair` | `mic-check` | `mic-check`, `play-check`, `lock-unlock` | Before and after icon states used by the morph. |
-| `accent` | `green` | `green`, `blue`, `violet` | Color applied as the morph completes. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -325,13 +334,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="icon-morph-beat"
   data-composition-src="compositions/components/icon-morph-beat.html"
-  data-variable-values='{"pair":"mic-check","accent":"green"}'
+  data-variable-values='{"pair":"mic-check"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `product-demo` `icon` `morph` `state-change` `completion`.
+Tagged `motion-primitive` `product-demo` `icon` `morph` `state-change` `completion` `vertical`.
 
 ## Related topics
 

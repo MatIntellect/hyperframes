@@ -1,6 +1,6 @@
 ---
 title: "Vector Editor Rig"
-description: "A dark design-tool app chrome with a live vector pen path, sequential anchor points, bezier handles, a selection frame, and theme-driven blue accents."
+description: "Vector editor for vertical reels: a dark brand editor restacked for a portrait field – title bar, a tool row, a canvas where a brand-red bezier path draws on with anchors, handles and a selection frame, then layers and properties side by side. The active tool and path name are fields. Montserrat 28 px, sized for the 780 px graphics field."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Vector Editor Rig</h1>
-  <p>A dark design-tool app chrome with a live vector pen path, sequential anchor points, bezier handles, a selection frame, and theme-driven blue accents.</p>
+  <p>Vector editor for vertical reels: a dark brand editor restacked for a portrait field – title bar, a tool row, a canvas where a brand-red bezier path draws on with anchors, handles and a selection frame, then layers and properties side by side. The active tool and path name are fields. Montserrat 28 px, sized for the 780 px graphics field.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="vector-editor-rig"
   compositionSrc="compositions/components/vector-editor-rig.html"
   title="Vector Editor Rig"
-  variables={[{"id":"tool","type":"enum","role":"content","label":"Active tool","description":"Tool highlighted in the editor toolbar.","default":"pen","options":[{"value":"pen","label":"Pen"},{"value":"shape","label":"Shape"},{"value":"type","label":"Type"}]},{"id":"pathLabel","type":"string","role":"content","label":"Path label","description":"Name shown for the active vector path.","default":"Logo"}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":795}}
-  attribution={{"path":"registry/components/vector-editor-rig","tags":["prop","ui-props","demonstrate","vector","design-tool","pen-tool","bezier","app-chrome"]}}
+  variables={[{"id":"tool","type":"enum","role":"content","label":"Active tool","description":"Tool highlighted in the editor toolbar.","default":"pen","options":[{"value":"pen","label":"Pen"},{"value":"shape","label":"Shape"},{"value":"type","label":"Type"}]},{"id":"pathLabel","type":"string","role":"content","label":"Path label","description":"Name shown for the active vector path.","default":"Логотип","maxLength":16}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":862}}
+  attribution={{"path":"registry/components/vector-editor-rig","tags":["prop","ui-props","demonstrate","vector","design-tool","pen-tool","bezier","app-chrome","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/vector-editor-rig/vector-editor-rig.html"
 >
@@ -49,10 +49,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Variables (declared in data-composition-variables below):
     - tool ("pen" | "shape" | "type", default "pen"): selects the visibly
       active swatch in the left toolbar.
-    - pathLabel (string, default "Logo"): names the document chip and the
-      selected layer. Blank or whitespace-only values normalize to "Logo".
+    - pathLabel (string, default "Логотип"): names the document chip and the
+      selected layer. Blank or whitespace-only values normalize to "Логотип";
+      long names wrap, nothing is cut.
     - accent is theme-owned, not a getVariables() knob. The path, active tool,
-      handles, and selection frame all paint through var(--brand, #0d99ff).
+      handles, and selection frame all paint through var(--brand, #ff0000).
 
   Envelope (fixed IN/OUT, elastic HOLD only, never gsap.timeScale()):
     IN_BASE  = 1.20s  chrome settles, path draws, rig nodes pop, frame lands
@@ -84,7 +85,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="en"
   data-composition-variables='[
     { "id": "tool", "type": "enum", "role": "content", "label": "Active tool", "description": "Tool highlighted in the editor toolbar.", "default": "pen", "options": [{ "value": "pen", "label": "Pen" }, { "value": "shape", "label": "Shape" }, { "value": "type", "label": "Type" }] },
-    { "id": "pathLabel", "type": "string", "role": "content", "label": "Path label", "description": "Name shown for the active vector path.", "default": "Logo" }
+    { "id": "pathLabel", "type": "string", "role": "content", "label": "Path label", "description": "Name shown for the active vector path.", "default": "Логотип", "maxLength": 16 },
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -98,6 +100,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="vector-editor-rig" data-duration="4.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -110,9 +144,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             overflow: hidden;
-            background: var(--bg, #0b1120);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            background: var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+          }
+
+
+          #root.hf-no-ground {
+
+            background: transparent;
+
           }
 
           .ve-clip,
@@ -121,27 +162,32 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             height: 100%;
           }
 
+          /* Vertical reel: the desktop three-pane editor is restacked for the 780 px field –
+             title bar, a tool row, the canvas, then layers and properties side by side.
+             Every label Montserrat 28 px (UI copy, not reel headings). */
           .ve-stage {
             display: grid;
-            grid-template-rows: 9cqh 1fr;
-            background: var(--bg, #0b1120);
+            grid-template-rows: auto minmax(0, 1fr);
+            background: var(--bg, #0c1014);
             opacity: 0;
           }
 
           .ve-topbar {
             display: grid;
-            grid-template-columns: 18cqw 1fr 18cqw;
+            grid-template-columns: auto minmax(0, 1fr) auto;
             align-items: center;
-            padding: 0 2cqw;
-            border-bottom: 0.08cqw solid var(--border, #2c3b52);
-            background: color-mix(in srgb, var(--surface, #162033) 84%, var(--bg, #0b1120));
+            gap: 20px;
+            min-height: 96px;
+            padding: 14px 24px;
+            border-bottom: 2px solid var(--border, #2e2e32);
+            background: color-mix(in srgb, var(--surface, #18181a) 84%, var(--bg, #0c1014));
           }
 
           .ve-window-controls,
           .ve-top-actions {
             display: flex;
             align-items: center;
-            gap: 0.7cqw;
+            gap: 10px;
           }
 
           .ve-top-actions {
@@ -149,112 +195,113 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .ve-window-dot {
-            width: 0.75cqw;
+            width: 14px;
             aspect-ratio: 1;
             border-radius: 50%;
-            background: var(--muted, #8190a8);
+            background: var(--muted, #8a8a90);
           }
 
           .ve-window-dot:first-child,
           .ve-live-dot {
-            background: var(--brand, #0d99ff);
+            background: var(--brand, #ff0000);
           }
 
           .ve-document {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 0.8cqw;
+            gap: 8px 14px;
             min-width: 0;
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: 1.25cqw;
-            font-weight: 650;
-            letter-spacing: 0.01em;
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
           }
 
           .ve-document-name {
-            max-width: 20cqw;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            min-width: 0;
+            overflow-wrap: anywhere;
           }
 
           .ve-document-chip,
           .ve-zoom-chip {
-            padding: 0.55cqh 0.75cqw;
-            border: 0.08cqw solid color-mix(in srgb, var(--brand, #0d99ff) 46%, transparent);
-            border-radius: 0.45cqw;
-            background: color-mix(in srgb, var(--brand, #0d99ff) 13%, transparent);
-            color: var(--brand, #0d99ff);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
-            font-size: 0.82cqw;
+            padding: 4px 12px;
+            border: 2px solid color-mix(in srgb, var(--brand, #ff0000) 46%, transparent);
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--brand, #ff0000) 13%, transparent);
+            color: var(--brand, #ff0000);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: 28px;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
           }
 
           .ve-zoom-chip {
-            border-color: var(--border, #2c3b52);
-            background: var(--surface, #162033);
-            color: var(--muted, #8190a8);
+            border-color: var(--border, #2e2e32);
+            background: var(--surface, #18181a);
+            color: var(--muted, #8a8a90);
             letter-spacing: 0;
             text-transform: none;
           }
 
           .ve-live-dot {
-            width: 0.55cqw;
+            width: 12px;
             aspect-ratio: 1;
             border-radius: 50%;
-            box-shadow: 0 0 1.2cqw color-mix(in srgb, var(--brand, #0d99ff) 68%, transparent);
+            box-shadow: 0 0 14px color-mix(in srgb, var(--brand, #ff0000) 68%, transparent);
           }
 
           .ve-workbench {
             min-height: 0;
             display: grid;
-            grid-template-columns: 7cqw minmax(0, 1fr) 25cqw;
+            grid-template-rows: auto minmax(0, 1fr) auto;
           }
 
           .ve-toolbar {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
-            gap: 1.4cqh;
-            padding-top: 2.4cqh;
-            border-right: 0.08cqw solid var(--border, #2c3b52);
-            background: color-mix(in srgb, var(--surface, #162033) 72%, var(--bg, #0b1120));
+            justify-content: center;
+            gap: 18px;
+            padding: 14px 24px;
+            border-bottom: 2px solid var(--border, #2e2e32);
+            background: color-mix(in srgb, var(--surface, #18181a) 72%, var(--bg, #0c1014));
           }
 
           .ve-tool {
-            width: 3.7cqw;
+            width: 64px;
             aspect-ratio: 1;
             display: grid;
             place-items: center;
-            border: 0.08cqw solid transparent;
-            border-radius: 0.75cqw;
+            border: 2px solid transparent;
+            border-radius: 16px;
             background: transparent;
-            color: var(--muted, #8190a8);
+            color: var(--muted, #8a8a90);
           }
 
           .ve-tool svg {
-            width: 1.75cqw;
-            height: 1.75cqw;
+            width: 32px;
+            height: 32px;
             overflow: visible;
           }
 
           #root[data-tool="pen"] .ve-tool[data-tool-id="pen"],
           #root[data-tool="shape"] .ve-tool[data-tool-id="shape"],
           #root[data-tool="type"] .ve-tool[data-tool-id="type"] {
-            border-color: color-mix(in srgb, var(--brand, #0d99ff) 46%, transparent);
-            background: color-mix(in srgb, var(--brand, #0d99ff) 15%, transparent);
-            color: var(--brand, #0d99ff);
-            box-shadow: 0 0 1.4cqw color-mix(in srgb, var(--brand, #0d99ff) 14%, transparent);
+            border-color: color-mix(in srgb, var(--brand, #ff0000) 46%, transparent);
+            background: color-mix(in srgb, var(--brand, #ff0000) 15%, transparent);
+            color: var(--brand, #ff0000);
+            box-shadow: 0 0 1.4cqw color-mix(in srgb, var(--brand, #ff0000) 14%, transparent);
           }
 
           .ve-tool-divider {
-            width: 3cqw;
-            height: 0.08cqw;
-            margin: 0.35cqh 0;
-            background: var(--border, #2c3b52);
+            width: 2px;
+            height: 40px;
+            margin: 0 6px;
+            background: var(--border, #2e2e32);
           }
 
           .ve-canvas {
@@ -263,57 +310,59 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             background:
               linear-gradient(
-                color-mix(in srgb, var(--border, #2c3b52) 25%, transparent) 0.08cqw,
+                color-mix(in srgb, var(--border, #2e2e32) 25%, transparent) 0.08cqw,
                 transparent 0.08cqw
               ),
               linear-gradient(
                 90deg,
-                color-mix(in srgb, var(--border, #2c3b52) 25%, transparent) 0.08cqw,
+                color-mix(in srgb, var(--border, #2e2e32) 25%, transparent) 0.08cqw,
                 transparent 0.08cqw
               ),
-              color-mix(in srgb, var(--bg, #0b1120) 84%, var(--surface, #162033));
+              color-mix(in srgb, var(--bg, #0c1014) 84%, var(--surface, #18181a));
             background-size: 4.3cqw 4.3cqw;
           }
 
           .ve-canvas-label {
             position: absolute;
-            top: 2.2cqh;
-            left: 2cqw;
+            top: 18px;
+            left: 24px;
+            right: 24px;
             z-index: 2;
             display: flex;
             align-items: center;
-            gap: 0.65cqw;
-            color: var(--muted, #8190a8);
-            font-size: 0.92cqw;
-            letter-spacing: 0.03em;
+            gap: 12px;
+            color: var(--muted, #8a8a90);
+            font-size: 28px;
+            line-height: 1.2;
           }
 
           .ve-canvas-label::before {
             content: "";
-            width: 0.55cqw;
+            flex: 0 0 auto;
+            width: 12px;
             aspect-ratio: 1;
-            border: 0.08cqw solid var(--brand, #0d99ff);
+            border: 2px solid var(--brand, #ff0000);
             transform: rotate(45deg);
           }
 
           .ve-artboard {
             position: absolute;
             left: 50%;
-            top: 52%;
-            width: 50cqw;
-            height: 64cqh;
+            top: 56%;
+            width: 82%;
+            height: 70%;
             transform: translate(-50%, -50%);
             overflow: hidden;
-            border: 0.08cqw solid color-mix(in srgb, var(--border, #2c3b52) 78%, transparent);
-            border-radius: 1.1cqw;
+            border: 2px solid color-mix(in srgb, var(--border, #2e2e32) 78%, transparent);
+            border-radius: 20px;
             background:
               radial-gradient(
                 circle at 50% 48%,
-                color-mix(in srgb, var(--brand, #0d99ff) 10%, transparent),
+                color-mix(in srgb, var(--brand, #ff0000) 10%, transparent),
                 transparent 48%
               ),
-              var(--surface, #162033);
-            box-shadow: 0 2.8cqh 5.5cqw color-mix(in srgb, var(--bg, #0b1120) 70%, transparent);
+              var(--surface, #18181a);
+            box-shadow: 0 24px 60px color-mix(in srgb, var(--bg, #0c1014) 70%, transparent);
           }
 
           .ve-artboard svg {
@@ -324,18 +373,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .ve-vector-path {
-            fill: color-mix(in srgb, var(--brand, #0d99ff) 8%, transparent);
-            stroke: var(--brand, #0d99ff);
+            fill: color-mix(in srgb, var(--brand, #ff0000) 8%, transparent);
+            stroke: var(--brand, #ff0000);
             stroke-width: 4;
             stroke-linecap: round;
             stroke-linejoin: round;
             filter: drop-shadow(
-              0 0 0.7cqw color-mix(in srgb, var(--brand, #0d99ff) 42%, transparent)
+              0 0 0.7cqw color-mix(in srgb, var(--brand, #ff0000) 42%, transparent)
             );
           }
 
           .ve-selection {
-            color: var(--brand, #0d99ff);
+            color: var(--brand, #ff0000);
           }
 
           .ve-selection-frame {
@@ -346,46 +395,48 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .ve-selection-corner,
           .ve-control-diamond {
-            fill: var(--surface, #162033);
+            fill: var(--surface, #18181a);
             stroke: currentColor;
             stroke-width: 2;
           }
 
           .ve-control-arm {
-            stroke: var(--muted, #8190a8);
+            stroke: var(--muted, #8a8a90);
             stroke-width: 1.5;
           }
 
           .ve-anchor-dot {
-            fill: var(--fg, #f8fafc);
-            stroke: var(--brand, #0d99ff);
+            fill: var(--fg, #f2f2f2);
+            stroke: var(--brand, #ff0000);
             stroke-width: 3;
           }
 
           .ve-anchor-ring {
-            fill: color-mix(in srgb, var(--brand, #0d99ff) 12%, transparent);
-            stroke: color-mix(in srgb, var(--brand, #0d99ff) 55%, transparent);
+            fill: color-mix(in srgb, var(--brand, #ff0000) 12%, transparent);
+            stroke: color-mix(in srgb, var(--brand, #ff0000) 55%, transparent);
             stroke-width: 1.5;
           }
 
           .ve-inspector {
             min-width: 0;
-            border-left: 0.08cqw solid var(--border, #2c3b52);
-            background: color-mix(in srgb, var(--surface, #162033) 76%, var(--bg, #0b1120));
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            border-top: 2px solid var(--border, #2e2e32);
+            background: color-mix(in srgb, var(--surface, #18181a) 76%, var(--bg, #0c1014));
           }
 
           .ve-panel-section {
-            padding: 2.1cqh 1.6cqw;
-            border-bottom: 0.08cqw solid var(--border, #2c3b52);
+            min-width: 0;
+            padding: 18px 20px;
           }
 
           .ve-panel-title {
-            margin-bottom: 1.4cqh;
-            color: var(--muted, #8190a8);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: 0.82cqw;
-            font-weight: 750;
-            letter-spacing: 0.12em;
+            margin-bottom: 10px;
+            color: var(--muted, #8a8a90);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
           }
 
@@ -394,60 +445,59 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: grid;
             align-items: center;
             min-width: 0;
-            border-radius: 0.6cqw;
-            color: var(--fg, #f8fafc);
-            font-size: 0.94cqw;
+            border-radius: 10px;
+            color: var(--fg, #f2f2f2);
+            font-size: 28px;
+            line-height: 1.2;
           }
 
           .ve-layer-row {
-            grid-template-columns: 1.3cqw minmax(0, 1fr) auto;
-            gap: 0.75cqw;
-            padding: 1.15cqh 0.85cqw;
+            grid-template-columns: 14px minmax(0, 1fr);
+            gap: 12px;
+            padding: 8px 10px;
           }
 
           .ve-layer-row.is-selected {
-            background: color-mix(in srgb, var(--brand, #0d99ff) 14%, transparent);
-            color: var(--brand, #0d99ff);
+            background: color-mix(in srgb, var(--brand, #ff0000) 14%, transparent);
+            color: var(--brand, #ff0000);
           }
 
           .ve-layer-icon {
-            width: 0.85cqw;
+            width: 12px;
             aspect-ratio: 1;
-            border: 0.1cqw solid currentColor;
+            border: 2px solid currentColor;
             transform: rotate(45deg);
           }
 
           .ve-layer-name {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            min-width: 0;
+            overflow-wrap: anywhere;
           }
 
           .ve-layer-kind {
-            color: var(--muted, #8190a8);
-            font-size: 0.72cqw;
-            letter-spacing: 0.04em;
+            display: none;
           }
 
           .ve-property-row {
             grid-template-columns: minmax(0, 1fr) auto;
-            gap: 1cqw;
-            min-height: 4.1cqh;
-            color: var(--muted, #8190a8);
+            gap: 12px;
+            min-height: 44px;
+            color: var(--muted, #8a8a90);
           }
 
           .ve-property-value {
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: 0.86cqw;
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: 28px;
+            font-weight: 700;
           }
 
           .ve-color-swatch {
-            width: 1.2cqw;
+            width: 28px;
             aspect-ratio: 1;
-            border: 0.08cqw solid color-mix(in srgb, var(--fg, #f8fafc) 25%, transparent);
-            border-radius: 0.28cqw;
-            background: var(--brand, #0d99ff);
+            border: 2px solid color-mix(in srgb, var(--fg, #f2f2f2) 25%, transparent);
+            border-radius: 6px;
+            background: var(--brand, #ff0000);
           }
         </style>
 
@@ -466,7 +516,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 <span class="ve-window-dot"></span>
               </div>
               <div class="ve-document">
-                <span class="ve-document-chip">Vector</span>
+                <span class="ve-document-chip">Вектор</span>
                 <span class="ve-document-name"></span>
               </div>
               <div class="ve-top-actions">
@@ -631,34 +681,34 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
               <aside class="ve-inspector">
                 <section class="ve-panel-section">
-                  <div class="ve-panel-title">Layers</div>
+                  <div class="ve-panel-title">Слои</div>
                   <div class="ve-layer-row is-selected">
                     <span class="ve-layer-icon"></span>
                     <span class="ve-layer-name"></span>
-                    <span class="ve-layer-kind">Path</span>
+                    <span class="ve-layer-kind">Контур</span>
                   </div>
                   <div class="ve-layer-row">
                     <span class="ve-layer-icon"></span>
-                    <span>Frame</span>
-                    <span class="ve-layer-kind">Group</span>
+                    <span>Рамка</span>
+                    <span class="ve-layer-kind">Группа</span>
                   </div>
                 </section>
                 <section class="ve-panel-section">
-                  <div class="ve-panel-title">Properties</div>
+                  <div class="ve-panel-title">Свойства</div>
                   <div class="ve-property-row">
-                    <span>Fill</span>
+                    <span>Заливка</span>
                     <span class="ve-property-value">8%</span>
                   </div>
                   <div class="ve-property-row">
-                    <span>Stroke</span>
+                    <span>Обводка</span>
                     <span class="ve-color-swatch"></span>
                   </div>
                   <div class="ve-property-row">
-                    <span>Width</span>
+                    <span>Толщина</span>
                     <span class="ve-property-value">4</span>
                   </div>
                   <div class="ve-property-row">
-                    <span>Nodes</span>
+                    <span>Узлы</span>
                     <span class="ve-property-value">5</span>
                   </div>
                 </section>
@@ -667,6 +717,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("vector-editor-rig-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -691,18 +749,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
             // INVARIANT: exactly one known tool owns the active toolbar state.
             var allowedTools = ["pen", "shape", "type"];
             var tool = allowedTools.indexOf(vars.tool) >= 0 ? vars.tool : "pen";
             // INVARIANT: all label surfaces receive the same bounded string.
-            var rawLabel = vars.pathLabel == null ? "Logo" : String(vars.pathLabel);
+            var rawLabel = vars.pathLabel == null ? "Логотип" : String(vars.pathLabel);
             var trimmedLabel = rawLabel.trim().slice(0, 28);
-            var pathLabel = trimmedLabel.length > 0 ? trimmedLabel : "Logo";
+            var pathLabel = trimmedLabel.length > 0 ? trimmedLabel : "Логотип";
 
             root.setAttribute("data-tool", tool);
             documentName.textContent = pathLabel;
-            canvasLabel.textContent = pathLabel + " path";
+            canvasLabel.textContent = "Контур: " + pathLabel;
             layerName.textContent = pathLabel;
 
             var IN_BASE = 1.2;
@@ -714,7 +773,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var SELECTION_START_BASE = 0.82;
             var HOLD_PULSE_HALF = 0.65;
 
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4.5",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -751,7 +816,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var tl = gsap.timeline({ paused: true });
 
             // IN: chrome settles, then the pen stroke and anchors reveal.
-            tl.to(stage, { opacity: 1, y: 0, duration: STAGE_IN, ease: "power2.out" }, 0);
+            // the end keeps the start's cqh unit: a bare 0 makes GSAP convert 1.8cqh to px by measuring the
+            // container, which reads wrong while the host is hidden before its start
+            tl.to(stage, { opacity: 1, y: "0cqh", duration: STAGE_IN, ease: "power2.out" }, 0);
             tl.to(
               path,
               { strokeDashoffset: 0, duration: PATH_DRAW_DURATION, ease: "none" },
@@ -853,7 +920,7 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `tool` | `pen` | `pen`, `shape`, `type` | Tool highlighted in the editor toolbar. |
-| `pathLabel` | `Logo` | string | Name shown for the active vector path. |
+| `pathLabel` | `Логотип` | string | Name shown for the active vector path. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -862,13 +929,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="vector-editor-rig"
   data-composition-src="compositions/components/vector-editor-rig.html"
-  data-variable-values='{"tool":"pen","pathLabel":"Logo"}'
+  data-variable-values='{"tool":"pen","pathLabel":"Логотип"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `prop` `ui-props` `demonstrate` `vector` `design-tool` `pen-tool` `bezier` `app-chrome`.
+Tagged `prop` `ui-props` `demonstrate` `vector` `design-tool` `pen-tool` `bezier` `app-chrome` `vertical`.
 
 ## Related topics
 

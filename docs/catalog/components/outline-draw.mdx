@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/outline-draw.html"
   title="Outline Draw"
   variables={[{"id":"progress","type":"number","role":"timing","label":"Draw progress","description":"Final percentage of the outline that is drawn.","default":100,"min":0,"max":100,"step":1,"unit":"%"},{"id":"thickness","type":"number","role":"layout","label":"Stroke thickness","description":"Outline stroke in tenths of the host width.","default":6,"min":1,"max":20,"step":1,"unit":"0.1cqw"},{"id":"radius","type":"number","role":"layout","label":"Corner radius","description":"Corner radius in tenths of the host smaller dimension.","default":24,"min":0,"max":80,"step":1,"unit":"0.1cqmin"}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":173}}
-  attribution={{"path":"registry/components/outline-draw","tags":["motion-primitive","effects","outline","border","mask","proof"]}}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":187}}
+  attribution={{"path":"registry/components/outline-draw","tags":["motion-primitive","effects","outline","border","mask","proof","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/outline-draw/outline-draw.html"
 >
@@ -117,14 +117,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border-radius: calc(var(--od-radius) * 0.1cqmin);
             background: conic-gradient(
               from -90deg,
-              var(--accent, #38bdf8) 0deg calc(var(--od-progress) * 3.6deg),
+              var(--accent, #ff0000) 0deg calc(var(--od-progress) * 3.6deg),
               transparent calc(var(--od-progress) * 3.6deg + var(--od-seam-overlap)) 360deg
             );
             background-clip: border-box;
             background-origin: border-box;
             mask:
-              linear-gradient(var(--fg, #f8fafc) 0 0) padding-box,
-              linear-gradient(var(--fg, #f8fafc) 0 0) border-box;
+              linear-gradient(var(--fg, #f2f2f2) 0 0) padding-box,
+              linear-gradient(var(--fg, #f2f2f2) 0 0) border-box;
             mask-composite: exclude;
             will-change: opacity;
           }
@@ -143,6 +143,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <div class="od-outline" data-layout-ignore aria-hidden="true"></div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("outline-draw-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -175,7 +183,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // HOLD is the sole elastic phase. Never use timeScale.
             var IN_BASE = 0.8;
             var OUT_BASE = 0.4;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var envelope = IN_BASE + OUT_BASE;
             var scale = duration < envelope ? duration / envelope : 1;
             var IN = IN_BASE * scale;
@@ -247,7 +261,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `effects` `outline` `border` `mask` `proof`.
+Tagged `motion-primitive` `effects` `outline` `border` `mask` `proof` `vertical`.
 
 ## Related topics
 

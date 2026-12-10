@@ -1,0 +1,311 @@
+---
+title: "Hook Plate"
+description: "Opening hook of a vertical reel: the speaker's first phrase in upper case, one size for every hook (6% of the frame height), one line within the readable width or two at a whole word, centred on a black rounded plate with equal padding on all sides, under the opening circle (a tall plate rises onto its lower edge); on screen from the first frame. Text, cues and exit are variables; mount over the whole frame."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Hook Plate</h1>
+  <p>Opening hook of a vertical reel: the speaker's first phrase in upper case, one size for every hook (6% of the frame height), one line within the readable width or two at a whole word, centred on a black rounded plate with equal padding on all sides, under the opening circle (a tall plate rises onto its lower edge); on screen from the first frame. Text, cues and exit are variables; mount over the whole frame.</p>
+</div>
+
+<CatalogDetail
+  compositionId="hook-plate"
+  compositionSrc="compositions/components/hook-plate.html"
+  title="Hook Plate"
+  variables={[]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":225}}
+  attribution={{"path":"registry/components/hook-plate","tags":["hook","title","headline","plate","typography","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/hook-plate.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/hook-plate.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/hook-plate/hook-plate.html"
+>
+
+<CatalogSlot slot="code">
+
+```html hook-plate.html
+<!doctype html>
+<!--
+  hook-plate: the opening hook headline of a vertical reel, one or two lines on a black plate.
+
+  The hook is the beginning of the speaker's first phrase, word for word, upper case, one size
+  for every hook: 6% of the frame height (115 px of 1920; motion.md: titles 4-9%, one or two
+  lines). One line when it fits the readable width (72.2% of the box: 780 px of 1080), else a
+  second line at a whole word, on the same plate with the same padding. The size never steps
+  down (types/vertical.md: cut words, never shrink): text too long for two lines fails the
+  build with an error that names how many of its first words fit. End the hook there and
+  start the captions with the next word. The plate is centred in the caption band
+  (y 71.9%-80.2%: 1380-1540 px); a taller plate keeps its bottom on 1540 and rises over the
+  lower edge of the opening circle, never above y 65.8% (1264 px), so it can cover the beard
+  but not the face. The letters sit dead centre in the plate with equal padding on all four
+  sides (text-box trim to cap height and baseline, one padding value). On screen from 0 s by
+  default: the first frame is the thumbnail.
+
+  Usage: mount it over the whole frame from 0 s and let it leave when its last word ends; the
+  captions take the band from the next word:
+    <div id="hook" class="clip" data-composition-id="hook-plate"
+      data-composition-src="compositions/components/hook-plate.html"
+      data-variable-values='{"text":"<the hook>","cues":"0,<end of its last word>","exit":"fade"}'
+      data-start="0" data-duration="<end of its last word + 0.1>" data-track-index="<a free track>"></div>
+
+  Variables:
+    - text (string): the hook line.
+    - cues (string): "in,out" seconds from mount start. in: the plate pops in (empty: on screen from 0);
+      out: the plate leaves, used only with exit fade.
+    - exit (none | fade): none holds the plate to the end of the mount.
+
+  Mount contract: the runtime clones only this template. #root fills the host box (mount it
+  over the whole 1080 x 1920 frame), has no data-width or data-height, and registers one
+  paused timeline under the hook-plate key. Fonts come from the project's assets/fonts.
+-->
+<html
+  lang="ru"
+  data-composition-id="hook-plate"
+  data-composition-duration="30"
+  data-composition-variables='[
+    { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The hook: the beginning of the first phrase of the recording, word for word. Upper case on screen, one size for every hook (6% of the frame height, 115 px of 1920); one line when it fits 780, else a second line at a whole word, on the same plate. Text too long for two lines fails with an error naming how many of its first words fit.", "default": "Монтаж с ИИ" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the plate pops in (empty: on screen from 0 s, the thumbnail frame), 2 the plate leaves (only with exit fade).", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the plate to the end of the mount; fade takes it out at cue 2 (or 0.3 s before the mount ends).", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hook Plate</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="hook-plate" data-duration="30" data-fps="30">
+        <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            pointer-events: none;
+          }
+          .hp-clip {
+            position: absolute;
+            inset: 0;
+          }
+          .hp-plate {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            width: fit-content;
+            top: 72.1354cqh;
+            background: var(--plate, #000);
+            border-radius: 2.5926cqw;
+            color: var(--fg, #f2f2f2);
+            font-family: "Bebas Neue", sans-serif;
+            font-weight: 700;
+            font-size: 6cqh;
+            line-height: 1.08;
+            text-transform: uppercase;
+            text-align: center;
+            white-space: nowrap;
+            text-box: trim-both cap alphabetic;
+            padding: 0.3em;
+            opacity: 0;
+          }
+        </style>
+
+        <div
+          id="hook-plate-clip"
+          class="hp-clip clip"
+          data-start="0"
+          data-duration="30"
+          data-track-index="0"
+          data-layout-allow-caption-zone
+        >
+          <div class="hp-plate" id="hp-plate">Монтаж с ИИ</div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            var root = document.getElementById("root");
+            var plate = document.getElementById("hp-plate");
+            var V =
+              window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+                ? window.__hyperframes.getVariables()
+                : {};
+            var text = typeof V.text === "string" && V.text.trim() ? V.text.trim() : "Монтаж с ИИ";
+            plate.textContent = text;
+
+            var cues = String(V.cues || "")
+              .split(",")
+              .map(function (v) {
+                return parseFloat(v);
+              });
+            var tIn = isFinite(cues[0]) && cues[0] > 0 ? cues[0] : 0;
+            var exit = V.exit === "fade" ? "fade" : "none";
+
+            var tl = gsap.timeline({ paused: true });
+            if (tIn > 0)
+              tl.fromTo(
+                plate,
+                { opacity: 0, scale: 0.92 },
+                { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(1.7)" },
+                tIn,
+              );
+            else tl.set(plate, { opacity: 1 }, 0);
+            if (exit === "fade") {
+              var tOut = isFinite(cues[1]) && cues[1] > tIn ? cues[1] : 29.7;
+              tl.to(plate, { opacity: 0, duration: 0.12, ease: "power2.in" }, tOut - 0.12);
+              tl.set(plate, { opacity: 0, visibility: "hidden" }, tOut);
+            }
+            tl.set({}, {}, 30);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["hook-plate"] = tl;
+
+            // One size for every hook: 6% of the frame height (115 px of 1920), the largest at which
+            // two lines still keep the plate below y 1264; titles 4-9%, one or two lines
+            // (motion.md:23). One line if it fits 780 with the plate padding; else two lines split at
+            // a whole word, the most even split first. The size never steps down
+            // (types/vertical.md:18): text that fits neither way rejects buildReady with an error
+            // naming how many of its first words fit, so check, snapshot and render stop on it.
+            // Measured after the font loads; render waits on buildReady.
+            function fit() {
+              var H = root.clientHeight;
+              var fs = Math.round(H * 0.06);
+              var maxW = root.clientWidth * 0.72222;
+              var maxH = H * (0.80208 - 0.65833);
+              function set(lines) {
+                plate.textContent = "";
+                lines.forEach(function (l, i) {
+                  if (i) plate.appendChild(document.createElement("br"));
+                  plate.appendChild(document.createTextNode(l));
+                });
+                plate.style.fontSize = fs + "px";
+              }
+              function fits(lines) {
+                var wide = lines.every(function (l) {
+                  return window.__hyperframes.fitTextFontSize(l.toUpperCase(), {
+                    fontFamily: "Bebas Neue",
+                    fontWeight: 700,
+                    maxWidth: maxW - 0.6 * fs,
+                    baseFontSize: fs,
+                    minFontSize: fs,
+                  }).fits;
+                });
+                if (!wide) return false;
+                set(lines);
+                return plate.offsetHeight <= maxH;
+              }
+              // one line, else the most even two-line split at a whole word; null when neither fits
+              function layout(words) {
+                var splits = [];
+                for (var k = 1; k < words.length; k++)
+                  splits.push([words.slice(0, k).join(" "), words.slice(k).join(" ")]);
+                // a one-letter word (с, в, и, к, у, о, а, я) never hangs at the end of the first line
+                splits = splits.filter(function (l) {
+                  return !/(^|\s)\S$/.test(l[0]);
+                });
+                splits.sort(function (a, b) {
+                  return Math.abs(a[0].length - a[1].length) - Math.abs(b[0].length - b[1].length);
+                });
+                var choices = [[words.join(" ")]].concat(splits);
+                for (var i = 0; i < choices.length; i++) if (fits(choices[i])) return choices[i];
+                return null;
+              }
+              var words = text.split(/\s+/);
+              var lines = layout(words);
+              if (!lines) {
+                var n = words.length - 1;
+                while (n > 0 && !layout(words.slice(0, n))) n--;
+                throw new Error(
+                  "hook-plate: the hook does not fit two lines at " +
+                    fs +
+                    " px. " +
+                    (n > 0
+                      ? "Its first " +
+                        n +
+                        " words fit: '" +
+                        words.slice(0, n).join(" ") +
+                        "'. End the hook there and start the captions with the next word"
+                      : "Even its first word does not fit: use a shorter hook"),
+                );
+              }
+              set(lines);
+              // centred in the caption band 1380-1540; taller – bottom on 1540, rising over the circle
+              var h = plate.offsetHeight;
+              plate.style.top = Math.min(H * 0.76042 - h / 2, H * 0.80208 - h) + "px";
+            }
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["hook-plate"] = document.fonts
+              .load('700 100px "Bebas Neue"', text)
+              .then(fit);
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add hook-plate" item="hook-plate" />
+
+That writes one file: `compositions/components/hook-plate.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Paste it into your composition
+
+Open `compositions/components/hook-plate.html` and copy what is inside into your own composition.
+
+A component has no size or duration of its own. It takes both from the composition
+you paste it into.
+
+## Variables
+
+Every one of these has a default, so the piece works untouched. Set the ones you
+want to change on the element:
+
+| Variable | Default | Accepts | What it does |
+| --- | --- | --- | --- |
+| `text` | `Монтаж с ИИ` | string | The hook: the beginning of the recording's first phrase, word for word. Upper case on screen, one size for every hook (6% of the frame height, 115 px of 1920); one line when it fits 780, else a second line at a whole word, on the same plate. Text too long for two lines fails with an error naming how many of its first words fit. |
+| `cues` | `` | string | Comma-separated seconds from mount start: 1 the plate pops in (empty: on screen from 0 s, the thumbnail frame), 2 the plate leaves (only with exit fade). |
+| `exit` | `none` | `none`, `fade` | none holds the plate to the end of the mount; fade takes it out at cue 2 (or 0.3 s before the mount ends). |
+
+Set them with `data-variable-values` on the element that mounts it. These are the
+defaults, so this behaves exactly like the preview above until you change one:
+
+```html wrap
+<div
+  data-composition-id="hook-plate"
+  data-composition-src="compositions/components/hook-plate.html"
+  data-variable-values='{"text":"Монтаж с ИИ","cues":"","exit":"none"}'
+></div>
+```
+
+{/* hf:generated-footer */}
+
+Tagged `hook` `title` `headline` `plate` `typography` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

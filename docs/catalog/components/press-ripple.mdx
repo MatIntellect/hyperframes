@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="press-ripple"
   compositionSrc="compositions/components/press-ripple.html"
   title="Press Ripple"
-  variables={[{"id":"label","type":"string","role":"content","label":"Label","description":"Text inside the default pill target.","default":"Get started"},{"id":"done_label","type":"string","role":"content","label":"Done label","description":"Text beside the check once the default pill is pressed.","default":"Saved"},{"id":"target_x","type":"number","role":"layout","label":"Target X","description":"Zone center, percent of host width.","default":50,"min":8,"max":92,"step":1,"unit":"%"},{"id":"target_y","type":"number","role":"layout","label":"Target Y","description":"Zone center, percent of host height.","default":50,"min":8,"max":92,"step":1,"unit":"%"},{"id":"press_at","type":"number","role":"timing","label":"Press at","description":"Seconds from mount start when the press begins.","default":0.9,"min":0.9,"max":10,"step":0.1,"unit":"s"},{"id":"cursor","type":"enum","role":"style","label":"Cursor","description":"Pointer tone.","default":"light","options":[{"value":"light","label":"Light"},{"value":"dark","label":"Dark"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Contract color for the click rings and the confirmation check.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"How the frame leaves. None holds the pressed state.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Fade up"}]}]}
-  meta={{"category":"Cursors","badge":"Stable","codeLines":434}}
-  attribution={{"path":"registry/components/press-ripple","tags":["cursor","motion-primitive","product-demo","press","ripple","payoff"]}}
+  variables={[{"id":"label","type":"string","role":"content","label":"Label","description":"Text inside the default pill target.","default":"Начать","maxLength":16},{"id":"done_label","type":"string","role":"content","label":"Done label","description":"Text beside the check once the default pill is pressed.","default":"Сохранено","maxLength":16},{"id":"target_x","type":"number","role":"layout","label":"Target X","description":"Zone center, percent of host width.","default":50,"min":8,"max":92,"step":1,"unit":"%"},{"id":"target_y","type":"number","role":"layout","label":"Target Y","description":"Zone center, percent of host height.","default":50,"min":8,"max":92,"step":1,"unit":"%"},{"id":"press_at","type":"number","role":"timing","label":"Press at","description":"Seconds from mount start when the press begins.","default":0.9,"min":0.9,"max":10,"step":0.1,"unit":"s"},{"id":"cursor","type":"enum","role":"style","label":"Cursor","description":"Pointer tone.","default":"light","options":[{"value":"light","label":"Light"},{"value":"dark","label":"Dark"}]},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"How the frame leaves. None holds the pressed state.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Fade up"}]}]}
+  meta={{"category":"Cursors","badge":"Stable","codeLines":480}}
+  attribution={{"path":"registry/components/press-ripple","tags":["cursor","motion-primitive","product-demo","press","ripple","payoff","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/press-ripple/press-ripple.html"
 >
@@ -50,7 +50,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     target_x, target_y: zone center as a percent of the host box
     press_at: seconds from mount start when the compression begins
     cursor: light or dark pointer
-    accent: green, blue, or violet ink (click rings + confirmation check)
+    ink (click rings + confirmation check): --brand of the reel palette
     exit: none, fade, or up (default none; holds end films)
 
   Envelope (elastic HOLD, never time-scaled):
@@ -70,14 +70,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="press-ripple"
   data-composition-duration="2.4"
   data-composition-variables='[
-    { "id": "label", "type": "string", "role": "content", "label": "Label", "description": "Text inside the default pill target.", "default": "Get started" },
-    { "id": "done_label", "type": "string", "role": "content", "label": "Done label", "description": "Text beside the check once the default pill is pressed.", "default": "Saved" },
-    { "id": "target_x", "type": "number", "role": "layout", "label": "Target X", "description": "Zone center, percent of host width.", "default": 50, "min": 8, "max": 92, "step": 1, "unit": "%" },
-    { "id": "target_y", "type": "number", "role": "layout", "label": "Target Y", "description": "Zone center, percent of host height.", "default": 50, "min": 8, "max": 92, "step": 1, "unit": "%" },
-    { "id": "press_at", "type": "number", "role": "timing", "label": "Press at", "description": "Seconds from mount start when the press begins.", "default": 0.9, "min": 0.9, "max": 10, "step": 0.1, "unit": "s" },
-    { "id": "cursor", "type": "enum", "role": "style", "label": "Cursor", "description": "Pointer tone.", "default": "light", "options": [{ "value": "light", "label": "Light" }, { "value": "dark", "label": "Dark" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Contract color for the click rings and the confirmation check.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "How the frame leaves. None holds the pressed state.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Fade up" }] }
+    {"id": "label", "type": "string", "role": "content", "label": "Label", "description": "Text inside the default pill target.", "default": "Начать", "maxLength": 16},
+    {"id": "done_label", "type": "string", "role": "content", "label": "Done label", "description": "Text beside the check once the default pill is pressed.", "default": "Сохранено", "maxLength": 16},
+    {"id": "target_x", "type": "number", "role": "layout", "label": "Target X", "description": "Zone center, percent of host width.", "default": 50, "min": 8, "max": 92, "step": 1, "unit": "%"},
+    {"id": "target_y", "type": "number", "role": "layout", "label": "Target Y", "description": "Zone center, percent of host height.", "default": 50, "min": 8, "max": 92, "step": 1, "unit": "%"},
+    {"id": "press_at", "type": "number", "role": "timing", "label": "Press at", "description": "Seconds from mount start when the press begins.", "default": 0.9, "min": 0.9, "max": 10, "step": 0.1, "unit": "s"},
+    {"id": "cursor", "type": "enum", "role": "style", "label": "Cursor", "description": "Pointer tone.", "default": "light", "options": [{"value": "light", "label": "Light"}, {"value": "dark", "label": "Dark"}]},
+    {"id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "How the frame leaves. None holds the pressed state.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Fade up"}]}
   ]'
 >
   <head>
@@ -88,6 +87,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="press-ripple" data-duration="2.4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -100,8 +131,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -109,7 +140,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: absolute;
             inset: 0;
             overflow: hidden;
-            background: var(--bg, #0b0c0e);
+            background: var(--bg, #0c1014);
           }
 
           .pr-stage {
@@ -137,7 +168,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .pr-ring {
             fill: none;
-            stroke: var(--pr-accent, #71f5a7);
+            stroke: var(--pr-accent, var(--brand, #ff0000));
             opacity: 0;
           }
 
@@ -149,15 +180,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .pr-pill {
             position: relative;
-            display: inline-flex;
+            display: inline-grid; /* label and done share one cell: the pill fits the wider */
             align-items: center;
+            justify-items: center;
             padding: var(--space-2, 2.6cqmin) calc(var(--space-2, 2.6cqmin) * 2.1);
-            border: 0.22cqmin solid var(--border, #343a46);
+            border: 0.22cqmin solid var(--border, #2e2e32);
             border-radius: 999px;
-            background: var(--surface, #14171c);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
-            font-size: 4.6cqmin;
+            background: var(--surface, #18181a);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, 4.6cqmin);
             font-weight: 600;
             line-height: 1;
             letter-spacing: -0.015em;
@@ -168,11 +200,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
              state is layered over it and cross-fades in. */
           .pr-label {
             display: inline-block;
+            grid-area: 1 / 1;
           }
 
           .pr-done {
-            position: absolute;
-            inset: 0;
+            grid-area: 1 / 1;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -184,7 +216,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             width: 0.9em;
             height: 0.9em;
             fill: none;
-            stroke: var(--pr-accent, #71f5a7);
+            stroke: var(--pr-accent, var(--brand, #ff0000));
             stroke-width: 3;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -246,6 +278,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("press-ripple-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -276,17 +316,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               return value == null ? fallback : String(value).trim().replace(/\s+/g, " ");
             }
 
-            var labelText = text(vars.label, "Get started");
-            var doneText = text(vars.done_label, "Saved");
+            var labelText = text(vars.label, "Начать");
+            var doneText = text(vars.done_label, "Сохранено");
             var targetX = num(vars.target_x, 50, 8, 92);
             var targetY = num(vars.target_y, 50, 8, 92);
             var cursorTone = vars.cursor === "dark" ? "dark" : "light";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
             var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
+              green: "var(--brand, #ff0000)",
+              blue: "var(--brand, #ff0000)",
+              violet: "var(--accent-2, #ff0000)",
             };
             var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
               ? vars.accent
@@ -302,7 +342,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               computedAccent === "blue" ||
               computedAccent === "violet"
             ) {
-              accentColors.blue = "#61a8ff";
+              accentColors.blue = "#ff0000"; // brand accent literal (frame.md)
             }
 
             label.textContent = labelText;
@@ -318,7 +358,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               cursorPath.setAttribute("stroke", "#141414");
             }
 
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "2.4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "2.4",
+              ),
+            );
             var OUT = exit === "none" ? 0 : 0.45;
             // Press to cursor gone; keep it inside D, then the OUT window after it.
             var TAIL = 0.8;
@@ -344,7 +390,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             }
 
             // Sizes are authored at 1920 wide and scale with the stage.
-            var u = stageW / 1920;
+            var u = Math.min(stageW, root.clientHeight || stageW) / 780;
             var ARROW = 64 * u;
             cursor.style.width = cursor.style.height = ARROW + "px";
             cursor.style.left = (-5 / 24) * ARROW + "px";
@@ -355,7 +401,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               rings[i].setAttribute("cx", xAt(landX));
               rings[i].setAttribute("cy", yAt(landY));
               rings[i].setAttribute("r", 16 * u);
-              rings[i].setAttribute("stroke-width", 2 * u);
+              rings[i].setAttribute("stroke-width", 3 * u);
             }
 
             var tl = gsap.timeline({ paused: true });
@@ -491,13 +537,12 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `label` | `Get started` | string | Text inside the default pill target. |
-| `done_label` | `Saved` | string | Text beside the check once the default pill is pressed. |
+| `label` | `Начать` | string | Text inside the default pill target. |
+| `done_label` | `Сохранено` | string | Text beside the check once the default pill is pressed. |
 | `target_x` | `50` | 8% to 92%, step 1% | Zone center, percent of host width. |
 | `target_y` | `50` | 8% to 92%, step 1% | Zone center, percent of host height. |
 | `press_at` | `0.9` | 0.9s to 10s, step 0.1s | Seconds from mount start when the press begins. |
 | `cursor` | `light` | `light`, `dark` | Pointer tone. |
-| `accent` | `green` | `green`, `blue`, `violet` | Contract color for the click rings and the confirmation check. |
 | `exit` | `none` | `none`, `fade`, `up` | How the frame leaves. None holds the pressed state. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -507,13 +552,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="press-ripple"
   data-composition-src="compositions/components/press-ripple.html"
-  data-variable-values='{"label":"Get started","done_label":"Saved","target_x":50,"target_y":50,"press_at":0.9,"cursor":"light","accent":"green","exit":"none"}'
+  data-variable-values='{"label":"Начать","done_label":"Сохранено","target_x":50,"target_y":50,"press_at":0.9,"cursor":"light","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `cursor` `motion-primitive` `product-demo` `press` `ripple` `payoff`.
+Tagged `cursor` `motion-primitive` `product-demo` `press` `ripple` `payoff` `vertical`.
 
 ## Related topics
 

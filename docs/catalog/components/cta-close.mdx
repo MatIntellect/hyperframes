@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="cta-close"
   compositionSrc="compositions/components/cta-close.html"
   title="CTA Close"
-  variables={[{"id":"action_line","type":"string","role":"content","label":"Action line","description":"Two to four word action that closes the film.","default":"Make it happen"},{"id":"button_label","type":"string","role":"content","label":"Button label","description":"Text displayed inside the single CTA capsule.","default":"Start now"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Contract color used by the CTA capsule.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the lockup holds until the frame cuts (this primitive closes films).","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":264}}
-  attribution={{"path":"registry/components/cta-close","tags":["motion-primitive","ui-props","cta","end-card","close","ask"]}}
+  variables={[{"id":"action_line","type":"string","role":"content","label":"Action line","description":"Two to four word action that closes the film.","default":"Сделайте первый шаг","maxLength":48},{"id":"button_label","type":"string","role":"content","label":"Button label","description":"Text displayed inside the single CTA capsule.","default":"Записаться","maxLength":16},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the lockup holds until the frame cuts (this primitive closes films).","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":306}}
+  attribution={{"path":"registry/components/cta-close","tags":["motion-primitive","ui-props","cta","end-card","close","ask","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/cta-close/cta-close.html"
 >
@@ -40,7 +40,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Variables:
     action_line: two to four word closing action
     button_label: capsule label
-    accent: green, blue, or violet capsule color
     exit: none, fade, or up (default none; this primitive closes films)
 
   Envelope:
@@ -59,10 +58,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="cta-close"
   data-composition-duration="3.5"
   data-composition-variables='[
-    { "id": "action_line", "type": "string", "role": "content", "label": "Action line", "description": "Two to four word action that closes the film.", "default": "Make it happen" },
-    { "id": "button_label", "type": "string", "role": "content", "label": "Button label", "description": "Text displayed inside the single CTA capsule.", "default": "Start now" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Contract color used by the CTA capsule.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the lockup holds until the frame cuts (this primitive closes films).", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "action_line", "type": "string", "role": "content", "label": "Action line", "description": "Two to four word action that closes the film.", "default": "Сделайте первый шаг", "maxLength": 48},
+    {"id": "button_label", "type": "string", "role": "content", "label": "Button label", "description": "Text displayed inside the single CTA capsule.", "default": "Записаться", "maxLength": 16},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the lockup holds until the frame cuts (this primitive closes films).", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -73,6 +71,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="cta-close" data-duration="3.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -85,8 +115,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -96,7 +126,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: grid;
             place-items: center;
             overflow: hidden;
-            background: var(--bg, #0b0c0e);
+            background: var(--bg, #0c1014);
           }
 
           .cc-lockup {
@@ -110,13 +140,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .cc-action {
             margin: 0;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             font-size: var(--cc-action-size, min(10.4cqw, 30cqh));
             font-weight: 600;
             line-height: 1.02;
             letter-spacing: -0.035em;
-            white-space: nowrap;
+            /* A long line wraps by words once the fit would drop below the
+               display floor, instead of shrinking into small print. */
+            text-wrap: balance;
           }
 
           .cc-w {
@@ -131,13 +163,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border: 0;
             border-radius: 999px;
             background: var(--cc-accent);
-            color: var(--bg, #0b0c0e);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            /* Light text on brand red, as on every brand plate in the base. */
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             font-size: var(--cc-button-size, min(3.4cqw, 6cqh));
             font-weight: 600;
-            line-height: 1;
+            line-height: 1.15;
             letter-spacing: -0.01em;
-            white-space: nowrap;
+            max-width: 88cqw;
+            text-wrap: balance;
             transform-origin: 50% 50%;
             will-change: transform, opacity;
           }
@@ -156,6 +190,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("cta-close-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -172,20 +214,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             var actionText =
               vars.action_line == null
-                ? "Make it happen"
+                ? "Сделайте первый шаг"
                 : String(vars.action_line).trim().replace(/\s+/g, " ");
             var buttonText =
               vars.button_label == null
-                ? "Start now"
+                ? "Записаться"
                 : String(vars.button_label).trim().replace(/\s+/g, " ");
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
             // The line lands per word: one span per word, natural spaces kept
@@ -202,7 +236,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             });
             var wordEls = actionLine.querySelectorAll(".cc-w");
             button.textContent = buttonText;
-            root.style.setProperty("--cc-accent", accentColors[accent]);
+            // One palette: the capsule rides the reel's brand red.
+            root.style.setProperty("--cc-accent", "var(--brand, #ff0000)");
 
             // Character-count fitting is deterministic before the template is
             // laid out. The 0.47em advance estimate lands common display faces
@@ -210,7 +245,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // height instead so two-word closes stay monumental without
             // touching the edges.
             var actionCharacters = Math.max(1, Array.from(actionText).length);
-            var actionSize = Math.min(24, 76 / (actionCharacters * 0.47));
+            // Floor 9cqw (70 px in a 780 field): below it the line wraps instead.
+            var actionSize = Math.max(9, Math.min(24, 76 / (actionCharacters * 0.47)));
             var buttonCharacters = Math.max(1, Array.from(buttonText).length);
             var buttonSize = Math.min(3.5, 50 / (buttonCharacters * 0.5));
             root.style.setProperty(
@@ -219,12 +255,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             );
             root.style.setProperty(
               "--cc-button-size",
-              "min(" + buttonSize.toFixed(3) + "cqw, 6cqh)",
+              "max(28px, min(" + buttonSize.toFixed(3) + "cqw, 6cqh))",
             );
 
             var IN_BASE = 1.32;
             var OUT_BASE = exit === "none" ? 0 : 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3.5",
+              ),
+            );
             var envelopeScale = Math.min(1, duration / (IN_BASE + OUT_BASE));
             var WORDS_AT = 0.06 * envelopeScale;
             var WORD_DURATION = 0.62 * envelopeScale;
@@ -321,9 +363,8 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `action_line` | `Make it happen` | string | Two to four word action that closes the film. |
-| `button_label` | `Start now` | string | Text displayed inside the single CTA capsule. |
-| `accent` | `green` | `green`, `blue`, `violet` | Contract color used by the CTA capsule. |
+| `action_line` | `Сделайте первый шаг` | string | Two to four word action that closes the film. |
+| `button_label` | `Записаться` | string | Text displayed inside the single CTA capsule. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the lockup holds until the frame cuts (this primitive closes films). |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -333,13 +374,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="cta-close"
   data-composition-src="compositions/components/cta-close.html"
-  data-variable-values='{"action_line":"Make it happen","button_label":"Start now","accent":"green","exit":"none"}'
+  data-variable-values='{"action_line":"Сделайте первый шаг","button_label":"Записаться","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `ui-props` `cta` `end-card` `close` `ask`.
+Tagged `motion-primitive` `ui-props` `cta` `end-card` `close` `ask` `vertical`.
 
 ## Related topics
 

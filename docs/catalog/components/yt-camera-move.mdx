@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/yt-camera-move.html"
   title="Camera Punch-In"
   variables={[]}
-  meta={{"category":"Camera","badge":"Stable","codeLines":175}}
-  attribution={{"path":"registry/components/yt-camera-move","tags":["camera","zoom","effect","creator"]}}
+  meta={{"category":"Camera","badge":"Stable","codeLines":244}}
+  attribution={{"path":"registry/components/yt-camera-move","tags":["camera","zoom","effect","creator","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/yt-camera-move/yt-camera-move.html"
 >
@@ -33,6 +33,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <meta charset="utf-8" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
       *,
       *::before,
       *::after {
@@ -72,12 +104,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           rgba(0, 0, 0, 0.85) 92%
         );
       }
-      /* ---- self-preview stand-in "footage" (not part of the snippet) ---- */
+      /* The scene fills the host box; the moving layer carries the host's own
+         shot (slot, see the script) or a neutral stand-in with a grid. */
+      #yt-cm-root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
       #yt-cm-stage {
         position: absolute;
         inset: 0;
         overflow: hidden;
-        background: linear-gradient(135deg, #35c8d9 0%, #2a7fff 55%, #7d5cff 100%);
+        background: radial-gradient(
+          circle at 50% 42%,
+          var(--surface, #18181a),
+          var(--bg, #0c1014) 75%
+        );
       }
       /* Grid is the only cue that reveals the camera move on a flat gradient
          plate; at 0.14/2px the zoom and slide were nearly imperceptible. */
@@ -85,44 +127,43 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         position: absolute;
         inset: -60px;
         background:
-          repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.3) 0 3px, transparent 3px 120px),
-          repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 3px, transparent 3px 120px);
-      }
-      #yt-cm-stage .yt-cm-label {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "Inter", ui-sans-serif, sans-serif;
-        font-weight: 700;
-        font-size: 120px;
-        letter-spacing: -0.02em;
-        color: rgba(255, 255, 255, 0.92);
+          repeating-linear-gradient(
+            0deg,
+            color-mix(in srgb, var(--fg, #f2f2f2) 14%, transparent) 0 3px,
+            transparent 3px 120px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--fg, #f2f2f2) 14%, transparent) 0 3px,
+            transparent 3px 120px
+          );
       }
     </style>
   </head>
   <body>
-    <!-- Self-preview wrapper. WIRING: copy the .yt-cm-defocus CSS (if you want
-         the edge blur), add <div class="yt-cm-defocus" id="yt-my-defocus"></div>
-         as a sibling ABOVE your moving layer, and copy the helpers into your
-         host script. Then drive any wrapper:
+    <!-- Two ways in.
+         WHOLE: mount this file on a host box (its style gives place and size).
+         It moves the host's own shot: punch-in (zoom +11%, slide up, slight
+         tilt/pan) with an edge-defocus pulse at 0.4 s, back to rest 1.5 s
+         before the clip ends (never before 1.8 s). Put the shot in an inert
+         template anywhere in the HOST page, no edit of this file; any HTML,
+         give its root position:absolute;inset:0 to fill the box:
+           <template data-slot="yt-camera-move-shot">
+             <div style="position:absolute;inset:0;background:#123">...</div>
+           </template>
+         Without the template a grid stand-in moves (preview only).
+         WIRING (your own element, your own timing): copy the .yt-cm-defocus
+         CSS (if you want the edge blur), add <div class="yt-cm-defocus"
+         id="yt-my-defocus"></div> as a sibling ABOVE your moving layer, and
+         copy the helpers into your host script. Then drive any wrapper:
 
            ytCameraMove(tl, "#video-wrap", 5.0, { zoom: 0.11, slideY: -24 });
            ytDefocusPulse(tl, "#yt-my-defocus", 5.0, 1.2);
            ytCameraReset(tl, "#video-wrap", 9.0);
     -->
-    <div
-      id="yt-cm-root"
-      data-composition-id="yt-camera-move"
-      data-start="0"
-      data-duration="4"
-      data-width="1920"
-      data-height="1080"
-    >
+    <div id="yt-cm-root" data-composition-id="yt-camera-move" data-start="0" data-duration="4">
       <div id="yt-cm-stage">
         <div class="yt-cm-grid" data-layout-allow-overflow></div>
-        <div class="yt-cm-label">FOOTAGE</div>
       </div>
       <div class="yt-cm-defocus" id="yt-cm-defocus"></div>
       <div
@@ -134,6 +175,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
       ></div>
     </div>
+    <script>
+      /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+      (function () {
+        var c = document.getElementById("yt-cm-drv");
+        var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+        if (h) c.dataset.duration = h.dataset.duration;
+      })();
+    </script>
     <script>
       (function () {
         window.__timelines = window.__timelines || {};
@@ -191,12 +240,32 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
         // Self-preview timeline (not part of the snippet you copy):
         // punch in with a slight tilt, hold, return.
+        // Host slot: the shot lives in an inert template at HOST DOCUMENT level
+        // (particle-image-reveal.mdx:45/238); without one the grid stand-in moves.
+        var stage = document.getElementById("yt-cm-stage");
+        var hostDoc = stage.ownerDocument;
+        var shotTpl = hostDoc.querySelector('template[data-slot="yt-camera-move-shot"]');
+        if (shotTpl) {
+          var shot = document.createElement("div");
+          shot.style.cssText = "position:absolute;inset:0";
+          shot.appendChild(hostDoc.importNode(shotTpl.content, true));
+          stage.replaceChildren(shot);
+        }
+        // Timing follows the host clip (the driver clip carries its length).
+        var drv = document.getElementById("yt-cm-drv");
+        var D =
+          parseFloat(
+            drv &&
+              ((drv.parentElement && drv.parentElement.closest("[data-duration]")) || drv).dataset
+                .duration,
+          ) || 4;
+        var back = Math.max(1.8, D - 1.5);
         var tl = gsap.timeline({ paused: true });
         window.ytCameraMove(tl, "#yt-cm-stage", 0.4, { zoom: 0.11, slideY: -26, tilt: 3, pan: -2 });
         window.ytDefocusPulse(tl, "#yt-cm-defocus", 0.4, 1.2);
-        window.ytCameraReset(tl, "#yt-cm-stage", 2.5);
-        window.ytDefocusPulse(tl, "#yt-cm-defocus", 2.5, 1.2);
-        tl.set("#yt-cm-root", { visibility: "hidden" }, 3.98);
+        window.ytCameraReset(tl, "#yt-cm-stage", back);
+        window.ytDefocusPulse(tl, "#yt-cm-defocus", back, 1.2);
+        tl.set("#yt-cm-root", { visibility: "hidden" }, D - 0.02);
         window.__timelines["yt-camera-move"] = tl;
       })();
     </script>
@@ -227,7 +296,7 @@ you paste it into.
 
 {/* hf:generated-footer */}
 
-Tagged `camera` `zoom` `effect` `creator`.
+Tagged `camera` `zoom` `effect` `creator` `vertical`.
 
 ## Related topics
 

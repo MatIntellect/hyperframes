@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="whiteboard-ink"
   compositionSrc="compositions/components/whiteboard-ink.html"
   title="Whiteboard Ink"
-  variables={[{"id":"sketch","type":"enum","role":"content","label":"Sketch","description":"Authored preset sketch to draw. Ignored when the strokes slot holds custom paths.","default":"bulb","options":[{"value":"bulb","label":"Bulb"},{"value":"flow","label":"Flow"},{"value":"rocket","label":"Rocket"}]},{"id":"caption","type":"string","role":"content","label":"Caption","description":"Short line shown after the sketch completes.","default":"Draw the idea"},{"id":"pen","type":"enum","role":"style","label":"Pen","description":"Show or hide the pen nib actor.","default":"show","options":[{"value":"show","label":"Show"},{"value":"hide","label":"Hide"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Color used by strokes marked data-ink=accent (one highlight stroke in each preset).","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"How the completed lockup leaves. none holds the final frame.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":540}}
-  attribution={{"path":"registry/components/whiteboard-ink","tags":["motion-primitive","intro","reveal","svg","whiteboard","line-draw","slot"]}}
+  variables={[{"id":"sketch","type":"enum","role":"content","label":"Sketch","description":"Authored preset sketch to draw. Ignored when the strokes slot holds custom paths.","default":"bulb","options":[{"value":"bulb","label":"Bulb"},{"value":"flow","label":"Flow"},{"value":"rocket","label":"Rocket"}]},{"id":"caption","type":"string","role":"content","label":"Caption","description":"Short line shown after the sketch completes.","default":"Нарисуйте идею","maxLength":48},{"id":"pen","type":"enum","role":"style","label":"Pen","description":"Show or hide the pen nib actor.","default":"show","options":[{"value":"show","label":"Show"},{"value":"hide","label":"Hide"}]},{"id":"exit","type":"enum","role":"style","label":"Exit","description":"How the completed lockup leaves. none holds the final frame.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":602}}
+  attribution={{"path":"registry/components/whiteboard-ink","tags":["motion-primitive","intro","reveal","svg","whiteboard","line-draw","slot","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/whiteboard-ink/whiteboard-ink.html"
 >
@@ -35,9 +35,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   samples the active path tip. The nib follows getPointAtLength during each
   draw and takes a short lifted hop between strokes.
 
-  Strokes slot: the SVG ships an empty <g data-slot="strokes"> group. Fill it
-  with your own <path> elements (in your installed copy) and those paths
-  become the drawing; the sketch enum is ignored while the slot has paths.
+  Strokes slot: put your drawing in the HOST page as
+  <template data-slot="whiteboard-ink-strokes"><svg><path d="..."/></svg></template>
+  (paths in the 0 0 1000 560 space); those paths become the drawing; the sketch enum is ignored while the slot has paths.
   Mark one path data-ink="accent" to route it through the accent token map.
   Nib riding, per-stroke cadence, and the ink law are identical for slot
   strokes and presets.
@@ -47,8 +47,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       strokes slot holds paths.
     - caption (string): short line shown after the drawing completes.
     - pen (show / hide): visibility of the traveling nib actor.
-    - accent (green / blue / violet): one highlight stroke routed through a
-      distinct contract token.
+    The highlight stroke rides the reel brand red (--brand).
     - exit (none / fade / up): how the completed lockup leaves. none holds
       the final frame (frame roots own transitions); fade releases opacity
       only; up adds the small upward drift.
@@ -73,11 +72,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="whiteboard-ink"
   data-composition-duration="5"
   data-composition-variables='[
-    { "id": "sketch", "type": "enum", "role": "content", "label": "Sketch", "description": "Authored preset sketch to draw. Ignored when the strokes slot holds custom paths.", "default": "bulb", "options": [{ "value": "bulb", "label": "Bulb" }, { "value": "flow", "label": "Flow" }, { "value": "rocket", "label": "Rocket" }] },
-    { "id": "caption", "type": "string", "role": "content", "label": "Caption", "description": "Short line shown after the sketch completes.", "default": "Draw the idea" },
-    { "id": "pen", "type": "enum", "role": "style", "label": "Pen", "description": "Show or hide the pen nib actor.", "default": "show", "options": [{ "value": "show", "label": "Show" }, { "value": "hide", "label": "Hide" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Color used by strokes marked data-ink=accent (one highlight stroke in each preset).", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "How the completed lockup leaves. none holds the final frame.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "sketch", "type": "enum", "role": "content", "label": "Sketch", "description": "Authored preset sketch to draw. Ignored when the strokes slot holds custom paths.", "default": "bulb", "options": [{"value": "bulb", "label": "Bulb"}, {"value": "flow", "label": "Flow"}, {"value": "rocket", "label": "Rocket"}]},
+    {"id": "caption", "type": "string", "role": "content", "label": "Caption", "description": "Short line shown after the sketch completes.", "default": "Нарисуйте идею", "maxLength": 48},
+    {"id": "pen", "type": "enum", "role": "style", "label": "Pen", "description": "Show or hide the pen nib actor.", "default": "show", "options": [{"value": "show", "label": "Show"}, {"value": "hide", "label": "Hide"}]},
+    {"id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "How the completed lockup leaves. none holds the final frame.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -88,6 +86,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="whiteboard-ink" data-duration="5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -103,12 +133,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             background:
               radial-gradient(
                 ellipse at 48% 42%,
-                color-mix(in srgb, var(--bg, #f6f1e7) 96%, var(--fg, #20242b)) 0%,
-                var(--bg, #f6f1e7) 72%
+                color-mix(in srgb, var(--bg, #0c1014) 96%, var(--fg, #f2f2f2)) 0%,
+                var(--bg, #0c1014) 72%
               ),
-              var(--bg, #f6f1e7);
-            color: var(--fg, #20242b);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+              var(--bg, #0c1014);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -147,7 +177,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .wbi-stroke {
             fill: none;
-            stroke: var(--fg, #20242b);
+            stroke: var(--fg, #f2f2f2);
             /* User-space width: never non-scaling-stroke on dashed paths
                (screen-space dash breaks draw-on under group scale). Non-uniform
                scale gives a natural thick-thin nib variation. */
@@ -165,7 +195,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
              token map exactly like a preset's highlight stroke. */
           [data-slot="strokes"] path {
             fill: none;
-            stroke: var(--fg, #20242b);
+            stroke: var(--fg, #f2f2f2);
             stroke-width: 6;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -176,7 +206,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .wbi-pen {
-            filter: drop-shadow(0 5px 6px color-mix(in srgb, var(--fg, #20242b) 20%, transparent));
+            filter: drop-shadow(0 5px 6px color-mix(in srgb, var(--fg, #f2f2f2) 20%, transparent));
             will-change: transform, opacity;
           }
 
@@ -185,8 +215,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
 
           .wbi-pen-body {
-            fill: var(--surface, #ffffff);
-            stroke: var(--fg, #20242b);
+            fill: var(--surface, #18181a);
+            stroke: var(--fg, #f2f2f2);
             stroke-width: 4;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -194,16 +224,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .wbi-pen-nib {
             fill: var(--wbi-accent);
-            stroke: var(--fg, #20242b);
+            stroke: var(--fg, #f2f2f2);
             stroke-width: 3;
           }
 
           .wbi-caption {
             min-height: 10cqh;
             padding-top: var(--space-1, 1.8cqh);
-            color: var(--muted, #667085);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: clamp(24px, 5cqh, 52px);
+            color: var(--muted, #8a8a90);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: clamp(28px, 5cqh, 52px);
             font-weight: 680;
             line-height: 1.1;
             letter-spacing: -0.02em;
@@ -321,6 +351,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("wbi-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -344,16 +382,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var sketch = Object.prototype.hasOwnProperty.call(sketchGroups, vars.sketch)
               ? vars.sketch
               : "bulb";
-            var caption = vars.caption == null ? "Draw the idea" : String(vars.caption);
+            var caption = vars.caption == null ? "Нарисуйте идею" : String(vars.caption);
             var penVisible = vars.pen !== "hide";
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
+            // One palette: the highlight stroke and nib ride the reel's brand red.
+            var accentColors = { brand: "var(--brand, #ff0000)" };
+            var accent = "brand";
             var exitModes = { none: true, fade: true, up: true };
             var exitMode = Object.prototype.hasOwnProperty.call(exitModes, vars.exit)
               ? vars.exit
@@ -361,6 +394,28 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             // Strokes slot: user-supplied paths replace the preset sketches.
             var strokesSlot = root.querySelector('[data-slot="strokes"]');
+            // Host slot: the caller's drawing lives in an inert template at
+            // HOST DOCUMENT level, <template data-slot="whiteboard-ink-strokes">
+            // <svg><path d="..."/></svg></template>, paths in the 0 0 1000 560
+            // space (particle-image-reveal's slot pattern: the scoped document
+            // only sees this composition, so the lookup goes through
+            // ownerDocument). Its paths fill the strokes group; no file edit.
+            var hostDoc = root.ownerDocument;
+            var strokesTpl = null;
+            try {
+              strokesTpl = hostDoc.querySelector('template[data-slot="whiteboard-ink-strokes"]');
+            } catch (error) {
+              strokesTpl = null;
+            }
+            var tplSvg = strokesTpl ? strokesTpl.content.querySelector("svg") : null;
+            if (strokesSlot && tplSvg) {
+              strokesSlot.replaceChildren.apply(
+                strokesSlot,
+                Array.prototype.map.call(tplSvg.children, function (node) {
+                  return hostDoc.importNode(node, true);
+                }),
+              );
+            }
             var slotPaths = strokesSlot ? strokesSlot.querySelectorAll("path") : [];
             var hasCustomStrokes = slotPaths.length > 0;
             if (hasCustomStrokes) {
@@ -448,7 +503,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               0.001,
               typeof resolvedDuration === "number"
                 ? resolvedDuration
-                : parseFloat(root.dataset.duration || "5"),
+                : parseFloat(
+                    ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                      .dataset.duration || "5",
+                  ),
             );
             var fixedTotal = IN_BASE + OUT_BASE;
             var phaseScale = duration < fixedTotal ? duration / fixedTotal : 1;
@@ -476,7 +534,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             gsap.set(stage, { opacity: 0, y: "1.2cqh" });
             gsap.set(captionElement, { opacity: 0, y: "1.4cqh" });
-            gsap.set(penElement, { opacity: penVisible ? 1 : 0 });
+            // The pen turns about its nib (local 0 0, the tip of both paths), not about the corner
+            // of its bounding box, GSAP's default origin for SVG: turned about the corner the nib
+            // sat ~130 px off the ink front (1920x1080 stand). svgOrigin is the pivot the check
+            // names (packages/cli/src/utils/checkPipeline.ts:1391).
+            gsap.set(penElement, { opacity: penVisible ? 1 : 0, svgOrigin: "0 0" });
             gsap.set(penArt, { y: 0, transformOrigin: "0px 0px" });
             placePen(pathPose(strokes[0], 0));
 
@@ -598,9 +660,8 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `sketch` | `bulb` | `bulb`, `flow`, `rocket` | Authored preset sketch to draw. Ignored when the strokes slot holds custom paths. |
-| `caption` | `Draw the idea` | string | Short line shown after the sketch completes. |
+| `caption` | `Нарисуйте идею` | string | Short line shown after the sketch completes. |
 | `pen` | `show` | `show`, `hide` | Show or hide the pen nib actor. |
-| `accent` | `green` | `green`, `blue`, `violet` | Color used by strokes marked data-ink=accent (one highlight stroke in each preset). |
 | `exit` | `none` | `none`, `fade`, `up` | How the completed lockup leaves. none holds the final frame. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -610,13 +671,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="whiteboard-ink"
   data-composition-src="compositions/components/whiteboard-ink.html"
-  data-variable-values='{"sketch":"bulb","caption":"Draw the idea","pen":"show","accent":"green","exit":"none"}'
+  data-variable-values='{"sketch":"bulb","caption":"Нарисуйте идею","pen":"show","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `intro` `reveal` `svg` `whiteboard` `line-draw` `slot`.
+Tagged `motion-primitive` `intro` `reveal` `svg` `whiteboard` `line-draw` `slot` `vertical`.
 
 ## Related topics
 

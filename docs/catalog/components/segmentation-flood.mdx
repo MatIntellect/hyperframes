@@ -1,6 +1,6 @@
 ---
 title: "Segmentation Flood"
-description: "Machine-vision read of a slotted subject: translucent accent segmentation masks flood on in quantized scanline steps, each region gets a thin bracket and mono label chip, a deterministic 2-frame HUD flicker rides the pass, then the labeled read settles clean."
+description: "Machine-vision read of a slotted subject: translucent accent segmentation masks flood on in quantized scanline steps, each region gets a thin bracket and label chip, a deterministic 2-frame HUD flicker rides the pass, then the labeled read settles clean."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Segmentation Flood</h1>
-  <p>Machine-vision read of a slotted subject: translucent accent segmentation masks flood on in quantized scanline steps, each region gets a thin bracket and mono label chip, a deterministic 2-frame HUD flicker rides the pass, then the labeled read settles clean.</p>
+  <p>Machine-vision read of a slotted subject: translucent accent segmentation masks flood on in quantized scanline steps, each region gets a thin bracket and label chip, a deterministic 2-frame HUD flicker rides the pass, then the labeled read settles clean.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="segmentation-flood"
   compositionSrc="compositions/components/segmentation-flood.html"
   title="Segmentation Flood"
-  variables={[{"id":"regions","type":"string","role":"content","label":"Regions","description":"Comma-separated region labels; 2 to 4 are used, one translucent mask + bracket + mono chip each.","default":"Figure, Signal, Ground"},{"id":"flood_at","type":"number","role":"timing","label":"Flood at","description":"Seconds from mount start when the segmentation pass begins. Clamped so the pass and any exit stay inside the clip.","default":0.8},{"id":"flicker","type":"enum","role":"style","label":"Flicker","description":"Deterministic 2-frame HUD luminance toggle riding the flood pass.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Mask, bracket, and chip color: green rides --brand, blue rides --accent, violet rides --accent-2.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the labeled read holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":517}}
-  attribution={{"path":"registry/components/segmentation-flood","tags":["motion-primitive","product-demo","ai","hud","canvas","deterministic","experiment"]}}
+  variables={[{"id":"regions","type":"string","role":"content","label":"Regions","description":"Comma-separated region labels; 2 to 4 are used, one translucent mask + bracket + mono chip each.","default":"Человек, Сигнал, Фон"},{"id":"flood_at","type":"number","role":"timing","label":"Flood at","description":"Seconds from mount start when the segmentation pass begins. Clamped so the pass and any exit stay inside the clip.","default":0.8},{"id":"flicker","type":"enum","role":"style","label":"Flicker","description":"Deterministic 2-frame HUD luminance toggle riding the flood pass.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the labeled read holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":557}}
+  attribution={{"path":"registry/components/segmentation-flood","tags":["motion-primitive","product-demo","ai","hud","canvas","deterministic","experiment","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/segmentation-flood/segmentation-flood.html"
 >
@@ -58,8 +58,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     - flood_at (seconds): when the pass starts. Clamped so the whole pass
       and any exit stay inside the clip.
     - flicker ("on" | "off"): the 2-frame HUD luminance toggle.
-    - accent ("green" | "blue" | "violet"): green rides --brand, blue
-      rides --accent, violet rides --accent-2.
+    The masks ride the reel brand red (--brand).
     - exit ("none" | "fade" | "up", default none): frame roots own
       transitions; the default holds the labeled read to the last pixel.
 
@@ -89,11 +88,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="segmentation-flood"
   data-composition-duration="4.5"
   data-composition-variables='[
-    { "id": "regions", "type": "string", "role": "content", "label": "Regions", "description": "Comma-separated region labels; 2 to 4 are used, one translucent mask + bracket + mono chip each.", "default": "Figure, Signal, Ground" },
-    { "id": "flood_at", "type": "number", "role": "timing", "label": "Flood at", "description": "Seconds from mount start when the segmentation pass begins. Clamped so the pass and any exit stay inside the clip.", "default": 0.8 },
-    { "id": "flicker", "type": "enum", "role": "style", "label": "Flicker", "description": "Deterministic 2-frame HUD luminance toggle riding the flood pass.", "default": "on", "options": [{ "value": "on", "label": "On" }, { "value": "off", "label": "Off" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Mask, bracket, and chip color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the labeled read holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "regions", "type": "string", "role": "content", "label": "Regions", "description": "Comma-separated region labels; 2 to 4 are used, one translucent mask + bracket + mono chip each.", "default": "Человек, Сигнал, Фон"},
+    {"id": "flood_at", "type": "number", "role": "timing", "label": "Flood at", "description": "Seconds from mount start when the segmentation pass begins. Clamped so the pass and any exit stay inside the clip.", "default": 0.8},
+    {"id": "flicker", "type": "enum", "role": "style", "label": "Flicker", "description": "Deterministic 2-frame HUD luminance toggle riding the flood pass.", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the labeled read holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -104,6 +102,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="segmentation-flood" data-duration="4.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -116,8 +146,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, "Inter", system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -153,14 +183,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .sgf-scene {
             position: absolute;
             inset: 0;
-            background: color-mix(in srgb, var(--surface, #14171c) 88%, var(--bg, #0b0c0e));
+            background: color-mix(in srgb, var(--surface, #18181a) 88%, var(--bg, #0c1014));
           }
 
           .sgf-shape {
             position: absolute;
-            border: 0.16cqmin solid color-mix(in srgb, var(--border, #475569) 70%, transparent);
+            border: 0.16cqmin solid color-mix(in srgb, var(--border, #2e2e32) 70%, transparent);
             border-radius: var(--radius, 2cqmin);
-            background: color-mix(in srgb, var(--muted, #94a3b8) 16%, var(--surface, #14171c));
+            background: color-mix(in srgb, var(--muted, #8a8a90) 16%, var(--surface, #18181a));
           }
 
           .sgf-shape.round {
@@ -225,15 +255,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             align-items: center;
             gap: 0.9cqmin;
             padding: 0.7cqmin 1.4cqmin;
-            border: 0.14cqmin solid
-              color-mix(in srgb, var(--sgf-accent) 60%, var(--border, #475569));
+            border: 0.14cqmin solid var(--sgf-accent);
             border-radius: calc(var(--radius, 2cqmin) * 0.4);
-            background: color-mix(in srgb, var(--bg, #0b0c0e) 78%, var(--sgf-accent));
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-            font-size: 1.9cqmin;
+            /* clean plate: background mixed with red gave a brown the palette does not have */
+            background: var(--surface, #18181a);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: max(28px, 1.9cqmin);
             font-weight: 500;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             white-space: nowrap;
             will-change: opacity, transform;
@@ -263,6 +293,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("segmentation-flood-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -286,18 +324,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               })
               .filter(Boolean)
               .slice(0, 4);
-            if (labels.length < 2) labels = ["Figure", "Signal", "Ground"];
+            if (labels.length < 2) labels = ["Человек", "Сигнал", "Фон"];
 
             var floodAtRaw = parseFloat(vars.flood_at);
             var flicker = vars.flicker !== "off";
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
+            // One palette: the accent rides the reel brand red.
+            var accentColors = { brand: "var(--brand, #ff0000)" };
+            var accent = "brand";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
             root.style.setProperty("--sgf-accent", accentColors[accent]);
 
@@ -341,7 +374,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             // Envelope. The pass length is fixed by the region count; the
             // start cue is clamped so pass + exit always fit.
             var fps = 30;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4.5",
+              ),
+            );
             var OUT = exit === "none" ? 0 : 0.45;
             var STAGGER = 0.35;
             var REGION_DUR = 1.0;
@@ -370,7 +409,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var probe = hostDoc.createElement("span");
             probe.style.color = accentColors[accent];
             root.appendChild(probe);
-            var maskColor = getComputedStyle(probe).color || "#71f5a7";
+            var maskColor = getComputedStyle(probe).color || "#ff0000";
             probe.remove();
 
             // Seeded region table: geometry jitter + per-region flood
@@ -439,7 +478,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 var frame = Math.floor(t * fps);
                 if (Math.floor(frame / 2) % 2 === 1) {
                   ctx.globalAlpha = 0.05;
-                  ctx.fillStyle = "#ffffff";
+                  ctx.fillStyle =
+                    getComputedStyle(root).getPropertyValue("--fg").trim() || "#f2f2f2"; // theme text light, not pure white
                   ctx.fillRect(0, 0, canvas.width, canvas.height);
                 }
               }
@@ -574,10 +614,9 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `regions` | `Figure, Signal, Ground` | string | Comma-separated region labels; 2 to 4 are used, one translucent mask + bracket + mono chip each. |
+| `regions` | `Человек, Сигнал, Фон` | string | Comma-separated region labels; 2 to 4 are used, one translucent mask + bracket + mono chip each. |
 | `flood_at` | `0.8` | number | Seconds from mount start when the segmentation pass begins. Clamped so the pass and any exit stay inside the clip. |
 | `flicker` | `on` | `on`, `off` | Deterministic 2-frame HUD luminance toggle riding the flood pass. |
-| `accent` | `green` | `green`, `blue`, `violet` | Mask, bracket, and chip color: green rides --brand, blue rides --accent, violet rides --accent-2. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the labeled read holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -587,13 +626,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="segmentation-flood"
   data-composition-src="compositions/components/segmentation-flood.html"
-  data-variable-values='{"regions":"Figure, Signal, Ground","flood_at":0.8,"flicker":"on","accent":"green","exit":"none"}'
+  data-variable-values='{"regions":"Человек, Сигнал, Фон","flood_at":0.8,"flicker":"on","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `product-demo` `ai` `hud` `canvas` `deterministic` `experiment`.
+Tagged `motion-primitive` `product-demo` `ai` `hud` `canvas` `deterministic` `experiment` `vertical`.
 
 ## Related topics
 

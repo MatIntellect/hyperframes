@@ -1,6 +1,6 @@
 ---
 title: "Card Resize"
-description: "A transitions.dev-inspired card resize primitive that expands a compact card into a detail panel"
+description: "Card resize for vertical reels: a compact status card grows into a detailed one and its hint fades in. Thumbnail treatment and elevation are fields. Brand palette, Montserrat, sized for the 780 px graphics field. Mount it with data-composition-src on a host with data-composition-id=\"card-resize\", once for each place it plays."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Card Resize</h1>
-  <p>A transitions.dev-inspired card resize primitive that expands a compact card into a detail panel</p>
+  <p>Card resize for vertical reels: a compact status card grows into a detailed one and its hint fades in. Thumbnail treatment and elevation are fields. Brand palette, Montserrat, sized for the 780 px graphics field. Mount it with data-composition-src on a host with data-composition-id="card-resize", once for each place it plays.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="card-resize"
   compositionSrc="compositions/components/card-resize.html"
   title="Card Resize"
-  variables={[{"id":"surface","type":"enum","role":"style","label":"Surface","description":"Card colour scheme: paper is the original white card, ink is a dark card for dark frames.","default":"paper","options":[{"value":"paper","label":"Paper"},{"value":"ink","label":"Ink"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Treatment of the media thumbnail: a plain plate, a hatched surface, or an image plate with a horizon-and-disc glyph.","default":"ocean","options":[{"value":"ocean","label":"Ocean"},{"value":"forest","label":"Forest"},{"value":"ember","label":"Ember"}]},{"id":"elevation","type":"enum","role":"style","label":"Elevation","description":"How far the card lifts off the frame, from a contact shadow to a deep drop.","default":"raised","options":[{"value":"flat","label":"Flat"},{"value":"raised","label":"Raised"},{"value":"floating","label":"Floating"}]}]}
-  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":176}}
-  attribution={{"path":"registry/components/card-resize","tags":["video-primitive","transition-primitive","transitions-dev-port","card","layout"]}}
+  variables={[{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Treatment of the media thumbnail: a plain plate, a hatched surface, or an image plate with a horizon-and-disc glyph.","default":"ocean","options":[{"value":"ocean","label":"Ocean"},{"value":"forest","label":"Forest"},{"value":"ember","label":"Ember"}]},{"id":"elevation","type":"enum","role":"style","label":"Elevation","description":"How far the card lifts off the frame, from a contact shadow to a deep drop.","default":"raised","options":[{"value":"flat","label":"Flat"},{"value":"raised","label":"Raised"},{"value":"floating","label":"Floating"}]}]}
+  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":210}}
+  attribution={{"path":"registry/components/card-resize","tags":["video-primitive","transition-primitive","transitions-dev-port","card","layout","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/card-resize/card-resize.html"
 >
@@ -30,7 +30,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   Card Resize - transitions.dev-inspired primitive for HyperFrames.
 
-  Paste the markup, CSS and script into a composition. Use the timeline
+  Mount this file with data-composition-src, once for each place it plays (note at the bottom). Use the timeline
   integration note at the bottom as the starting point for deterministic GSAP
   animation.
 
@@ -40,9 +40,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   driving the same width, height and fade, and these decide how the card that
   expands is dressed.
 
-    - surface (paper | ink, default paper): the card colour scheme. paper is
-      the original white card with near-black type, ink is a dark card with
-      light type for dark frames.
     - accent (ocean | forest | ember, default ocean): the treatment of the media
       thumbnail. ocean is a plain plate, forest adds a fine achromatic hatch,
       ember adds a horizon-and-disc glyph so the plate reads as a photo. All
@@ -53,156 +50,193 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     - elevation (flat | raised | floating, default raised): how far the card
       lifts off the frame, from a tight contact shadow to a deep drop.
 
-  On every default the result is a white card with a quiet ink-tinted thumbnail
-  plate under a soft wide drop shadow. Layout, sizing and motion are unchanged.
+  On every default: a dark brand card with a quiet thumbnail plate under a wide
+  drop shadow grows from 520x200 to 700x260 (a 780 px reel field); the hint fades in.
 -->
-
-<div
-  class="hf-transition-card-resize"
-  data-composition-variables='[
-    { "id": "surface", "type": "enum", "role": "style", "label": "Surface", "description": "Card colour scheme: paper is the original white card, ink is a dark card for dark frames.", "default": "paper", "options": [{ "value": "paper", "label": "Paper" }, { "value": "ink", "label": "Ink" }] },
+<div data-composition-id="card-resize">
+  <div
+    class="hf-transition-card-resize"
+    data-composition-variables='[
     { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Treatment of the media thumbnail: a plain plate, a hatched surface, or an image plate with a horizon-and-disc glyph.", "default": "ocean", "options": [{ "value": "ocean", "label": "Ocean" }, { "value": "forest", "label": "Forest" }, { "value": "ember", "label": "Ember" }] },
     { "id": "elevation", "type": "enum", "role": "style", "label": "Elevation", "description": "How far the card lifts off the frame, from a contact shadow to a deep drop.", "default": "raised", "options": [{ "value": "flat", "label": "Flat" }, { "value": "raised", "label": "Raised" }, { "value": "floating", "label": "Floating" }] }
   ]'
->
-  <div class="hf-transition-card-media"></div>
-  <div class="hf-transition-card-copy">
-    <span>Project status</span>
-    <strong>Ready to render</strong>
-    <p>All scenes validated and queued for export.</p>
+  >
+    <div class="hf-transition-card-media"></div>
+    <div class="hf-transition-card-copy">
+      <span>Статус проекта</span>
+      <strong>Готово к рендеру</strong>
+      <p>Все сцены проверены и ждут выгрузки</p>
+    </div>
   </div>
-</div>
 
-<style>
-  .hf-transition-card-resize {
-    --hf-card-w: 330px;
-    --hf-card-h: 132px;
-    /* Placeholder ramp: the surface's own ink at fixed alphas, so the media
-       plate inverts with the surface instead of needing a second palette. */
-    --hf-card-l2: rgba(24, 24, 27, 0.45);
-    --hf-card-l3: rgba(24, 24, 27, 0.18);
-    --hf-card-hair: rgba(24, 24, 27, 0.14);
-    display: grid;
-    grid-template-columns: 92px 1fr;
-    gap: 18px;
-    width: var(--hf-card-w);
-    height: var(--hf-card-h);
-    padding: 18px;
-    overflow: hidden;
-    border: 1px solid var(--hf-card-border, #e4e4e7);
-    border-radius: 26px;
-    background: var(--hf-card-bg, #ffffff);
-    color: var(--hf-card-ink, #18181b);
-    font-family: Inter, system-ui, sans-serif;
-    box-shadow: var(--hf-card-shadow, 0 26px 80px rgba(0, 0, 0, 0.12));
-    will-change: width, height, transform;
-  }
-  .hf-transition-card-media {
-    width: 92px;
-    height: 92px;
-    border-radius: 20px;
-    background: var(--hf-card-media, var(--hf-card-l3));
-    box-shadow: inset 0 0 0 1px var(--hf-card-hair);
-  }
-  .hf-transition-card-copy {
-    display: grid;
-    align-content: center;
-    gap: 7px;
-    min-width: 0;
-  }
-  .hf-transition-card-copy span {
-    color: var(--hf-card-muted, #71717a);
-    font-size: 13px;
-    font-weight: 850;
-    text-transform: uppercase;
-  }
-  .hf-transition-card-copy strong {
-    white-space: nowrap;
-    font-size: 22px;
-    letter-spacing: -0.01em;
-  }
-  .hf-transition-card-copy p {
-    margin: 0;
-    color: var(--hf-card-muted, #71717a);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-</style>
-
-<script>
-  (function () {
-    "use strict";
-
-    var vars =
-      window.__hyperframes && window.__hyperframes.getVariables
-        ? window.__hyperframes.getVariables()
-        : {};
-
-    // Unrecognised overrides return to their declared defaults.
-    function pick(table, value, fallback) {
-      return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+  <style>
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
     }
-
-    var surfaces = {
-      paper: {
-        bg: "#ffffff",
-        ink: "#18181b",
-        muted: "#71717a",
-        border: "#e4e4e7",
-        l2: "rgba(24, 24, 27, 0.45)",
-        l3: "rgba(24, 24, 27, 0.18)",
-        hair: "rgba(24, 24, 27, 0.14)",
-      },
-      ink: {
-        bg: "#16161a",
-        ink: "#fafafa",
-        muted: "#a1a1aa",
-        border: "#2f2f37",
-        l2: "rgba(250, 250, 250, 0.45)",
-        l3: "rgba(250, 250, 250, 0.18)",
-        hair: "rgba(250, 250, 250, 0.14)",
-      },
-    };
-    // Media treatments, not hue families: the plate itself, the plate hatched,
-    // and the plate with a horizon-and-disc glyph that reads as a photo. Each
-    // one is written in the surface's own ink ramp, so both surfaces work.
-    var medias = {
-      ocean: "var(--hf-card-l3)",
-      forest:
-        "repeating-linear-gradient(135deg, var(--hf-card-hair) 0 2px, transparent 2px 4px), var(--hf-card-l3)",
-      ember:
-        "radial-gradient(circle 11px at 64px 28px, var(--hf-card-l2) 0 100%, transparent 100%), linear-gradient(to top, var(--hf-card-l2) 0 24px, transparent 24px), var(--hf-card-l3)",
-    };
-    var shadows = {
-      flat: "0 2px 10px rgba(0, 0, 0, 0.1)",
-      raised: "0 26px 80px rgba(0, 0, 0, 0.12)",
-      floating: "0 46px 120px rgba(0, 0, 0, 0.3)",
-    };
-
-    var surface = surfaces[pick(surfaces, vars.surface, "paper")];
-    var media = medias[pick(medias, vars.accent, "ocean")];
-    var shadow = shadows[pick(shadows, vars.elevation, "raised")];
-
-    var roots = document.querySelectorAll(".hf-transition-card-resize");
-    for (var i = 0; i < roots.length; i += 1) {
-      roots[i].style.setProperty("--hf-card-bg", surface.bg);
-      roots[i].style.setProperty("--hf-card-ink", surface.ink);
-      roots[i].style.setProperty("--hf-card-muted", surface.muted);
-      roots[i].style.setProperty("--hf-card-border", surface.border);
-      roots[i].style.setProperty("--hf-card-l2", surface.l2);
-      roots[i].style.setProperty("--hf-card-l3", surface.l3);
-      roots[i].style.setProperty("--hf-card-hair", surface.hair);
-      roots[i].style.setProperty("--hf-card-media", media);
-      roots[i].style.setProperty("--hf-card-shadow", shadow);
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
-  })();
-</script>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+        U+2C60-2C7F, U+A720-A7FF;
+    }
+    /* Vertical reel: sized for the 780 px graphics field (text 28 px and up), one palette: the reel's
+     brand tokens; the media plate is the card's own ink at fixed alphas (no hue). */
+    .hf-transition-card-resize {
+      --hf-card-w: 520px;
+      --hf-card-h: 200px;
+      --hf-card-l2: color-mix(in srgb, var(--fg, #f2f2f2) 45%, transparent);
+      --hf-card-l3: color-mix(in srgb, var(--fg, #f2f2f2) 16%, transparent);
+      --hf-card-hair: color-mix(in srgb, var(--fg, #f2f2f2) 14%, transparent);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 26px;
+      width: var(--hf-card-w);
+      max-width: 100%;
+      height: var(--hf-card-h);
+      padding: 28px;
+      overflow: hidden;
+      border: 2px solid var(--border, #2e2e32);
+      border-radius: 36px;
+      background: var(--surface, #18181a);
+      color: var(--fg, #f2f2f2);
+      font-family: "Montserrat", system-ui, sans-serif;
+      box-shadow: var(--hf-card-shadow, 0 26px 80px rgba(0, 0, 0, 0.35));
+      will-change: width, height, transform;
+    }
+    .hf-transition-card-media {
+      width: 140px;
+      height: 140px;
+      border-radius: 28px;
+      background: var(--hf-card-media, var(--hf-card-l3));
+      box-shadow: inset 0 0 0 2px var(--hf-card-hair);
+    }
+    .hf-transition-card-copy {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hf-transition-card-copy span {
+      color: var(--muted, #8a8a90);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hf-transition-card-copy strong {
+      font-size: 36px;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    .hf-transition-card-copy p {
+      margin: 0;
+      color: var(--muted, #8a8a90);
+      font-size: 30px;
+      line-height: 1.3;
+    }
+  </style>
 
-<!--
-  Timeline integration:
-  tl.fromTo('.hf-transition-card-resize', { '--hf-card-w': '330px', '--hf-card-h': '132px', opacity: 0, y: 24 }, { '--hf-card-w': '560px', '--hf-card-h': '210px', opacity: 1, y: 0, duration: 0.68, ease: 'power3.inOut' }, 0.35);
-  tl.fromTo('.hf-transition-card-copy p', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }, 0.82);
+  <script>
+    (function () {
+      "use strict";
+
+      var vars =
+        window.__hyperframes && window.__hyperframes.getVariables
+          ? window.__hyperframes.getVariables()
+          : {};
+
+      // Unrecognised overrides return to their declared defaults.
+      function pick(table, value, fallback) {
+        return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+      }
+
+      // One palette: the reel's brand tokens (in the CSS above).
+      // Media treatments, not hue families: the plate itself, the plate hatched,
+      // and the plate with a horizon-and-disc glyph that reads as a photo. Each
+      // one is written in the surface's own ink ramp, so both surfaces work.
+      var medias = {
+        ocean: "var(--hf-card-l3)",
+        forest:
+          "repeating-linear-gradient(135deg, var(--hf-card-hair) 0 2px, transparent 2px 4px), var(--hf-card-l3)",
+        ember:
+          "radial-gradient(circle 17px at 97px 42px, var(--hf-card-l2) 0 100%, transparent 100%), linear-gradient(to top, var(--hf-card-l2) 0 36px, transparent 36px), var(--hf-card-l3)",
+      };
+      var shadows = {
+        flat: "0 2px 10px rgba(0, 0, 0, 0.1)",
+        raised: "0 26px 80px rgba(0, 0, 0, 0.35)",
+        floating: "0 46px 120px rgba(0, 0, 0, 0.3)",
+      };
+
+      var media = medias[pick(medias, vars.accent, "ocean")];
+      var shadow = shadows[pick(shadows, vars.elevation, "raised")];
+
+      var roots = document.querySelectorAll(".hf-transition-card-resize");
+      for (var i = 0; i < roots.length; i += 1) {
+        roots[i].style.setProperty("--hf-card-media", media);
+        roots[i].style.setProperty("--hf-card-shadow", shadow);
+      }
+    })();
+  </script>
+
+  <!--
+  Timeline integration: built in, see the script below. It registers its own paused timeline as
+  window.__timelines["card-resize"]; mount this file with data-composition-src on a host with
+  data-composition-id="card-resize", once for each place it plays: each mount keeps its own
+  elements, timeline and variables (docs/concepts/compositions.mdx: "Use a separate file when
+  you want to reuse it").
 -->
+
+  <script>
+    /* own timeline (component-quality-bar.md X1): the host clip carries data-composition-id="card-resize" */
+    (function () {
+      var startTime = 0;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        ".hf-transition-card-resize",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" },
+        0.15,
+      );
+      tl.fromTo(
+        ".hf-transition-card-resize",
+        { "--hf-card-w": "520px", "--hf-card-h": "200px" },
+        { "--hf-card-w": "700px", "--hf-card-h": "260px", duration: 0.68, ease: "power3.inOut" },
+        0.6,
+      );
+      tl.fromTo(
+        ".hf-transition-card-copy p",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
+        1.05,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["card-resize"] = tl;
+    })();
+  </script>
+</div>
 ```
 
 </CatalogSlot>
@@ -234,7 +268,6 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `surface` | `paper` | `paper`, `ink` | Card colour scheme: paper is the original white card, ink is a dark card for dark frames. |
 | `accent` | `ocean` | `ocean`, `forest`, `ember` | Treatment of the media thumbnail: a plain plate, a hatched surface, or an image plate with a horizon-and-disc glyph. |
 | `elevation` | `raised` | `flat`, `raised`, `floating` | How far the card lifts off the frame, from a contact shadow to a deep drop. |
 
@@ -245,13 +278,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="card-resize"
   data-composition-src="compositions/components/card-resize.html"
-  data-variable-values='{"surface":"paper","accent":"ocean","elevation":"raised"}'
+  data-variable-values='{"accent":"ocean","elevation":"raised"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `video-primitive` `transition-primitive` `transitions-dev-port` `card` `layout`.
+Tagged `video-primitive` `transition-primitive` `transitions-dev-port` `card` `layout` `vertical`.
 
 ## Related topics
 

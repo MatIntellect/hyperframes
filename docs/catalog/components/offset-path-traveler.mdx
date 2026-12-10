@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="offset-path-traveler"
   compositionSrc="compositions/components/offset-path-traveler.html"
   title="Offset Path Traveler"
-  variables={[{"id":"path","type":"string","role":"content","label":"Path","description":"SVG path data authored in a 1000 by 500 route viewBox.","default":"M -90 390 C 150 490 190 70 430 185 C 650 300 720 105 850 145 C 970 180 1030 85 1090 35"},{"id":"traveler_label","type":"string","role":"content","label":"Traveler label","description":"Text displayed inside the default traveler chip.","default":"Live preview"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Color used by the traveler and route.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":287}}
-  attribution={{"path":"registry/components/offset-path-traveler","tags":["motion-primitive","product-demo","path","traveler","auto-rotate"]}}
+  variables={[{"id":"path","type":"string","role":"content","label":"Path","description":"SVG path data authored in a 1000 by 500 route viewBox.","default":"M -90 390 C 150 490 190 70 430 185 C 650 300 720 105 850 145 C 970 180 1030 85 1090 35"},{"id":"traveler_label","type":"string","role":"content","label":"Traveler label","description":"Text displayed inside the default traveler chip.","default":"Ролик в пути","maxLength":16}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":326}}
+  attribution={{"path":"registry/components/offset-path-traveler","tags":["motion-primitive","product-demo","path","traveler","auto-rotate","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/offset-path-traveler/offset-path-traveler.html"
 >
@@ -37,7 +37,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   Variables:
     - path (string): SVG path data authored in the 1000 by 500 route viewBox.
     - traveler_label (string): label inside the default traveler chip.
-    - accent (green | blue | violet): chip and route color.
+    The accent rides the reel brand red (--brand).
 
   Envelope, fixed IN and OUT with elastic HOLD only:
     IN_BASE  = 1.20s, traveler enters along the authored curve to 72 percent
@@ -59,9 +59,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="offset-path-traveler"
   data-composition-duration="4"
   data-composition-variables='[
-    { "id": "path", "type": "string", "role": "content", "label": "Path", "description": "SVG path data authored in a 1000 by 500 route viewBox.", "default": "M -90 390 C 150 490 190 70 430 185 C 650 300 720 105 850 145 C 970 180 1030 85 1090 35" },
-    { "id": "traveler_label", "type": "string", "role": "content", "label": "Traveler label", "description": "Text displayed inside the default traveler chip.", "default": "Live preview" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Color used by the traveler and route.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] }
+    {"id": "path", "type": "string", "role": "content", "label": "Path", "description": "SVG path data authored in a 1000 by 500 route viewBox.", "default": "M -90 390 C 150 490 190 70 430 185 C 650 300 720 105 850 145 C 970 180 1030 85 1090 35"},
+    {"id": "traveler_label", "type": "string", "role": "content", "label": "Traveler label", "description": "Text displayed inside the default traveler chip.", "default": "Ролик в пути", "maxLength": 16}
   ]'
 >
   <head>
@@ -72,6 +71,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="offset-path-traveler" data-duration="4" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -84,8 +115,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
           }
 
@@ -111,7 +142,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .opt-guide {
             fill: none;
-            stroke: color-mix(in srgb, var(--opt-accent) 34%, var(--border, #475569));
+            stroke: color-mix(in srgb, var(--opt-accent) 34%, var(--border, #2e2e32));
             stroke-width: 0.42cqmin;
             stroke-linecap: round;
             stroke-dasharray: 1.1cqmin 1.5cqmin;
@@ -132,24 +163,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             display: inline-flex;
             align-items: center;
             gap: var(--space-1, 1.4cqmin);
-            max-width: 34cqw;
+            /* 40cqw: where the default path rests, near the right edge, a wider chip is cut by the field */
+            max-width: 40cqw;
             min-height: 8cqh;
             padding: var(--space-1, 1.6cqh) var(--space-2, 2.6cqw);
-            overflow: hidden;
-            border: 0.18cqmin solid
-              color-mix(in srgb, var(--opt-accent) 68%, var(--border, #475569));
+            border: 0.18cqmin solid var(--opt-accent);
             border-radius: var(--radius, 999px);
-            background: color-mix(in srgb, var(--surface, #18212f) 88%, var(--opt-accent));
+            /* clean plate: surface mixed with red gave a maroon the palette does not have */
+            background: var(--surface, #18181a);
             box-shadow:
-              0 2.2cqh 5cqh color-mix(in srgb, var(--bg, #020617) 48%, transparent),
+              0 2.2cqh 5cqh color-mix(in srgb, var(--bg, #0c1014) 48%, transparent),
               0 0 3.5cqh color-mix(in srgb, var(--opt-accent) 24%, transparent);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
-            font-size: clamp(12px, 3.5cqmin, 30px);
-            font-weight: 760;
-            line-height: 1;
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
+            font-size: clamp(28px, 3.5cqmin, 30px);
+            font-weight: 700;
+            line-height: 1.15;
             letter-spacing: -0.01em;
-            white-space: nowrap;
+            /* a long label wraps inside the chip (nowrap + overflow cut it silently) */
+            white-space: normal;
           }
 
           .opt-dot {
@@ -163,8 +195,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .opt-label {
             min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
           }
         </style>
 
@@ -188,6 +218,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("offset-path-traveler-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -208,15 +246,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var requestedPath = vars.path == null ? "" : String(vars.path).trim();
             var pathData = requestedPath === "" ? DEFAULT_PATH : requestedPath;
             var travelerLabel =
-              vars.traveler_label == null ? "Live preview" : String(vars.traveler_label);
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
+              vars.traveler_label == null ? "Ролик в пути" : String(vars.traveler_label);
+            // One palette: the accent rides the reel brand red.
+            var accentColors = { brand: "var(--brand, #ff0000)" };
+            var accent = "brand";
 
             guide.setAttribute("d", pathData);
             label.textContent = travelerLabel;
@@ -261,7 +294,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var IN_BASE = 1.2;
             var OUT_BASE = 0.65;
             var STILLNESS = 0.3;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "4",
+              ),
+            );
             var totalBase = IN_BASE + OUT_BASE;
             var scale = duration < totalBase ? duration / totalBase : 1;
             var IN = IN_BASE * scale;
@@ -345,8 +384,7 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `path` | `M -90 390 C 150 490 190 70 430 185 C 650 300 720 105 850 145 C 970 180 1030 85 1090 35` | string | SVG path data authored in a 1000 by 500 route viewBox. |
-| `traveler_label` | `Live preview` | string | Text displayed inside the default traveler chip. |
-| `accent` | `green` | `green`, `blue`, `violet` | Color used by the traveler and route. |
+| `traveler_label` | `Ролик в пути` | string | Text displayed inside the default traveler chip. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -355,13 +393,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="offset-path-traveler"
   data-composition-src="compositions/components/offset-path-traveler.html"
-  data-variable-values='{"path":"M -90 390 C 150 490 190 70 430 185 C 650 300 720 105 850 145 C 970 180 1030 85 1090 35","traveler_label":"Live preview","accent":"green"}'
+  data-variable-values='{"path":"M -90 390 C 150 490 190 70 430 185 C 650 300 720 105 850 145 C 970 180 1030 85 1090 35","traveler_label":"Ролик в пути"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `product-demo` `path` `traveler` `auto-rotate`.
+Tagged `motion-primitive` `product-demo` `path` `traveler` `auto-rotate` `vertical`.
 
 ## Related topics
 

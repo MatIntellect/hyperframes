@@ -1,6 +1,6 @@
 ---
 title: "State Chip Rail"
-description: "A rail of mono status chips advances a seek-safe data-state snap machine on a cue schedule: active chip ink on surface, done chips dim, pending chips hollow, optional badges pop beside one state."
+description: "A rail of status chips (a column in a standing box) advances a seek-safe data-state snap machine on a cue schedule: active chip ink on surface, done chips dim, pending chips hollow, optional badges pop beside one state."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>State Chip Rail</h1>
-  <p>A rail of mono status chips advances a seek-safe data-state snap machine on a cue schedule: active chip ink on surface, done chips dim, pending chips hollow, optional badges pop beside one state.</p>
+  <p>A rail of status chips (a column in a standing box) advances a seek-safe data-state snap machine on a cue schedule: active chip ink on surface, done chips dim, pending chips hollow, optional badges pop beside one state.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="state-chip-rail"
   compositionSrc="compositions/components/state-chip-rail.html"
   title="State Chip Rail"
-  variables={[{"id":"states","type":"string","role":"content","label":"States","description":"Comma-separated chip labels in machine order (2 to 8 states).","default":"Queued,Reading,Drafting,Done"},{"id":"times","type":"string","role":"timing","label":"Times","description":"Comma-separated activation times in seconds, one per advance (state 1 onward). Blank entries use the default even rhythm.","default":""},{"id":"badge_state","type":"number","role":"content","label":"Badge state","description":"Index of the state the badges pop beside.","default":1,"min":0,"max":7,"step":1},{"id":"badges","type":"string","role":"content","label":"Badges","description":"Comma-separated badge labels shown beside the badge state. Empty disables.","default":""},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Accent token family used by the active chip.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"How the rail leaves the frame. Default none: the hold ends the film.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":363}}
-  attribution={{"path":"registry/components/state-chip-rail","tags":["motion-primitive","product-demo","state-machine","status","chips","rail"]}}
+  variables={[{"id":"states","type":"string","role":"content","label":"States","description":"Comma-separated chip labels in machine order (2 to 8 states).","default":"В очереди,Читает,Пишет,Готово"},{"id":"times","type":"string","role":"timing","label":"Times","description":"Comma-separated activation times in seconds, one per advance (state 1 onward). Blank entries use the default even rhythm.","default":""},{"id":"badge_state","type":"number","role":"content","label":"Badge state","description":"Index of the state the badges pop beside.","default":1,"min":0,"max":7,"step":1},{"id":"badges","type":"string","role":"content","label":"Badges","description":"Comma-separated badge labels shown beside the badge state. Empty disables.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"How the rail leaves the frame. Default none: the hold ends the film.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":454}}
+  attribution={{"path":"registry/components/state-chip-rail","tags":["motion-primitive","product-demo","state-machine","status","chips","rail","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/state-chip-rail/state-chip-rail.html"
 >
@@ -41,7 +41,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   agent-console status rail (cohere-north frame 04).
 
   Variables (declared in data-composition-variables below):
-    - states (string, default "Queued,Reading,Drafting,Done"): comma list of
+    - states (string, default "В очереди,Читает,Пишет,Готово"): comma list of
       chip labels, in machine order. 2 to 8 states; extras are dropped.
     - times (string, default ""): comma-separated activation times in seconds
       relative to mount start, one per ADVANCE (state 1, state 2, ...).
@@ -52,8 +52,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     - badges (string, default ""): comma list of badge labels rendered after
       the badge_state chip; they pop in when that state activates. Empty
       disables badges. Up to 4.
-    - accent (green | blue | violet, default green): active-chip accent.
-      green -> --brand, blue -> --accent, violet -> --accent-2.
+    The accent rides the reel brand red (--brand).
     - exit ("none" | "fade" | "up", default "none"): frame roots own
       transitions; the default hold-ends-the-film.
 
@@ -76,12 +75,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="state-chip-rail"
   data-composition-duration="5"
   data-composition-variables='[
-    { "id": "states", "type": "string", "role": "content", "label": "States", "description": "Comma-separated chip labels in machine order (2 to 8 states).", "default": "Queued,Reading,Drafting,Done" },
-    { "id": "times", "type": "string", "role": "timing", "label": "Times", "description": "Comma-separated activation times in seconds, one per advance (state 1 onward). Blank entries use the default even rhythm.", "default": "" },
-    { "id": "badge_state", "type": "number", "role": "content", "label": "Badge state", "description": "Index of the state the badges pop beside.", "default": 1, "min": 0, "max": 7, "step": 1 },
-    { "id": "badges", "type": "string", "role": "content", "label": "Badges", "description": "Comma-separated badge labels shown beside the badge state. Empty disables.", "default": "" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Accent token family used by the active chip.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "How the rail leaves the frame. Default none: the hold ends the film.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "states", "type": "string", "role": "content", "label": "States", "description": "Comma-separated chip labels in machine order (2 to 8 states).", "default": "В очереди,Читает,Пишет,Готово"},
+    {"id": "times", "type": "string", "role": "timing", "label": "Times", "description": "Comma-separated activation times in seconds, one per advance (state 1 onward). Blank entries use the default even rhythm.", "default": ""},
+    {"id": "badge_state", "type": "number", "role": "content", "label": "Badge state", "description": "Index of the state the badges pop beside.", "default": 1, "min": 0, "max": 7, "step": 1},
+    {"id": "badges", "type": "string", "role": "content", "label": "Badges", "description": "Comma-separated badge labels shown beside the badge state. Empty disables.", "default": ""},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "How the rail leaves the frame. Default none: the hold ends the film.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]},
+    { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
   ]'
 >
   <head>
@@ -92,6 +91,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="state-chip-rail" data-duration="5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -105,9 +136,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             container-type: size;
             isolation: isolate;
             background: var(--bg, transparent);
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-body, "Montserrat", sans-serif);
             pointer-events: none;
+          }
+
+
+          #root.hf-no-ground {
+
+            background: transparent;
+
           }
 
           .scr-clip {
@@ -129,6 +167,20 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             will-change: transform, opacity;
           }
 
+          /* Standing box (vertical reel field): one row squeezed four labels to
+             about 19px; the chips stack in a column instead, sized by the
+             longest label with the 28px floor. */
+          @container (aspect-ratio < 1) {
+            .scr-rail {
+              flex-direction: column;
+              align-items: stretch;
+            }
+            .scr-badges {
+              align-self: flex-start;
+              padding-left: 1.6em;
+            }
+          }
+
           .scr-chip,
           .scr-badge {
             display: flex;
@@ -137,11 +189,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             gap: 0.55em;
             padding: 0.62em 1.05em;
             overflow: hidden;
-            border: 0.16cqmin solid var(--border, #334155);
+            border: 0.16cqmin solid var(--border, #2e2e32);
             border-radius: 100cqmax;
             font-weight: 500;
             line-height: 1;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             white-space: nowrap;
             will-change: transform, opacity;
@@ -151,7 +203,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             flex: 0 0 auto;
             width: 0.5em;
             aspect-ratio: 1;
-            border: 0.16cqmin solid var(--muted, #94a3b8);
+            border: 0.16cqmin solid var(--muted, #8a8a90);
             border-radius: 50%;
             background: transparent;
           }
@@ -160,36 +212,48 @@ import { InstallCommand } from "/snippets/install-command.jsx";
              timeline only flips the attribute. Dimming rides color, never
              opacity, so it cannot fight the entrance opacity tweens. */
           .scr-chip[data-state="pending"] {
-            border-color: color-mix(in srgb, var(--border, #334155) 80%, transparent);
+            border-color: color-mix(in srgb, var(--border, #2e2e32) 80%, transparent);
             background: transparent;
-            color: color-mix(in srgb, var(--muted, #94a3b8) 78%, transparent);
+            color: var(--muted, #8a8a90);
           }
 
           .scr-chip[data-state="active"] {
-            border-color: color-mix(in srgb, var(--scr-accent) 62%, var(--border, #334155));
-            background: var(--surface, #131a24);
-            color: var(--fg, #f8fafc);
+            border-color: var(--scr-accent);
+            background: var(--surface, #18181a);
+            color: var(--fg, #f2f2f2);
           }
           .scr-chip[data-state="active"] .scr-dot {
             border-color: transparent;
-            background: var(--scr-accent, var(--brand, #71f5a7));
+            background: var(--scr-accent, var(--brand, #ff0000));
           }
 
           .scr-chip[data-state="done"] {
-            border-color: color-mix(in srgb, var(--border, #334155) 45%, transparent);
+            border-color: color-mix(in srgb, var(--border, #2e2e32) 45%, transparent);
             background: transparent;
-            color: color-mix(in srgb, var(--muted, #94a3b8) 42%, transparent);
+            /* dimmed by colour, still readable (42% alpha fell near 2:1) */
+            color: var(--muted, #8a8a90);
           }
           .scr-chip[data-state="done"] .scr-dot {
             border-color: transparent;
-            background: color-mix(in srgb, var(--scr-accent, #71f5a7) 38%, transparent);
+            background: color-mix(
+              in srgb,
+              var(--scr-accent, var(--brand, #ff0000)) 38%,
+              transparent
+            );
           }
 
           .scr-badge {
             padding: 0.5em 0.9em;
-            border-color: color-mix(in srgb, var(--border, #334155) 70%, transparent);
-            color: color-mix(in srgb, var(--muted, #94a3b8) 88%, transparent);
-            font-size: 0.82em;
+            border-color: color-mix(in srgb, var(--border, #2e2e32) 70%, transparent);
+            color: color-mix(in srgb, var(--muted, #8a8a90) 88%, transparent);
+            font-size: max(28px, 0.82em);
+          }
+
+          .scr-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5em;
           }
         </style>
 
@@ -203,6 +267,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           <div class="scr-rail" role="list"></div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("state-chip-rail-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -217,6 +289,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && window.__hyperframes.getVariables
                 ? window.__hyperframes.getVariables()
                 : {};
+            if (vars.ground === "none") root.classList.add("hf-no-ground");
 
             function commaList(value, max) {
               return String(value == null ? "" : value)
@@ -231,7 +304,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             }
 
             var states = commaList(vars.states, 8);
-            if (states.length === 0) states = ["Queued", "Reading", "Drafting", "Done"];
+            if (states.length === 0) states = ["В очереди", "Читает", "Пишет", "Готово"];
             var count = states.length;
 
             var badges = commaList(vars.badges, 4);
@@ -242,16 +315,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
-            // Each enum choice routes to a DIFFERENT contract token so the
-            // variable stays meaningful under a theme.
-            var accentColors = {
-              green: "var(--brand, #71f5a7)",
-              blue: "var(--accent, #61a8ff)",
-              violet: "var(--accent-2, #c5a3ff)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
+            // One palette: the accent rides the reel brand red.
+            var accentColors = { brand: "var(--brand, #ff0000)" };
+            var accent = "brand";
             root.style.setProperty("--scr-accent", accentColors[accent]);
 
             // Build the rail: chips in machine order, badges directly after
@@ -278,10 +344,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             });
             chips.forEach(function (chip, index) {
               rail.appendChild(chip);
-              if (index === badgeState) {
+              if (index === badgeState && badgeElements.length > 0) {
+                // One group beside its state: in the standing column, separate
+                // stretched rows read as extra states (second head, 038).
+                var badgeGroup = document.createElement("div");
+                badgeGroup.className = "scr-badges";
                 badgeElements.forEach(function (badge) {
-                  rail.appendChild(badge);
+                  badgeGroup.appendChild(badge);
                 });
+                rail.appendChild(badgeGroup);
               }
             });
             rail.setAttribute("aria-label", states.join(", "));
@@ -296,12 +367,32 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               railEm += (Array.from(label).length * 0.76 + 2.5) * 0.82;
             });
             var fontCqw = Math.min(2.4, 90 / Math.max(1, railEm));
-            root.style.setProperty("--scr-font", "min(" + fontCqw.toFixed(3) + "cqw, 9cqh)");
+            if (root.clientHeight > root.clientWidth) {
+              var longest = states.concat(badges).reduce(function (m, label) {
+                return Math.max(m, Array.from(label).length);
+              }, 1);
+              fontCqw = Math.min(6, 88 / (longest * 0.8 + 3.1));
+              // and the column must fit the height: a chip is 2.24em tall plus a
+              // 0.8em gap, so a row takes about 3.05em (ten rows ran into the captions)
+              var rows = count + Math.ceil(badges.length / 2);
+              var byHeight = ((0.9 * root.clientHeight) / (rows * 3.05) / root.clientWidth) * 100;
+              fontCqw = Math.min(fontCqw, byHeight);
+            }
+            root.style.setProperty(
+              "--scr-font",
+              "max(28px, min(" + fontCqw.toFixed(3) + "cqw, 9cqh))",
+            );
 
             // RETIME RANGE: fixed IN cascade + advance schedule, elastic
             // still HOLD, optional OUT.
             var OUT_BASE = 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "5",
+              ),
+            );
             var OUT = exit === "none" ? 0 : Math.min(OUT_BASE, duration * 0.2);
             var avail = duration - OUT;
 
@@ -420,11 +511,10 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `states` | `Queued,Reading,Drafting,Done` | string | Comma-separated chip labels in machine order (2 to 8 states). |
+| `states` | `В очереди,Читает,Пишет,Готово` | string | Comma-separated chip labels in machine order (2 to 8 states). |
 | `times` | `` | string | Comma-separated activation times in seconds, one per advance (state 1 onward). Blank entries use the default even rhythm. |
 | `badge_state` | `1` | 0 to 7, step 1 | Index of the state the badges pop beside. |
 | `badges` | `` | string | Comma-separated badge labels shown beside the badge state. Empty disables. |
-| `accent` | `green` | `green`, `blue`, `violet` | Accent token family used by the active chip. |
 | `exit` | `none` | `none`, `fade`, `up` | How the rail leaves the frame. Default none: the hold ends the film. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -434,13 +524,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="state-chip-rail"
   data-composition-src="compositions/components/state-chip-rail.html"
-  data-variable-values='{"states":"Queued,Reading,Drafting,Done","times":"","badge_state":1,"badges":"","accent":"green","exit":"none"}'
+  data-variable-values='{"states":"В очереди,Читает,Пишет,Готово","times":"","badge_state":1,"badges":"","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `product-demo` `state-machine` `status` `chips` `rail`.
+Tagged `motion-primitive` `product-demo` `state-machine` `status` `chips` `rail` `vertical`.
 
 ## Related topics
 

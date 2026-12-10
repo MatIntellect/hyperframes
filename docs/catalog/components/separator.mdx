@@ -1,6 +1,6 @@
 ---
 title: "Separator"
-description: "A one-pixel structural separator with horizontal and vertical variants plus a seek-safe progress reveal"
+description: "A structural rule (2, 4 or 8px) spanning its host box, horizontal or vertical, with a seek-safe progress reveal in muted grey or brand red. Mount it with data-composition-src on a host with data-composition-id=\"separator\", once for each place it plays."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Separator</h1>
-  <p>A one-pixel structural separator with horizontal and vertical variants plus a seek-safe progress reveal</p>
+  <p>A structural rule (2, 4 or 8px) spanning its host box, horizontal or vertical, with a seek-safe progress reveal in muted grey or brand red. Mount it with data-composition-src on a host with data-composition-id="separator", once for each place it plays.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="separator"
   compositionSrc="compositions/components/separator.html"
   title="Separator"
-  variables={[{"id":"orientation","type":"enum","role":"layout","label":"Orientation","description":"Which way the rule runs, and so which way the reveal travels.","default":"horizontal","options":[{"value":"horizontal","label":"Horizontal"},{"value":"vertical","label":"Vertical"}]},{"id":"thickness","type":"enum","role":"style","label":"Thickness","description":"Size of the rule across its short edge, from a 1px hairline to a 4px bar.","default":"hairline","options":[{"value":"hairline","label":"Hairline"},{"value":"medium","label":"Medium"},{"value":"bold","label":"Bold"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Colour of the revealed fill: neutral grey, the theme accent, or the warning hue.","default":"neutral","options":[{"value":"neutral","label":"Neutral"},{"value":"accent","label":"Accent"},{"value":"warning","label":"Warning"}]}]}
-  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":238}}
-  attribution={{"path":"registry/components/separator","tags":["video-primitive","separator","layout"]}}
+  variables={[{"id":"orientation","type":"enum","role":"layout","label":"Orientation","description":"Which way the rule runs, and so which way the reveal travels.","default":"horizontal","options":[{"value":"horizontal","label":"Horizontal"},{"value":"vertical","label":"Vertical"}]},{"id":"thickness","type":"enum","role":"style","label":"Thickness","description":"Size of the rule across its short edge, from a 2px hairline to an 8px bar.","default":"hairline","options":[{"value":"hairline","label":"Hairline"},{"value":"medium","label":"Medium"},{"value":"bold","label":"Bold"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Colour of the revealed fill: neutral grey, or the reel brand red.","default":"neutral","options":[{"value":"neutral","label":"Neutral"},{"value":"accent","label":"Accent"}]}]}
+  meta={{"category":"Motion Primitives","badge":"Stable","codeLines":290}}
+  attribution={{"path":"registry/components/separator","tags":["video-primitive","separator","layout","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/separator/separator.html"
 >
@@ -30,7 +30,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   Separator - Operator Black structural rule primitive for HyperFrames.
 
-  Paste the markup, CSS and script into a composition. Animate the CSS
+  Mount this file with data-composition-src, once for each place it plays (note at the bottom). Animate the CSS
   variables from a paused GSAP timeline for deterministic video renders.
 
   Variables. The script reads each one, falls back to the declared default on
@@ -40,37 +40,70 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   decide what that progress reveals.
 
     - orientation (horizontal | vertical, default horizontal): which way the
-      rule runs. horizontal is a 360px wide rule wiping left to right,
-      vertical is a 180px tall rule wiping top to bottom.
+      rule runs. The rule spans its host box: horizontal wipes left to right
+      across the full width, vertical top to bottom across the full height
+      (the source fixed 360px / 180px, a sliver in a 780px reel field).
     - thickness (hairline | medium | bold, default hairline): the rule size
-      across its short edge, 1px, 2px or 4px.
-    - tone (neutral | accent | warning, default neutral): colour of the
-      revealed fill. neutral keeps the control border grey, accent rides
-      --hf-ui-accent, warning rides --hf-ui-warning.
+      across its short edge, 2px, 4px or 8px (a 1px rule does not survive a
+      phone screen at 1080 wide).
+    - tone (neutral | accent, default neutral): colour of the revealed fill.
+      neutral is the muted text grey (--muted), accent the brand red (--brand).
+      The source's amber warning tone is gone: the palette has no amber.
 
-  On every default the result is identical to the original: a 1px horizontal
-  grey rule wiping left to right.
+  On every default: a 2px horizontal grey rule wiping left to right.
 -->
-
-<div
-  data-hf-ui-root
-  class="hf-ui-separator"
-  role="separator"
-  aria-orientation="horizontal"
-  data-composition-variables='[
+<div data-composition-id="separator">
+  <div
+    data-hf-ui-root
+    class="hf-ui-separator"
+    role="separator"
+    aria-orientation="horizontal"
+    data-composition-variables='[
     { "id": "orientation", "type": "enum", "role": "layout", "label": "Orientation", "description": "Which way the rule runs, and so which way the reveal travels.", "default": "horizontal", "options": [{ "value": "horizontal", "label": "Horizontal" }, { "value": "vertical", "label": "Vertical" }] },
-    { "id": "thickness", "type": "enum", "role": "style", "label": "Thickness", "description": "Size of the rule across its short edge, from a 1px hairline to a 4px bar.", "default": "hairline", "options": [{ "value": "hairline", "label": "Hairline" }, { "value": "medium", "label": "Medium" }, { "value": "bold", "label": "Bold" }] },
-    { "id": "tone", "type": "enum", "role": "style", "label": "Tone", "description": "Colour of the revealed fill: neutral grey, the theme accent, or the warning hue.", "default": "neutral", "options": [{ "value": "neutral", "label": "Neutral" }, { "value": "accent", "label": "Accent" }, { "value": "warning", "label": "Warning" }] }
+    { "id": "thickness", "type": "enum", "role": "style", "label": "Thickness", "description": "Size of the rule across its short edge, from a 2px hairline to an 8px bar.", "default": "hairline", "options": [{ "value": "hairline", "label": "Hairline" }, { "value": "medium", "label": "Medium" }, { "value": "bold", "label": "Bold" }] },
+    { "id": "tone", "type": "enum", "role": "style", "label": "Tone", "description": "Colour of the revealed fill: neutral grey, or the reel brand red.", "default": "neutral", "options": [{ "value": "neutral", "label": "Neutral" }, { "value": "accent", "label": "Accent" }] }
   ]'
->
-  <span></span>
-</div>
+  >
+    <span></span>
+  </div>
 
-<style>
-  /* hf-ui:tokens:start */
-  /* prettier-ignore */
-  [data-hf-ui-root] {
-    --_hf-ui-accent: var(--hf-ui-accent, #3ce6ac);
+  <style>
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+        U+2C60-2C7F, U+A720-A7FF;
+    }
+    /* hf-ui:tokens:start */
+    /* prettier-ignore */
+    [data-hf-ui-root] {
+    --_hf-ui-accent: var(--hf-ui-accent, var(--brand, #ff0000));
     --_hf-ui-action: var(--hf-ui-action, #eeeeee);
     --_hf-ui-action-contrast: var(--hf-ui-action-contrast, #111111);
     --_hf-ui-border: var(--hf-ui-border, #2a2a2a);
@@ -97,7 +130,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     --_hf-ui-ease-exit: var(--hf-ui-ease-exit, cubic-bezier(0.23, 1, 0.32, 1));
     --_hf-ui-ease-response: var(--hf-ui-ease-response, cubic-bezier(0.23, 1, 0.32, 1));
     --_hf-ui-font-mono: var(--hf-ui-font-mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
-    --_hf-ui-font-sans: var(--hf-ui-font-sans, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --_hf-ui-font-sans: var(--hf-ui-font-sans, var(--font-body, "Montserrat", sans-serif));
     --_hf-ui-hit-target: var(--hf-ui-hit-target, 44px);
     --_hf-ui-radius-control: var(--hf-ui-radius-control, 5px);
     --_hf-ui-radius-overlay: var(--hf-ui-radius-overlay, 10px);
@@ -115,11 +148,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     --_hf-ui-space-8: var(--hf-ui-space-8, 32px);
     --_hf-ui-surface: var(--hf-ui-surface, #141414);
     --_hf-ui-surface-inset: var(--hf-ui-surface-inset, #101010);
-    --_hf-ui-surface-raised: var(--hf-ui-surface-raised, #1a1a1a);
-    --_hf-ui-text: var(--hf-ui-text, #e5e5e5);
-    --_hf-ui-text-faint: var(--hf-ui-text-faint, #7e7e7e);
-    --_hf-ui-text-muted: var(--hf-ui-text-muted, #929292);
-    --_hf-ui-text-strong: var(--hf-ui-text-strong, #f3f3f3);
+    --_hf-ui-surface-raised: var(--hf-ui-surface-raised, var(--surface, #18181a));
+    --_hf-ui-text: var(--hf-ui-text, var(--fg, #f2f2f2));
+    --_hf-ui-text-faint: var(--hf-ui-text-faint, var(--muted, #8a8a90));
+    --_hf-ui-text-muted: var(--hf-ui-text-muted, var(--muted, #8a8a90));
+    --_hf-ui-text-strong: var(--hf-ui-text-strong, var(--fg, #f2f2f2));
     --_hf-ui-warning: var(--hf-ui-warning, #e9ab55);
     --_hf-ui-weight-medium: var(--hf-ui-weight-medium, 500);
     --_hf-ui-weight-regular: var(--hf-ui-weight-regular, 400);
@@ -128,16 +161,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     color-scheme: dark;
     font-family: var(--_hf-ui-font-sans);
   }
-  /* prettier-ignore */
-  [data-hf-ui-root] *,
+    /* prettier-ignore */
+    [data-hf-ui-root] *,
   [data-hf-ui-root] *::before,
   [data-hf-ui-root] *::after {
     box-sizing: border-box;
   }
-  /* prettier-ignore */
-  [data-hf-theme="light"] [data-hf-ui-root],
+    /* prettier-ignore */
+    [data-hf-theme="light"] [data-hf-ui-root],
   [data-hf-ui-root][data-hf-theme="light"] {
-    --_hf-ui-accent: var(--hf-ui-accent, #087a57);
+    --_hf-ui-accent: var(--hf-ui-accent, var(--brand, #ff0000));
     --_hf-ui-action: var(--hf-ui-action, #171717);
     --_hf-ui-action-contrast: var(--hf-ui-action-contrast, #ffffff);
     --_hf-ui-border: var(--hf-ui-border, #e0dfdb);
@@ -164,13 +197,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     --_hf-ui-warning: var(--hf-ui-warning, #8a4b00);
     color-scheme: light;
   }
-  /* prettier-ignore */
-  [data-hf-ui-root]:focus-visible {
+    /* prettier-ignore */
+    [data-hf-ui-root]:focus-visible {
     outline: 2px solid var(--_hf-ui-accent);
     outline-offset: 3px;
   }
-  /* prettier-ignore */
-  [data-hf-rendering="true"][data-hf-ui-root],
+    /* prettier-ignore */
+    [data-hf-rendering="true"][data-hf-ui-root],
   [data-hf-rendering="true"] [data-hf-ui-root],
   [data-hf-rendering="true"][data-hf-ui-root] *,
   [data-hf-rendering="true"] [data-hf-ui-root] *,
@@ -187,8 +220,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     transition-duration: 0s !important;
     transition-delay: 0s !important;
   }
-  /* prettier-ignore */
-  @media (prefers-reduced-motion: reduce) {
+    /* prettier-ignore */
+    @media (prefers-reduced-motion: reduce) {
     [data-hf-ui-root],
     [data-hf-ui-root] *,
     [data-hf-ui-root] *::before,
@@ -200,71 +233,90 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       scroll-behavior: auto !important;
     }
   }
-  /* hf-ui:tokens:end */
-  .hf-ui-separator {
-    --hf-separator-progress: 1;
-    width: min(360px, 100%);
-    height: var(--hf-separator-thickness, 1px);
-    background: var(--_hf-ui-border);
-    overflow: hidden;
-  }
-  .hf-ui-separator span {
-    display: block;
-    width: calc(var(--hf-separator-progress) * 100%);
-    height: 100%;
-    background: var(--hf-separator-fill, var(--_hf-ui-control-border));
-    transform-origin: left center;
-  }
-  .hf-ui-separator[data-orientation="vertical"] {
-    width: var(--hf-separator-thickness, 1px);
-    height: 180px;
-  }
-  .hf-ui-separator[data-orientation="vertical"] span {
-    width: 100%;
-    height: calc(var(--hf-separator-progress) * 100%);
-  }
-</style>
-
-<script>
-  (function () {
-    "use strict";
-
-    var vars =
-      window.__hyperframes && window.__hyperframes.getVariables
-        ? window.__hyperframes.getVariables()
-        : {};
-
-    // Unrecognised overrides return to their declared defaults.
-    var orientations = { horizontal: true, vertical: true };
-    var thicknesses = { hairline: "1px", medium: "2px", bold: "4px" };
-    var tones = {
-      neutral: "var(--_hf-ui-control-border)",
-      accent: "var(--_hf-ui-accent)",
-      warning: "var(--_hf-ui-warning)",
-    };
-
-    function pick(table, value, fallback) {
-      return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+    /* hf-ui:tokens:end */
+    .hf-ui-separator {
+      --hf-separator-progress: 1;
+      width: 100%;
+      height: var(--hf-separator-thickness, 1px);
+      background: var(--border, #2e2e32);
+      overflow: hidden;
     }
-
-    var orientation = pick(orientations, vars.orientation, "horizontal");
-    var thickness = thicknesses[pick(thicknesses, vars.thickness, "hairline")];
-    var tone = tones[pick(tones, vars.tone, "neutral")];
-
-    var roots = document.querySelectorAll(".hf-ui-separator");
-    for (var i = 0; i < roots.length; i += 1) {
-      roots[i].setAttribute("data-orientation", orientation);
-      roots[i].setAttribute("aria-orientation", orientation);
-      roots[i].style.setProperty("--hf-separator-thickness", thickness);
-      roots[i].style.setProperty("--hf-separator-fill", tone);
+    .hf-ui-separator span {
+      display: block;
+      width: calc(var(--hf-separator-progress) * 100%);
+      height: 100%;
+      background: var(--hf-separator-fill, var(--_hf-ui-control-border));
+      transform-origin: left center;
     }
-  })();
-</script>
+    .hf-ui-separator[data-orientation="vertical"] {
+      width: var(--hf-separator-thickness, 1px);
+      height: 100%;
+    }
+    .hf-ui-separator[data-orientation="vertical"] span {
+      width: 100%;
+      height: calc(var(--hf-separator-progress) * 100%);
+    }
+  </style>
 
-<!--
-  Timeline integration:
-  tl.fromTo('.hf-ui-separator', { '--hf-separator-progress': 0 }, { '--hf-separator-progress': 1, duration: 0.42, ease: 'power3.out' }, startTime);
+  <script>
+    (function () {
+      "use strict";
+
+      var vars =
+        window.__hyperframes && window.__hyperframes.getVariables
+          ? window.__hyperframes.getVariables()
+          : {};
+
+      // Unrecognised overrides return to their declared defaults.
+      var orientations = { horizontal: true, vertical: true };
+      var thicknesses = { hairline: "2px", medium: "4px", bold: "8px" };
+      var tones = {
+        neutral: "var(--muted, #8a8a90)",
+        accent: "var(--brand, #ff0000)",
+      };
+
+      function pick(table, value, fallback) {
+        return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+      }
+
+      var orientation = pick(orientations, vars.orientation, "horizontal");
+      var thickness = thicknesses[pick(thicknesses, vars.thickness, "hairline")];
+      var tone = tones[pick(tones, vars.tone, "neutral")];
+
+      var roots = document.querySelectorAll(".hf-ui-separator");
+      for (var i = 0; i < roots.length; i += 1) {
+        roots[i].setAttribute("data-orientation", orientation);
+        roots[i].setAttribute("aria-orientation", orientation);
+        roots[i].style.setProperty("--hf-separator-thickness", thickness);
+        roots[i].style.setProperty("--hf-separator-fill", tone);
+      }
+    })();
+  </script>
+
+  <!--
+  Timeline integration: built in, see the script below. It registers its own paused timeline as
+  window.__timelines["separator"]; mount this file with data-composition-src on a host with
+  data-composition-id="separator", once for each place it plays: each mount keeps its own
+  elements, timeline and variables (docs/concepts/compositions.mdx: "Use a separate file when
+  you want to reuse it").
 -->
+
+  <script>
+    /* own timeline (component-quality-bar.md X1): the host clip carries data-composition-id="separator" */
+    (function () {
+      var startTime = 0;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        ".hf-ui-separator",
+        { "--hf-separator-progress": 0 },
+        { "--hf-separator-progress": 1, duration: 0.42, ease: "power3.out" },
+        startTime,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["separator"] = tl;
+    })();
+  </script>
+</div>
 ```
 
 </CatalogSlot>
@@ -297,8 +349,8 @@ want to change on the element:
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
 | `orientation` | `horizontal` | `horizontal`, `vertical` | Which way the rule runs, and so which way the reveal travels. |
-| `thickness` | `hairline` | `hairline`, `medium`, `bold` | Size of the rule across its short edge, from a 1px hairline to a 4px bar. |
-| `tone` | `neutral` | `neutral`, `accent`, `warning` | Colour of the revealed fill: neutral grey, the theme accent, or the warning hue. |
+| `thickness` | `hairline` | `hairline`, `medium`, `bold` | Size of the rule across its short edge, from a 2px hairline to an 8px bar. |
+| `tone` | `neutral` | `neutral`, `accent` | Colour of the revealed fill: neutral grey, or the reel brand red. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -313,7 +365,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `video-primitive` `separator` `layout`.
+Tagged `video-primitive` `separator` `layout` `vertical`.
 
 ## Related topics
 

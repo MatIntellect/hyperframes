@@ -1,6 +1,6 @@
 ---
 title: "Gloss Sweep"
-description: "A card lands with a restrained slam, catches one diagonal specular gloss, and holds perfectly still."
+description: "Gloss sweep for vertical reels: a brand-red payoff card lands with a restrained slam, takes one diagonal specular sweep and holds still. The label is a field (Bebas, wraps by words); the sweep angle is a field. Sized for the 780 px graphics field."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Gloss Sweep</h1>
-  <p>A card lands with a restrained slam, catches one diagonal specular gloss, and holds perfectly still.</p>
+  <p>Gloss sweep for vertical reels: a brand-red payoff card lands with a restrained slam, takes one diagonal specular sweep and holds still. The label is a field (Bebas, wraps by words); the sweep angle is a field. Sized for the 780 px graphics field.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="gloss-sweep"
   compositionSrc="compositions/components/gloss-sweep.html"
   title="Gloss Sweep"
-  variables={[{"id":"text","type":"string","role":"content","label":"Label","description":"Text displayed on the card.","default":"Pro"},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Color treatment for the card.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"sweep_angle","type":"number","role":"style","label":"Sweep angle","description":"Angle of the specular gloss in degrees.","default":25,"min":-60,"max":60,"step":1,"unit":"deg"}]}
-  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":213}}
-  attribution={{"path":"registry/components/gloss-sweep","tags":["motion-primitive","celebration","gloss","card","badge","payoff"]}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Label","description":"Text displayed on the card.","default":"Готово","maxLength":28},{"id":"sweep_angle","type":"number","role":"style","label":"Sweep angle","description":"Angle of the specular gloss in degrees.","default":25,"min":-60,"max":60,"step":1,"unit":"deg"}]}
+  meta={{"category":"Motion Scenes","badge":"Stable","codeLines":240}}
+  attribution={{"path":"registry/components/gloss-sweep","tags":["motion-primitive","celebration","gloss","card","badge","payoff","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/gloss-sweep/gloss-sweep.html"
 >
@@ -36,8 +36,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   whole celebration. There is no pulse, confetti, drift, or exit.
 
   Variables:
-    - text (string, default "Pro"): the card label.
-    - accent (green | blue | violet, default green): the card color.
+    - text (string, default "Готово"): the card label, a short payoff word; long
+      labels wrap by words, nothing is cut. The card is the reel's brand red.
     - sweep_angle (number, default 25): gloss angle in degrees.
 
   Envelope (fixed IN, elastic HOLD, no OUT):
@@ -56,9 +56,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="gloss-sweep"
   data-composition-duration="2.5"
   data-composition-variables='[
-    { "id": "text", "type": "string", "role": "content", "label": "Label", "description": "Text displayed on the card.", "default": "Pro" },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Color treatment for the card.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "sweep_angle", "type": "number", "role": "style", "label": "Sweep angle", "description": "Angle of the specular gloss in degrees.", "default": 25, "min": -60, "max": 60, "step": 1, "unit": "deg" }
+    {"id": "text", "type": "string", "role": "content", "label": "Label", "description": "Text displayed on the card.", "default": "Готово", "maxLength": 28},
+    {"id": "sweep_angle", "type": "number", "role": "style", "label": "Sweep angle", "description": "Angle of the specular gloss in degrees.", "default": 25, "min": -60, "max": 60, "step": 1, "unit": "deg"}
   ]'
 >
   <head>
@@ -69,6 +68,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="gloss-sweep" data-duration="2.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -81,8 +112,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
           }
 
@@ -107,7 +138,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             border-radius: 5cqmin;
             background: linear-gradient(145deg, var(--gs-surface-bright), var(--gs-surface));
             box-shadow:
-              0 3cqh 8cqh color-mix(in srgb, var(--bg, #05070d) 62%, transparent),
+              0 3cqh 8cqh color-mix(in srgb, var(--bg, #0c1014) 62%, transparent),
               inset 0 0 0 0.12cqmin color-mix(in srgb, white 12%, transparent);
             transform-origin: 50% 50%;
             will-change: transform;
@@ -117,15 +148,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             position: relative;
             z-index: 1;
             max-width: 62cqw;
-            overflow: hidden;
             color: var(--gs-label);
-            font-size: clamp(8cqmin, 15cqmin, 18cqmin);
+            font-size: max(28px, clamp(8cqmin, 15cqmin, 18cqmin));
             font-weight: 780;
             line-height: 1;
             letter-spacing: -0.04em;
             text-align: center;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            text-wrap: balance;
+            overflow-wrap: anywhere;
           }
 
           .gs-gloss {
@@ -156,10 +186,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         >
           <div class="gs-card">
             <span class="gs-label"></span>
-            <span class="gs-gloss" aria-hidden="true"></span>
+            <span class="gs-gloss" aria-hidden="true" data-layout-allow-occlusion></span>
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("gloss-sweep-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -174,29 +212,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
-            var accents = {
-              green: {
-                surface: "#123b2c",
-                surfaceBright: "#1a513c",
-                edge: "#39d98a",
-                label: "#ecfff5",
-              },
-              blue: {
-                surface: "#123554",
-                surfaceBright: "#19486f",
-                edge: "#4db5ff",
-                label: "#eef8ff",
-              },
-              violet: {
-                surface: "#31205b",
-                surfaceBright: "#463078",
-                edge: "#a98cff",
-                label: "#f7f2ff",
-              },
+            // One palette: a brand-red card with a light label (the colour enum is gone).
+            var palette = {
+              surface: "color-mix(in srgb, var(--brand, #ff0000) 30%, var(--surface, #18181a))",
+              surfaceBright:
+                "color-mix(in srgb, var(--brand, #ff0000) 52%, var(--surface, #18181a))",
+              edge: "var(--brand, #ff0000)",
+              label: "var(--fg, #f2f2f2)",
             };
-            var accent = accents[vars.accent] ? vars.accent : "green";
-            var palette = accents[accent];
-            var text = vars.text == null ? "Pro" : String(vars.text);
+            var text = vars.text == null ? "Готово" : String(vars.text);
             var angleValue = Number(vars.sweep_angle);
             var sweepAngle = Number.isFinite(angleValue)
               ? Math.max(-60, Math.min(60, angleValue))
@@ -213,7 +237,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var LAND_BASE = 0.5;
             var SWEEP_AT_BASE = 0.65;
             var SWEEP_BASE = 0.7;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "2.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(document.getElementById("gloss-sweep-clip").dataset.duration || "2.5"),
+            );
             var scale = duration < IN_BASE ? duration / IN_BASE : 1;
             var LAND = LAND_BASE * scale;
             var SWEEP_AT = SWEEP_AT_BASE * scale;
@@ -270,8 +297,7 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `text` | `Pro` | string | Text displayed on the card. |
-| `accent` | `green` | `green`, `blue`, `violet` | Color treatment for the card. |
+| `text` | `Готово` | string | Text displayed on the card. |
 | `sweep_angle` | `25` | -60deg to 60deg, step 1deg | Angle of the specular gloss in degrees. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -281,13 +307,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="gloss-sweep"
   data-composition-src="compositions/components/gloss-sweep.html"
-  data-variable-values='{"text":"Pro","accent":"green","sweep_angle":25}'
+  data-variable-values='{"text":"Готово","sweep_angle":25}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `celebration` `gloss` `card` `badge` `payoff`.
+Tagged `motion-primitive` `celebration` `gloss` `card` `badge` `payoff` `vertical`.
 
 ## Related topics
 

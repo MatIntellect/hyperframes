@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/grain-overlay.html"
   title="Grain Overlay"
   variables={[]}
-  meta={{"category":"Texture","badge":"Stable","codeLines":75}}
-  attribution={{"path":"registry/components/grain-overlay","tags":["texture","grain","overlay","film"]}}
+  meta={{"category":"Texture","badge":"Stable","codeLines":78}}
+  attribution={{"path":"registry/components/grain-overlay","tags":["texture","grain","overlay","film","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/grain-overlay/grain-overlay.html"
 >
@@ -36,7 +36,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
   Customize:
   - opacity: adjust .grain-texture opacity (default 0.15)
-  - speed: change animation duration (default 0.5s)
+  - speed: change animation duration (default 0.5s); keep the iteration
+    count finite (240 x 0.5 s = 2 min) and fill-mode both
   - texture: swap the background URL for a different pattern
   - z-index: adjust #grain-overlay z-index to layer correctly
 -->
@@ -99,7 +100,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     height: 200%;
     background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     opacity: 0.15;
-    animation: hf-grain-noise 0.5s steps(1) infinite;
+    /* Finite iterations and fill both (runtimes.md, CSS @keyframes row):
+       240 x 0.5 s = 2 minutes, longer than any reel; the runtime seeks it. */
+    animation: hf-grain-noise 0.5s steps(1) 240 both;
   }
 </style>
 ```
@@ -128,7 +131,7 @@ you paste it into.
 
 {/* hf:generated-footer */}
 
-Tagged `texture` `grain` `overlay` `film`.
+Tagged `texture` `grain` `overlay` `film` `vertical`.
 
 ## Related topics
 

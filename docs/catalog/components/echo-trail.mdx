@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="echo-trail"
   compositionSrc="compositions/components/echo-trail.html"
   title="Echo Trail"
-  variables={[{"id":"echoes","type":"number","role":"style","label":"Echoes","description":"Ghost copy count, clamped 2 to 6.","default":4},{"id":"delta","type":"number","role":"timing","label":"Delta","description":"Lag between successive ghosts in seconds, clamped 0.03 to 0.3.","default":0.09},{"id":"path","type":"enum","role":"timing","label":"Path","description":"Authored traversal preset.","default":"sweep","options":[{"value":"sweep","label":"Sweep"},{"value":"rise","label":"Rise"},{"value":"arc","label":"Arc"}]},{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Subject accent color: green rides --brand, blue rides --accent, violet rides --accent-2.","default":"green","options":[{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the settled element holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
-  meta={{"category":"Product Demo","badge":"Stable","codeLines":353}}
-  attribution={{"path":"registry/components/echo-trail","tags":["motion-primitive","demonstrate","trail","onion-skin","ghosts","deterministic"]}}
+  variables={[{"id":"echoes","type":"number","role":"style","label":"Echoes","description":"Ghost copy count, clamped 2 to 6.","default":4},{"id":"delta","type":"number","role":"timing","label":"Delta","description":"Lag between successive ghosts in seconds, clamped 0.03 to 0.3.","default":0.09},{"id":"path","type":"enum","role":"timing","label":"Path","description":"Authored traversal preset.","default":"sweep","options":[{"value":"sweep","label":"Sweep"},{"value":"rise","label":"Rise"},{"value":"arc","label":"Arc"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"Optional departure. Default none: the settled element holds until the frame cuts.","default":"none","options":[{"value":"none","label":"None"},{"value":"fade","label":"Fade"},{"value":"up","label":"Up"}]}]}
+  meta={{"category":"Product Demo","badge":"Stable","codeLines":393}}
+  attribution={{"path":"registry/components/echo-trail","tags":["motion-primitive","demonstrate","trail","onion-skin","ghosts","deterministic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/echo-trail/echo-trail.html"
 >
@@ -86,11 +86,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   data-composition-id="echo-trail"
   data-composition-duration="3.5"
   data-composition-variables='[
-    { "id": "echoes", "type": "number", "role": "style", "label": "Echoes", "description": "Ghost copy count, clamped 2 to 6.", "default": 4 },
-    { "id": "delta", "type": "number", "role": "timing", "label": "Delta", "description": "Lag between successive ghosts in seconds, clamped 0.03 to 0.3.", "default": 0.09 },
-    { "id": "path", "type": "enum", "role": "timing", "label": "Path", "description": "Authored traversal preset.", "default": "sweep", "options": [{ "value": "sweep", "label": "Sweep" }, { "value": "rise", "label": "Rise" }, { "value": "arc", "label": "Arc" }] },
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Subject accent color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the settled element holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+    {"id": "echoes", "type": "number", "role": "style", "label": "Echoes", "description": "Ghost copy count, clamped 2 to 6.", "default": 4},
+    {"id": "delta", "type": "number", "role": "timing", "label": "Delta", "description": "Lag between successive ghosts in seconds, clamped 0.03 to 0.3.", "default": 0.09},
+    {"id": "path", "type": "enum", "role": "timing", "label": "Path", "description": "Authored traversal preset.", "default": "sweep", "options": [{"value": "sweep", "label": "Sweep"}, {"value": "rise", "label": "Rise"}, {"value": "arc", "label": "Arc"}]},
+    {"id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the settled element holds until the frame cuts.", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "fade", "label": "Fade"}, {"value": "up", "label": "Up"}]}
   ]'
 >
   <head>
@@ -101,6 +100,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <template>
       <div id="root" data-composition-id="echo-trail" data-duration="3.5" data-fps="30">
         <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
           *,
           *::before,
           *::after {
@@ -113,8 +144,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             overflow: hidden;
             container-type: size;
             isolation: isolate;
-            color: var(--fg, #f8fafc);
-            font-family: var(--font-display, "Inter", system-ui, sans-serif);
+            color: var(--fg, #f2f2f2);
+            font-family: var(--font-display, "Bebas Neue", sans-serif);
             pointer-events: none;
           }
 
@@ -152,10 +183,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             padding: var(--space-3, 3cqmin);
             display: grid;
             gap: var(--space-2, 2cqmin);
-            border: 0.18cqmin solid var(--border, #475569);
+            border: 0.18cqmin solid var(--border, #2e2e32);
             border-radius: var(--radius, 2.4cqmin);
-            background: var(--surface, #14171c);
-            box-shadow: 0 1.6cqmin 5cqmin color-mix(in srgb, var(--bg, #000000) 30%, transparent);
+            background: var(--surface, #18181a);
+            box-shadow: 0 1.6cqmin 5cqmin color-mix(in srgb, var(--bg, #0c1014) 30%, transparent);
           }
 
           .et-card-dot {
@@ -168,7 +199,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .et-card-line {
             height: 1.6cqmin;
             border-radius: 0.8cqmin;
-            background: color-mix(in srgb, var(--fg, #f8fafc) 16%, transparent);
+            background: color-mix(in srgb, var(--fg, #f2f2f2) 16%, transparent);
           }
 
           .et-card-line.short {
@@ -194,6 +225,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           </div>
         </div>
 
+        <script>
+          /* hostSlot: the whole-scene clip follows the host slot (komp-sobrat.py klip_hozyaina; caret-swap:219) */
+          (function () {
+            var c = document.getElementById("echo-trail-clip");
+            var h = c && c.parentElement && c.parentElement.closest("[data-duration]");
+            if (h) c.dataset.duration = h.dataset.duration;
+          })();
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           (function () {
@@ -214,14 +253,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var pathName = vars.path === "rise" || vars.path === "arc" ? vars.path : "sweep";
             // Each enum choice routes to a DIFFERENT contract token so the
             // variable stays meaningful under a theme.
-            var accentColors = {
-              green: "var(--brand, #52525b)",
-              blue: "var(--accent, #52525b)",
-              violet: "var(--accent-2, #52525b)",
-            };
-            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
-              ? vars.accent
-              : "green";
+            // One palette: the accent rides the reel brand red.
+            var accentColors = { brand: "var(--brand, #ff0000)" };
+            var accent = "brand";
             var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
 
             root.style.setProperty("--et-accent", accentColors[accent]);
@@ -259,7 +293,13 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var TRAVEL_BASE = 2.1;
             var IN_BASE = TRAVEL_BASE + echoes * deltaVar + 0.2;
             var OUT_BASE = exit === "none" ? 0 : 0.45;
-            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var duration = Math.max(
+              0.001,
+              parseFloat(
+                ((root.parentElement && root.parentElement.closest("[data-duration]")) || root)
+                  .dataset.duration || "3.5",
+              ),
+            );
             var totalBase = Math.max(0.001, IN_BASE + OUT_BASE);
             var scale = duration < totalBase ? duration / totalBase : 1;
             var TRAVEL = TRAVEL_BASE * scale;
@@ -413,7 +453,6 @@ want to change on the element:
 | `echoes` | `4` | number | Ghost copy count, clamped 2 to 6. |
 | `delta` | `0.09` | number | Lag between successive ghosts in seconds, clamped 0.03 to 0.3. |
 | `path` | `sweep` | `sweep`, `rise`, `arc` | Authored traversal preset. |
-| `accent` | `green` | `green`, `blue`, `violet` | Subject accent color: green rides --brand, blue rides --accent, violet rides --accent-2. |
 | `exit` | `none` | `none`, `fade`, `up` | Optional departure. Default none: the settled element holds until the frame cuts. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
@@ -423,13 +462,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="echo-trail"
   data-composition-src="compositions/components/echo-trail.html"
-  data-variable-values='{"echoes":4,"delta":0.09,"path":"sweep","accent":"green","exit":"none"}'
+  data-variable-values='{"echoes":4,"delta":0.09,"path":"sweep","exit":"none"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `motion-primitive` `demonstrate` `trail` `onion-skin` `ghosts` `deterministic`.
+Tagged `motion-primitive` `demonstrate` `trail` `onion-skin` `ghosts` `deterministic` `vertical`.
 
 ## Related topics
 

@@ -18,8 +18,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/camera-shake.html"
   title="Camera Shake"
   variables={[{"id":"shakeProfile","type":"enum","label":"Shake profile","default":"handheld-normal-mild","options":[{"value":"handheld-normal-mild","label":"Handheld - normal lens, mild"},{"value":"handheld-normal-strong","label":"Handheld - normal lens, strong"},{"value":"handheld-normal-extreme","label":"Handheld - normal lens, extreme"},{"value":"handheld-wideangle-mild","label":"Handheld - wide angle, mild"},{"value":"handheld-wideangle-strong","label":"Handheld - wide angle, strong"},{"value":"handheld-tele-mild","label":"Handheld - telephoto, mild"},{"value":"handheld-tele-strong","label":"Handheld - telephoto, strong"},{"value":"rig-6d-shake","label":"Rig - 6D shake (engine buzz)"},{"value":"rig-6d-wobble","label":"Rig - 6D wobble"}]},{"id":"shakeIntensity","type":"number","label":"Intensity multiplier","default":1,"min":0,"max":3,"step":0.05},{"id":"shakeFrequency","type":"number","label":"Frequency multiplier","default":1,"min":0.1,"max":4,"step":0.05},{"id":"shakeRotation","type":"boolean","label":"Include rotation (roll + tilt/pan)","default":true}]}
-  meta={{"category":"Camera","badge":"Stable","codeLines":809}}
-  attribution={{"path":"registry/components/camera-shake","tags":["camera","shake","handheld","effect","cinematic"]}}
+  meta={{"category":"Camera","badge":"Stable","codeLines":657}}
+  attribution={{"path":"registry/components/camera-shake","tags":["camera","shake","handheld","effect","cinematic","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/camera-shake/camera-shake.html"
 >
@@ -35,6 +35,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       "id": "shakeProfile",
       "type": "enum",
       "label": "Shake profile",
+      "description": "Which measured camera movement plays: handheld on a normal, wide-angle or tele lens at mild, strong or extreme strength, or a rig shake or wobble.",
       "default": "handheld-normal-mild",
       "options": [
         { "value": "handheld-normal-mild", "label": "Handheld - normal lens, mild" },
@@ -52,6 +53,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       "id": "shakeIntensity",
       "type": "number",
       "label": "Intensity multiplier",
+      "description": "Multiplier of the shake amplitude. 0 holds the shot still.",
       "default": 1,
       "min": 0,
       "max": 3,
@@ -61,6 +63,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       "id": "shakeFrequency",
       "type": "number",
       "label": "Frequency multiplier",
+      "description": "Multiplier of the shake speed: below 1 the camera sways slower, above 1 it trembles faster.",
       "default": 1,
       "min": 0.1,
       "max": 4,
@@ -70,6 +73,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       "id": "shakeRotation",
       "type": "boolean",
       "label": "Include rotation (roll + tilt/pan)",
+      "description": "true adds roll, tilt and pan to the shift of the frame. false leaves the shift alone, the look of a gimbal.",
       "default": true
     }
   ]'
@@ -80,6 +84,38 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <title>Camera Shake</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
       *,
       *::before,
       *::after {
@@ -127,196 +163,27 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         transform-style: preserve-3d;
       }
 
-      /* ---- self-preview stand-in "world" (not part of the snippet) ------- */
-      .cs-layer {
+      /* Stand-in shot when the host gives none: a neutral surface and one brand
+         ring, no text. The host's own shot comes as a slot (see the script). */
+      .cs-placeholder {
         position: absolute;
-        inset: 0;
-      }
-      .cs-sky {
-        background: linear-gradient(#070b18 0%, #16264a 52%, #4a6ea8 78%, #b9852f 100%);
-      }
-      .cs-skyline {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 46%;
-        height: 220px;
-        background: repeating-linear-gradient(
-          90deg,
-          #0d1428 0 70px,
-          transparent 70px 96px,
-          #101a33 96px 140px,
-          transparent 140px 178px
+        inset: -6%;
+        background: radial-gradient(
+          circle at 50% 42%,
+          var(--surface, #18181a),
+          var(--bg, #0c1014) 72%
         );
-        opacity: 0.85;
       }
-      .cs-tower {
-        position: absolute;
-        bottom: 44%;
-        width: 190px;
-        background: linear-gradient(#1d2b4d, #0a1024);
-        border-top: 6px solid #2f4a80;
-      }
-      .cs-tower::after {
+      .cs-placeholder::after {
         content: "";
         position: absolute;
-        inset: 18px 14px;
-        background:
-          repeating-linear-gradient(0deg, #ffd48a33 0 10px, transparent 10px 34px),
-          repeating-linear-gradient(90deg, #ffd48a2b 0 12px, transparent 12px 40px);
-      }
-      .cs-t1 {
-        left: 300px;
-        height: 430px;
-      }
-      .cs-t2 {
-        left: 820px;
-        width: 260px;
-        height: 640px;
-      }
-      .cs-t3 {
-        left: 1340px;
-        height: 380px;
-      }
-      /* Flat ground plane. A rotateX'd floor would poke through the title
-         plane under preserve-3d, so depth here comes from translateZ only. */
-      .cs-floor {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 56%;
-        bottom: 0;
-        background:
-          repeating-linear-gradient(90deg, #4d6ea03d 0 3px, transparent 3px 150px),
-          repeating-linear-gradient(0deg, #4d6ea03d 0 3px, transparent 3px 70px),
-          linear-gradient(#0a1224, #04070f);
-      }
-      .cs-title {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 300px;
-        text-align: center;
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-weight: 800;
-        font-size: 148px;
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-        color: #ffffff;
-        text-shadow: 0 12px 44px rgba(0, 0, 0, 0.75);
-      }
-      .cs-title span {
-        display: block;
-      }
-      .cs-post {
-        position: absolute;
-        left: 120px;
-        bottom: 0;
-        width: 46px;
-        height: 620px;
-        background: linear-gradient(#25324f, #060a14);
-        border-radius: 6px;
-      }
-      .cs-post-b {
-        left: auto;
-        right: 150px;
-        height: 720px;
-      }
-
-      /* ---- static frame guide: proves the WORLD moves, not the frame ----- */
-      #cs-guide {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-      /* Thirds as four thin bars, not one full-frame gradient layer: a
-         full-inset element over the title reads as an occluder to the
-         layout checker even when its paint is mostly transparent. */
-      #cs-guide .cs-line {
-        position: absolute;
-        background: rgba(255, 255, 255, 0.25);
-      }
-      #cs-guide .cs-v1 {
-        left: 639px;
-        top: 0;
-        width: 3px;
-        height: 1080px;
-      }
-      #cs-guide .cs-v2 {
-        left: 1279px;
-        top: 0;
-        width: 3px;
-        height: 1080px;
-      }
-      #cs-guide .cs-h1 {
-        left: 0;
-        top: 359px;
-        width: 1920px;
-        height: 3px;
-      }
-      #cs-guide .cs-h2 {
-        left: 0;
-        top: 719px;
-        width: 1920px;
-        height: 3px;
-      }
-      #cs-guide .cs-reticle {
-        position: absolute;
-        left: 910px;
-        top: 490px;
-        width: 100px;
-        height: 100px;
-        border: 3px solid #ff4d3d;
+        left: 50%;
+        top: 50%;
+        width: 28%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border: 8px solid var(--brand, #ff0000);
         border-radius: 50%;
-      }
-      #cs-guide .cs-reticle::after {
-        content: "";
-        position: absolute;
-        left: 47px;
-        top: -40px;
-        width: 3px;
-        height: 180px;
-        background: #ff4d3d;
-      }
-      #cs-guide .cs-tick {
-        position: absolute;
-        width: 70px;
-        height: 70px;
-        border: 4px solid #ffffffbb;
-      }
-      #cs-guide .cs-tl {
-        left: 70px;
-        top: 70px;
-        border-right: 0;
-        border-bottom: 0;
-      }
-      #cs-guide .cs-tr {
-        right: 70px;
-        top: 70px;
-        border-left: 0;
-        border-bottom: 0;
-      }
-      #cs-guide .cs-bl {
-        left: 70px;
-        bottom: 70px;
-        border-right: 0;
-        border-top: 0;
-      }
-      #cs-guide .cs-br {
-        right: 70px;
-        bottom: 70px;
-        border-left: 0;
-        border-top: 0;
-      }
-      #cs-readout {
-        position: absolute;
-        left: 70px;
-        bottom: 170px;
-        font-family: Menlo, Consolas, monospace;
-        font-size: 30px;
-        letter-spacing: 0.02em;
-        color: #ffffffe6;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
       }
     </style>
   </head>
@@ -324,14 +191,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     <!--
       WIRING (what you copy into a host composition):
         1. the .camera-shake-frame / .camera-shake-rig CSS above
-        2. the cameraShake() helper in the script below (profile table included)
+        2. the cameraShake() helper in the script below (profile table included):
+           in the last <script>, copy the inside of its (function () { ... })
+           from the top down to the line "self-preview (not part of the
+           snippet)": the profile table and csHash / csNoise / csChannel /
+           csSample come with it, cameraShake() calls them
         3. wrap the thing you want shot:
              <div class="camera-shake-frame">
                <div class="camera-shake-rig" id="shot">  <video .../>  </div>
              </div>
         4. drive it from your paused timeline:
              cameraShake(tl, "#shot", { profile: "handheld-wideangle-strong", duration: 8 });
-      Everything with a `cs-` class below is the self-preview world, not the snippet.
+      In a reel the scene fills the host box and shakes the host's own shot, given as
+      an inert template at host document level (particle-image-reveal's slot pattern):
+        <template data-slot="camera-shake-shot"> <video .../> or HTML </template>
+      The template is shown enlarged to keep the shake's edges covered, so its
+      edges are cut off: about 13% of its width and height on each side at the
+      defaults, about 23% with handheld-wideangle-strong at intensity 1, 27% or
+      more at intensity 2. Keep what matters in the middle half.
+      The source's 1920x1080 night-city preview, guides and readout are gone.
     -->
     <div
       id="cs-root"
@@ -339,9 +217,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       data-start="0"
       data-duration="6"
       data-fps="30"
-      data-width="1920"
-      data-height="1080"
-      style="position: relative; width: 1920px; height: 1080px; background: #05070f"
+      style="position: absolute; inset: 0; background: var(--bg, #0c1014)"
     >
       <div
         class="camera-shake-frame clip"
@@ -354,42 +230,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
              deliberately leaves it under shake: that IS the effect, so every
              moving layer is marked as intentional overflow. -->
         <div class="camera-shake-rig" id="cs-rig" data-layout-allow-overflow>
-          <div class="cs-layer cs-sky" data-cs-z="-900" data-layout-allow-overflow></div>
-          <div class="cs-layer cs-farlayer" data-cs-z="-520" data-layout-allow-overflow>
-            <div class="cs-skyline" data-layout-allow-overflow></div>
-          </div>
-          <div class="cs-layer cs-midlayer" data-cs-z="-240" data-layout-allow-overflow>
-            <div class="cs-tower cs-t1" data-layout-allow-overflow></div>
-            <div class="cs-tower cs-t2" data-layout-allow-overflow></div>
-            <div class="cs-tower cs-t3" data-layout-allow-overflow></div>
-          </div>
-          <div class="cs-layer cs-floorlayer" data-cs-z="-90" data-layout-allow-overflow>
-            <div class="cs-floor" data-layout-allow-overflow></div>
-          </div>
-          <div class="cs-layer cs-titlelayer" data-cs-z="0" data-layout-allow-overflow>
-            <div class="cs-title">
-              <span>CAMERA</span>
-              <span>SHAKE</span>
-            </div>
-          </div>
-          <div class="cs-layer cs-nearlayer" data-cs-z="110" data-layout-allow-overflow>
-            <div class="cs-post" data-layout-allow-overflow></div>
-            <div class="cs-post cs-post-b" data-layout-allow-overflow></div>
-          </div>
+          <div class="cs-placeholder" data-layout-allow-overflow></div>
         </div>
-      </div>
-
-      <div id="cs-guide" class="clip" data-start="0" data-duration="6" data-track-index="1">
-        <div class="cs-line cs-v1"></div>
-        <div class="cs-line cs-v2"></div>
-        <div class="cs-line cs-h1"></div>
-        <div class="cs-line cs-h2"></div>
-        <div class="cs-tick cs-tl"></div>
-        <div class="cs-tick cs-tr"></div>
-        <div class="cs-tick cs-bl"></div>
-        <div class="cs-tick cs-br"></div>
-        <div class="cs-reticle"></div>
-        <div id="cs-readout">profile</div>
       </div>
     </div>
 
@@ -807,30 +649,36 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var FREQUENCY = vars.shakeFrequency === undefined ? 1 : Number(vars.shakeFrequency);
         var ROTATION = !(vars.shakeRotation === false || vars.shakeRotation === "false");
 
+        // Host slot: the shot lives in an inert template at HOST DOCUMENT level
+        // (the scoped document only sees this composition, so the lookup goes
+        // through ownerDocument; particle-image-reveal.mdx:45/238).
+        var csRig = document.getElementById("cs-rig");
+        var hostDoc = csRig.ownerDocument;
+        var shotTpl = hostDoc.querySelector('template[data-slot="camera-shake-shot"]');
+        if (shotTpl) {
+          var shot = document.createElement("div");
+          shot.className = "cs-shot";
+          shot.setAttribute("data-layout-allow-overflow", "");
+          shot.style.cssText = "position:absolute;inset:-6%";
+          shot.appendChild(hostDoc.importNode(shotTpl.content, true));
+          csRig.replaceChildren(shot);
+        }
+        // The shake runs the host clip's length: the nearest host with a duration
+        // (the runtime strips it from this root on mount; caret-swap:219).
+        var csFrame = document.getElementById("cs-frame");
+        var csHost = csFrame.parentElement && csFrame.parentElement.closest("[data-duration]");
+        var DURATION = parseFloat(csHost && csHost.dataset.duration) || 6;
+        csFrame.dataset.duration = String(DURATION);
+
         var tl = gsap.timeline({ paused: true });
-        var info = window.cameraShake(tl, "#cs-rig", {
+        window.cameraShake(tl, "#cs-rig", {
           profile: PROFILE,
           intensity: INTENSITY,
           frequency: FREQUENCY,
           rotation: ROTATION,
-          duration: 6,
+          duration: DURATION,
           fps: 30,
         });
-        var readout = document.getElementById("cs-readout");
-        if (readout && info) {
-          readout.textContent =
-            PROFILE +
-            "  |  " +
-            CS_LENS_MM[(CS_PROFILES[PROFILE] || CS_PROFILES["handheld-normal-mild"]).lens] +
-            "mm  |  x" +
-            INTENSITY +
-            " amp  x" +
-            FREQUENCY +
-            " freq  |  rot " +
-            (ROTATION ? "on" : "off") +
-            "  |  overscan " +
-            info.overscan.toFixed(3);
-        }
         window.__timelines["camera-shake"] = tl;
       })();
     </script>
@@ -884,7 +732,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 
 {/* hf:generated-footer */}
 
-Tagged `camera` `shake` `handheld` `effect` `cinematic`.
+Tagged `camera` `shake` `handheld` `effect` `cinematic` `vertical`.
 
 ## Related topics
 

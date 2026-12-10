@@ -1,6 +1,6 @@
 ---
 title: "Logo Outro"
-description: "Cinematic logo reveal with piece-by-piece assembly, glow bloom, tagline fade-in, and URL pill"
+description: "Outro card on the brand ground: the wordmark letters fly in from the right one by one, swell and close up with a red glow bloom, then the tagline and a URL pill fade up. Wordmark, tagline and URL are variables; cues set assembly and tagline; holds."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Logo Outro</h1>
-  <p>Cinematic logo reveal with piece-by-piece assembly, glow bloom, tagline fade-in, and URL pill</p>
+  <p>Outro card on the brand ground: the wordmark letters fly in from the right one by one, swell and close up with a red glow bloom, then the tagline and a URL pill fade up. Wordmark, tagline and URL are variables; cues set assembly and tagline; holds.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="logo-outro"
   compositionSrc="compositions/logo-outro.html"
   title="Logo Outro"
-  variables={[]}
-  meta={{"duration":6,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":226}}
-  attribution={{"path":"registry/blocks/logo-outro","tags":["branding","outro","logo"]}}
+  variables={[{"id":"wordmark","type":"string","role":"content","label":"Wordmark","description":"The logo word, Bebas Neue, one line: its letters fly in one by one and assemble. Size follows the length.","maxLength":16,"default":"MatIntellect"},{"id":"tagline","type":"string","role":"content","label":"Tagline","description":"Line under the wordmark, up to two lines. Empty hides it.","maxLength":48,"default":"Монтаж без монтажёра"},{"id":"url","type":"string","role":"content","label":"URL","description":"Text in the pill under the tagline. Empty hides the pill.","maxLength":28,"default":"matintellect.com"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the letters start to fly in (they close up 1.2 s later), 2 the tagline lands (the pill follows 0.4 s later), 3 the outro fades out (only when exit is fade). Empty keeps 0 and 2.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the outro to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":215}}
+  attribution={{"path":"registry/blocks/logo-outro","tags":["branding","outro","logo","wordmark","end-card"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/logo-outro/logo-outro.html"
 >
@@ -28,19 +28,48 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html logo-outro.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "wordmark", "type": "string", "role": "content", "label": "Wordmark", "description": "The logo word, Bebas Neue, one line: its letters fly in one by one and assemble. Size follows the length.", "maxLength": 16, "default": "MatIntellect" },
+    { "id": "tagline", "type": "string", "role": "content", "label": "Tagline", "description": "Line under the wordmark, up to two lines. Empty hides it.", "maxLength": 48, "default": "Монтаж без монтажёра" },
+    { "id": "url", "type": "string", "role": "content", "label": "URL", "description": "Text in the pill under the tagline. Empty hides the pill.", "maxLength": 28, "default": "matintellect.com" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the letters start to fly in (they close up 1.2 s later), 2 the tagline lands (the pill follows 0.4 s later), 3 the outro fades out (only when exit is fade). Empty keeps 0 and 2.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the outro to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Logo Outro</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block"
-      rel="stylesheet"
-    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
       * {
         margin: 0;
         padding: 0;
@@ -48,209 +77,169 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       }
       html,
       body {
-        margin: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: #0a0a0f;
       }
+      #lgo-root {
+        position: absolute;
+        inset: 0;
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+        color: var(--fg, #f2f2f2);
+        overflow: hidden;
+      }
+      .lgo-ground {
+        position: absolute;
+        inset: 0;
+        background: var(--bg, #0c1014);
+      }
+      #lgo-box {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #lgo-markwrap {
+        position: relative;
+      }
+      #lgo-glow {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 520px;
+        height: 520px;
+        margin: -260px 0 0 -260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent, #ff0000) 32%, transparent) 0%, transparent 70%);
+        opacity: 0;
+      }
+      #lgo-mark {
+        position: relative;
+        font-family: var(--font-display, "Bebas Neue"), sans-serif;
+        font-weight: 700;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      #lgo-mark span {
+        display: inline-block;
+        opacity: 0;
+      }
+      #lgo-tag {
+        font-weight: 500;
+        line-height: 1.25;
+        opacity: 0;
+      }
+      #lgo-pill {
+        background: var(--surface, #18181a);
+        border: 2px solid var(--border, #2e2e32);
+        border-radius: 100px;
+        color: var(--muted, #8a8a90);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        opacity: 0;
+        white-space: nowrap;
+      }
+      
+      #lgo-box {
+        inset: 0;
+        padding: 0 160px;
+      }
+      #lgo-tag {
+        font-size: 48px;
+        margin-top: 48px;
+        max-width: 1400px;
+      }
+      #lgo-pill {
+        font-size: 32px;
+        margin-top: 32px;
+        padding: 12px 34px;
+      }
+      
+      
     </style>
   </head>
   <body>
-    <div
-      id="logo-outro"
-      data-composition-id="logo-outro"
-      data-width="1920"
-      data-height="1080"
-      data-start="0"
-      data-duration="6"
-    >
-      <div class="canvas">
-        <!-- Glow effect behind the logo -->
-        <div class="logo-glow"></div>
-
-        <!-- Logo Container -->
-        <div class="logo-container">
-          <svg viewBox="0 0 160 240" width="160" height="240" class="logo-svg">
-            <!-- Replace these paths with your own logo SVG -->
-            <path
-              class="logo-piece logo-tl"
-              d="M 0 40 C 0 17.9 17.9 0 40 0 L 80 0 L 80 80 L 40 80 C 17.9 80 0 62.1 0 40 Z"
-              fill="#F24E1E"
-            />
-            <path
-              class="logo-piece logo-tr"
-              d="M 80 0 L 120 0 C 142.1 0 160 17.9 160 40 C 160 62.1 142.1 80 120 80 L 80 80 L 80 0 Z"
-              fill="#A259FF"
-            />
-            <path
-              class="logo-piece logo-ml"
-              d="M 0 120 C 0 97.9 17.9 80 40 80 L 80 80 L 80 160 L 40 160 C 17.9 160 0 142.1 0 120 Z"
-              fill="#FF7262"
-            />
-            <circle class="logo-piece logo-mr" cx="120" cy="120" r="40" fill="#1ABCFE" />
-            <path
-              class="logo-piece logo-bl"
-              d="M 0 200 C 0 177.9 17.9 160 40 160 L 80 160 L 80 200 C 80 222.1 62.1 240 40 240 C 17.9 240 0 222.1 0 200 Z"
-              fill="#0ACF83"
-            />
-          </svg>
+    <div id="lgo-root" data-composition-id="logo-outro" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div class="lgo-ground"></div>
+      <div id="lgo-box">
+        <div id="lgo-markwrap">
+          <div id="lgo-glow" data-layout-ignore></div>
+          <div id="lgo-mark"></div>
         </div>
-
-        <div class="text-container">
-          <div class="tagline">Nothing great is made alone.</div>
-          <div class="url-pill">
-            <span class="url-text">figma.com</span>
-          </div>
-        </div>
+        <div id="lgo-tag"></div>
+        <div id="lgo-pill"></div>
       </div>
-
-      <style>
-        [data-composition-id="logo-outro"] .canvas {
-          width: 1920px;
-          height: 1080px;
-          background: #0a0a0f;
-          position: relative;
-          overflow: hidden;
-          font-family: "Inter", sans-serif;
-        }
-
-        [data-composition-id="logo-outro"] .logo-container {
-          position: absolute;
-          left: 880px;
-          top: 380px;
-          width: 160px;
-          height: 240px;
-          z-index: 2;
-        }
-
-        [data-composition-id="logo-outro"] .logo-piece {
-          transform-origin: center center;
-          opacity: 0;
-        }
-
-        [data-composition-id="logo-outro"] .logo-glow {
-          position: absolute;
-          left: 760px;
-          top: 300px;
-          width: 400px;
-          height: 400px;
-          background: radial-gradient(circle, rgba(162, 89, 255, 0.25) 0%, rgba(10, 10, 15, 0) 70%);
-          border-radius: 50%;
-          opacity: 0;
-          pointer-events: none;
-          z-index: 1;
-        }
-
-        [data-composition-id="logo-outro"] .text-container {
-          position: absolute;
-          top: 720px;
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          z-index: 3;
-        }
-
-        [data-composition-id="logo-outro"] .tagline {
-          font-size: 44px;
-          font-weight: 500;
-          color: white;
-          opacity: 0;
-          margin-bottom: 32px;
-          text-align: center;
-        }
-
-        [data-composition-id="logo-outro"] .url-pill {
-          background: #1a1a1f;
-          border: 1px solid #2c2c2c;
-          border-radius: 100px;
-          padding: 8px 24px;
-          opacity: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        [data-composition-id="logo-outro"] .url-text {
-          font-size: 18px;
-          color: #666;
-          letter-spacing: 0.5px;
-        }
-      </style>
-
-      <script>
-        (function () {
-          const tl = gsap.timeline({ paused: true });
-
-          const pieces = {
-            tl: '[data-composition-id="logo-outro"] .logo-tl',
-            tr: '[data-composition-id="logo-outro"] .logo-tr',
-            ml: '[data-composition-id="logo-outro"] .logo-ml',
-            mr: '[data-composition-id="logo-outro"] .logo-mr',
-            bl: '[data-composition-id="logo-outro"] .logo-bl',
-          };
-
-          const pieceArray = [pieces.tl, pieces.tr, pieces.ml, pieces.mr, pieces.bl];
-          const logoGlow = '[data-composition-id="logo-outro"] .logo-glow';
-          const tagline = '[data-composition-id="logo-outro"] .tagline';
-          const urlPill = '[data-composition-id="logo-outro"] .url-pill';
-
-          // 1. Pieces slide in from the right with ripple stagger
-          pieceArray.forEach((piece, i) => {
-            tl.fromTo(
-              piece,
-              { x: 1920, opacity: 0 },
-              { x: 0, opacity: 1, duration: 1.2, ease: "power4.out" },
-              i * 0.08,
-            );
-          });
-
-          // 2. Expand and close
-          const expandTime = 1.2;
-
-          tl.to(
-            pieceArray,
-            { scale: 1.15, duration: 0.5, ease: "back.out(1.7)", stagger: 0.02 },
-            expandTime,
-          );
-
-          tl.to(pieceArray, { scale: 1, duration: 0.4, ease: "power2.inOut" }, expandTime + 0.3);
-
-          // 3. Glow bloom
-          tl.fromTo(
-            logoGlow,
-            { opacity: 0, scale: 0.5 },
-            { opacity: 1, scale: 1.2, duration: 0.4, ease: "power2.out" },
-            expandTime,
-          );
-          tl.to(
-            logoGlow,
-            { opacity: 0, scale: 1.8, duration: 1.2, ease: "power2.out" },
-            expandTime + 0.4,
-          );
-
-          // 4. Tagline and URL pill fade in
-          const textStartTime = expandTime + 0.8;
-          tl.fromTo(
-            tagline,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 1, ease: "power3.out" },
-            textStartTime,
-          );
-
-          tl.fromTo(
-            urlPill,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-            textStartTime + 0.4,
-          );
-
-          window.__timelines = window.__timelines || {};
-          window.__timelines["logo-outro"] = tl;
-        })();
-      </script>
     </div>
+    <script>
+      (function () {
+        var root = document.getElementById("lgo-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        function txt(v, d) {
+          return typeof v === "string" ? v.trim() : d;
+        }
+        var word = txt(V.wordmark, "MatIntellect") || "MatIntellect";
+        var tag = txt(V.tagline, "Монтаж без монтажёра");
+        var url = txt(V.url, "matintellect.com");
+        var W = 1920;
+        // Размер надписи по длине: средняя ширина знака Bebas около 0,44 кегля
+        var avail = 1600,
+          cap = 240;
+        
+        var mark = document.getElementById("lgo-mark");
+        mark.style.fontSize = Math.round(Math.min(cap, avail / (0.44 * word.length))) + "px";
+        var letters = word.split("").map(function (ch) {
+          var s = document.createElement("span");
+          s.textContent = ch === " " ? " " : ch;
+          mark.appendChild(s);
+          return s;
+        });
+        var tagEl = document.getElementById("lgo-tag"),
+          pill = document.getElementById("lgo-pill");
+        tagEl.textContent = tag;
+        pill.textContent = url;
+        if (!tag) tagEl.style.display = "none";
+        if (!url) pill.style.display = "none";
+
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0;
+        var cT = isFinite(cues[1]) && cues[1] > c0 ? cues[1] : c0 + 2;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+        var each = Math.min(0.08, 0.6 / letters.length);
+        var glow = document.getElementById("lgo-glow");
+
+        var tl = gsap.timeline({ paused: true });
+        letters.forEach(function (s, i) {
+          tl.fromTo(s, { x: W, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power4.out" }, c0 + i * each);
+        });
+        var tx = c0 + 1.2;
+        tl.to(letters, { scale: 1.15, duration: 0.5, ease: "back.out(1.7)", stagger: 0.02 }, tx);
+        tl.to(letters, { scale: 1, duration: 0.4, ease: "power2.inOut", stagger: 0.02 }, tx + 0.3);
+        tl.fromTo(glow, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.2, duration: 0.4, ease: "power2.out" }, tx);
+        tl.to(glow, { opacity: 0, scale: 1.8, duration: 1.2, ease: "power2.out" }, tx + 0.4);
+        tl.fromTo(tagEl, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, cT);
+        tl.fromTo(pill, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, cT + 0.4);
+        if (exit === "fade") tl.to("#lgo-root", { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[2]) ? cues[2] : cT + 3);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["logo-outro"] = tl;
+      })();
+    </script>
   </body>
 </html>
 ```
@@ -271,14 +260,14 @@ That writes one file: `compositions/logo-outro.html`.
 
 ## Add it to your video
 
-It runs for 6 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="logo-outro"
   data-composition-src="compositions/logo-outro.html"
   data-start="0"
-  data-duration="6"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"
@@ -288,16 +277,9 @@ It runs for 6 seconds at 1920×1080. Paste this into your composition:
 Move it in time with `data-start`. Put it on a different timeline row with
 `data-track-index`. See [data attributes](/concepts/data-attributes) for the rest.
 
-## Change the colors
-
-Set these CSS variables on the block:
-
-- `--bg-color` — Background. Defaults to `#0a0a0f`.
-- `--accent-color` — Accent. Defaults to `#1a1a1f`.
-
 {/* hf:generated-footer */}
 
-Tagged `branding` `outro` `logo`.
+Tagged `branding` `outro` `logo` `wordmark` `end-card`.
 
 ## Related topics
 

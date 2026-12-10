@@ -1,6 +1,6 @@
 ---
 title: "Gooey Split"
-description: "A dot splits into a three-dot menu with a gooey metaball neck, spins into a swirl mark under directional shutter motion blur, then breaks back into three dots and merges into one. The goo is an SVG blur-and-threshold filter on the dots; the blur integrates each part along its real trajectory, so the smear follows the direction and speed of the spin."
+description: "A dot splits into a three-dot menu with a gooey neck, spins into a swirl mark under directional shutter motion blur, breaks back into three dots and merges into one. Brand ink on the brand ground; cues shift the whole move; fades out after the merge, or holds."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Gooey Split</h1>
-  <p>A dot splits into a three-dot menu with a gooey metaball neck, spins into a swirl mark under directional shutter motion blur, then breaks back into three dots and merges into one. The goo is an SVG blur-and-threshold filter on the dots; the blur integrates each part along its real trajectory, so the smear follows the direction and speed of the spin.</p>
+  <p>A dot splits into a three-dot menu with a gooey neck, spins into a swirl mark under directional shutter motion blur, breaks back into three dots and merges into one. Brand ink on the brand ground; cues shift the whole move; fades out after the merge, or holds.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="gooey-split"
   compositionSrc="compositions/gooey-split.html"
   title="Gooey Split"
-  variables={[]}
-  meta={{"duration":4.7,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":953}}
+  variables={[{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the move starts (the native 4.7 s: split into three dots, swirl mark, back to three dots, merge into one), 2 the block fades out (only when exit is fade). Empty keeps 0.3.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"fade (default) fades the block out 2 s after the merge, so a lone dot never holds the frame; none holds the single dot to the end of the mount.","default":"fade","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"duration":30,"width":1920,"height":1080,"category":"Blocks","badge":"Stable","codeLines":995}}
   attribution={{"path":"registry/blocks/gooey-split","tags":["effect","gooey","metaball","motion-blur","morph","logo","icon"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/gooey-split/gooey-split.html"
@@ -28,9 +28,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 ```html gooey-split.html
 <!doctype html>
-<html lang="en">
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the move starts (the native 4.7 s: split into three dots, swirl mark, back to three dots, merge into one), 2 the block fades out (only when exit is fade). Empty keeps 0.3.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "fade (default) fades the block out 2 s after the merge, so a lone dot never holds the frame; none holds the single dot to the end of the mount.", "default": "fade", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
     <!--
@@ -51,117 +58,115 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         padding: 0;
         box-sizing: border-box;
       }
+      html,
       body {
-        background: #f9da41;
+        background: transparent;
         overflow: hidden;
       }
-      #root-gooey-split {
-        position: relative;
+      body {
         width: 1920px;
         height: 1080px;
-        overflow: hidden;
-        background: #f9da41;
       }
-      .gs-stage {
+      #goo-root {
         position: absolute;
         inset: 0;
+        overflow: hidden;
       }
-      .gs-tile {
+      #goo-ground {
+        position: absolute;
+        inset: 0;
+        background: var(--bg, #0c1014);
+      }
+      
+      .goo-stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 960px 540px;
+      }
+      .goo-tile {
         position: absolute;
         left: 581px;
         top: 161px;
         width: 758px;
         height: 758px;
         border-radius: 80px;
-        background: rgba(28, 24, 15, 0.07);
+        background: color-mix(in srgb, var(--fg, #f2f2f2) 7%, transparent);
         opacity: 0;
       }
       /* Tight around the dots at full spread: the goo filter costs per pixel of this box. */
-      .gs-goo {
+      .goo-goo {
         position: absolute;
         left: 810px;
         top: 220px;
         width: 300px;
         height: 640px;
-        filter: url(#gs-goo);
+        filter: url(#goo-goo);
       }
-      .gs-dot {
+      .goo-dot {
         position: absolute;
         left: 96px;
         top: 266px;
         width: 108px;
         height: 108px;
         border-radius: 50%;
-        background: #1c180f;
+        background: var(--fg, #f2f2f2);
       }
-      .gs-blade {
+      .goo-blade {
         position: absolute;
         left: 662px;
         top: 242px;
         width: 596px;
         height: 596px;
       }
-      .gs-blade svg {
+      .goo-blade svg {
         display: block;
-        fill: #1c180f;
-        stroke: #1c180f;
+        fill: var(--fg, #f2f2f2);
+        stroke: var(--fg, #f2f2f2);
         stroke-width: 20px;
         stroke-linejoin: round;
       }
-      .gs-centre {
+      .goo-centre {
         position: absolute;
         left: 890px;
         top: 470px;
         width: 140px;
         height: 140px;
         border-radius: 50%;
-        background: #1c180f;
+        background: var(--fg, #f2f2f2);
       }
     </style>
   </head>
   <body>
-    <div
-      id="root-gooey-split"
-      data-composition-id="gooey-split"
-      data-start="0"
-      data-duration="4.7"
-      data-fps="60"
-      data-width="1920"
-      data-height="1080"
-    >
+    <div id="goo-root" data-composition-id="gooey-split" data-width="1920" data-height="1080" data-start="0" data-duration="30">
+      <div id="goo-ground"></div>
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-        <filter id="gs-goo" color-interpolation-filters="sRGB">
+        <filter id="goo-goo" color-interpolation-filters="sRGB">
           <feGaussianBlur stdDeviation="28" />
           <!-- Ink wherever the blurred alpha clears 0.392, the alpha at a lone dot's own edge. -->
-          <feColorMatrix values="0 0 0 0 0.110  0 0 0 0 0.094  0 0 0 0 0.059  0 0 0 24 -8.9" />
+          <feColorMatrix id="goo-goo-ink" values="0 0 0 0 0.110  0 0 0 0 0.094  0 0 0 0 0.059  0 0 0 24 -8.9" />
         </filter>
       </svg>
-      <div class="gs-stage" id="gs-stage">
-        <div class="gs-tile" id="gs-tile"></div>
-        <div class="gs-goo" id="gs-goo-box">
-          <div class="gs-dot" id="gs-dot-0"></div>
-          <div class="gs-dot" id="gs-dot-1"></div>
-          <div class="gs-dot" id="gs-dot-2"></div>
+      <div class="goo-stage" id="goo-stage" data-layout-allow-overflow>
+        <div class="goo-tile" id="goo-tile"></div>
+        <div class="goo-goo" id="goo-goo-box">
+          <div class="goo-dot" id="goo-dot-0"></div>
+          <div class="goo-dot" id="goo-dot-1"></div>
+          <div class="goo-dot" id="goo-dot-2"></div>
         </div>
-        <div class="gs-blade" id="gs-blade-0">
+        <div class="goo-blade" id="goo-blade-0">
           <svg viewBox="-298 -298 596 596" width="596" height="596"><path /></svg>
         </div>
-        <div class="gs-blade" id="gs-blade-1">
+        <div class="goo-blade" id="goo-blade-1">
           <svg viewBox="-298 -298 596 596" width="596" height="596"><path /></svg>
         </div>
-        <div class="gs-blade" id="gs-blade-2">
+        <div class="goo-blade" id="goo-blade-2">
           <svg viewBox="-298 -298 596 596" width="596" height="596"><path /></svg>
         </div>
-        <div class="gs-centre" id="gs-centre"></div>
+        <div class="goo-centre" id="goo-centre"></div>
       </div>
-      <div
-        id="gs-clip"
-        class="clip"
-        data-start="0"
-        data-duration="4.7"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
     </div>
     <script>
       (function () {
@@ -784,6 +789,37 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       (function () {
         "use strict";
         var DUR = 4.7;
+        var root = document.getElementById("goo-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        // метка 1 сдвигает весь родной ход
+        var C0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.3;
+        var exit = ["none", "fade"].indexOf(String(V.exit)) >= 0 ? String(V.exit) : "fade";
+        // чернила – цвет --fg: им же красится порог фильтра «липкости»
+        var CS = getComputedStyle(root);
+        var ink = (CS.getPropertyValue("--fg").trim() || "#f2f2f2").replace("#", "");
+        if (ink.length === 3) ink = ink[0] + ink[0] + ink[1] + ink[1] + ink[2] + ink[2];
+        var INK = [0, 2, 4].map(function (i) {
+          return parseInt(ink.substr(i, 2), 16);
+        });
+        if (INK.some(isNaN)) INK = [242, 242, 242];
+        document.getElementById("goo-goo-ink").setAttribute("values", "0 0 0 0 " + (INK[0] / 255).toFixed(3) + "  0 0 0 0 " + (INK[1] / 255).toFixed(3) + "  0 0 0 0 " + (INK[2] / 255).toFixed(3) + "  0 0 0 24 -8.9");
+        function inkA(a) {
+          return "rgba(" + INK.join(", ") + ", " + a + ")";
+        }
+        // сцена: центр 960,540 в широкой; в вертикали – центр поля y 770, в карточке – центр карточки, знак 0,8
+        var cx = 960,
+          cy = 540,
+          k = 1;
+        
+        document.getElementById("goo-stage").style.transform = "translate(" + (cx - 960) + "px, " + (cy - 540) + "px) scale(" + k + ")";
         var SPREAD = 190; // dot spacing in the menu
         var ORBIT = 197; // where each dot rests inside its blade
         var R_OUT = 298;
@@ -823,9 +859,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var SWELL_ALONG = 0.7;
         var SWELL_ACROSS = 0.15;
 
-        var swift = CustomEase.create("gs-swift", "M0,0 C0.25,0 0.2,1 1,1");
-        var settle = CustomEase.create("gs-settle", "M0,0 C0.43,0 0.39,1 1,1");
-        var split = CustomEase.create("gs-split", "M0,0 C0.4,0 0.2,1 1,1");
+        var swift = CustomEase.create("goo-swift", "M0,0 C0.25,0 0.2,1 1,1");
+        var settle = CustomEase.create("goo-settle", "M0,0 C0.43,0 0.39,1 1,1");
+        var split = CustomEase.create("goo-split", "M0,0 C0.4,0 0.2,1 1,1");
         var inOut = gsap.parseEase("power2.inOut");
         var easeOut = gsap.parseEase("power1.out");
         var circOut = gsap.parseEase("circ.out");
@@ -921,15 +957,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               return read(t)[prop];
             });
           });
-          tl.fromTo(el, from, to, 0);
+          // The immediate start render is a separate set built from `from` alone, so without the
+          // modifiers it would rest at the raw time 0 (scale 0) before C0, while a seek back
+          // before C0 rests at read(0). Sharing them makes both rests read(0).
+          from.modifiers = to.modifiers;
+          tl.fromTo(el, from, to, C0);
         }
 
         var MOVES = ["x", "y", "rotation", "scaleX", "scaleY"];
         PIECES.forEach(function (p, i) {
-          drive(document.getElementById("gs-dot-" + i), MOVES, function (t) {
+          drive(document.getElementById("goo-dot-" + i), MOVES, function (t) {
             return piece(p, t);
           });
-          var el = document.getElementById("gs-blade-" + i);
+          var el = document.getElementById("goo-blade-" + i);
           var restAngle = p.from + p.spinIn;
           var rest = { x: ORBIT * Math.cos(rad(restAngle)), y: ORBIT * Math.sin(rad(restAngle)) };
           el.querySelector("path").setAttribute("d", bladePath(restAngle));
@@ -939,17 +979,17 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           });
         });
 
-        drive(document.getElementById("gs-centre"), ["scaleX", "scaleY"], function (t) {
+        drive(document.getElementById("goo-centre"), ["scaleX", "scaleY"], function (t) {
           var grown = span(t, CENTRE_GROW, easeOut) - span(t, CENTRE_SHRINK, circOut);
           return { scaleX: grown, scaleY: grown };
         });
 
         // Spinning dots under the goo filter would threshold their blur away.
-        var goo = document.getElementById("gs-goo-box");
-        tl.set(goo, { filter: "none" }, 0.95);
-        tl.set(goo, { filter: "url(#gs-goo)" }, 2.67);
+        var goo = document.getElementById("goo-goo-box");
+        tl.set(goo, { filter: "none" }, C0 + 0.95);
+        tl.set(goo, { filter: "url(#goo-goo)" }, C0 + 2.67);
 
-        var tile = document.getElementById("gs-tile");
+        var tile = document.getElementById("goo-tile");
         [
           [0.32, 2.08],
           [3.42, 4.2],
@@ -958,17 +998,19 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             tile,
             { opacity: 0, scale: 0.975 },
             { opacity: 1, scale: 1, duration: 0.15, ease: "power1.inOut", immediateRender: false },
-            shown[0],
+            C0 + shown[0],
           );
-          tl.to(tile, { opacity: 0, duration: 0.15, ease: "power1.inOut" }, shown[1]);
+          tl.to(tile, { opacity: 0, duration: 0.15, ease: "power1.inOut" }, C0 + shown[1]);
         });
         // The press on the menu before it spins.
-        tl.to(tile, { backgroundColor: "rgba(28, 24, 15, 0.1)", duration: 0.05 }, 0.93);
-        tl.to(tile, { backgroundColor: "rgba(28, 24, 15, 0.07)", duration: 0.07 }, 1.03);
+        tl.to(tile, { backgroundColor: inkA(0.1), duration: 0.05 }, C0 + 0.93);
+        tl.to(tile, { backgroundColor: inkA(0.07), duration: 0.07 }, C0 + 1.03);
+        if (exit === "fade") tl.to(root, { opacity: 0, duration: 0.5, ease: "power2.in" }, isFinite(cues[1]) && cues[1] > C0 + DUR ? cues[1] : C0 + DUR + 2);
+        tl.set({}, {}, 30);
 
         // After every tween: the blur's tracker needs the timeline's final duration. No crisp
         // copy over the smear, and a one-frame shutter: the reference smears each blob end to end.
-        attachMotionBlur(".gs-dot, .gs-blade, .gs-centre", tl, {
+        attachMotionBlur(".goo-dot, .goo-blade, .goo-centre", tl, {
           shutterAngle: SHUTTER,
           shutterPhase: -SHUTTER / 2,
           sharp: 0,
@@ -998,14 +1040,14 @@ That writes one file: `compositions/gooey-split.html`.
 
 ## Add it to your video
 
-It runs for 4.7 seconds at 1920×1080. Paste this into your composition:
+It runs for 30 seconds at 1920×1080. Paste this into your composition:
 
 ```html index.html
 <div
   data-composition-id="gooey-split"
   data-composition-src="compositions/gooey-split.html"
   data-start="0"
-  data-duration="4.7"
+  data-duration="30"
   data-track-index="1"
   data-width="1920"
   data-height="1080"

@@ -1,6 +1,6 @@
 ---
 title: "Tabs Slide Indicator"
-description: "A pill indicator transition that slides between active tabs"
+description: "Segmented tabs for vertical reels: a brand-red pill slides one tab to the right and the active label lights up as it passes. Tab width, shape and labels are fields. Brand palette tokens, Montserrat, sized for the 780 px graphics field. Mount it with data-composition-src on a host with data-composition-id=\"tabs-slide-indicator\", once for each place it plays."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Tabs Slide Indicator</h1>
-  <p>A pill indicator transition that slides between active tabs</p>
+  <p>Segmented tabs for vertical reels: a brand-red pill slides one tab to the right and the active label lights up as it passes. Tab width, shape and labels are fields. Brand palette tokens, Montserrat, sized for the 780 px graphics field. Mount it with data-composition-src on a host with data-composition-id="tabs-slide-indicator", once for each place it plays.</p>
 </div>
 
 <CatalogDetail
@@ -17,9 +17,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="tabs-slide-indicator"
   compositionSrc="compositions/components/tabs-slide-indicator.html"
   title="Tabs Slide Indicator"
-  variables={[{"id":"accent","type":"enum","role":"style","label":"Accent","description":"Fill of the sliding pill. ink is literal; the rest ride the composition theme tokens.","default":"ink","options":[{"value":"ink","label":"Ink"},{"value":"green","label":"Green"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"width","type":"enum","role":"layout","label":"Tab width","description":"Width of one tab. The slide the timeline drives is scaled to match, so the pill still lands on the next tab.","default":"standard","options":[{"value":"compact","label":"Compact"},{"value":"standard","label":"Standard"},{"value":"wide","label":"Wide"}]},{"id":"shape","type":"enum","role":"style","label":"Shape","description":"Corner radius of the track and the pill.","default":"pill","options":[{"value":"pill","label":"Pill"},{"value":"rounded","label":"Rounded"},{"value":"square","label":"Square"}]},{"id":"labels","type":"string","role":"content","label":"Labels","description":"The tab names, separated by commas. Two or more names rebuild the row.","default":"Plan,Debug,Ask"}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":169}}
-  attribution={{"path":"registry/components/tabs-slide-indicator","tags":["transition-primitive","transitions-dev-port","tabs","indicator"]}}
+  variables={[{"id":"width","type":"enum","role":"layout","label":"Tab width","description":"Width of one tab. The slide the timeline drives is scaled to match, so the pill still lands on the next tab.","default":"standard","options":[{"value":"compact","label":"Compact"},{"value":"standard","label":"Standard"},{"value":"wide","label":"Wide"}]},{"id":"shape","type":"enum","role":"style","label":"Shape","description":"Corner radius of the track and the pill.","default":"pill","options":[{"value":"pill","label":"Pill"},{"value":"rounded","label":"Rounded"},{"value":"square","label":"Square"}]},{"id":"labels","type":"string","role":"content","label":"Labels","description":"The tab names, separated by commas. Two or more names rebuild the row.","default":"План,Отладка,Вопрос"}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":217}}
+  attribution={{"path":"registry/components/tabs-slide-indicator","tags":["transition-primitive","transitions-dev-port","tabs","indicator","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/tabs-slide-indicator/tabs-slide-indicator.html"
 >
@@ -30,7 +30,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   Tabs Slide Indicator - transitions.dev-inspired primitive for HyperFrames.
 
-  Paste the markup, CSS and script into a composition. Use the timeline
+  Mount this file with data-composition-src, once for each place it plays (note at the bottom). Use the timeline
   integration note at the bottom as the starting point for deterministic GSAP
   animation.
 
@@ -40,162 +40,210 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   them: it keeps sliding the pill one tab to the right, and these decide how
   wide that tab is, what the pill looks like and what the tabs say.
 
-    - accent (ink | green | blue | violet, default ink): fill of the sliding
-      pill. ink is a literal near-black; the other three ride the composition's
-      own brand, accent and accent-2 tokens and fall back to that same ink when
-      the composition declares none. The labels sitting on it stay white, so all
-      four keep the active tab readable.
+    - colour: the sliding pill is the brand accent (--brand of the reel palette on the
+      root); the label sitting on it is light, the others muted.
     - width (compact | standard | wide, default standard): width of one tab,
-      72px, 86px or 104px. The slide the timeline drives is scaled by the same
+      160px, 200px or 240px (28 px labels). The slide the timeline drives is scaled by the same
       ratio, so the pill still lands exactly on the next tab rather than
       stopping short or overshooting it.
     - shape (pill | rounded | square, default pill): corner radius of the track
       and the pill, 999px, 12px or 4px.
-    - labels (text, default "Plan,Debug,Ask"): the tab names, separated by
+    - labels (text, default "План,Отладка,Вопрос"): the tab names, separated by
       commas. Two or more names rebuild the row, one name or none leaves the
       authored markup alone, since a single tab has nowhere to slide to.
 
-  With the defaults, this renders three 86px tabs in a light pill track. The
-  near-black pill and white active label move from the first tab to the second.
+  With the defaults, this renders three 200px tabs in a dark pill track. The
+  brand-red pill and light active label move from the first tab to the second.
 -->
-
-<div
-  class="hf-transition-tabs-slide-indicator"
-  data-composition-variables='[
-    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Fill of the sliding pill. ink is literal; the rest ride the composition theme tokens.", "default": "ink", "options": [{ "value": "ink", "label": "Ink" }, { "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+<div data-composition-id="tabs-slide-indicator">
+  <div
+    class="hf-transition-tabs-slide-indicator"
+    data-composition-variables='[
     { "id": "width", "type": "enum", "role": "layout", "label": "Tab width", "description": "Width of one tab. The slide the timeline drives is scaled to match, so the pill still lands on the next tab.", "default": "standard", "options": [{ "value": "compact", "label": "Compact" }, { "value": "standard", "label": "Standard" }, { "value": "wide", "label": "Wide" }] },
     { "id": "shape", "type": "enum", "role": "style", "label": "Shape", "description": "Corner radius of the track and the pill.", "default": "pill", "options": [{ "value": "pill", "label": "Pill" }, { "value": "rounded", "label": "Rounded" }, { "value": "square", "label": "Square" }] },
-    { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "The tab names, separated by commas. Two or more names rebuild the row.", "default": "Plan,Debug,Ask" }
+    { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "The tab names, separated by commas. Two or more names rebuild the row.", "default": "План,Отладка,Вопрос" }
   ]'
->
-  <span class="indicator"></span><button style="--hf-tab-index: 0">Plan</button
-  ><button style="--hf-tab-index: 1">Debug</button><button style="--hf-tab-index: 2">Ask</button>
-</div>
+  >
+    <span class="indicator"></span><button style="--hf-tab-index: 0">План</button
+    ><button style="--hf-tab-index: 1">Отладка</button
+    ><button style="--hf-tab-index: 2">Вопрос</button>
+  </div>
 
-<style>
-  .hf-transition-tabs-slide-indicator {
-    --hf-tab-x: 0px;
-    --hf-tab-offset: calc(var(--hf-tab-x) * var(--hf-tab-step, 1));
-    position: relative;
-    display: inline-grid;
-    grid-template-columns: repeat(var(--hf-tab-count, 3), var(--hf-tab-width, 86px));
-    padding: 4px;
-    border: 1px solid #e4e4e7;
-    border-radius: var(--hf-tab-radius, 999px);
-    background: #f4f4f5;
-    font-family: Inter, system-ui, sans-serif;
-  }
-  .hf-transition-tabs-slide-indicator .indicator {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: var(--hf-tab-width, 86px);
-    height: 36px;
-    border-radius: var(--hf-tab-radius, 999px);
-    background: var(--hf-tab-fill, #18181b);
-    transform: translateX(var(--hf-tab-offset));
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
-  }
-  .hf-transition-tabs-slide-indicator button {
-    --hf-tab-highlight-start: clamp(
-      0px,
-      calc(var(--hf-tab-offset) - var(--hf-tab-index) * var(--hf-tab-width, 86px)),
-      var(--hf-tab-width, 86px)
-    );
-    --hf-tab-highlight-end: clamp(
-      0px,
-      calc(
-        var(--hf-tab-offset) + var(--hf-tab-width, 86px) - var(--hf-tab-index) *
-          var(--hf-tab-width, 86px)
-      ),
-      var(--hf-tab-width, 86px)
-    );
-    position: relative;
-    z-index: 1;
-    height: 36px;
-    border: 0;
-    background-color: transparent;
-    background-image: linear-gradient(
-      to right,
-      #6f6f78 0 var(--hf-tab-highlight-start),
-      #fff var(--hf-tab-highlight-start) var(--hf-tab-highlight-end),
-      #6f6f78 var(--hf-tab-highlight-end) 100%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    font-weight: 850;
-  }
-</style>
-
-<script>
-  (function () {
-    "use strict";
-
-    var vars =
-      window.__hyperframes && window.__hyperframes.getVariables
-        ? window.__hyperframes.getVariables()
-        : {};
-
-    // Unrecognised overrides return to their declared defaults.
-    // The pill is the one accent-carrying element here, so the three chromatic
-    // options ride the composition's own tokens and fall back to ink.
-    var accents = {
-      ink: "#18181b",
-      green: "var(--brand, #18181b)",
-      blue: "var(--accent, #18181b)",
-      violet: "var(--accent-2, #18181b)",
-    };
-    var widths = { compact: 72, standard: 86, wide: 104 };
-    var shapes = { pill: "999px", rounded: "12px", square: "4px" };
-
-    function pick(table, value, fallback) {
-      return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+  <style>
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
     }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: block;
+      unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+        U+2C60-2C7F, U+A720-A7FF;
+    }
+    /* Vertical reel: sized for the 780 px graphics field (labels 28 px), brand palette tokens:
+     a dark track, the sliding pill in brand red, inactive labels muted, the active one light. */
+    .hf-transition-tabs-slide-indicator {
+      --hf-tab-x: 0px;
+      --hf-tab-offset: calc(var(--hf-tab-x) * var(--hf-tab-step, 1));
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(var(--hf-tab-count, 3), var(--hf-tab-width, 200px));
+      padding: 8px;
+      border: 2px solid var(--border, #2e2e32);
+      border-radius: var(--hf-tab-radius, 999px);
+      background: color-mix(in srgb, var(--fg, #f2f2f2) 6%, var(--surface, #18181a));
+      font-family: "Montserrat", system-ui, sans-serif;
+    }
+    .hf-transition-tabs-slide-indicator .indicator {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: var(--hf-tab-width, 200px);
+      height: 76px;
+      border-radius: var(--hf-tab-radius, 999px);
+      background: var(--hf-tab-fill, var(--brand, #ff0000));
+      transform: translateX(var(--hf-tab-offset));
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+    .hf-transition-tabs-slide-indicator button {
+      --hf-tab-highlight-start: clamp(
+        0px,
+        calc(var(--hf-tab-offset) - var(--hf-tab-index) * var(--hf-tab-width, 200px)),
+        var(--hf-tab-width, 200px)
+      );
+      --hf-tab-highlight-end: clamp(
+        0px,
+        calc(
+          var(--hf-tab-offset) + var(--hf-tab-width, 200px) - var(--hf-tab-index) *
+            var(--hf-tab-width, 200px)
+        ),
+        var(--hf-tab-width, 200px)
+      );
+      position: relative;
+      z-index: 1;
+      height: 76px;
+      padding: 0 12px;
+      border: 0;
+      background-color: transparent;
+      background-image: linear-gradient(
+        to right,
+        var(--muted, #8a8a90) 0 var(--hf-tab-highlight-start),
+        var(--fg, #f2f2f2) var(--hf-tab-highlight-start) var(--hf-tab-highlight-end),
+        var(--muted, #8a8a90) var(--hf-tab-highlight-end) 100%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-family: inherit;
+      font-size: 28px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
 
-    var accent = accents[pick(accents, vars.accent, "ink")];
-    var width = widths[pick(widths, vars.width, "standard")];
-    var radius = shapes[pick(shapes, vars.shape, "pill")];
-    var labels =
-      typeof vars.labels === "string"
-        ? vars.labels.split(",").map(function (part) {
-            return part.trim();
-          })
-        : [];
-    labels = labels.filter(function (part) {
-      return part.length > 0;
-    });
+  <script>
+    (function () {
+      "use strict";
 
-    var roots = document.querySelectorAll(".hf-transition-tabs-slide-indicator");
-    for (var i = 0; i < roots.length; i += 1) {
-      roots[i].style.setProperty("--hf-tab-fill", accent);
-      roots[i].style.setProperty("--hf-tab-width", width + "px");
-      // The timeline slides the pill by one standard tab, so scale that slide
-      // to whatever a tab is actually worth here.
-      roots[i].style.setProperty("--hf-tab-step", String(width / 86));
-      roots[i].style.setProperty("--hf-tab-radius", radius);
-      // A single tab has nowhere to slide to, so it is left as authored.
-      if (labels.length > 1) {
-        var old = roots[i].querySelectorAll("button");
-        for (var j = 0; j < old.length; j += 1) {
-          old[j].parentNode.removeChild(old[j]);
-        }
-        for (var k = 0; k < labels.length; k += 1) {
-          var button = document.createElement("button");
-          button.textContent = labels[k];
-          button.style.setProperty("--hf-tab-index", String(k));
-          roots[i].appendChild(button);
-        }
-        roots[i].style.setProperty("--hf-tab-count", String(labels.length));
+      var vars =
+        window.__hyperframes && window.__hyperframes.getVariables
+          ? window.__hyperframes.getVariables()
+          : {};
+
+      // Unrecognised overrides return to their declared defaults.
+      // The pill is the one accent-carrying element: the brand accent of the reel palette.
+      var accent = "var(--brand, #ff0000)";
+      var widths = { compact: 160, standard: 200, wide: 240 };
+      var shapes = { pill: "999px", rounded: "12px", square: "4px" };
+
+      function pick(table, value, fallback) {
+        return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
       }
-    }
-  })();
-</script>
 
-<!--
-  Timeline integration:
-  tl.fromTo('.hf-transition-tabs-slide-indicator', { '--hf-tab-x': '0px' }, { '--hf-tab-x': '86px', duration: 0.42, ease: 'power3.inOut' }, startTime);
+      var width = widths[pick(widths, vars.width, "standard")];
+      var radius = shapes[pick(shapes, vars.shape, "pill")];
+      var labels =
+        typeof vars.labels === "string"
+          ? vars.labels.split(",").map(function (part) {
+              return part.trim();
+            })
+          : [];
+      labels = labels.filter(function (part) {
+        return part.length > 0;
+      });
+
+      var roots = document.querySelectorAll(".hf-transition-tabs-slide-indicator");
+      for (var i = 0; i < roots.length; i += 1) {
+        roots[i].style.setProperty("--hf-tab-fill", accent);
+        roots[i].style.setProperty("--hf-tab-width", width + "px");
+        // The timeline slides the pill by one standard tab, so scale that slide
+        // to whatever a tab is actually worth here.
+        roots[i].style.setProperty("--hf-tab-step", String(width / 86));
+        roots[i].style.setProperty("--hf-tab-radius", radius);
+        // A single tab has nowhere to slide to, so it is left as authored.
+        if (labels.length > 1) {
+          var old = roots[i].querySelectorAll("button");
+          for (var j = 0; j < old.length; j += 1) {
+            old[j].parentNode.removeChild(old[j]);
+          }
+          for (var k = 0; k < labels.length; k += 1) {
+            var button = document.createElement("button");
+            button.textContent = labels[k];
+            button.style.setProperty("--hf-tab-index", String(k));
+            roots[i].appendChild(button);
+          }
+          roots[i].style.setProperty("--hf-tab-count", String(labels.length));
+        }
+      }
+    })();
+  </script>
+
+  <!--
+  Timeline integration: built in, see the script below. It registers its own paused timeline as
+  window.__timelines["tabs-slide-indicator"]; mount this file with data-composition-src on a host with
+  data-composition-id="tabs-slide-indicator", once for each place it plays: each mount keeps its own
+  elements, timeline and variables (docs/concepts/compositions.mdx: "Use a separate file when
+  you want to reuse it").
 -->
+
+  <script>
+    /* own timeline (component-quality-bar.md X1): the host clip carries data-composition-id="tabs-slide-indicator" */
+    (function () {
+      var startTime = 0;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        ".hf-transition-tabs-slide-indicator",
+        { "--hf-tab-x": "0px" },
+        { "--hf-tab-x": "86px", duration: 0.42, ease: "power3.inOut" },
+        startTime,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["tabs-slide-indicator"] = tl;
+    })();
+  </script>
+</div>
 ```
 
 </CatalogSlot>
@@ -227,10 +275,9 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `accent` | `ink` | `ink`, `green`, `blue`, `violet` | Fill of the sliding pill. ink is literal; the rest ride the composition theme tokens. |
 | `width` | `standard` | `compact`, `standard`, `wide` | Width of one tab. The slide the timeline drives is scaled to match, so the pill still lands on the next tab. |
 | `shape` | `pill` | `pill`, `rounded`, `square` | Corner radius of the track and the pill. |
-| `labels` | `Plan,Debug,Ask` | string | The tab names, separated by commas. Two or more names rebuild the row. |
+| `labels` | `План,Отладка,Вопрос` | string | The tab names, separated by commas. Two or more names rebuild the row. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -239,13 +286,13 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="tabs-slide-indicator"
   data-composition-src="compositions/components/tabs-slide-indicator.html"
-  data-variable-values='{"accent":"ink","width":"standard","shape":"pill","labels":"Plan,Debug,Ask"}'
+  data-variable-values='{"width":"standard","shape":"pill","labels":"План,Отладка,Вопрос"}'
 ></div>
 ```
 
 {/* hf:generated-footer */}
 
-Tagged `transition-primitive` `transitions-dev-port` `tabs` `indicator`.
+Tagged `transition-primitive` `transitions-dev-port` `tabs` `indicator` `vertical`.
 
 ## Related topics
 
