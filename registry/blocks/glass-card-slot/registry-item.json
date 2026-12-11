@@ -1,0 +1,20 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schema/registry-item.json",
+  "name": "glass-card-slot",
+  "type": "hyperframes:block",
+  "title": "Glass Card Slot",
+  "description": "The brand's glass card over footage in the glass card slot of overlays.md (48, 460, 660x540), with its dark scrim, a grey kicker and a one-line Bebas title; it holds another unit, mounted beside it in the slot the card leaves free (the card minus 56 px of padding: x 104, y 516, 548x428, or x 104, y 676, 548x268 under a kicker or a title). Kicker, title, scrim, cues and exit are variables.",
+  "tags": ["overlay", "glass", "card", "frame", "holder"],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 30,
+  "files": [
+    {
+      "path": "glass-card-slot.html",
+      "target": "compositions/glass-card-slot.html",
+      "type": "hyperframes:composition"
+    }
+  ]
+}

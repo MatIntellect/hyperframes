@@ -3209,6 +3209,21 @@
     "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/gesture-tap.png"
   },
   {
+    "name": "glass-card-slot",
+    "type": "block",
+    "title": "Glass Card Slot",
+    "description": "The brand's glass card over footage in the glass card slot of overlays.md (48, 460, 660x540), with its dark scrim, a grey kicker and a one-line Bebas title; it holds another unit, mounted beside it in the slot the card leaves free (the card minus 56 px of padding: x 104, y 516, 548x428, or x 104, y 676, 548x268 under a kicker or a title). Kicker, title, scrim, cues and exit are variables.",
+    "tags": [
+      "overlay",
+      "glass",
+      "card",
+      "frame",
+      "holder"
+    ],
+    "href": "/catalog/blocks/glass-card-slot",
+    "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glass-card-slot.png"
+  },
+  {
     "name": "glass-hero",
     "type": "block",
     "title": "Glass Hero",
@@ -7816,7 +7831,7 @@
     "name": "thread-message-stack",
     "type": "block",
     "title": "Thread Message Stack",
-    "description": "Message thread on the brand ground: bubbles pop in one by one at the bottom, yours on the right in blue, theirs on the left, and push the earlier ones up until they fade at the top. The thread is a 768 px column, in the middle of the frame or in its left half beside the speaker. Messages and sender are variables; cues set the first and last message.",
+    "description": "Message thread on the brand ground: bubbles pop in one by one at the bottom, yours on the right in blue, theirs on the left, and push the earlier ones up until they fade at the top. The thread is a 768 px column in the middle of the frame, or a 720 px column in its left half from x 192 beside the speaker. Messages and sender are variables; cues set the first and last message.",
     "tags": [
       "social",
       "conversation",

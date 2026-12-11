@@ -1,0 +1,237 @@
+<!doctype html>
+<!--
+  glass-card-slot: the brand's glass card in the glass card slot of overlays.md, over footage.
+
+  Holds another unit. Mount that unit beside this block in the host, in the slot the card leaves
+  free, so the unit takes the slot as its host box ("Components inherit the host composition's
+  dimensions", wiring-components.md):
+    - no kicker and no title: x 104, y 516, 548x428
+    - a kicker or a title:    x 104, y 676, 548x268
+  The card is 48, 460, 660x540 (overlays.md) and the slot is the card minus 56 px of padding
+  (40-64 px, overlays.md); the kicker and the title take the top 160 px of it. Start the unit about
+  0.4 s after cue 1, end it with the card, and give it a z-index above this block.
+-->
+<html
+  lang="ru"
+  data-composition-variables='[
+    { "id": "kicker", "type": "string", "role": "content", "label": "Kicker", "description": "Small grey line at the top of the card. Empty hides it.", "maxLength": 28, "default": "Обещание" },
+    { "id": "title", "type": "string", "role": "content", "label": "Title", "description": "One upper-case line under the kicker, shrunk to the width of the card. Empty hides it; with no kicker and no title the whole card is the slot.", "maxLength": 28, "default": "Никакого слопа" },
+    { "id": "scrim", "type": "enum", "role": "style", "label": "Scrim", "description": "on: the dark scrim of overlays.md behind the card, over the left of the frame, for bright footage. off: the footage as it is.", "default": "on", "options": [{ "value": "on", "label": "On" }, { "value": "off", "label": "Off" }] },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the scrim and the card fade in, 2 they fade out (only when exit is fade). Empty keeps 0.1, 4.1.", "default": "" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the card to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        width: 1920px;
+        height: 1080px;
+      }
+      #gcs-root {
+        font-family: var(--font-body, "Montserrat"), sans-serif;
+      }
+      /* overlays.md: rgba(0,0,0,.55) fading out towards the top, .72 at the bottom; kept to the left of the frame, off the speaker's face */
+      #gcs-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 28%,
+          rgba(0, 0, 0, 0.55) 58%,
+          rgba(0, 0, 0, 0.72) 100%
+        );
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 40%, transparent 55%);
+        mask-image: linear-gradient(to right, #000 0, #000 40%, transparent 55%);
+      }
+      #gcs-root[data-scrim="off"] #gcs-scrim {
+        display: none;
+      }
+      /* the glass card slot of overlays.md: 48, 460, 660 x 540; dark glass base and blur from its pitfalls */
+      #gcs-card {
+        position: absolute;
+        left: 48px;
+        top: 460px;
+        width: 660px;
+        height: 540px;
+        border-radius: 32px;
+        background: rgba(15, 16, 22, 0.78);
+        -webkit-backdrop-filter: blur(22px);
+        backdrop-filter: blur(22px);
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      }
+      /* the header takes the top 160 px of the slot: 140 px of text, 20 px of air above the unit */
+      #gcs-head {
+        position: absolute;
+        left: 56px;
+        top: 56px;
+        width: 548px;
+        height: 140px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      #gcs-kicker {
+        font-size: 30px;
+        line-height: 1.2;
+        font-weight: 600;
+        color: var(--muted, #8a8a90);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #gcs-title {
+        font-family: var(--font-display, "Bebas Neue"), sans-serif;
+        font-weight: 700;
+        font-size: 96px;
+        line-height: 1;
+        color: var(--fg, #f2f2f2);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="gcs-root"
+      data-composition-id="glass-card-slot"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="30"
+    >
+      <div id="gcs-scrim"></div>
+      <div id="gcs-card">
+        <div id="gcs-head">
+          <div id="gcs-kicker">Обещание</div>
+          <div id="gcs-title">Никакого слопа</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById("gcs-root");
+        var V =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        function oneOf(v, list, d) {
+          return list.indexOf(v) >= 0 ? v : d;
+        }
+        root.setAttribute("data-scrim", oneOf(V.scrim, ["on", "off"], "on"));
+
+        var kicker = typeof V.kicker === "string" ? V.kicker.trim() : "Обещание";
+        var title = typeof V.title === "string" ? V.title.trim() : "Никакого слопа";
+        var kEl = document.getElementById("gcs-kicker");
+        var tEl = document.getElementById("gcs-title");
+        kEl.textContent = kicker;
+        tEl.textContent = title;
+        if (!kicker) kEl.style.display = "none";
+        if (!title) tEl.style.display = "none";
+        if (!kicker && !title) document.getElementById("gcs-head").style.display = "none";
+
+        /* one line: the title shrinks to the 548 px of the slot */
+        if (title && window.__hyperframes && window.__hyperframes.fitTextFontSize) {
+          var fit = window.__hyperframes.fitTextFontSize(title.toUpperCase(), {
+            fontFamily: "Bebas Neue",
+            fontWeight: 700,
+            maxWidth: 548,
+            baseFontSize: 96,
+            minFontSize: 48,
+          });
+          if (fit && fit.fontSize < 96) tEl.style.fontSize = fit.fontSize + "px";
+        }
+
+        var cues = String(V.cues || "")
+          .split(",")
+          .map(function (v) {
+            return parseFloat(v);
+          });
+        var c0 = isFinite(cues[0]) && cues[0] >= 0 ? cues[0] : 0.1;
+        var exit = oneOf(V.exit, ["none", "fade"], "none");
+
+        /* overlays.md: cards fade in over 0.4 s (power2.out) and out over 0.35 s (power2.in) */
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(
+          "#gcs-scrim",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.4, ease: "power2.out" },
+          c0,
+        );
+        tl.fromTo(
+          "#gcs-card",
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+          c0 + 0.05,
+        );
+        if (kicker)
+          tl.fromTo(
+            kEl,
+            { opacity: 0, x: -16 },
+            { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" },
+            c0 + 0.25,
+          );
+        if (title)
+          tl.fromTo(
+            tEl,
+            { clipPath: "inset(0 100% 0 0)" },
+            { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" },
+            c0 + 0.33,
+          );
+        if (exit === "fade") {
+          var out = isFinite(cues[1]) ? cues[1] : c0 + 4;
+          tl.to("#gcs-card, #gcs-scrim", { opacity: 0, duration: 0.35, ease: "power2.in" }, out);
+        }
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["glass-card-slot"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 <html
   lang="ru"
   data-composition-variables='[
-    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "Overlay over footage, no ground. bottom: the banner in the lower third on the right, its bottom on y 1026 and right edge on x 1824, clear of the face of the speaker in overlay and of the speaker window in pip. top: the macOS top right corner, 48 px from the edges, only over a card without the speaker (full-card): in overlay it covers the head of the speaker, in pip the speaker window. left: the lower third of the left half (x 120-939, bottom on y 1026), sliding in from the left, for split with the speaker on the right half.", "default": "bottom", "options": [{ "value": "bottom", "label": "Lower third" }, { "value": "top", "label": "Top right" }, { "value": "left", "label": "Left half" }] },
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "Overlay over footage, no ground. bottom: the banner in the lower third on the right, its bottom on y 1026 and right edge on x 1824, clear of the face of the speaker in overlay and of the speaker window in pip. top: the macOS top right corner, 48 px from the edges, only over a card without the speaker (full-card): in overlay it covers the head of the speaker, in pip the speaker window. left: the lower third of the left half from the title-safe edge (x 192-912, a narrower banner at the same scale, bottom on y 1026), sliding in from the left, for split with the speaker on the right half.", "default": "bottom", "options": [{ "value": "bottom", "label": "Lower third" }, { "value": "top", "label": "Top right" }, { "value": "left", "label": "Left half" }] },
     { "id": "appName", "type": "string", "role": "content", "label": "App name", "description": "Small grey app name, upper case as macOS writes it.", "maxLength": 16, "default": "MatIntellect" },
     { "id": "icon", "type": "image", "role": "content", "label": "App icon", "description": "Square app icon, rounded like macOS.", "default": "assets/img/matintellect-avatar.svg" },
     { "id": "time", "type": "string", "role": "content", "label": "Time", "description": "Grey time on the right.", "maxLength": 10, "default": "сейчас" },
@@ -141,9 +141,11 @@
         right: 48px;
         transform-origin: top right;
       }
+      /* left: 334 x 2.155 = 720 px, x 192-912, clear of the speaker on the right half */
       #mno-root[data-placement="left"] #mno-scale {
-        left: 120px;
+        left: 192px;
         right: auto;
+        width: 334px;
         transform-origin: bottom left;
       }
     </style>
