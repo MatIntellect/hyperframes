@@ -368,10 +368,12 @@
                 return Math.max(best, row.x.length);
               }, 1) + 2;
             var fittedCqw = Math.max(2.2, Math.min(4.2, 118 / maxLength));
-            // 28 px floor (vertical.md:18): a longer prompt wraps (.tp-line is pre-wrap) instead of shrinking below it
+            // 28 px floor (vertical.md:18): a longer prompt wraps (.tp-line is pre-wrap) instead of shrinking below it.
+            // Height cap from the host box: the line (line-height 1.45) and its two 3.4cqh paddings take at most
+            // half of it, 1.45 x 29cqh + 6.8cqh = 49cqh. A full frame never reaches it, the width sets the size there.
             root.style.setProperty(
               "--tp-font-size",
-              "max(28px, min(" + fittedCqw.toFixed(3) + "cqw, 9cqh))",
+              "max(28px, min(" + fittedCqw.toFixed(3) + "cqw, 29cqh))",
             );
 
             var longestRow = rows.reduce(function (best, row) {

@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="hw-underline"
   compositionSrc="compositions/components/hw-underline.html"
   title="Squiggle Marks"
-  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The phrase the mark annotates.","default":"Монтаж с ИИ","maxLength":28},{"id":"mark","type":"enum","role":"style","label":"Mark","description":"underline: a squiggle under the phrase; strike: a double pass through it; bracket: a bracket at its left.","default":"underline","options":[{"value":"underline","label":"Underline"},{"value":"strike","label":"Strike"},{"value":"bracket","label":"Bracket"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":325}}
+  variables={[{"id":"text","type":"string","role":"content","label":"Text","description":"The phrase the mark annotates.","default":"Монтаж с ИИ","maxLength":28},{"id":"mark","type":"enum","role":"style","label":"Mark","description":"underline: a squiggle under the phrase; strike: a double pass through it; bracket: a bracket at its left.","default":"underline","options":[{"value":"underline","label":"Underline"},{"value":"strike","label":"Strike"},{"value":"bracket","label":"Bracket"}]},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the phrase and its mark to the end of the mount; fade fades the mark out 0.5 s before it.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":329}}
   attribution={{"path":"registry/components/hw-underline","tags":["handwritten","annotation","text-treatment","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/hw-underline/hw-underline.html"
@@ -32,7 +32,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   lang="ru"
   data-composition-variables='[
     { "id": "text", "type": "string", "role": "content", "label": "Text", "description": "The phrase the mark annotates.", "default": "Монтаж с ИИ", "maxLength": 28 },
-    { "id": "mark", "type": "enum", "role": "style", "label": "Mark", "description": "underline: a squiggle under the phrase; strike: a double pass through it; bracket: a bracket at its left.", "default": "underline", "options": [{ "value": "underline", "label": "Underline" }, { "value": "strike", "label": "Strike" }, { "value": "bracket", "label": "Bracket" }] }
+    { "id": "mark", "type": "enum", "role": "style", "label": "Mark", "description": "underline: a squiggle under the phrase; strike: a double pass through it; bracket: a bracket at its left.", "default": "underline", "options": [{ "value": "underline", "label": "Underline" }, { "value": "strike", "label": "Strike" }, { "value": "bracket", "label": "Bracket" }] },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the phrase and its mark to the end of the mount; fade fades the mark out 0.5 s before it.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
   ]'
 >
   <head>
@@ -113,7 +114,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         inset: 0;
         display: grid;
         place-items: center;
-        font-family: var(--hw-font-print, "Montserrat", sans-serif);
+        font-family: var(--hw-font-print, var(--font-display, "Bebas Neue")), sans-serif;
         font-weight: 700;
         color: var(--fg, #f2f2f2);
       }
@@ -293,6 +294,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             ? vars.text.trim()
             : "Монтаж с ИИ";
         var mark = { underline: 1, strike: 1, bracket: 1 }[vars.mark] ? vars.mark : "underline";
+        var exit = vars.exit === "fade" ? "fade" : "none";
         var textEl = document.getElementById("hw-un-text");
         textEl.textContent = text;
         // length from the host clip: the runtime strips data-duration from a mounted root (flattenedRoot.ts:8-19)
@@ -304,14 +306,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         window.__hf = window.__hf || {};
         window.__hf.buildReady = window.__hf.buildReady || {};
         window.__hf.buildReady["hw-underline"] = document.fonts
-          .load('700 100px "Montserrat"', text)
+          .load('700 100px "Bebas Neue"', text)
           .then(function () {
             var W = root.clientWidth;
             var fit = window.__hyperframes.fitTextFontSize(text, {
-              fontFamily: "Montserrat",
+              fontFamily: "Bebas Neue",
               fontWeight: 700,
               maxWidth: W * 0.8,
-              baseFontSize: Math.max(28, Math.round(Math.min(W * 0.13, 120))),
+              // the ceiling is the host box: the phrase and the mark under it (1.5 x the line) fill 90 % of the height
+              baseFontSize: Math.max(28, Math.round(root.clientHeight * 0.6)),
               minFontSize: 28,
               step: 1,
             });
@@ -340,11 +343,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var tl = gsap.timeline({ paused: true });
             window.hwMarkOn(tl, "#hw-un-m1", 0.4);
             window.hwBoil(tl, [".hw-mark"], { amp: 1.5, rot: 0.4, frameDrop: 3, seed: 5 });
-            tl.to(
-              [".hw-mark"],
-              { opacity: 0, duration: 0.3, ease: "power2.in" },
-              Math.max(1.2, D - 0.5),
-            );
+            if (exit === "fade")
+              tl.to(
+                [".hw-mark"],
+                { opacity: 0, duration: 0.3, ease: "power2.in" },
+                Math.max(1.2, D - 0.5),
+              );
             tl.set({}, {}, D);
             window.__timelines["hw-underline"] = tl;
           });
@@ -384,6 +388,7 @@ want to change on the element:
 | --- | --- | --- | --- |
 | `text` | `Монтаж с ИИ` | string | The phrase the mark annotates. |
 | `mark` | `underline` | `underline`, `strike`, `bracket` | underline: a squiggle under the phrase; strike: a double pass through it; bracket: a bracket at its left. |
+| `exit` | `none` | `none`, `fade` | none holds the phrase and its mark to the end of the mount; fade fades the mark out 0.5 s before it. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -392,7 +397,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="hw-underline"
   data-composition-src="compositions/components/hw-underline.html"
-  data-variable-values='{"text":"Монтаж с ИИ","mark":"underline"}'
+  data-variable-values='{"text":"Монтаж с ИИ","mark":"underline","exit":"none"}'
 ></div>
 ```
 

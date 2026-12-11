@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/text-match-cut.html"
   title="Text Match Cut"
   variables={[{"id":"text_a","type":"string","role":"content","label":"Outgoing text","description":"The line on screen before the cut.","default":"Обычный монтаж","maxLength":24},{"id":"text_b","type":"string","role":"content","label":"Incoming text","description":"The line that continues the move after the cut.","default":"Монтаж с ИИ","maxLength":24},{"id":"mode","type":"enum","role":"style","label":"Move","description":"Which property carries the cut. Both texts ride the same curve.","default":"scale-down","options":[{"value":"scale-down","label":"Scale down (tutorial)"},{"value":"scale-up","label":"Scale up"},{"value":"tracking-in","label":"Tracking in"},{"value":"slide-left","label":"Slide left"},{"value":"slide-right","label":"Slide right"},{"value":"slide-up","label":"Slide up"},{"value":"slide-down","label":"Slide down"}]},{"id":"sweep","type":"enum","role":"style","label":"Gradient sweep","description":"Brand-red bar sweeping through the glyphs around the cut.","default":"on","options":[{"value":"on","label":"On"},{"value":"off","label":"Off"}]},{"id":"background","type":"enum","role":"style","label":"Background","description":"A dark brand-red glow from below, or transparent so the host shows through.","default":"transparent","options":[{"value":"glow","label":"Glow"},{"value":"transparent","label":"Transparent"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":406}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":413}}
   attribution={{"path":"registry/components/text-match-cut","tags":["motion-primitive","transition","typography","match-cut","hard-cut","continuity","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/text-match-cut/text-match-cut.html"
@@ -48,7 +48,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     - mode (enum, default scale-down): which property carries the cut.
         scale-down   170 → 100 %   (the tutorial's move, Z pull)
         scale-up      60 → 100 %   (same curve, opposite sign, Z push)
-        tracking-in  +0.22 → −0.05 em (the line contracts through the cut)
+        tracking-in  +0.22 → +0.01 em (the line contracts through the cut to the resting tracking)
         slide-left / slide-right / slide-up / slide-down (exit and enter in
         the same direction, partial travel, the incoming line lands off-centre
         by the same distance the outgoing one started off-centre)
@@ -173,9 +173,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             left: 50%;
             top: 50%;
             white-space: nowrap;
+            font-family: var(--font-display, "Bebas Neue"), sans-serif;
             font-size: max(28px, 8.2cqmin);
-            font-weight: 450;
-            letter-spacing: -0.052em;
+            font-weight: 700;
+            letter-spacing: 0.01em;
             line-height: 1;
             transform-origin: 50% 50%;
             will-change: transform, filter;
@@ -250,10 +251,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                 ? window.__hyperframes.getVariables()
                 : {};
 
+            // resting tracking of the display face, the same as .tmx-text in the CSS: the line widths are measured at it
+            var REST_LS = 0.01;
             var MODES = {
               "scale-down": { prop: "scale", v0: 1.7, v1: 1.0, sweep: 1 },
               "scale-up": { prop: "scale", v0: 0.6, v1: 1.0, sweep: 1 },
-              "tracking-in": { prop: "tracking", v0: 0.22, v1: -0.052, sweep: 1 },
+              "tracking-in": { prop: "tracking", v0: 0.22, v1: REST_LS, sweep: 1 },
               // slides rest at 0: the second text lands centred, all of the travel is spent before
               // and through the cut (natively it rested at -8.85% W / -13.9% H, off centre)
               "slide-left": { prop: "x", v0: 0.12, v1: 0, sweep: -1 },
@@ -321,19 +324,23 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             window.__hf = window.__hf || {};
             window.__hf.buildReady = window.__hf.buildReady || {};
             window.__hf.buildReady["text-match-cut"] = document.fonts
-              .load('450 100px "Montserrat"', copy.join(" "))
+              .load('700 100px "Bebas Neue"', copy.join(" "))
               .then(function () {
                 var longest = copy[0].length >= copy[1].length ? copy[0] : copy[1];
                 var fit = window.__hyperframes.fitTextFontSize(longest, {
-                  fontFamily: "Montserrat",
-                  fontWeight: 450,
+                  fontFamily: "Bebas Neue",
+                  fontWeight: 700,
                   // fit the widest moment: scale modes enter at up to 1.7x
                   maxWidth:
                     (root.clientWidth * 0.92) /
                     (mode.prop === "scale" ? Math.max(mode.v0, mode.v1) : 1),
+                  // the ceiling is the host box: the line at its largest moment fills 90 % of the height
                   baseFontSize: Math.max(
                     28,
-                    Math.round(Math.min(root.clientWidth, root.clientHeight) * 0.082),
+                    Math.round(
+                      (root.clientHeight * 0.9) /
+                        (mode.prop === "scale" ? Math.max(mode.v0, mode.v1) : 1),
+                    ),
                   ),
                   minFontSize: 28,
                   step: 1,
@@ -371,7 +378,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   var s = mode.prop === "scale" ? val : 1;
                   var x = mode.prop === "x" ? val * W : 0;
                   var y = mode.prop === "y" ? val * H : 0;
-                  var ls = mode.prop === "tracking" ? val : -0.052;
+                  var ls = mode.prop === "tracking" ? val : REST_LS;
                   var xg = XG_CUT + (EBAR(tt) - 0.5) * D_GRAD * mode.sweep;
                   // motion smear stands in for AE motion blur: proportional to px per frame
                   var dp =
@@ -387,7 +394,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   else v = Math.abs((mode.v1 - mode.v0) * dp * FS * 12);
                   var blur = Math.min(6, v * 0.07) * (H / 1080);
                   texts.forEach(function (el, i) {
-                    var w = natW[i] + (ls + 0.052) * FS * copy[i].length;
+                    var w = natW[i] + (ls - REST_LS) * FS * copy[i].length;
                     if (mode.prop === "tracking") gsap.set(el, { width: w });
                     el.style.letterSpacing = ls + "em";
                     gsap.set(el, {

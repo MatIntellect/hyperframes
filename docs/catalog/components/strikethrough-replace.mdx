@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="strikethrough-replace"
   compositionSrc="compositions/components/strikethrough-replace.html"
   title="Strikethrough Replace"
-  variables={[{"id":"origin","type":"enum","role":"motion","label":"Origin","description":"Edge the strike grows out of as the timeline runs its scale from 0 to 1.","default":"left","options":[{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}]},{"id":"thickness","type":"enum","role":"style","label":"Thickness","description":"Height of the strike line, from a hairline rule to a heavy bar.","default":"standard","options":[{"value":"thin","label":"Thin"},{"value":"standard","label":"Standard"},{"value":"thick","label":"Thick"}]},{"id":"tint","type":"enum","role":"style","label":"Tint","description":"Strike colour. Red rides --brand, muted --muted, blue and violet --accent and --accent-2.","default":"red","options":[{"value":"red","label":"Red"},{"value":"muted","label":"Muted"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Colour of both words: ink for light frames, paper for dark ones.","default":"paper","options":[{"value":"ink","label":"Ink"},{"value":"paper","label":"Paper"}]}]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":177}}
+  variables={[{"id":"origin","type":"enum","role":"motion","label":"Origin","description":"Edge the strike grows out of as the timeline runs its scale from 0 to 1.","default":"left","options":[{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}]},{"id":"thickness","type":"enum","role":"style","label":"Thickness","description":"Height of the strike line, from a hairline rule to a heavy bar.","default":"standard","options":[{"value":"thin","label":"Thin"},{"value":"standard","label":"Standard"},{"value":"thick","label":"Thick"}]},{"id":"tint","type":"enum","role":"style","label":"Tint","description":"Strike colour. Red rides --brand, muted --muted, blue and violet --accent and --accent-2.","default":"red","options":[{"value":"red","label":"Red"},{"value":"muted","label":"Muted"},{"value":"blue","label":"Blue"},{"value":"violet","label":"Violet"}]},{"id":"tone","type":"enum","role":"style","label":"Tone","description":"Colour of both words: ink for light frames, paper for dark ones.","default":"paper","options":[{"value":"ink","label":"Ink"},{"value":"paper","label":"Paper"}]},{"id":"before","type":"string","role":"content","label":"Struck word","description":"The word the strike crosses out, on the upper line.","default":"Долго","maxLength":16},{"id":"after","type":"string","role":"content","label":"Replacement","description":"The word that replaces it, on the lower line.","default":"Быстро","maxLength":16},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Seconds from mount start at which the strike starts drawing; the replacement follows 0.24 s later. Empty keeps 0.","default":""}]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":230}}
   attribution={{"path":"registry/components/strikethrough-replace","tags":["motion-primitive","typography","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/strikethrough-replace/strikethrough-replace.html"
@@ -50,6 +50,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       --brand, muted --muted, blue and violet ride --accent and --accent-2.
     - tone (ink | paper, default paper: the reels are dark): colour of both words. ink is near-black
       for light frames, paper near-white for dark ones.
+    - before / after (text): the struck word and its replacement, one above the other.
+    - cues (text): seconds from mount start at which the strike starts drawing. Empty keeps 0.
+
+  The pair fills the host box: the root covers it, the two lines stand centred in it, in the
+  display face, as large as the longer word allows across 92 % of its width and 30 % of its
+  height each.
 
   On every default the result is identical to the original: a 6px red line
   wipes left to right across near-black text, then the replacement fades up.
@@ -61,7 +67,10 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     { "id": "origin", "type": "enum", "role": "motion", "label": "Origin", "description": "Edge the strike grows out of as the timeline runs its scale from 0 to 1.", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }] },
     { "id": "thickness", "type": "enum", "role": "style", "label": "Thickness", "description": "Height of the strike line, from a hairline rule to a heavy bar.", "default": "standard", "options": [{ "value": "thin", "label": "Thin" }, { "value": "standard", "label": "Standard" }, { "value": "thick", "label": "Thick" }] },
     { "id": "tint", "type": "enum", "role": "style", "label": "Tint", "description": "Strike colour. Red rides --brand, muted --muted, blue and violet --accent and --accent-2.", "default": "red", "options": [{ "value": "red", "label": "Red" }, { "value": "muted", "label": "Muted" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
-    { "id": "tone", "type": "enum", "role": "style", "label": "Tone", "description": "Colour of both words: ink for light frames, paper for dark ones.", "default": "paper", "options": [{ "value": "ink", "label": "Ink" }, { "value": "paper", "label": "Paper" }] }
+    { "id": "tone", "type": "enum", "role": "style", "label": "Tone", "description": "Colour of both words: ink for light frames, paper for dark ones.", "default": "paper", "options": [{ "value": "ink", "label": "Ink" }, { "value": "paper", "label": "Paper" }] },
+    { "id": "before", "type": "string", "role": "content", "label": "Struck word", "description": "The word the strike crosses out, on the upper line.", "default": "Долго", "maxLength": 16 },
+    { "id": "after", "type": "string", "role": "content", "label": "Replacement", "description": "The word that replaces it, on the lower line.", "default": "Быстро", "maxLength": 16 },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Seconds from mount start at which the strike starts drawing; the replacement follows 0.24 s later. Empty keeps 0.", "default": "" }
   ]'
   >
     <span>Долго<i></i></span><strong>Быстро</strong>
@@ -102,17 +111,25 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     }
     .hf-catalog-strikethrough-replace {
       color: var(--hf-strike-text-color, var(--fg, #f2f2f2));
-      font-family: "Montserrat", system-ui, sans-serif;
-      font-weight: 900;
-      letter-spacing: -0.04em;
+      font-family: var(--font-display, "Bebas Neue"), sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      text-transform: uppercase;
     }
+    /* the pair fills the host box: two lines centred in it, sized by the script */
     .hf-catalog-strikethrough-replace {
-      position: relative;
-      display: inline-grid;
-      grid-auto-flow: column;
-      gap: 18px;
-      align-items: center;
-      font-size: 58px;
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: max-content;
+      height: max-content;
+      display: grid;
+      grid-auto-flow: row;
+      gap: 0.16em;
+      justify-items: start;
+      font-size: var(--hf-strike-font-size, 58px);
+      white-space: nowrap;
     }
     .hf-catalog-strikethrough-replace i {
       position: absolute;
@@ -163,6 +180,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
       var thickness = thicknesses[pick(thicknesses, vars.thickness, "standard")];
       var tint = tints[pick(tints, vars.tint, "red")];
       var tone = tones[pick(tones, vars.tone, "paper")];
+      function text(value, fallback) {
+        return typeof value === "string" && value.trim() !== "" ? value.trim() : fallback;
+      }
+      var before = text(vars.before, "Долго");
+      var after = text(vars.after, "Быстро");
 
       var roots = document.querySelectorAll(".hf-catalog-strikethrough-replace");
       for (var i = 0; i < roots.length; i += 1) {
@@ -170,7 +192,33 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         roots[i].style.setProperty("--hf-strike-thickness", thickness);
         roots[i].style.setProperty("--hf-strike-color", tint);
         roots[i].style.setProperty("--hf-strike-text-color", tone);
+        roots[i].querySelector("span").firstChild.textContent = before;
+        roots[i].querySelector("strong").textContent = after;
       }
+
+      // fonts first (format.md:151): the size is measured from the longer word in the display face
+      // the host box is the nearest positioned ancestor: the clip the file is mounted on
+      var host = roots[0] && roots[0].offsetParent;
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["strikethrough-replace"] = document.fonts
+        .load('700 100px "Bebas Neue"', before + " " + after)
+        .then(function () {
+          var W = (host && host.clientWidth) || 1920;
+          var H = (host && host.clientHeight) || 1080;
+          var longest = (before.length >= after.length ? before : after).toUpperCase();
+          var fit = window.__hyperframes.fitTextFontSize(longest, {
+            fontFamily: "Bebas Neue",
+            fontWeight: 700,
+            maxWidth: W * 0.92,
+            baseFontSize: Math.max(28, Math.round(H * 0.3)),
+            minFontSize: 28,
+            step: 1,
+          });
+          for (var j = 0; j < roots.length; j += 1) {
+            roots[j].style.setProperty("--hf-strike-font-size", fit.fontSize + "px");
+          }
+        });
     })();
   </script>
 
@@ -185,7 +233,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   <script>
     /* own timeline (component-quality-bar.md X1): the host clip carries data-composition-id="strikethrough-replace" */
     (function () {
-      var startTime = 0;
+      var vars =
+        window.__hyperframes && window.__hyperframes.getVariables
+          ? window.__hyperframes.getVariables()
+          : {};
+      var cue = parseFloat(String(vars.cues || "").split(",")[0]);
+      var startTime = isFinite(cue) && cue >= 0 ? cue : 0;
       var tl = gsap.timeline({ paused: true });
       tl.fromTo(
         ".hf-catalog-strikethrough-replace i",
@@ -239,6 +292,9 @@ want to change on the element:
 | `thickness` | `standard` | `thin`, `standard`, `thick` | Height of the strike line, from a hairline rule to a heavy bar. |
 | `tint` | `red` | `red`, `muted`, `blue`, `violet` | Strike colour. Red rides --brand, muted --muted, blue and violet --accent and --accent-2. |
 | `tone` | `paper` | `ink`, `paper` | Colour of both words: ink for light frames, paper for dark ones. |
+| `before` | `Долго` | string | The word the strike crosses out, on the upper line. |
+| `after` | `Быстро` | string | The word that replaces it, on the lower line. |
+| `cues` | `` | string | Seconds from mount start at which the strike starts drawing; the replacement follows 0.24 s later. Empty keeps 0. |
 
 Set them with `data-variable-values` on the element that mounts it. These are the
 defaults, so this behaves exactly like the preview above until you change one:
@@ -247,7 +303,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="strikethrough-replace"
   data-composition-src="compositions/components/strikethrough-replace.html"
-  data-variable-values='{"origin":"left","thickness":"standard","tint":"red","tone":"paper"}'
+  data-variable-values='{"origin":"left","thickness":"standard","tint":"red","tone":"paper","before":"Долго","after":"Быстро","cues":""}'
 ></div>
 ```
 

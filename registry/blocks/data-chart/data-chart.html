@@ -2,6 +2,7 @@
 <html
   lang="ru"
   data-composition-variables='[
+    { "id": "placement", "type": "enum", "role": "layout", "label": "Placement", "description": "full: the chart in the 1600 px field (x 160-1760) on the brand ground. left: the chart in the left half (x 192-912, the headline up to two lines), for split with the speaker on the right half.", "default": "full", "options": [{ "value": "full", "label": "Full frame" }, { "value": "left", "label": "Left half" }] },
     { "id": "title", "type": "string", "role": "content", "label": "Headline", "description": "Headline, Bebas Neue, up to two lines.", "maxLength": 28, "default": "Выручка и конверсия" },
     { "id": "subtitle", "type": "string", "role": "content", "label": "Subtitle", "description": "One line under the headline.", "maxLength": 36, "default": "Январь – июнь, тыс. ₽" },
     { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "Category labels separated by ;, 2 to 7 items, each up to 5 characters.", "maxLength": 48, "default": "Янв;Фев;Мар;Апр;Май;Июн" },
@@ -163,6 +164,15 @@
         font-size: 28px;
         margin-top: 18px;
       }
+      /* left: the left half for split, text from the title-safe x 192 to 48 px short of the speaker */
+      #dch-root[data-placement="left"] .dch-field {
+        left: 192px;
+        width: 720px;
+      }
+      #dch-root[data-placement="left"] .dch-title,
+      #dch-root[data-placement="left"] .dch-sub {
+        white-space: normal;
+      }
     </style>
   </head>
   <body>
@@ -222,6 +232,8 @@
           return parseFloat(String(s).replace(",", "."));
         }
 
+        var placement = oneOf(vars.placement, ["full", "left"], "full");
+        root.setAttribute("data-placement", placement);
         document.getElementById("dch-title").textContent =
           str(vars.title, "Выручка и конверсия") || "Выручка и конверсия";
         var sub = str(vars.subtitle, "Январь – июнь, тыс. ₽");
@@ -245,8 +257,8 @@
 
         /* chart box: what is left of the field once the words are laid out */
 
-        var CW = 1600,
-          CH = 560,
+        var CW = placement === "left" ? 720 : 1600,
+          CH = placement === "left" ? 480 : 560,
           FS = 30;
 
         var svg = document.getElementById("dch-svg");

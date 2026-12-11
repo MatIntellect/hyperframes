@@ -100,6 +100,32 @@
           "label": "Paper"
         }
       ]
+    },
+    {
+      "id": "before",
+      "type": "string",
+      "role": "content",
+      "label": "Struck word",
+      "description": "The word the strike crosses out, on the upper line.",
+      "default": "Долго",
+      "maxLength": 16
+    },
+    {
+      "id": "after",
+      "type": "string",
+      "role": "content",
+      "label": "Replacement",
+      "description": "The word that replaces it, on the lower line.",
+      "default": "Быстро",
+      "maxLength": 16
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "role": "timing",
+      "label": "Cues",
+      "description": "Seconds from mount start at which the strike starts drawing; the replacement follows 0.24 s later. Empty keeps 0.",
+      "default": ""
     }
   ]
 }

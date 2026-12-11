@@ -22,8 +22,11 @@
       for light frames, paper near-white for dark ones, accent rides --brand.
       The suffix follows in the same family.
 
-  On every default the result is identical to the original: 5,7 млн rising 24px
-  through an 8px blur in near-white.
+  On every default: 5,7 млн rising 24px through an 8px blur in near-white.
+
+  The number fills the host box: the root covers it, the line stands centred in it, the
+  number in the display face and the suffix in the body face at 0.3 of it (never under
+  28px), as large as 80 % of the box height and 92 % of its width allow.
 -->
 <div data-composition-id="number-pop-in">
   <div
@@ -71,17 +74,24 @@
         U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
         U+2C60-2C7F, U+A720-A7FF;
     }
+    /* the line fills the host box: centred in it, sized by the script */
     .hf-transition-number-pop-in {
-      display: inline-flex;
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: max-content;
+      height: max-content;
+      display: flex;
       align-items: baseline;
-      gap: 2px;
+      white-space: nowrap;
       color: var(--hf-number-color, var(--fg, #f2f2f2));
-      font-family: "Montserrat", system-ui, sans-serif;
-      font-weight: 900;
-      letter-spacing: -0.04em;
+      font-family: var(--font-display, "Bebas Neue"), sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-size: var(--hf-number-size, 76px);
     }
     .hf-transition-number-pop-in span {
-      font-size: 76px;
+      font-size: 1em;
       line-height: 0.9;
       white-space: pre; /* a space between digit groups is its own span and must keep its width */
       filter: blur(var(--hf-number-blur, 0px));
@@ -90,10 +100,12 @@
       will-change: transform, filter, opacity;
     }
     .hf-transition-number-pop-in small {
-      margin-left: 2px;
+      margin-left: 0.4em;
       color: var(--hf-number-unit-color, var(--muted, #8a8a90));
-      font-size: 34px;
-      font-weight: 850;
+      font-family: var(--font-body, "Montserrat"), sans-serif;
+      font-size: max(28px, 0.3em);
+      font-weight: 600;
+      letter-spacing: 0;
     }
   </style>
 
@@ -144,6 +156,26 @@
         }
         root.replaceChildren.apply(root, next);
       }
+
+      // fonts first (format.md:151): the line is measured at the ceiling, then shrunk to the width
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["number-pop-in"] = Promise.all([
+        document.fonts.load('700 100px "Bebas Neue"', value),
+        document.fonts.load('600 100px "Montserrat"', unit || "0"),
+      ]).then(function () {
+        for (var r = 0; r < roots.length; r += 1) {
+          // the host box is the nearest positioned ancestor: the clip the file is mounted on
+          var host = roots[r].offsetParent;
+          var W = (host && host.clientWidth) || 1920;
+          var H = (host && host.clientHeight) || 1080;
+          var size = Math.max(28, Math.round(H * 0.8));
+          roots[r].style.setProperty("--hf-number-size", size + "px");
+          var w = roots[r].offsetWidth;
+          if (w > W * 0.92) size = Math.max(28, Math.floor((size * W * 0.92) / w));
+          roots[r].style.setProperty("--hf-number-size", size + "px");
+        }
+      });
     })();
   </script>
 

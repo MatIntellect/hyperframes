@@ -43,6 +43,24 @@
           "label": "Bracket"
         }
       ]
+    },
+    {
+      "id": "exit",
+      "type": "enum",
+      "role": "timing",
+      "label": "Exit",
+      "description": "none holds the phrase and its mark to the end of the mount; fade fades the mark out 0.5 s before it.",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "Hold"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        }
+      ]
     }
   ]
 }

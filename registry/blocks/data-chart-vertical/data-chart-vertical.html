@@ -12,7 +12,7 @@
     { "id": "lineSuffix", "type": "string", "role": "content", "label": "Line value suffix", "description": "Appended to every line value; value plus suffix up to 5 characters.", "maxLength": 2, "default": "%" },
     { "id": "lineName", "type": "string", "role": "content", "label": "Line series name", "description": "Legend label of the line.", "maxLength": 18, "default": "Конверсия" },
     { "id": "source", "type": "string", "role": "content", "label": "Source", "description": "Small source line under the chart. Empty hides it.", "maxLength": 40, "default": "Источник: внутренняя аналитика" },
-    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the headline starts writing in, 2 the bars start growing one by one, 3 the line starts drawing (ignored without a line), 4 the chart fades out (only when exit is fade; empty fades 3 s after the last beat). Each stretch of the authored motion is sped up or slowed to land on its cue. Empty keeps 0, 0.8 and the line right after the last bar.", "default": "" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start: 1 the headline starts writing in, 2 the bars start growing one by one, 3 the line starts drawing (only when there is a line), then the chart fades out (only when exit is fade): the cue after the last beat, 3rd without a line and 4th with one; missing, it fades 3 s after the last beat. Each stretch of the authored motion is sped up or slowed to land on its cue. Empty keeps 0, 0.8 and the line right after the last bar.", "default": "" },
     { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "none holds the finished chart to the end of the mount.", "default": "none", "options": [{ "value": "none", "label": "Hold" }, { "value": "fade", "label": "Fade" }] }
   ]'
 >
@@ -524,7 +524,7 @@
           master.to(
             "#dchv-box",
             { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
-            isFinite(cues[3]) ? cues[3] : from + 3,
+            isFinite(cues[BEATS.length]) ? cues[BEATS.length] : from + 3,
           );
         master.set({}, {}, 30);
         window.__timelines = window.__timelines || {};
