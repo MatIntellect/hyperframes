@@ -2,9 +2,9 @@
   "$schema": "https://hyperframes.heygen.com/schema/registry-item.json",
   "name": "caption-pill-karaoke",
   "type": "hyperframes:component",
-  "title": "Pill Karaoke",
-  "description": "Reel captions on a black rounded plate: groups of up to three words in one upper-case line at one size, centred in the caption band with equal padding on all sides, each word lighting up as it is spoken. All words and timings come in one variable; mount over the whole frame for the speech.",
-  "tags": ["captions", "caption-style", "karaoke", "pill", "plate", "vertical"],
+  "title": "Reel Captions",
+  "description": "Reel captions with no plate: groups of up to three words in one upper-case line at one size, centred in the caption band, white with a soft shadow over the recording and dark in the seconds of a light scene, each word lighting up as it is spoken. All words and timings come in one variable; mount over the whole frame for the speech.",
+  "tags": ["captions", "caption-style", "karaoke", "vertical", "no-plate"],
   "files": [
     {
       "path": "caption-pill-karaoke.html",
@@ -21,6 +21,14 @@
       "description": "Every caption word with its timing, in order: word|start|end separated by ; (seconds from mount start, e.g. Такой|0.20|0.48;монтаж|0.48|0.90). Build it from transcript.json words and keep their punctuation: it breaks the groups, and periods, commas and ellipses are not shown.",
       "maxLength": 40000,
       "default": "Такой|0.20|0.48;монтаж|0.48|0.90;ещё|0.90|1.20;никто|1.35|1.70;не|1.70|1.82;делал.|1.82|2.30;Смотри,|2.55|2.95;как|3.05|3.25;это|3.25|3.50;работает.|3.50|4.10"
+    },
+    {
+      "id": "light",
+      "type": "string",
+      "role": "style",
+      "label": "Light scenes",
+      "description": "Seconds from-to of the scenes on a light ground, from mount start, separated by ; (8.2-12.4;20-23.1): the letters are dark there. Empty: white everywhere.",
+      "default": ""
     }
   ]
 }

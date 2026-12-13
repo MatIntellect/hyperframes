@@ -1,0 +1,361 @@
+---
+title: "Accent Word"
+description: "The accent word of a reel in Bebas Neue, two looks of one variable. behind: one red word with a running gradient that stands behind the head on the first frame, as wide as the readable width. wall: a flat dark word or short phrase typed letter by letter on the free wall above the head, one to three lines. The size is fitted to the free wall by itself; top, bottom, ink and timing are variables; mount over the whole frame."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Accent Word</h1>
+  <p>The accent word of a reel in Bebas Neue, two looks of one variable. behind: one red word with a running gradient that stands behind the head on the first frame, as wide as the readable width. wall: a flat dark word or short phrase typed letter by letter on the free wall above the head, one to three lines. The size is fitted to the free wall by itself; top, bottom, ink and timing are variables; mount over the whole frame.</p>
+</div>
+
+<CatalogDetail
+  compositionId="accent-word"
+  compositionSrc="compositions/components/accent-word.html"
+  title="Accent Word"
+  variables={[]}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":272}}
+  attribution={{"path":"registry/components/accent-word","tags":["title","accent","headline","typewriter","behind-subject","typography","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/accent-word.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/accent-word.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/accent-word/accent-word.html"
+>
+
+<CatalogSlot slot="code">
+
+```html accent-word.html
+<!doctype html>
+<!--
+  accent-word: the accent word of a reel, two looks of one unit.
+
+  behind – the red word of the first frame. It is there from 0 s, with no entrance: the first frame is
+  the thumbnail. One line, 70% of the frame wide (756 px of 1080) or lower when the free wall is lower:
+  the letters never go below the line bottom, the top of the face box. The gradient runs across once.
+  Layers: the recording, this unit, the cutout of the speaker for the same seconds. Cut those seconds
+  out of the recording first, so that both videos start at the same time, then remove-background
+  (remove-background.md, "put a title behind the speaker"):
+    <video id="a-roll" ... data-start="0" data-track-index="0"></video>
+    <div id="word" class="clip" data-composition-id="accent-word"
+      data-composition-src="compositions/components/accent-word.html"
+      data-variable-values='{"text":"<first word>","bottom":<smallest y of measure face>}'
+      data-start="0" data-duration="<end of the word + 0.2>" data-track-index="1"
+      style="position: absolute; inset: 0"></div>
+    <div data-layout-allow-occlusion style="position: absolute; inset: 0">
+      <video id="cut" class="clip" src="assets/<piece>.webm" muted playsinline data-start="0"
+        data-duration="<the same>" data-track-index="2"
+        style="position: absolute; inset: 0; width: 100%; height: 100%"></video>
+    </div>
+  Over a speaker circle there is no cutout: bottom is the top of the circle less a gap, the whole word
+  stands above it.
+
+  wall – flat dark letters on the free wall above the head, typed letter by letter while they are
+  spoken; a word or a short phrase in one to three lines, the split that gives the largest letters.
+  Centred between top and bottom. No cutout. Captions are off while it stands.
+  Letters lower than 62 px of 1920 do not read: the build stops with an error that says so. Then the wall is
+  too low for this phrase: fewer words, or a scene of its own.
+
+  Mount contract: the runtime clones only this template. #root fills the host box (mount it over the
+  whole frame), has no data-width or data-height, and registers one paused timeline under the
+  accent-word key. Fonts come from the assets/fonts folder of the project.
+-->
+<html
+  lang="ru"
+  data-composition-id="accent-word"
+  data-composition-duration="3"
+  data-composition-variables='[
+    {"id": "text", "type": "string", "role": "content", "label": "Text", "description": "behind: the first spoken word, one word. wall: the word or short phrase of this part of the speech, word for word. Upper case on screen.", "maxLength": 48, "default": "Первое"},
+    {"id": "look", "type": "enum", "role": "style", "label": "Look", "description": "behind: the red word of the first frame, set between the recording and the cutout of the speaker (over a speaker circle it stands above the circle, no cutout). wall: flat dark letters typed on the wall above the head, no cutout.", "default": "behind", "options": [{"value": "behind", "label": "Red, behind the head"}, {"value": "wall", "label": "Flat, on the wall"}]},
+    {"id": "top", "type": "number", "role": "layout", "label": "Top", "description": "Top of the letters as a share of the frame height: 0.15 is y 288 of 1920, the upper safe line.", "default": 0.15, "min": 0, "max": 0.9, "step": 0.0001},
+    {"id": "bottom", "type": "number", "role": "layout", "label": "Bottom", "description": "The lowest line the letters may reach, as a share of the frame height. behind: the top of the face box from measure face (the smallest y of boxes), or the top of the circle less a gap. wall: the top of the head, about 0.05 above the face box.", "default": 0.2754, "min": 0.05, "max": 1, "step": 0.0001},
+    {"id": "ink", "type": "color", "role": "style", "label": "Wall ink", "description": "Colour of the wall look: dark on a light wall, light on a dark one.", "default": "#35342d"},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds from mount start. behind: 1 the gradient starts to run (empty: 0.4). wall: 1 the first letter, 2 the last letter, the end of the spoken phrase (empty: 0 and 0.06 s per letter).", "default": ""}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accent Word</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="accent-word" data-duration="3" data-fps="30">
+        <style>
+          @font-face {
+            font-family: "Bebas Neue";
+            src: url("assets/fonts/bebas-neue-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: block;
+          }
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+          }
+          .aw-clip {
+            position: absolute;
+            inset: 0;
+          }
+          .aw-block {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: "Bebas Neue", sans-serif;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            text-transform: uppercase;
+          }
+          .aw-line {
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+            text-box: trim-both cap alphabetic;
+          }
+          /* room for Й, Ё, Ц and Щ inside the painted box, taken back by the margin */
+          .aw-behind .aw-line {
+            padding: 0.24em 0.1em;
+            margin: -0.24em auto;
+            letter-spacing: 0.01em;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(
+              110deg,
+              #d40000 0%,
+              #ff1414 17%,
+              #d40000 32%,
+              #3a0004 41%,
+              #ff0000 47%,
+              #ff8a7a 50%,
+              #ff0000 53%,
+              #3a0004 59%,
+              #d40000 68%,
+              #ff1414 83%,
+              #d40000 100%
+            );
+            background-size: 300% 100%;
+            background-position: 100% 50%;
+            background-repeat: no-repeat;
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0 2px 0 #4a0005) drop-shadow(0 3px 0 #4a0005)
+              drop-shadow(0 5px 0 #4a0005) drop-shadow(0 14px 16px rgba(40, 24, 18, 0.42));
+          }
+          .aw-wall .aw-line + .aw-line {
+            margin-top: 0.22em;
+          }
+        </style>
+
+        <div
+          id="accent-word-clip"
+          class="aw-clip clip"
+          data-start="0"
+          data-duration="3"
+          data-track-index="0"
+        >
+          <div class="aw-block" id="aw-block"></div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            // the clip lives as long as the host slot
+            var c = document.getElementById("accent-word-clip");
+            var r = document.getElementById("root");
+            var h = r.parentElement && r.parentElement.closest("[data-duration]");
+            c.dataset.duration = (h || r).dataset.duration;
+          })();
+          (function () {
+            var root = document.getElementById("root");
+            var block = document.getElementById("aw-block");
+            var V =
+              window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+                ? window.__hyperframes.getVariables()
+                : {};
+            var text = (
+              typeof V.text === "string" && V.text.trim() ? V.text.trim() : "Первое"
+            ).toUpperCase();
+            var wall = V.look === "wall";
+            var num = function (v, d) {
+              return typeof v === "number" && isFinite(v) ? v : d;
+            };
+            var top = num(V.top, 0.15);
+            var bottom = num(V.bottom, 0.2754);
+            var cues = String(V.cues || "")
+              .split(",")
+              .map(parseFloat);
+            block.classList.add(wall ? "aw-wall" : "aw-behind");
+
+            var tl = gsap.timeline({ paused: true });
+            window.__timelines = window.__timelines || {};
+            window.__timelines["accent-word"] = tl;
+            var CAP = 0.7; // cap height of Bebas Neue, em
+            var GAP = 0.22; // between the lines, em
+
+            // the largest size at which the line fits the width, not above max
+            function widthSize(line, max, share) {
+              var r = window.__hyperframes.fitTextFontSize(line, {
+                fontFamily: "Bebas Neue",
+                fontWeight: 700,
+                maxWidth: root.clientWidth * share,
+                baseFontSize: max,
+                minFontSize: 8,
+                step: 1,
+              });
+              return r.fits ? r.fontSize : 0;
+            }
+            function build() {
+              var H = root.clientHeight;
+              var room = (bottom - top) * H;
+              if (!(room > 0)) throw new Error("accent-word: bottom must be below top");
+              var words = text.split(/\s+/);
+              var best = { fs: 0, lines: [text] };
+              // all splits into 1..n lines at whole words; the largest letters win, then fewer lines
+              var most = wall ? Math.min(3, words.length) : 1;
+              (function split(from, lines) {
+                if (from === words.length) {
+                  var n = lines.length;
+                  var cap = Math.min(
+                    room / (n * CAP + (n - 1) * GAP),
+                    wall ? (H * 0.0745) / CAP : Infinity,
+                  );
+                  var fs = Math.floor(
+                    Math.min.apply(
+                      null,
+                      lines.map(function (l) {
+                        return widthSize(l, Math.floor(cap), wall ? 0.7222 : 0.69);
+                      }),
+                    ),
+                  );
+                  if (fs > best.fs) best = { fs: fs, lines: lines };
+                  return;
+                }
+                if (lines.length >= most) return;
+                for (var to = from + 1; to <= words.length; to++)
+                  split(to, lines.concat(words.slice(from, to).join(" ")));
+              })(0, []);
+              var fs = best.fs;
+              if (fs * CAP < H * 0.0323)
+                throw new Error(
+                  "accent-word: '" +
+                    text +
+                    "' gets letters " +
+                    Math.round(fs * CAP) +
+                    " px high between " +
+                    Math.round(top * H) +
+                    " and " +
+                    Math.round(bottom * H) +
+                    ", under " +
+                    Math.round(H * 0.0323) +
+                    ": use fewer words or give it a scene of its own",
+                );
+              block.style.fontSize = fs + "px";
+              var n = best.lines.length;
+              var h = (n * CAP + (n - 1) * GAP) * fs;
+              block.style.top = top * H + (wall ? (room - h) / 2 : 0) + "px";
+              var chars = [];
+              best.lines.forEach(function (l) {
+                var line = document.createElement("span");
+                line.className = "aw-line";
+                if (!wall) line.textContent = l;
+                else
+                  l.split("").forEach(function (ch) {
+                    var s = document.createElement("span");
+                    s.textContent = ch;
+                    line.appendChild(s);
+                    if (ch !== " ") chars.push(s);
+                  });
+                block.appendChild(line);
+              });
+              if (wall) {
+                block.style.color = /^#[0-9a-f]{3,8}$/i.test(String(V.ink)) ? V.ink : "#35342d";
+                var a = cues[0] >= 0 ? cues[0] : 0;
+                var b = cues[1] > a ? cues[1] : a + 0.06 * chars.length;
+                var step = chars.length > 1 ? (b - a) / (chars.length - 1) : 0;
+                tl.set(chars, { opacity: 0 }, 0);
+                chars.forEach(function (c, i) {
+                  tl.set(c, { opacity: 1 }, a + i * step);
+                });
+              } else {
+                tl.fromTo(
+                  block.firstChild,
+                  { backgroundPosition: "100% 50%" },
+                  { backgroundPosition: "0% 50%", duration: 0.9, ease: "sine.inOut" },
+                  cues[0] >= 0 ? cues[0] : 0.4,
+                );
+              }
+            }
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["accent-word"] = document.fonts
+              .load('700 100px "Bebas Neue"', text)
+              .then(build);
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add accent-word" item="accent-word" />
+
+That writes one file: `compositions/components/accent-word.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Paste it into your composition
+
+Open `compositions/components/accent-word.html` and copy what is inside into your own composition.
+
+A component has no size or duration of its own. It takes both from the composition
+you paste it into.
+
+## Variables
+
+Every one of these has a default, so the piece works untouched. Set the ones you
+want to change on the element:
+
+| Variable | Default | Accepts | What it does |
+| --- | --- | --- | --- |
+| `text` | `Первое` | string | behind: the first spoken word, one word. wall: the word or short phrase of this part of the speech, word for word. Upper case on screen. |
+| `look` | `behind` | `behind`, `wall` | behind: the red word of the first frame, set between the recording and the cutout of the speaker (over a speaker circle it stands above the circle, no cutout). wall: flat dark letters typed on the wall above the head, no cutout. |
+| `top` | `0.15` | 0 to 0.9, step 0.0001 | Top of the letters as a share of the frame height: 0.15 is y 288 of 1920, the upper safe line. |
+| `bottom` | `0.2754` | 0.05 to 1, step 0.0001 | The lowest line the letters may reach, as a share of the frame height. behind: the top of the face box from measure face (the smallest y of boxes), or the top of the circle less a gap. wall: the top of the head, about 0.05 above the face box. |
+| `ink` | `#35342d` | color | Colour of the wall look: dark on a light wall, light on a dark one. |
+| `cues` | `` | string | Comma-separated seconds from mount start. behind: 1 the gradient starts to run (empty: 0.4). wall: 1 the first letter, 2 the last letter, the end of the spoken phrase (empty: 0 and 0.06 s per letter). |
+
+Set them with `data-variable-values` on the element that mounts it. These are the
+defaults, so this behaves exactly like the preview above until you change one:
+
+```html wrap
+<div
+  data-composition-id="accent-word"
+  data-composition-src="compositions/components/accent-word.html"
+  data-variable-values='{"text":"Первое","look":"behind","top":0.15,"bottom":0.2754,"ink":"#35342d","cues":""}'
+></div>
+```
+
+{/* hf:generated-footer */}
+
+Tagged `title` `accent` `headline` `typewriter` `behind-subject` `typography` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

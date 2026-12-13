@@ -1,0 +1,15 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schema/registry-item.json",
+  "name": "light-scene",
+  "type": "hyperframes:component",
+  "title": "Light Scene",
+  "description": "Attachment snippet, no markup of its own: one class, light-scene, for the host of any unit or scene. It turns the palette variables to a warm light ground with a dot grid (#f1efec, dots #d9d5d0 every 40 px), dark text and white cards; the units of this registry follow it without edits, and real app interfaces keep their own colours.",
+  "tags": ["ground", "light", "dots", "background", "palette", "scene", "vertical"],
+  "files": [
+    {
+      "path": "light-scene.html",
+      "target": "compositions/components/light-scene.html",
+      "type": "hyperframes:snippet"
+    }
+  ]
+}

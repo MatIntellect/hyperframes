@@ -1,0 +1,84 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schema/registry-item.json",
+  "name": "window-orbit",
+  "type": "hyperframes:component",
+  "title": "Window Orbit",
+  "description": "Small dark chat windows fly in a tilted ring around the speaker: the near half in front of the body, the far half behind it. Mount it twice with the same values and the same seconds, layer back under the cutout of the speaker and layer front over it. A fast blurred start settles into a slow turn. The app name, its icon and the messages are variables.",
+  "tags": ["chat", "windows", "orbit", "ring", "carousel", "behind-subject", "vertical"],
+  "files": [
+    {
+      "path": "window-orbit.html",
+      "target": "compositions/components/window-orbit.html",
+      "type": "hyperframes:snippet"
+    }
+  ],
+  "variables": [
+    {
+      "id": "layer",
+      "type": "enum",
+      "role": "layout",
+      "label": "Layer",
+      "description": "back: the far half of the ring, mounted under the cutout. front: the near half, mounted over it.",
+      "default": "front",
+      "options": [
+        {
+          "value": "back",
+          "label": "Back half"
+        },
+        {
+          "value": "front",
+          "label": "Front half"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "type": "string",
+      "role": "content",
+      "label": "Windows",
+      "description": "Five to eight windows separated by ; – each is message|reply. The message is up to 34 characters, the reply up to 30.",
+      "maxLength": 700,
+      "default": "убери эмодзи|Убрал. Что-нибудь ещё?;лого справа сверху|Готово, лого справа.;как в прошлый раз|Напомни, как было?;пиши короче, без воды|Хорошо, буду короче.;это не мой шрифт|Исправляю.;верни первый вариант|Какой из пяти?;опять не то|Простите, переделаю."
+    },
+    {
+      "id": "app",
+      "type": "string",
+      "role": "content",
+      "label": "App",
+      "description": "Name in the title bar of the windows.",
+      "maxLength": 14,
+      "default": "Claude"
+    },
+    {
+      "id": "icon",
+      "type": "image",
+      "role": "media",
+      "label": "Icon",
+      "description": "Icon of the app beside its name and its replies. Empty: the starburst of Claude.",
+      "default": ""
+    },
+    {
+      "id": "center",
+      "type": "number",
+      "role": "layout",
+      "label": "Centre",
+      "description": "Height of the middle of the ring as a share of the frame height: the chest of the speaker. 0.53 keeps the near windows above the captions.",
+      "default": 0.53,
+      "min": 0.3,
+      "max": 0.8,
+      "step": 0.005
+    },
+    {
+      "id": "settle",
+      "type": "number",
+      "role": "timing",
+      "label": "Settle",
+      "description": "Seconds of the fast start before the slow turn.",
+      "default": 1.6,
+      "min": 0,
+      "max": 4,
+      "step": 0.1,
+      "unit": "s"
+    }
+  ]
+}

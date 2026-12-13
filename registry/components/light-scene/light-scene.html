@@ -1,0 +1,34 @@
+<!--
+  Light Scene – the warm light ground with a dot grid for a scene of our own in a reel.
+
+  Usage:
+  1. Paste the style block below into the reel's <head>.
+  2. Add the class light-scene to the host of the scene, next to clip. Any unit of the registry works:
+       <div id="sc-3" class="light-scene clip" data-composition-id="week-in-merges-vertical"
+            data-composition-src="compositions/week-in-merges-vertical.html"
+            data-start="8.2" data-duration="4" data-track-index="3"
+            style="position: absolute; inset: 0"></div>
+     The host sets the palette variables, so the ground, the text and the cards of the unit follow:
+     no edit of the unit. The interface of a real app (a chat, a terminal, a phone) keeps its own
+     colours on this ground.
+  3. Around a speaker circle the same class goes on a full-frame div under the circle, for the whole
+     reel.
+  The unit is mounted with its own ground (variable ground: own, placement: full). With ground none the dots
+  show as well, they are the host's background. Captions over a light scene are dark: name its
+  seconds in the variable light of caption-pill-karaoke.
+-->
+
+<style>
+  .light-scene {
+    --bg: #f1efec;
+    --fg: #1c1a18;
+    --muted: #6b665f;
+    --surface: #ffffff;
+    --surface-inner: #f4f2ef;
+    --border: #d9d5d0;
+    --plate: #ffffff;
+    --ground: #f1efec radial-gradient(circle at 20px 20px, #d9d5d0 2.5px, transparent 3px) 0 0 /
+      40px 40px;
+    background: var(--ground);
+  }
+</style>

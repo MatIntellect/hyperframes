@@ -1,0 +1,82 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schema/registry-item.json",
+  "name": "accent-word",
+  "type": "hyperframes:component",
+  "title": "Accent Word",
+  "description": "The accent word of a reel in Bebas Neue, two looks of one variable. behind: one red word with a running gradient that stands behind the head on the first frame, as wide as the readable width. wall: a flat dark word or short phrase typed letter by letter on the free wall above the head, one to three lines. The size is fitted to the free wall by itself; top, bottom, ink and timing are variables; mount over the whole frame.",
+  "tags": ["title", "accent", "headline", "typewriter", "behind-subject", "typography", "vertical"],
+  "files": [
+    {
+      "path": "accent-word.html",
+      "target": "compositions/components/accent-word.html",
+      "type": "hyperframes:snippet"
+    }
+  ],
+  "variables": [
+    {
+      "id": "text",
+      "type": "string",
+      "role": "content",
+      "label": "Text",
+      "description": "behind: the first spoken word, one word. wall: the word or short phrase of this part of the speech, word for word. Upper case on screen.",
+      "maxLength": 48,
+      "default": "Первое"
+    },
+    {
+      "id": "look",
+      "type": "enum",
+      "role": "style",
+      "label": "Look",
+      "description": "behind: the red word of the first frame, set between the recording and the cutout of the speaker (over a speaker circle it stands above the circle, no cutout). wall: flat dark letters typed on the wall above the head, no cutout.",
+      "default": "behind",
+      "options": [
+        {
+          "value": "behind",
+          "label": "Red, behind the head"
+        },
+        {
+          "value": "wall",
+          "label": "Flat, on the wall"
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "type": "number",
+      "role": "layout",
+      "label": "Top",
+      "description": "Top of the letters as a share of the frame height: 0.15 is y 288 of 1920, the upper safe line.",
+      "default": 0.15,
+      "min": 0,
+      "max": 0.9,
+      "step": 0.0001
+    },
+    {
+      "id": "bottom",
+      "type": "number",
+      "role": "layout",
+      "label": "Bottom",
+      "description": "The lowest line the letters may reach, as a share of the frame height. behind: the top of the face box from measure face (the smallest y of boxes), or the top of the circle less a gap. wall: the top of the head, about 0.05 above the face box.",
+      "default": 0.2754,
+      "min": 0.05,
+      "max": 1,
+      "step": 0.0001
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "role": "style",
+      "label": "Wall ink",
+      "description": "Colour of the wall look: dark on a light wall, light on a dark one.",
+      "default": "#35342d"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "role": "timing",
+      "label": "Cues",
+      "description": "Comma-separated seconds from mount start. behind: 1 the gradient starts to run (empty: 0.4). wall: 1 the first letter, 2 the last letter, the end of the spoken phrase (empty: 0 and 0.06 s per letter).",
+      "default": ""
+    }
+  ]
+}

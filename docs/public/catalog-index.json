@@ -1,5 +1,22 @@
 [
   {
+    "name": "accent-word",
+    "type": "component",
+    "title": "Accent Word",
+    "description": "The accent word of a reel in Bebas Neue, two looks of one variable. behind: one red word with a running gradient that stands behind the head on the first frame, as wide as the readable width. wall: a flat dark word or short phrase typed letter by letter on the free wall above the head, one to three lines. The size is fitted to the free wall by itself; top, bottom, ink and timing are variables; mount over the whole frame.",
+    "tags": [
+      "title",
+      "accent",
+      "headline",
+      "typewriter",
+      "behind-subject",
+      "typography",
+      "vertical"
+    ],
+    "href": "/catalog/components/accent-word",
+    "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/accent-word.png"
+  },
+  {
     "name": "agent-cursor",
     "type": "component",
     "title": "Agent Cursor",
@@ -856,15 +873,14 @@
   {
     "name": "caption-pill-karaoke",
     "type": "component",
-    "title": "Pill Karaoke",
-    "description": "Reel captions on a black rounded plate: groups of up to three words in one upper-case line at one size, centred in the caption band with equal padding on all sides, each word lighting up as it is spoken. All words and timings come in one variable; mount over the whole frame for the speech.",
+    "title": "Reel Captions",
+    "description": "Reel captions with no plate: groups of up to three words in one upper-case line at one size, centred in the caption band, white with a soft shadow over the recording and dark in the seconds of a light scene, each word lighting up as it is spoken. All words and timings come in one variable; mount over the whole frame for the speech.",
     "tags": [
       "captions",
       "caption-style",
       "karaoke",
-      "pill",
-      "plate",
-      "vertical"
+      "vertical",
+      "no-plate"
     ],
     "href": "/catalog/components/caption-pill-karaoke",
     "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-pill-karaoke.png"
@@ -4175,6 +4191,23 @@
     "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/light-edge-vertical.png"
   },
   {
+    "name": "light-scene",
+    "type": "component",
+    "title": "Light Scene",
+    "description": "Attachment snippet, no markup of its own: one class, light-scene, for the host of any unit or scene. It turns the palette variables to a warm light ground with a dot grid (#f1efec, dots #d9d5d0 every 40 px), dark text and white cards; the units of this registry follow it without edits, and real app interfaces keep their own colours.",
+    "tags": [
+      "ground",
+      "light",
+      "dots",
+      "background",
+      "palette",
+      "scene",
+      "vertical"
+    ],
+    "href": "/catalog/components/light-scene",
+    "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/light-scene.png"
+  },
+  {
     "name": "light-sweep-pass",
     "type": "component",
     "title": "Light Sweep Pass",
@@ -6620,6 +6653,23 @@
     "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/segmentation-flood.png"
   },
   {
+    "name": "select-list",
+    "type": "component",
+    "title": "Select List",
+    "description": "A dark program window with a list, and a selection frame with four corner handles that walks to the item being named. Title, items, frame stops, look and ink are variables; the window fills the width of its host box, so the host stands on the free place beside or above the head.",
+    "tags": [
+      "list",
+      "selection",
+      "window",
+      "ui",
+      "highlight",
+      "cursor",
+      "vertical"
+    ],
+    "href": "/catalog/components/select-list",
+    "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/select-list.png"
+  },
+  {
     "name": "separator",
     "type": "component",
     "title": "Separator",
@@ -8879,6 +8929,23 @@
     ],
     "href": "/catalog/components/whiteboard-ink",
     "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/whiteboard-ink.png"
+  },
+  {
+    "name": "window-orbit",
+    "type": "component",
+    "title": "Window Orbit",
+    "description": "Small dark chat windows fly in a tilted ring around the speaker: the near half in front of the body, the far half behind it. Mount it twice with the same values and the same seconds, layer back under the cutout of the speaker and layer front over it. A fast blurred start settles into a slow turn. The app name, its icon and the messages are variables.",
+    "tags": [
+      "chat",
+      "windows",
+      "orbit",
+      "ring",
+      "carousel",
+      "behind-subject",
+      "vertical"
+    ],
+    "href": "/catalog/components/window-orbit",
+    "preview": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/window-orbit.png"
   },
   {
     "name": "wireframe-portal-title",

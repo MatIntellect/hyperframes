@@ -1,0 +1,99 @@
+---
+title: "Light Scene"
+description: "Attachment snippet, no markup of its own: one class, light-scene, for the host of any unit or scene. It turns the palette variables to a warm light ground with a dot grid (#f1efec, dots #d9d5d0 every 40 px), dark text and white cards; the units of this registry follow it without edits, and real app interfaces keep their own colours."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Light Scene</h1>
+  <p>Attachment snippet, no markup of its own: one class, light-scene, for the host of any unit or scene. It turns the palette variables to a warm light ground with a dot grid (#f1efec, dots #d9d5d0 every 40 px), dark text and white cards; the units of this registry follow it without edits, and real app interfaces keep their own colours.</p>
+</div>
+
+<CatalogDetail
+  compositionId="light-scene"
+  compositionSrc="compositions/components/light-scene.html"
+  title="Light Scene"
+  variables={[]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":34}}
+  attribution={{"path":"registry/components/light-scene","tags":["ground","light","dots","background","palette","scene","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/light-scene.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/light-scene.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/light-scene/light-scene.html"
+>
+
+<CatalogSlot slot="code">
+
+```html light-scene.html
+<!--
+  Light Scene – the warm light ground with a dot grid for a scene of our own in a reel.
+
+  Usage:
+  1. Paste the style block below into the reel's <head>.
+  2. Add the class light-scene to the host of the scene, next to clip. Any unit of the registry works:
+       <div id="sc-3" class="light-scene clip" data-composition-id="week-in-merges-vertical"
+            data-composition-src="compositions/week-in-merges-vertical.html"
+            data-start="8.2" data-duration="4" data-track-index="3"
+            style="position: absolute; inset: 0"></div>
+     The host sets the palette variables, so the ground, the text and the cards of the unit follow:
+     no edit of the unit. The interface of a real app (a chat, a terminal, a phone) keeps its own
+     colours on this ground.
+  3. Around a speaker circle the same class goes on a full-frame div under the circle, for the whole
+     reel.
+  The unit is mounted with its own ground (variable ground: own, placement: full). With ground none the dots
+  show as well, they are the host's background. Captions over a light scene are dark: name its
+  seconds in the variable light of caption-pill-karaoke.
+-->
+
+<style>
+  .light-scene {
+    --bg: #f1efec;
+    --fg: #1c1a18;
+    --muted: #6b665f;
+    --surface: #ffffff;
+    --surface-inner: #f4f2ef;
+    --border: #d9d5d0;
+    --plate: #ffffff;
+    --ground: #f1efec radial-gradient(circle at 20px 20px, #d9d5d0 2.5px, transparent 3px) 0 0 /
+      40px 40px;
+    background: var(--ground);
+  }
+</style>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add light-scene" item="light-scene" />
+
+That writes one file: `compositions/components/light-scene.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Paste it into your composition
+
+Open `compositions/components/light-scene.html` and copy what is inside into your own composition.
+The file opens with a comment header that walks you through it.
+
+A component has no size or duration of its own. It takes both from the composition
+you paste it into.
+
+{/* hf:generated-footer */}
+
+Tagged `ground` `light` `dots` `background` `palette` `scene` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

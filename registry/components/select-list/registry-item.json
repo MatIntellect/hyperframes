@@ -1,0 +1,61 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schema/registry-item.json",
+  "name": "select-list",
+  "type": "hyperframes:component",
+  "title": "Select List",
+  "description": "A dark program window with a list, and a selection frame with four corner handles that walks to the item being named. Title, items, frame stops, look and ink are variables; the window fills the width of its host box, so the host stands on the free place beside or above the head.",
+  "tags": ["list", "selection", "window", "ui", "highlight", "cursor", "vertical"],
+  "files": [
+    {
+      "path": "select-list.html",
+      "target": "compositions/components/select-list.html",
+      "type": "hyperframes:snippet"
+    }
+  ],
+  "variables": [
+    {
+      "id": "title",
+      "type": "string",
+      "role": "content",
+      "label": "Title",
+      "description": "Heading of the window, one line. Empty removes it.",
+      "maxLength": 28,
+      "default": "Навыки"
+    },
+    {
+      "id": "items",
+      "type": "string",
+      "role": "content",
+      "label": "Items",
+      "description": "Two to six rows separated by ; – each is name or name|second line, one line each.",
+      "maxLength": 400,
+      "default": "Монтаж|навык;Карусели|навык;Сценарии|навык;Сайты|навык"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "role": "timing",
+      "label": "Cues",
+      "description": "Comma-separated stops of the frame, seconds|row: when that row is named (0.8|1,1.6|3). A row may repeat. Empty: one row after another, 0.8 s apart.",
+      "default": ""
+    },
+    {
+      "id": "look",
+      "type": "enum",
+      "role": "style",
+      "label": "Look",
+      "description": "dark: a program window. light: a white page or a memo.",
+      "default": "dark",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark window"
+        },
+        {
+          "value": "light",
+          "label": "White page"
+        }
+      ]
+    }
+  ]
+}

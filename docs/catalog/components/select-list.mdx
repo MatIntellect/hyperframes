@@ -1,0 +1,380 @@
+---
+title: "Select List"
+description: "A dark program window with a list, and a selection frame with four corner handles that walks to the item being named. Title, items, frame stops, look and ink are variables; the window fills the width of its host box, so the host stands on the free place beside or above the head."
+mode: "frame"
+---
+
+import { CatalogDetail, CatalogSlot } from "/snippets/catalog-detail.jsx";
+import { InstallCommand } from "/snippets/install-command.jsx";
+
+<div className="hf-ve-static-head not-prose">
+  <h1>Select List</h1>
+  <p>A dark program window with a list, and a selection frame with four corner handles that walks to the item being named. Title, items, frame stops, look and ink are variables; the window fills the width of its host box, so the host stands on the free place beside or above the head.</p>
+</div>
+
+<CatalogDetail
+  compositionId="select-list"
+  compositionSrc="compositions/components/select-list.html"
+  title="Select List"
+  variables={[]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":293}}
+  attribution={{"path":"registry/components/select-list","tags":["list","selection","window","ui","highlight","cursor","vertical"]}}
+  video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/select-list.mp4"
+  poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/select-list.png"
+  hasCode
+  rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/select-list/select-list.html"
+>
+
+<CatalogSlot slot="code">
+
+```html select-list.html
+<!doctype html>
+<!--
+  select-list: a program window with a list and a selection frame that walks over its rows.
+
+  The window pops in at 0 s; at each cue the frame with four corner handles moves to the row that is
+  being named and the row lights up. The frame measures the rows itself, no coordinates from outside.
+  The window is as wide as the host box and as tall as its rows: give the host the free place beside or
+  above the head (at least 480 px wide, 100 px of height per row and 90 for the title) and not the
+  whole frame:
+    <div id="list" class="clip" data-composition-id="select-list"
+      data-composition-src="compositions/components/select-list.html"
+      data-variable-values='{"title":"Навыки","items":"Монтаж|навык;Карусели|навык","cues":"0.8|1,1.6|2"}'
+      data-start="12" data-duration="5" data-track-index="3"
+      style="position: absolute; left: 150px; top: 420px; width: 520px; height: 640px"></div>
+
+  Mount contract: the runtime clones only this template. #root fills the host box, has no data-width or
+  data-height, and registers one paused timeline under the select-list key. Fonts come from the
+  assets/fonts folder of the project.
+-->
+<html
+  lang="ru"
+  data-composition-id="select-list"
+  data-composition-duration="6"
+  data-composition-variables='[
+    {"id": "title", "type": "string", "role": "content", "label": "Title", "description": "Heading of the window, one line. Empty removes it.", "maxLength": 28, "default": "Навыки"},
+    {"id": "items", "type": "string", "role": "content", "label": "Items", "description": "Two to six rows separated by ; – each is name or name|second line, one line each.", "maxLength": 400, "default": "Монтаж|навык;Карусели|навык;Сценарии|навык;Сайты|навык"},
+    {"id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated stops of the frame, seconds|row: when that row is named (0.8|1,1.6|3). A row may repeat. Empty: one row after another, 0.8 s apart.", "default": ""},
+    {"id": "look", "type": "enum", "role": "style", "label": "Look", "description": "dark: a program window. light: a white page or a memo.", "default": "dark", "options": [{"value": "dark", "label": "Dark window"}, {"value": "light", "label": "White page"}]}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Select List</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="select-list" data-duration="6" data-fps="30">
+        <style>
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+              U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+          }
+          @font-face {
+            font-family: "Montserrat";
+            src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: block;
+            unicode-range:
+              U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+              U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+              U+2113, U+2C60-2C7F, U+A720-A7FF;
+          }
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: visible;
+            pointer-events: none;
+            --sl-win: #1c1c1e;
+            --sl-fg: #f2f2f2;
+            --sl-muted: #9a9aa0;
+            --sl-line: #2e2e32;
+          }
+          #root.sl-light {
+            --sl-win: #ffffff;
+            --sl-fg: #1c1a18;
+            --sl-muted: #6b665f;
+            --sl-line: #e6e2dd;
+          }
+          .sl-clip {
+            position: absolute;
+            inset: 0;
+          }
+          .sl-win {
+            position: relative;
+            width: 100%;
+            padding: 14px;
+            border-radius: 26px;
+            background: var(--sl-win);
+            box-shadow: 0 24px 60px rgba(20, 14, 10, 0.35);
+            color: var(--sl-fg);
+            font-family: "Montserrat", sans-serif;
+            transform-origin: 50% 100%;
+          }
+          .sl-title {
+            padding: 18px 20px 16px;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: nowrap;
+          }
+          .sl-title:empty {
+            display: none;
+          }
+          .sl-row {
+            position: relative;
+            padding: 15px 20px;
+            white-space: nowrap;
+          }
+          .sl-row + .sl-row::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 0;
+            border-top: 2px solid var(--sl-line);
+          }
+          .sl-name {
+            font-size: 34px;
+            font-weight: 600;
+            line-height: 1.2;
+          }
+          .sl-sub {
+            margin-top: 3px;
+            font-size: 28px;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--sl-muted);
+          }
+          .sl-frame {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            top: 0;
+            border: 4px solid var(--accent, #ff0000);
+            background: color-mix(in srgb, var(--accent, #ff0000) 12%, transparent);
+            opacity: 0;
+          }
+          .sl-frame i {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            margin: -11px;
+            background: #ffffff;
+            border: 4px solid var(--accent, #ff0000);
+          }
+          .sl-frame i:nth-child(1) {
+            left: 0;
+            top: 0;
+          }
+          .sl-frame i:nth-child(2) {
+            left: 100%;
+            top: 0;
+          }
+          .sl-frame i:nth-child(3) {
+            left: 0;
+            top: 100%;
+          }
+          .sl-frame i:nth-child(4) {
+            left: 100%;
+            top: 100%;
+          }
+        </style>
+
+        <div
+          id="select-list-clip"
+          class="sl-clip clip"
+          data-start="0"
+          data-duration="6"
+          data-track-index="0"
+        >
+          <div class="sl-win" id="sl-win">
+            <div class="sl-title" id="sl-title"></div>
+            <div id="sl-rows"></div>
+            <div class="sl-frame" id="sl-frame" data-layout-allow-overlap>
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            // the clip lives as long as the host slot
+            var c = document.getElementById("select-list-clip");
+            var r = document.getElementById("root");
+            var h = r.parentElement && r.parentElement.closest("[data-duration]");
+            c.dataset.duration = (h || r).dataset.duration;
+          })();
+          (function () {
+            var root = document.getElementById("root");
+            var win = document.getElementById("sl-win");
+            var rowsBox = document.getElementById("sl-rows");
+            var frame = document.getElementById("sl-frame");
+            var V =
+              window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+                ? window.__hyperframes.getVariables()
+                : {};
+            if (V.look === "light") root.classList.add("sl-light");
+            document.getElementById("sl-title").textContent =
+              typeof V.title === "string" ? V.title.trim() : "Навыки";
+            var items = String(V.items || "Монтаж|навык;Карусели|навык;Сценарии|навык;Сайты|навык")
+              .split(";")
+              .map(function (s) {
+                return s.trim();
+              })
+              .filter(Boolean);
+            var rows = items.map(function (s) {
+              var p = s.split("|");
+              var row = document.createElement("div");
+              row.className = "sl-row";
+              ["sl-name", "sl-sub"].forEach(function (c, i) {
+                if (!p[i] || !p[i].trim()) return;
+                var e = document.createElement("div");
+                e.className = c;
+                e.textContent = p[i].trim();
+                row.appendChild(e);
+              });
+              rowsBox.appendChild(row);
+              return row;
+            });
+            var stops = String(V.cues || "").trim()
+              ? String(V.cues)
+                  .split(",")
+                  .map(function (s) {
+                    var p = s.split("|").map(Number);
+                    if (!(p[0] >= 0) || !rows[p[1] - 1])
+                      throw new Error(
+                        "select-list: a stop is seconds|row, row 1-" +
+                          rows.length +
+                          ", in '" +
+                          s +
+                          "'",
+                      );
+                    return { at: p[0], row: p[1] - 1 };
+                  })
+              : rows.map(function (r, i) {
+                  return { at: 0.8 + i * 0.8, row: i };
+                });
+
+            var tl = gsap.timeline({ paused: true });
+            window.__timelines = window.__timelines || {};
+            window.__timelines["select-list"] = tl;
+            tl.fromTo(
+              win,
+              { opacity: 0, y: 40, scale: 0.94 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" },
+              0,
+            );
+            // measured after the font loads; render waits on buildReady
+            function build() {
+              var place = function (i) {
+                return {
+                  y:
+                    rowsBox.offsetTop +
+                    rows[i].offsetTop -
+                    (rowsBox.offsetParent === rows[i].offsetParent ? rowsBox.offsetTop : 0),
+                  height: rows[i].offsetHeight,
+                };
+              };
+              stops.forEach(function (s, k) {
+                var p = place(s.row);
+                if (k === 0) {
+                  tl.set(frame, p, 0);
+                  tl.fromTo(
+                    frame,
+                    { opacity: 0, scale: 1.06 },
+                    { opacity: 1, scale: 1, duration: 0.2, ease: "power2.out" },
+                    s.at,
+                  );
+                } else {
+                  var d = Math.min(0.32, s.at - stops[k - 1].at - 0.02);
+                  if (!(d > 0)) throw new Error("select-list: the stops must go up in time");
+                  tl.to(
+                    frame,
+                    { y: p.y, height: p.height, duration: d, ease: "power3.inOut" },
+                    s.at - d / 2,
+                  );
+                }
+              });
+            }
+            window.__hf = window.__hf || {};
+            window.__hf.buildReady = window.__hf.buildReady || {};
+            window.__hf.buildReady["select-list"] = document.fonts
+              .load('600 34px "Montserrat"', "Навыки Skills")
+              .then(build);
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
+```
+
+</CatalogSlot>
+
+<CatalogSlot slot="install">
+
+<InstallCommand command="npx hyperframes add select-list" item="select-list" />
+
+That writes one file: `compositions/components/select-list.html`.
+
+</CatalogSlot>
+
+</CatalogDetail>
+
+<div data-static-slot="docs" className="prose prose-gray dark:prose-invert">
+
+## Paste it into your composition
+
+Open `compositions/components/select-list.html` and copy what is inside into your own composition.
+
+A component has no size or duration of its own. It takes both from the composition
+you paste it into.
+
+## Variables
+
+Every one of these has a default, so the piece works untouched. Set the ones you
+want to change on the element:
+
+| Variable | Default | Accepts | What it does |
+| --- | --- | --- | --- |
+| `title` | `Навыки` | string | Heading of the window, one line. Empty removes it. |
+| `items` | `Монтаж|навык;Карусели|навык;Сценарии|навык;Сайты|навык` | string | Two to six rows separated by ; – each is name or name|second line, one line each. |
+| `cues` | `` | string | Comma-separated stops of the frame, seconds|row: when that row is named (0.8|1,1.6|3). A row may repeat. Empty: one row after another, 0.8 s apart. |
+| `look` | `dark` | `dark`, `light` | dark: a program window. light: a white page or a memo. |
+
+Set them with `data-variable-values` on the element that mounts it. These are the
+defaults, so this behaves exactly like the preview above until you change one:
+
+```html wrap
+<div
+  data-composition-id="select-list"
+  data-composition-src="compositions/components/select-list.html"
+  data-variable-values='{"title":"Навыки","items":"Монтаж|навык;Карусели|навык;Сценарии|навык;Сайты|навык","cues":"","look":"dark"}'
+></div>
+```
+
+{/* hf:generated-footer */}
+
+Tagged `list` `selection` `window` `ui` `highlight` `cursor` `vertical`.
+
+## Related topics
+
+- [Browse the complete Catalog](/catalog)
+- [Add assets and Catalog items in the browser editor](/studio/assets-and-blocks)
+- [Put blocks together into one video](/concepts/compositions)
+
+</div>

@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  window-orbit demo. The grey figure stands in for the cutout of the speaker: the ring is mounted twice, the far half under the figure and the near half over it.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Window Orbit Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #b8aa9c;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #b8aa9c;
+      }
+      .mount {
+        position: absolute;
+        inset: 0;
+      }
+      .man {
+        position: absolute;
+        left: 290px;
+        top: 560px;
+        width: 500px;
+        height: 1360px;
+        border-radius: 250px 250px 0 0;
+        background: #55565a;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="window-orbit-demo"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="5"
+      data-fps="30"
+    >
+      <div
+        id="r1"
+        class="mount clip"
+        data-composition-id="window-orbit"
+        data-composition-src="./window-orbit.html"
+        data-variable-values='{"layer": "back"}'
+        data-start="0"
+        data-duration="5"
+        data-track-index="1"
+      ></div>
+      <div class="man" data-layout-allow-occlusion></div>
+      <div
+        id="r2"
+        class="mount clip"
+        data-composition-id="window-orbit"
+        data-composition-src="./window-orbit.html"
+        data-variable-values='{"layer": "front"}'
+        data-start="0"
+        data-duration="5"
+        data-track-index="2"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 5);
+      window.__timelines["window-orbit-demo"] = tl;
+    </script>
+  </body>
+</html>

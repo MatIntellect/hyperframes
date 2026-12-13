@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  caption-pill-karaoke: captions of a vertical reel on a black rounded plate – each word lights from muted to full ink as it is spoken.
+  caption-pill-karaoke: captions of a vertical reel with no plate: white letters with a soft shadow over the recording, dark letters over a light scene. Each word lights from half to full ink as it is spoken.
 
   Words come from outside in one variable, so the file is never edited: "word|start|end;..."
   with seconds from mount start (the transcript's words in order; empty shows nothing).
@@ -13,17 +13,16 @@
   78 px (captions.md base), within the readable width (72.2% of the box: 780 px of 1080),
   centred in the caption band (y 71.9%-80.2%: 1380-1540 px); words go to the next group
   instead of shrinking the type (spec.md:48), only a single word wider than the line steps
-  down. The letters sit dead centre in the plate with equal padding on all four sides
-  (text-box trim to cap height and baseline, one padding value). Colours read the palette
-  variables of the reel (--fg, --muted, --accent, --plate) with the brand as fallback.
+  down. The letters are white with a soft shadow, so they read over any recording; in the seconds
+  named in light (scenes on the light ground, see light-scene) they are dark and have no shadow.
 
-  Usage: one host for the whole speech, on the captions track. In a reel with a hook the words
-  start with the first word after the hook: the hook and the captions share the band and are
-  never on screen together.
+  Usage: one host for the whole speech, on the captions track. The words
+  start with the first word after the accent word of the first frame, and the words of an accent
+  word on the wall are left out too: an accent word and the captions are never on screen together.
     <div id="captions" class="clip" data-track-kind="captions"
       data-composition-id="caption-pill-karaoke"
       data-composition-src="compositions/components/caption-pill-karaoke.html"
-      data-variable-values='{"words":"<word|start|end;...>"}'
+      data-variable-values='{"words":"<word|start|end;...>","light":"<from-to;...>"}'
       data-start="0" data-duration="<length of the speech>" data-track-index="<a free track>"></div>
 
   Mount contract: the runtime clones only this template. #root fills the host box (mount it
@@ -36,7 +35,8 @@
   data-composition-id="caption-pill-karaoke"
   data-composition-duration="600"
   data-composition-variables='[
-    { "id": "words", "type": "string", "role": "content", "label": "Words", "description": "Every caption word with its timing, in order: word|start|end separated by ; (seconds from mount start, e.g. Такой|0.20|0.48;монтаж|0.48|0.90). Build it from transcript.json words and keep their punctuation: it breaks the groups, and periods, commas and ellipses are not shown.", "maxLength": 40000, "default": "Такой|0.20|0.48;монтаж|0.48|0.90;ещё|0.90|1.20;никто|1.35|1.70;не|1.70|1.82;делал.|1.82|2.30;Смотри,|2.55|2.95;как|3.05|3.25;это|3.25|3.50;работает.|3.50|4.10" }
+    { "id": "words", "type": "string", "role": "content", "label": "Words", "description": "Every caption word with its timing, in order: word|start|end separated by ; (seconds from mount start, e.g. Такой|0.20|0.48;монтаж|0.48|0.90). Build it from transcript.json words and keep their punctuation: it breaks the groups, and periods, commas and ellipses are not shown.", "maxLength": 40000, "default": "Такой|0.20|0.48;монтаж|0.48|0.90;ещё|0.90|1.20;никто|1.35|1.70;не|1.70|1.82;делал.|1.82|2.30;Смотри,|2.55|2.95;как|3.05|3.25;это|3.25|3.50;работает.|3.50|4.10" },
+    { "id": "light", "type": "string", "role": "style", "label": "Light scenes", "description": "Seconds from-to of the scenes on a light ground, from mount start, separated by ; (8.2-12.4;20-23.1): the letters are dark there. Empty: white everywhere.", "default": "" }
   ]'
 >
   <head>
@@ -77,9 +77,11 @@
             visibility: hidden;
           }
           .pk-plate {
-            background: var(--plate, #000);
-            border-radius: 2.5926cqw;
-            color: var(--fg, #f2f2f2);
+            color: #ffffff;
+            text-shadow:
+              0 0.03em 0.06em rgba(0, 0, 0, 0.75),
+              0 0.06em 0.3em rgba(0, 0, 0, 0.7),
+              0 0 0.7em rgba(0, 0, 0, 0.45);
             font-family: "Bebas Neue", sans-serif;
             font-weight: 700;
             font-size: 78px;
@@ -89,6 +91,10 @@
             white-space: nowrap;
             text-box: trim-both cap alphabetic;
             padding: 0.3em;
+          }
+          .pk-light .pk-plate {
+            color: #221f1e;
+            text-shadow: none;
           }
           .pk-word {
             display: inline-block;
@@ -107,11 +113,10 @@
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
         <script>
           window.pkStyle = {
-            // karaoke: a word lights from muted to full ink as it is spoken
+            // karaoke: a word lights from half to full ink as it is spoken
             word: function (tl, o) {
-              tl.set(o.el, { color: o.C.muted }, o.open);
-              if (o.first) tl.set(o.el, { color: o.C.fg }, o.open);
-              else tl.to(o.el, { color: o.C.fg, duration: 0.1, ease: "none" }, o.at);
+              tl.set(o.el, { opacity: o.first ? 1 : 0.5 }, o.open);
+              if (!o.first) tl.to(o.el, { opacity: 1, duration: 0.1, ease: "none" }, o.at);
             },
           };
           (function () {
@@ -121,7 +126,7 @@
             // (! and ? stay). Groups of up to 3 words, broken at a
             // sentence mark, a pause of 150 ms, or where the next word would not fit the line at 78 px; one group on
             // screen at a time, hard-killed after it ends (captions.md "Groups"). Every group is one upper-case
-            // line at 78 px on a black plate within 780 of 1080 (entrances grow it no further: room); a group goes off no later than the next one comes on; only a single word wider than the line steps
+            // line at 78 px within 780 of 1080 (entrances grow it no further: room); a group goes off no later than the next one comes on; only a single word wider than the line steps
             // down ("cut words, never shrink type", spec.md:48). Built after the font loads; render waits on buildReady.
             var root = document.getElementById("root");
             var stage = document.getElementById("caption-pill-karaoke-clip");
@@ -163,6 +168,22 @@
                 return w.text && isFinite(w.start) && isFinite(w.end);
               });
 
+            // seconds on a light ground: dark letters there, and a group never crosses their edge
+            var light = String(V.light || "")
+              .split(";")
+              .filter(Boolean)
+              .map(function (r) {
+                var p = r.split("-").map(Number);
+                if (!(p[1] > p[0]))
+                  throw new Error("caption-pill-karaoke: light is from-to, in '" + r + "'");
+                return p;
+              });
+            function isLight(t) {
+              return light.some(function (r) {
+                return t >= r[0] - LEAD && t < r[1] - LEAD;
+              });
+            }
+
             var tl = gsap.timeline({ paused: true });
             tl.set({}, {}, 600);
             window.__timelines = window.__timelines || {};
@@ -195,14 +216,20 @@
                 }
                 cur.push(w);
                 var next = words[i + 1];
-                if (!next || cur.length >= MAX_WORDS || w.stop || next.start - w.end >= PAUSE) {
+                if (
+                  !next ||
+                  cur.length >= MAX_WORDS ||
+                  w.stop ||
+                  next.start - w.end >= PAUSE ||
+                  isLight(next.start) !== isLight(w.start)
+                ) {
                   groups.push(cur);
                   cur = [];
                 }
               });
               groups.forEach(function (g, gi) {
                 var el = document.createElement("div");
-                el.className = "pk-group";
+                el.className = "pk-group" + (isLight(g[0].start) ? " pk-light" : "");
                 var plate = document.createElement("div");
                 plate.className = "pk-plate";
                 g.forEach(function (w, wi) {
