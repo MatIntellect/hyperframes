@@ -1,6 +1,6 @@
 ---
 title: "Notification Pileup"
-description: "Mobile notification cards arrive faster and faster, each new alert pushing the existing stack downward into a dense, anxious tower: alerts, messages or direct messages to answer by hand. Titles, texts and counts are variables; a pile taller than its box leaves under a soft edge."
+description: "Mobile notification cards arrive faster and faster, each new alert pushing the existing stack downward into a dense, anxious tower."
 mode: "frame"
 ---
 
@@ -9,7 +9,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
 <div className="hf-ve-static-head not-prose">
   <h1>Notification Pileup</h1>
-  <p>Mobile notification cards arrive faster and faster, each new alert pushing the existing stack downward into a dense, anxious tower: alerts, messages or direct messages to answer by hand. Titles, texts and counts are variables; a pile taller than its box leaves under a soft edge.</p>
+  <p>Mobile notification cards arrive faster and faster, each new alert pushing the existing stack downward into a dense, anxious tower.</p>
 </div>
 
 <CatalogDetail
@@ -17,8 +17,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionId="notification-pileup"
   compositionSrc="compositions/components/notification-pileup.html"
   title="Notification Pileup"
-  variables={[{"id":"items","type":"string","role":"content","label":"Notifications","description":"Four to ten cards in the order they arrive, separated by ; – each is title|text|unread count, the count may be left out. The icon is the first letter of the title.","maxLength":700,"default":"Сообщения|Глянешь быстро?|3;Календарь|Созвон в 10:30|1;Почта|Пять новых ответов|5;Обновления|Готова новая версия|2;Задачи|Срок – сегодня|7;Диск|Кто-то просит доступ|4;Безопасность|Новый вход, проверь|1;Соцсети|12 упоминаний|12;Заметки|Общий список обновлён|6;Напоминания|Ответить до конца дня|9"},{"id":"count","type":"number","role":"content","label":"Notification count","description":"Number of notification cards in the final pile.","default":7,"min":4,"max":10,"step":1},{"id":"speed","type":"number","role":"timing","label":"Arrival speed","description":"Pacing multiplier for the accelerating notification arrivals.","default":1,"min":0.5,"max":2,"step":0.1},{"id":"showBadges","type":"enum","role":"content","label":"Unread badges","description":"Show or hide unread count badges on the notification cards.","default":"yes","options":[{"value":"yes","label":"Show badges"},{"value":"no","label":"Hide badges"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":572}}
+  variables={[{"id":"count","type":"number","role":"content","label":"Notification count","description":"Number of notification cards in the final pile.","default":7,"min":4,"max":10,"step":1},{"id":"speed","type":"number","role":"timing","label":"Arrival speed","description":"Pacing multiplier for the accelerating notification arrivals.","default":1,"min":0.5,"max":2,"step":0.1},{"id":"showBadges","type":"enum","role":"content","label":"Unread badges","description":"Show or hide unread count badges on the notification cards.","default":"yes","options":[{"value":"yes","label":"Show badges"},{"value":"no","label":"Hide badges"}]}]}
+  meta={{"category":"Effects","badge":"Stable","codeLines":545}}
   attribution={{"path":"registry/components/notification-pileup","tags":["notification","mobile","ui-props","overload","pileup","loop","agitate","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/notification-pileup/notification-pileup.html"
@@ -41,10 +41,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   overload, mounting demand, or attention pressure.
 
   Variables (declared in data-composition-variables below):
-    - items (string): the cards in the order they arrive, title|text|unread
-      count separated by ; – the icon is the first letter of the title.
-    - count (number, default 7, range 4 to 10): cards in the final pile,
-      never more than items holds.
+    - count (number, default 7, range 4 to 10): cards in the final pile.
     - speed (number, default 1, range 0.5 to 2): authored arrival pacing.
     - showBadges ("yes" | "no", default "yes"): unread badge visibility.
 
@@ -75,8 +72,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <html
   lang="en"
   data-composition-variables='[
-    {"id": "items", "type": "string", "role": "content", "label": "Notifications", "description": "Four to ten cards in the order they arrive, separated by ; – each is title|text|unread count, the count may be left out. The icon is the first letter of the title.", "maxLength": 700, "default": "Сообщения|Глянешь быстро?|3;Календарь|Созвон в 10:30|1;Почта|Пять новых ответов|5;Обновления|Готова новая версия|2;Задачи|Срок – сегодня|7;Диск|Кто-то просит доступ|4;Безопасность|Новый вход, проверь|1;Соцсети|12 упоминаний|12;Заметки|Общий список обновлён|6;Напоминания|Ответить до конца дня|9"},
-    { "id": "count", "type": "number", "role": "content", "label": "Notification count", "description": "Number of notification cards in the final pile, never more than items holds.", "default": 7, "min": 4, "max": 10, "step": 1 },
+    { "id": "count", "type": "number", "role": "content", "label": "Notification count", "description": "Number of notification cards in the final pile.", "default": 7, "min": 4, "max": 10, "step": 1 },
     { "id": "speed", "type": "number", "role": "timing", "label": "Arrival speed", "description": "Pacing multiplier for the accelerating notification arrivals.", "default": 1, "min": 0.5, "max": 2, "step": 0.1 },
     { "id": "showBadges", "type": "enum", "role": "content", "label": "Unread badges", "description": "Show or hide unread count badges on the notification cards.", "default": "yes", "options": [{ "value": "yes", "label": "Show badges" }, { "value": "no", "label": "Hide badges" }] },
     { "id": "ground", "type": "enum", "role": "style", "label": "Ground", "description": "own: on its own dark ground. none: no ground, the reel shows through.", "default": "own", "options": [{ "value": "own", "label": "Own ground" }, { "value": "none", "label": "No ground" }] }
@@ -140,11 +136,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
-          /* with no ground the host box is the place of the pile: it begins at its top edge */
-          #root.hf-no-ground {
-            --np-top: 0px;
-          }
-
           #root.hf-no-ground,
           #root.hf-no-ground .np-backdrop {
             background: transparent;
@@ -161,12 +152,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
           .np-clip {
             overflow: hidden;
-          }
-
-          /* a pile taller than the host box leaves it under a soft edge, never cut through a line */
-          .np-clip.np-tall {
-            -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-            mask-image: linear-gradient(to bottom, #000 72%, transparent);
           }
 
           .np-backdrop {
@@ -192,7 +177,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
              step share this 79.5cqh safe region, including count 10. */
           .np-stack {
             position: absolute;
-            top: var(--np-top, 8cqh);
+            top: 8cqh;
             left: 12cqw;
             width: 76cqw;
             height: 82cqh;
@@ -205,15 +190,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             top: 0;
             left: 0;
             display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto;
+            grid-template-columns: 6.8cqh minmax(0, 1fr) auto;
             align-items: center;
-            gap: var(--space-2, max(1.5cqw, 16px));
+            gap: var(--space-2, 1.5cqw);
             width: 100%;
             /* height from content: a fixed 11.5cqh card let the next card cover the title (stand 029) */
             overflow: hidden;
-            padding: var(--space-1, max(1.3cqh, 10px)) var(--space-2, max(1.8cqw, 16px));
+            padding: var(--space-1, 1.3cqh) var(--space-2, 1.8cqw);
             border: 0.14cqmin solid color-mix(in srgb, var(--border, #2e2e32) 78%, transparent);
-            border-radius: var(--radius, max(2.2cqmin, 16px));
+            border-radius: var(--radius, 2.2cqmin);
             background: color-mix(in srgb, var(--surface, #18181a) 92%, var(--bg, #0c1014));
             box-shadow:
               0 1.1cqh 2.8cqh color-mix(in srgb, var(--bg, #0c1014) 42%, transparent),
@@ -225,10 +210,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .np-icon {
             display: grid;
             place-items: center;
-            /* never smaller than its letter, whatever the height of the host box */
-            width: max(6.8cqh, 1.7em);
-            height: max(6.8cqh, 1.7em);
-            border-radius: calc(var(--radius, max(2.2cqmin, 16px)) * 0.72);
+            width: 6.8cqh;
+            height: 6.8cqh;
+            border-radius: calc(var(--radius, 2.2cqmin) * 0.72);
             background: var(--np-icon-bg, var(--brand, #ff0000));
             color: var(--bg, #0c1014);
             font-family: var(
@@ -294,12 +278,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           .np-badge {
             display: grid;
             place-items: center;
-            min-width: max(3.6cqh, 1.45em);
-            height: max(3.6cqh, 1.45em);
-            padding-inline: var(--space-1, max(0.65cqw, 0.4em));
+            min-width: 3.6cqh;
+            height: 3.6cqh;
+            padding-inline: var(--space-1, 0.65cqw);
             border-radius: var(--radius, 999cqmin);
             background: var(--accent, #ff0000);
-            color: var(--fg, #f2f2f2);
+            color: var(--bg, #0c1014);
             font-family: var(
               --font-body,
               "Montserrat",
@@ -365,23 +349,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             var showBadges = vars.showBadges === "no" ? "no" : "yes";
 
             // One ordered source owns content, icon tone, and badge copy.
-            var NOTIFICATIONS = String(vars.items || "")
-              .split(";")
-              .map(function (row) {
-                var part = row.split("|").map(function (text) {
-                  return text.trim();
-                });
-                return {
-                  icon: part[0].charAt(0).toUpperCase(),
-                  title: part[0],
-                  body: part[1] || "",
-                  badge: part[2] || "",
-                };
-              })
-              .filter(function (item) {
-                return item.title;
-              });
-            count = Math.min(count, NOTIFICATIONS.length);
+            var NOTIFICATIONS = [
+              { icon: "С", title: "Сообщения", body: "Глянешь быстро?", badge: "3" },
+              { icon: "К", title: "Календарь", body: "Созвон в 10:30", badge: "1" },
+              { icon: "@", title: "Почта", body: "Пять новых ответов", badge: "5" },
+              { icon: "О", title: "Обновления", body: "Готова новая версия", badge: "2" },
+              { icon: "З", title: "Задачи", body: "Срок – сегодня", badge: "7" },
+              { icon: "Д", title: "Диск", body: "Кто-то просит доступ", badge: "4" },
+              { icon: "Б", title: "Безопасность", body: "Новый вход, проверь", badge: "1" },
+              { icon: "#", title: "Соцсети", body: "12 упоминаний", badge: "12" },
+              { icon: "З", title: "Заметки", body: "Общий список обновлён", badge: "6" },
+              { icon: "Н", title: "Напоминания", body: "Ответить до конца дня", badge: "9" },
+            ];
             var cards = [];
 
             for (var index = 0; index < count; index += 1) {
@@ -412,7 +391,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               card.appendChild(icon);
               card.appendChild(copy);
 
-              if (showBadges === "yes" && item.badge) {
+              if (showBadges === "yes") {
                 var badge = document.createElement("span");
                 badge.className = "np-badge";
                 badge.setAttribute("aria-label", item.badge + " unread");
@@ -469,12 +448,6 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               Math.min(9.6, 68 / Math.max(1, count - 1)),
               (coverMax / (root.clientHeight || 1)) * 100,
             );
-
-            var pileCqh =
-              (vars.ground === "none" ? 0 : 8) +
-              (count - 1) * STACK_STEP +
-              (coverMax / (root.clientHeight || 1)) * 100;
-            root.querySelector(".np-clip").classList.toggle("np-tall", pileCqh > 100);
 
             // The same resolved array owns both animation and cue timing.
             var rawGaps = [];
@@ -629,7 +602,6 @@ want to change on the element:
 
 | Variable | Default | Accepts | What it does |
 | --- | --- | --- | --- |
-| `items` | `Сообщения|Глянешь быстро?|3;Календарь|Созвон в 10:30|1;Почта|Пять новых ответов|5;Обновления|Готова новая версия|2;Задачи|Срок – сегодня|7;Диск|Кто-то просит доступ|4;Безопасность|Новый вход, проверь|1;Соцсети|12 упоминаний|12;Заметки|Общий список обновлён|6;Напоминания|Ответить до конца дня|9` | string | Four to ten cards in the order they arrive, separated by ; – each is title|text|unread count, the count may be left out. The icon is the first letter of the title. |
 | `count` | `7` | 4 to 10, step 1 | Number of notification cards in the final pile. |
 | `speed` | `1` | 0.5 to 2, step 0.1 | Pacing multiplier for the accelerating notification arrivals. |
 | `showBadges` | `yes` | `yes`, `no` | Show or hide unread count badges on the notification cards. |
@@ -641,7 +613,7 @@ defaults, so this behaves exactly like the preview above until you change one:
 <div
   data-composition-id="notification-pileup"
   data-composition-src="compositions/components/notification-pileup.html"
-  data-variable-values='{"items":"Сообщения|Глянешь быстро?|3;Календарь|Созвон в 10:30|1;Почта|Пять новых ответов|5;Обновления|Готова новая версия|2;Задачи|Срок – сегодня|7;Диск|Кто-то просит доступ|4;Безопасность|Новый вход, проверь|1;Соцсети|12 упоминаний|12;Заметки|Общий список обновлён|6;Напоминания|Ответить до конца дня|9","count":7,"speed":1,"showBadges":"yes"}'
+  data-variable-values='{"count":7,"speed":1,"showBadges":"yes"}'
 ></div>
 ```
 

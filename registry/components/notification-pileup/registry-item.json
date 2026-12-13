@@ -3,7 +3,7 @@
   "name": "notification-pileup",
   "type": "hyperframes:component",
   "title": "Notification Pileup",
-  "description": "Mobile notification cards arrive faster and faster, each new alert pushing the existing stack downward into a dense, anxious tower: alerts, messages or direct messages to answer by hand. Titles, texts and counts are variables; a pile taller than its box leaves under a soft edge.",
+  "description": "Mobile notification cards arrive faster and faster, each new alert pushing the existing stack downward into a dense, anxious tower.",
   "tags": [
     "notification",
     "mobile",
@@ -25,15 +25,6 @@
     }
   ],
   "variables": [
-    {
-      "id": "items",
-      "type": "string",
-      "role": "content",
-      "label": "Notifications",
-      "description": "Four to ten cards in the order they arrive, separated by ; – each is title|text|unread count, the count may be left out. The icon is the first letter of the title.",
-      "maxLength": 700,
-      "default": "Сообщения|Глянешь быстро?|3;Календарь|Созвон в 10:30|1;Почта|Пять новых ответов|5;Обновления|Готова новая версия|2;Задачи|Срок – сегодня|7;Диск|Кто-то просит доступ|4;Безопасность|Новый вход, проверь|1;Соцсети|12 упоминаний|12;Заметки|Общий список обновлён|6;Напоминания|Ответить до конца дня|9"
-    },
     {
       "id": "count",
       "type": "number",
