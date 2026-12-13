@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/caption-pill-karaoke.html"
   title="Reel Captions"
   variables={[{"id":"words","type":"string","role":"content","label":"Words","description":"Every caption word with its timing, in order: word|start|end separated by ; (seconds from mount start, e.g. Такой|0.20|0.48;монтаж|0.48|0.90). Build it from transcript.json words and keep their punctuation: it breaks the groups, and periods, commas and ellipses are not shown.","maxLength":40000,"default":"Такой|0.20|0.48;монтаж|0.48|0.90;ещё|0.90|1.20;никто|1.35|1.70;не|1.70|1.82;делал.|1.82|2.30;Смотри,|2.55|2.95;как|3.05|3.25;это|3.25|3.50;работает.|3.50|4.10"},{"id":"light","type":"string","role":"style","label":"Light scenes","description":"Seconds from-to of the scenes on a light ground, from mount start, separated by ; (8.2-12.4;20-23.1): the letters are dark there. Empty: white everywhere.","default":""}]}
-  meta={{"category":"Captions","badge":"Stable","codeLines":297}}
+  meta={{"category":"Captions","badge":"Stable","codeLines":298}}
   attribution={{"path":"registry/components/caption-pill-karaoke","tags":["captions","caption-style","karaoke","vertical","no-plate"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/caption-pill-karaoke/caption-pill-karaoke.html"
@@ -46,8 +46,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   named in light (scenes on the light ground, see light-scene) they are dark and have no shadow.
 
   Usage: one host for the whole speech, on the captions track. The words
-  start with the first word after the accent word of the first frame, and the words of an accent
-  word on the wall are left out too: an accent word and the captions are never on screen together.
+  start with the second word of the speech, while the red accent word of the first frame still stands
+  above them. The words of an accent word on the wall are left out: that one and the captions are
+  never on screen together.
     <div id="captions" class="clip" data-track-kind="captions"
       data-composition-id="caption-pill-karaoke"
       data-composition-src="compositions/components/caption-pill-karaoke.html"
