@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/notification-pileup.html"
   title="Notification Pileup"
   variables={[{"id":"items","type":"string","role":"content","label":"Notifications","description":"Four to ten cards in the order they arrive, separated by ; – each is title|text|unread count, the count may be left out. The icon is the first letter of the title.","maxLength":700,"default":"Сообщения|Глянешь быстро?|3;Календарь|Созвон в 10:30|1;Почта|Пять новых ответов|5;Обновления|Готова новая версия|2;Задачи|Срок – сегодня|7;Диск|Кто-то просит доступ|4;Безопасность|Новый вход, проверь|1;Соцсети|12 упоминаний|12;Заметки|Общий список обновлён|6;Напоминания|Ответить до конца дня|9"},{"id":"count","type":"number","role":"content","label":"Notification count","description":"Number of notification cards in the final pile.","default":7,"min":4,"max":10,"step":1},{"id":"speed","type":"number","role":"timing","label":"Arrival speed","description":"Pacing multiplier for the accelerating notification arrivals.","default":1,"min":0.5,"max":2,"step":0.1},{"id":"showBadges","type":"enum","role":"content","label":"Unread badges","description":"Show or hide unread count badges on the notification cards.","default":"yes","options":[{"value":"yes","label":"Show badges"},{"value":"no","label":"Hide badges"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":565}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":572}}
   attribution={{"path":"registry/components/notification-pileup","tags":["notification","mobile","ui-props","overload","pileup","loop","agitate","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/notification-pileup/notification-pileup.html"
@@ -140,6 +140,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
+          /* with no ground the host box is the place of the pile: it begins at its top edge */
+          #root.hf-no-ground {
+            --np-top: 0px;
+          }
+
           #root.hf-no-ground,
           #root.hf-no-ground .np-backdrop {
             background: transparent;
@@ -187,7 +192,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
              step share this 79.5cqh safe region, including count 10. */
           .np-stack {
             position: absolute;
-            top: 8cqh;
+            top: var(--np-top, 8cqh);
             left: 12cqw;
             width: 76cqw;
             height: 82cqh;
@@ -466,7 +471,9 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             );
 
             var pileCqh =
-              8 + (count - 1) * STACK_STEP + (coverMax / (root.clientHeight || 1)) * 100;
+              (vars.ground === "none" ? 0 : 8) +
+              (count - 1) * STACK_STEP +
+              (coverMax / (root.clientHeight || 1)) * 100;
             root.querySelector(".np-clip").classList.toggle("np-tall", pileCqh > 100);
 
             // The same resolved array owns both animation and cue timing.

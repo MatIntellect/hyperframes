@@ -111,6 +111,11 @@
             font-family: var(--font-body, "Montserrat", sans-serif);
           }
 
+          /* with no ground the host box is the place of the pile: it begins at its top edge */
+          #root.hf-no-ground {
+            --np-top: 0px;
+          }
+
           #root.hf-no-ground,
           #root.hf-no-ground .np-backdrop {
             background: transparent;
@@ -158,7 +163,7 @@
              step share this 79.5cqh safe region, including count 10. */
           .np-stack {
             position: absolute;
-            top: 8cqh;
+            top: var(--np-top, 8cqh);
             left: 12cqw;
             width: 76cqw;
             height: 82cqh;
@@ -437,7 +442,9 @@
             );
 
             var pileCqh =
-              8 + (count - 1) * STACK_STEP + (coverMax / (root.clientHeight || 1)) * 100;
+              (vars.ground === "none" ? 0 : 8) +
+              (count - 1) * STACK_STEP +
+              (coverMax / (root.clientHeight || 1)) * 100;
             root.querySelector(".np-clip").classList.toggle("np-tall", pileCqh > 100);
 
             // The same resolved array owns both animation and cue timing.
