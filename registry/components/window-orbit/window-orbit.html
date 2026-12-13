@@ -11,14 +11,15 @@
       data-variable-values='{"layer":"back","items":"..."}' data-start="3" data-duration="5"
       data-track-index="3" style="position: absolute; inset: 0"></div>
     <div data-layout-allow-occlusion style="position: absolute; inset: 0">
-      <video id="cut" class="clip" src="assets/<piece>.webm" muted playsinline data-start="3"
-        data-duration="5" data-track-index="4"
+      <video id="cut" class="clip" src="assets/cutout.webm" muted playsinline data-start="<of a-roll>"
+        data-media-start="<of a-roll>" data-duration="<to the end of the ring>" data-track-index="4"
         style="position: absolute; inset: 0; width: 100%; height: 100%"></video>
     </div>
     <div id="ring-front" class="clip" ... "layer":"front" ... data-track-index="5"></div>
-  The cutout is made from the same seconds of the recording, cut out first (remove-background.md).
+  The cutout carries the data-start and data-media-start of the recording under it, so the two decode in
+  step (remove-background.md, "Text-behind-subject pattern").
   A window in the far half is small and meant as depth, not for reading; the two near ones are read.
-  Four to six seconds is enough. Without a cutout mount only the front layer.
+  The ring comes in over 0.1 s and fades in the last 0.15 s of the host. Four to six seconds is enough. Without a cutout mount only the front layer.
 
   Mount contract: the runtime clones only this template. #root fills the host box (mount it over the
   whole frame), has no data-width or data-height, and registers one paused timeline under the
@@ -284,7 +285,10 @@
               var k = Math.exp(-t / TAU);
               var turn = SLOW * t + TURN * (1 - k);
               var fast = (TURN / TAU) * k; // speed above the slow turn
+              // in over 0.1 s, out over the last 0.15 s; on the windows, a timed clip keeps opacity 1
+              var fade = Math.max(0, Math.min(1, t / 0.1, (dur - t) / 0.15));
               wins.forEach(function (w, i) {
+                w.style.opacity = fade.toFixed(3);
                 var a = (i / wins.length) * Math.PI * 2 + 1.1 - turn;
                 var c = Math.cos(a);
                 var d = Math.sin(a); // 1 nearest, -1 farthest

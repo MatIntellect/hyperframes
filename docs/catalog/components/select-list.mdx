@@ -17,7 +17,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/select-list.html"
   title="Select List"
   variables={[]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":293}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":306}}
   attribution={{"path":"registry/components/select-list","tags":["list","selection","window","ui","highlight","cursor","vertical"]}}
   video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/select-list.mp4"
   poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/select-list.png"
@@ -32,10 +32,12 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 <!--
   select-list: a program window with a list and a selection frame that walks over its rows.
 
-  The window pops in at 0 s; at each cue the frame with four corner handles moves to the row that is
+  The window pops in at 0 s, its rows come one after another and it fades in the last 0.15 s of the host; at
+  each cue the frame with four corner handles moves to the row that is
   being named and the row lights up. The frame measures the rows itself, no coordinates from outside.
   The window is as wide as the host box and as tall as its rows: give the host the free place beside or
-  above the head (at least 480 px wide, 100 px of height per row and 90 for the title) and not the
+  above the head (at least 480 px wide, 100 px of height per row and 90 for the title; above 560 px of
+  width the type and the rows grow with it, so in a scene of its own give it 780) and not the
   whole frame:
     <div id="list" class="clip" data-composition-id="select-list"
       data-composition-src="compositions/components/select-list.html"
@@ -109,14 +111,15 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             --sl-line: #e6e2dd;
           }
           .sl-clip {
+            --u: 1px; /* grows with the host above 560 px, set by the script */
             position: absolute;
             inset: 0;
           }
           .sl-win {
             position: relative;
             width: 100%;
-            padding: 14px;
-            border-radius: 26px;
+            padding: calc(14 * var(--u));
+            border-radius: calc(26 * var(--u));
             background: var(--sl-win);
             box-shadow: 0 24px 60px rgba(20, 14, 10, 0.35);
             color: var(--sl-fg);
@@ -124,8 +127,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
             transform-origin: 50% 100%;
           }
           .sl-title {
-            padding: 18px 20px 16px;
-            font-size: 32px;
+            padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u));
+            font-size: calc(32 * var(--u));
             font-weight: 700;
             line-height: 1.2;
             white-space: nowrap;
@@ -135,45 +138,45 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           }
           .sl-row {
             position: relative;
-            padding: 15px 20px;
+            padding: calc(15 * var(--u)) calc(20 * var(--u));
             white-space: nowrap;
           }
           .sl-row + .sl-row::before {
             content: "";
             position: absolute;
-            left: 20px;
-            right: 20px;
+            left: calc(20 * var(--u));
+            right: calc(20 * var(--u));
             top: 0;
-            border-top: 2px solid var(--sl-line);
+            border-top: calc(2 * var(--u)) solid var(--sl-line);
           }
           .sl-name {
-            font-size: 34px;
+            font-size: calc(34 * var(--u));
             font-weight: 600;
             line-height: 1.2;
           }
           .sl-sub {
-            margin-top: 3px;
-            font-size: 28px;
+            margin-top: calc(3 * var(--u));
+            font-size: calc(28 * var(--u));
             font-weight: 500;
             line-height: 1.2;
             color: var(--sl-muted);
           }
           .sl-frame {
             position: absolute;
-            left: 14px;
-            right: 14px;
+            left: calc(14 * var(--u));
+            right: calc(14 * var(--u));
             top: 0;
-            border: 4px solid var(--accent, #ff0000);
+            border: calc(4 * var(--u)) solid var(--accent, #ff0000);
             background: color-mix(in srgb, var(--accent, #ff0000) 12%, transparent);
             opacity: 0;
           }
           .sl-frame i {
             position: absolute;
-            width: 18px;
-            height: 18px;
-            margin: -11px;
+            width: calc(18 * var(--u));
+            height: calc(18 * var(--u));
+            margin: calc(-11 * var(--u));
             background: #ffffff;
-            border: 4px solid var(--accent, #ff0000);
+            border: calc(4 * var(--u)) solid var(--accent, #ff0000);
           }
           .sl-frame i:nth-child(1) {
             left: 0;
@@ -227,6 +230,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
                 ? window.__hyperframes.getVariables()
                 : {};
+            // type, padding and frame grow with the window: 1 up to a host 560 px wide, 1.39 at 780
+            win.parentElement.style.setProperty("--u", Math.max(1, root.clientWidth / 560) + "px");
             if (V.look === "light") root.classList.add("sl-light");
             document.getElementById("sl-title").textContent =
               typeof V.title === "string" ? V.title.trim() : "Навыки";
@@ -278,6 +283,14 @@ import { InstallCommand } from "/snippets/install-command.jsx";
               { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" },
               0,
             );
+            tl.fromTo(
+              rows,
+              { opacity: 0 },
+              { opacity: 1, duration: 0.15, stagger: 0.07, ease: "none" },
+              0.15,
+            );
+            var end = parseFloat(document.getElementById("select-list-clip").dataset.duration);
+            tl.to(win, { opacity: 0, duration: 0.15, ease: "none" }, Math.max(0.4, end - 0.15));
             // measured after the font loads; render waits on buildReady
             function build() {
               var place = function (i) {

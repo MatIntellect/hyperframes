@@ -17,7 +17,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/accent-word.html"
   title="Accent Word"
   variables={[]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":272}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":275}}
   attribution={{"path":"registry/components/accent-word","tags":["title","accent","headline","typewriter","behind-subject","typography","vertical"]}}
   video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/accent-word.mp4"
   poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/accent-word.png"
@@ -35,18 +35,18 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   behind – the red word of the first frame. It is there from 0 s, with no entrance: the first frame is
   the thumbnail. One line, 70% of the frame wide (756 px of 1080) or lower when the free wall is lower:
   the letters never go below the line bottom, the top of the face box. The gradient runs across once.
-  Layers: the recording, this unit, the cutout of the speaker for the same seconds. Cut those seconds
-  out of the recording first, so that both videos start at the same time, then remove-background
-  (remove-background.md, "put a title behind the speaker"):
-    <video id="a-roll" ... data-start="0" data-track-index="0"></video>
+  Layers: the recording, this unit, the cutout of the speaker. The recording and the cutout carry the same
+  data-start and data-media-start, so they decode in step (remove-background.md, "Text-behind-subject
+  pattern"):
+    <video id="a-roll" ... data-start="0" data-media-start="<the first word>" data-track-index="0"></video>
     <div id="word" class="clip" data-composition-id="accent-word"
       data-composition-src="compositions/components/accent-word.html"
       data-variable-values='{"text":"<first word>","bottom":<smallest y of measure face>}'
       data-start="0" data-duration="<end of the word + 0.2>" data-track-index="1"
       style="position: absolute; inset: 0"></div>
     <div data-layout-allow-occlusion style="position: absolute; inset: 0">
-      <video id="cut" class="clip" src="assets/<piece>.webm" muted playsinline data-start="0"
-        data-duration="<the same>" data-track-index="2"
+      <video id="cut" class="clip" src="assets/cutout.webm" muted playsinline data-start="0"
+        data-media-start="<of a-roll>" data-duration="<of the word>" data-track-index="2"
         style="position: absolute; inset: 0; width: 100%; height: 100%"></video>
     </div>
   Over a speaker circle there is no cutout: bottom is the top of the circle less a gap, the whole word
@@ -54,6 +54,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
 
   wall – flat dark letters on the free wall above the head, typed letter by letter while they are
   spoken; a word or a short phrase in one to three lines, the split that gives the largest letters.
+  Both looks fade in the last 0.1 s of the host, so end the host where the next thing comes in.
   Centred between top and bottom. No cutout. Captions are off while it stands.
   Letters lower than 62 px of 1920 do not read: the build stops with an error that says so. Then the wall is
   too low for this phrase: fewer words, or a scene of its own.
@@ -288,6 +289,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                   cues[0] >= 0 ? cues[0] : 0.4,
                 );
               }
+              var end = parseFloat(document.getElementById("accent-word-clip").dataset.duration);
+              tl.to(block, { opacity: 0, duration: 0.1, ease: "none" }, Math.max(0, end - 0.1));
             }
             window.__hf = window.__hf || {};
             window.__hf.buildReady = window.__hf.buildReady || {};
