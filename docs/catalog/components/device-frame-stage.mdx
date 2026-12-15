@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/device-frame-stage.html"
   title="Device Frame Stage"
   variables={[{"id":"device","type":"enum","role":"layout","label":"Device kind","default":"phone","options":[{"value":"phone","label":"Phone"},{"value":"tablet","label":"Tablet"}]},{"id":"cutout","type":"enum","role":"layout","label":"Camera cutout","default":"none","options":[{"value":"none","label":"None"},{"value":"island","label":"Island"},{"value":"notch","label":"Notch"}]},{"id":"body","type":"enum","role":"style","label":"Body material","default":"graphite","options":[{"value":"graphite","label":"Graphite"},{"value":"silver","label":"Silver"}]}]}
-  meta={{"category":"Effects","badge":"Stable","codeLines":603}}
+  meta={{"category":"Effects","badge":"Stable","codeLines":645}}
   attribution={{"path":"registry/components/device-frame-stage","tags":["prop","device","mobile","tablet","ui-props","holdable","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/components/device-frame-stage/device-frame-stage.html"
@@ -83,6 +83,16 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     768x1024 tablet); img/video children fill it. Without the template the
     screen shows a dark grey skeleton of an app.
 
+    Several pages in turn, on the same device: give every child of the slot
+    data-screen-at="<seconds from the mount>", the first "0". Each later page
+    slides up over the one before it in 0.35 s at its second; the device
+    itself stays where it is. One mount per run of pages: a second mount
+    rises from below again, 18cqh lower, over whatever stands under it.
+      <template data-slot="device-frame-stage-screen">
+        <img data-screen-at="0" src="assets/real/site.png" alt="" />
+        <img data-screen-at="2.1" src="assets/real/posts.png" alt="" />
+      </template>
+
     Variables (data-composition-variables above):
       device  enum phone|tablet          default "phone"     canonical outer ratio + logical viewport
       cutout  enum none|island|notch     default "none"      camera cutout; must match the installed screen content's safe area
@@ -91,7 +101,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
     Envelope (IN / HOLD / OUT, elasticity lives in HOLD only, never gsap.timeScale):
       IN   1.08s fixed  rise-and-settle: 0.18s pre-roll, 0.72s power3.out rise past rest, 0.18s power2.inOut settle
       HOLD elastic      idle float loop (period 3.2s, +/-0.6cqh), stretches or compresses to fill whatever duration remains
-      OUT  0.56s fixed  sink, power2.in
+      OUT  0.56s fixed  sink and fade out, power2.in
 
     Sync points (fixed offsets into IN/OUT, never inside the elastic HOLD):
       device-settled   t = IN (end of the settle segment) — screen content may start animating here
@@ -289,12 +299,22 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           height: 100%;
         }
 
+        .device-screen-slot {
+          overflow: hidden;
+        }
+
         .device-screen-slot > img,
         .device-screen-slot > video {
           display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+
+        .device-screen-slot > [data-screen-at] {
+          position: absolute;
+          inset: 0;
+          object-position: top center;
         }
 
         /* Default screen: a dark grey skeleton of an app (header with the
@@ -589,12 +609,34 @@ import { InstallCommand } from "/snippets/install-command.jsx";
           function renderOut(p) {
             var e = easeInQuad(Math.min(1, p));
             setPose(0 + 18 * e, 1 + (0.96 - 1) * e);
+            // 43999: the sink also fades out, so the phone never vanishes on one frame
+            frame.style.opacity = String(1 - e);
+          }
+
+          // TIMED SCREENS (43999): slot children with data-screen-at="<s from mount>"
+          // stack in the screen; each later one slides up over the one before it
+          // in 0.35 s, so one phone shows several pages in turn. A function of t.
+          var timedScreens = Array.prototype.slice
+            .call(slot.querySelectorAll("[data-screen-at]"))
+            .map(function (el) {
+              return { el: el, at: parseFloat(el.getAttribute("data-screen-at")) || 0 };
+            });
+          function renderScreens(t) {
+            timedScreens.forEach(function (s, i) {
+              if (i === 0) return;
+              var p = Math.max(0, Math.min(1, (t - s.at) / 0.35));
+              var e = easeOutCubic(p);
+              s.el.style.visibility = p > 0 ? "visible" : "hidden";
+              s.el.style.transform = "translateY(" + ((1 - e) * 100).toFixed(3) + "%)";
+            });
           }
 
           function render(t) {
+            frame.style.opacity = "1";
             if (t <= IN) renderIn(t);
             else if (t < OUT_AT) renderHold(t - IN);
             else renderOut((t - OUT_AT) / Math.max(0.0001, OUT));
+            renderScreens(t);
           }
 
           function fireSfx(id, atTime) {
