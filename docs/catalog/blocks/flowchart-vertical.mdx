@@ -18,7 +18,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/flowchart-vertical.html"
   title="Flowchart (vertical)"
   variables={[{"id":"placement","type":"enum","role":"layout","label":"Placement","description":"full: own board to the frame edge, the tree in the 780x1072 field (y 288-1360). top / bottom: the tree on a brand card 780x760 at y 288-1048 / 600-1360, rest of the frame transparent; taller than the 652 field beside the speaker, so place it full, the face is never under a card.","default":"full","options":[{"value":"full","label":"Full screen"},{"value":"top","label":"Top"},{"value":"bottom","label":"Bottom"}]},{"id":"question","type":"string","role":"content","label":"Question","description":"Root note, up to two lines.","maxLength":40,"default":"Стоит ли учиться программировать?"},{"id":"answers","type":"string","role":"content","label":"Answers","description":"Two second-level notes separated by ;, each up to 22 characters.","maxLength":46,"default":"Да; Не уверен"},{"id":"leaves","type":"string","role":"content","label":"Leaves","description":"Four leaf notes separated by ;, each up to 32 characters: two under the first answer, two under the second.","maxLength":134,"default":"Начать с Python; Сначала без кода; Сделать свой сайт; Пройти вводный курс"},{"id":"typo","type":"string","role":"content","label":"Typo","description":"Misspelled form of the last word of the first leaf: it lands with a red wavy underline, the cursor selects it and retypes the right word. Empty skips the correction, the cursor only selects the leaf.","maxLength":14,"default":"Pythom"},{"id":"cursorTag","type":"string","role":"content","label":"Cursor tag","description":"Name tag next to the cursor.","maxLength":10,"default":"Вы"},{"id":"cues","type":"string","role":"timing","label":"Cues","description":"Comma-separated seconds from mount start: 1 the question lands (answers follow 1.2 s later), 2 the leaves land, 3 the cursor comes in to fix the first leaf, 4 the tree fades out (only when exit is fade). Empty keeps 0.2, 2.4, 3.6.","default":""},{"id":"exit","type":"enum","role":"timing","label":"Exit","description":"none holds the tree to the end of the mount.","default":"none","options":[{"value":"none","label":"Hold"},{"value":"fade","label":"Fade"}]}]}
-  meta={{"duration":30,"width":1080,"height":1920,"category":"Blocks","badge":"Stable","codeLines":494}}
+  meta={{"duration":30,"width":1080,"height":1920,"category":"Blocks","badge":"Stable","codeLines":507}}
   attribution={{"path":"registry/blocks/flowchart-vertical","tags":["diagram","flowchart","decision-tree","interactive","cursor","vertical"]}}
   hasCode
   rawUrl="https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/blocks/flowchart-vertical/flowchart-vertical.html"
@@ -477,11 +477,24 @@ import { InstallCommand } from "/snippets/install-command.jsx";
         var tl = gsap.timeline({ paused: true });
         tl.to(qEl, { scale: 1, duration: 0.45, ease: "power2.out" }, c0);
         var cA = c0 + 1.2;
-        tl.to(lineEls.slice(0, 2), { strokeDashoffset: 0, duration: 0.5, ease: "none" }, cA - 0.4);
+        // each column pushes its branch, then its two leaves: every third line is a branch
+        tl.to(
+          lineEls.filter(function (_, i) {
+            return i % 3 === 0;
+          }),
+          { strokeDashoffset: 0, duration: 0.5, ease: "none" },
+          cA - 0.4,
+        );
         aEls.forEach(function (el, i) {
           tl.to(el, { scale: 1, duration: 0.4, ease: "back.out(1.7)" }, cA + i * 0.2);
         });
-        tl.to(lineEls.slice(2), { strokeDashoffset: 0, duration: 0.4, ease: "none" }, cL - 0.3);
+        tl.to(
+          lineEls.filter(function (_, i) {
+            return i % 3 !== 0;
+          }),
+          { strokeDashoffset: 0, duration: 0.4, ease: "none" },
+          cL - 0.3,
+        );
         lEls.forEach(function (el, i) {
           tl.to(el, { scale: 1, duration: 0.4, ease: "back.out(1.7)" }, cL + i * 0.15);
         });
