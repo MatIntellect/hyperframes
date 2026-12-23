@@ -17,7 +17,7 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   compositionSrc="compositions/components/accent-word.html"
   title="Accent Word"
   variables={[]}
-  meta={{"category":"Typography & Text","badge":"Stable","codeLines":275}}
+  meta={{"category":"Typography & Text","badge":"Stable","codeLines":280}}
   attribution={{"path":"registry/components/accent-word","tags":["title","accent","headline","typewriter","behind-subject","typography","vertical"]}}
   video="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/accent-word.mp4"
   poster="https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/accent-word.png"
@@ -33,7 +33,8 @@ import { InstallCommand } from "/snippets/install-command.jsx";
   accent-word: the accent word of a reel, two looks of one unit.
 
   behind – the red word of the first frame. It is there from 0 s, with no entrance: the first frame is
-  the thumbnail. One line, 70% of the frame wide (756 px of 1080) or lower when the free wall is lower:
+  the thumbnail. One line, 70% of the frame wide (756 px of 1080), 88% in a frame wider than it is tall, or lower when
+  the free wall is lower:
   the letters never go below the line bottom, the top of the face box. The gradient runs across once.
   Layers: the recording, this unit, the cutout of the speaker. The recording and the cutout carry the same
   data-start and data-media-start, so they decode in step (remove-background.md, "Text-behind-subject
@@ -228,7 +229,11 @@ import { InstallCommand } from "/snippets/install-command.jsx";
                     Math.min.apply(
                       null,
                       lines.map(function (l) {
-                        return widthSize(l, Math.floor(cap), wall ? 0.7222 : 0.69);
+                        return widthSize(
+                          l,
+                          Math.floor(cap),
+                          wall ? 0.7222 : root.clientWidth > H ? 0.875 : 0.69,
+                        );
                       }),
                     ),
                   );

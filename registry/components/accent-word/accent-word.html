@@ -3,7 +3,8 @@
   accent-word: the accent word of a reel, two looks of one unit.
 
   behind – the red word of the first frame. It is there from 0 s, with no entrance: the first frame is
-  the thumbnail. One line, 70% of the frame wide (756 px of 1080) or lower when the free wall is lower:
+  the thumbnail. One line, 70% of the frame wide (756 px of 1080), 88% in a frame wider than it is tall, or lower when
+  the free wall is lower:
   the letters never go below the line bottom, the top of the face box. The gradient runs across once.
   Layers: the recording, this unit, the cutout of the speaker. The recording and the cutout carry the same
   data-start and data-media-start, so they decode in step (remove-background.md, "Text-behind-subject
@@ -198,7 +199,11 @@
                     Math.min.apply(
                       null,
                       lines.map(function (l) {
-                        return widthSize(l, Math.floor(cap), wall ? 0.7222 : 0.69);
+                        return widthSize(
+                          l,
+                          Math.floor(cap),
+                          wall ? 0.7222 : root.clientWidth > H ? 0.875 : 0.69,
+                        );
                       }),
                     ),
                   );
