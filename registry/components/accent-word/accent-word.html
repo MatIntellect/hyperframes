@@ -242,6 +242,9 @@
                   l.split("").forEach(function (ch) {
                     var s = document.createElement("span");
                     s.textContent = ch;
+                    // hidden here and not by a tl.set at 0 s: a rewind to 0 played that set last
+                    // and it hid the first letter again, for good
+                    s.style.opacity = 0;
                     line.appendChild(s);
                     if (ch !== " ") chars.push(s);
                   });
@@ -252,7 +255,6 @@
                 var a = cues[0] >= 0 ? cues[0] : 0;
                 var b = cues[1] > a ? cues[1] : a + 0.06 * chars.length;
                 var step = chars.length > 1 ? (b - a) / (chars.length - 1) : 0;
-                tl.set(chars, { opacity: 0 }, 0);
                 chars.forEach(function (c, i) {
                   tl.set(c, { opacity: 1 }, a + i * step);
                 });
